@@ -1292,3 +1292,21 @@ without `--exact` leaves the map byte-identical. `plan` dry run against the new 
 `ISSUE_HOSTS`); the manifest was restored afterwards — the nightly run makes that change. No OCR text was read through a wrong pair (no VisionIAS OCR rows since the move; the 5 optional
 copies OCR'd since are on confirmed pairs).
 **Not done.** Not committed or pushed (branch `visionias-exact-urls`, cut from `r2-release-enabled` at 49dafec, so it carries that docs commit). Not checked on the live site.
+
+## 2026-12-01 — Optionals: Practice for every subject, OCR for every copy, syllabus topics (DECISION-39, INTENT-18)
+**Asked.** Practice for all optionals; OCR covering them; topic links per question so a student picks a topic and compares toppers.
+**Found.** Practice already took optional questions, but only by subject, and only subjects with OCR'd text. The nightly Gemini run had 0 units left
+(queue drained). Gaps, from the real OCR cache (`ocr-cache` branch) against `optionals.json`: clustered optional members never get questions (emit
+gives them only to the copy read) — ~200 copies; Mathematics/Statistics discarded at emit (51 records already had questions); ~70 optional booklets
+read NONE on every top strip; 200+ dead VisionIAS links (Psychology: all 4) and 60 Drive folders (Lukmaan Pub Ad) — no file to read.
+**Did.** DECISION-39: `data/syllabus-optionals.json` (13 subjects, Paper I/II, ~280 nodes; IFS reuses GS); `build.js` merges it, word-start matching and
+`min` 3 for optionals, writes `data/topics.json`, `mathText()` for Maths; `ocr-pipeline.mjs` no clustering for optionals, `cleanNotationQuestion()`,
+whole-page re-read of all-NONE optional booklets; `optionals.json` +1,390 questions (offline salvage/emit over the real cache); `app.js` Practice topic
+picker + Optionals tab "Show" picker (topic → questions → toppers); INV-25, `topics` budget, `app.js` 29 → 30 KB; deploy excludes the new source file.
+**Verified.** `npm run check` 40/40; INV-25 fails on a removed subject. Coverage 80–99 % per subject; hand-read samples, misfires fixed. Real browser
+(local server, SW cleared): Optional → Mathematics → Complex analysis draws a question; Optionals tab Sociology → Caste system lists 100 questions, first
+answered by 5 toppers with pages; its Practise button carries the topic; GS2 topics unchanged; `?syl=psir.nuclear` → 16 questions; 375 px dialog; no console errors.
+**Not done / not verified.** The nightly Gemini run has not yet read the ~200 unclustered members or the whole-page retries — expect it over the next
+1–2 nights after merge; not run against the real API here. Psychology and the Pub Ad Drive folders still have no questions (a folder needs listing
+its files first — a separate job). Not committed or pushed (branch `optionals-practice-ocr-syllabus`). `data/syllabus.json` is still deployed for
+old cached app.js; drop it from the deploy later.

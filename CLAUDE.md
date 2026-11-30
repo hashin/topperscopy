@@ -26,7 +26,7 @@ an ADR to `docs/DECISIONS.md` for any non-obvious choice, and `npm run check` mu
 
 ## Do not open these with a file reader — large, generated, gitignored
 
-`data/copies.json`, `data/questions-*.json`, `data/ix-refs.json`, `data/ix/`, `data/interview-list.json`, `data/iv/`,
+`data/copies.json`, `data/questions-*.json`, `data/topics.json`, `data/ix-refs.json`, `data/ix/`, `data/interview-list.json`, `data/iv/`,
 `toppers*.html`, `topper/`, `question/`, `paper/`, `optional/`, `sitemap*.xml`, `llms.txt`, `robots.txt`,
 `dataset/` (all written by `build.js`), and the big source files `data/questions.csv` (9 MB),
 `data/link-copies.json` (2.4 MB), `data/optionals.json`, `data/interviews.json` (11.5 MB). Inspect them
@@ -46,6 +46,7 @@ with `node -e` / `head` / `wc`. This file is the source of truth for their shape
 | `data/visionias-urls.json` | old `cdn.visionias.in` booklet URL → VisionIAS's new `visionias.in/_public/assets/<sha256>.pdf`; written by `node tools/visionias-urls.mjs --exact <file>` from exact file-name pairs (DECISION-38; `tools/visionias-exact.js` saves them in a logged-in browser), applied by `build.js` at load (DECISION-31); sources keep the old URL | `{"<old>": "<new>"}`, `_note` ignored |
 | `data/pdf-mirror.json` | record of every copy URL and its R2 mirror (status, key, sha256, bytes, `was` = old VisionIAS URL); written by `tools/mirror-pdfs.mjs` / `mirror-pdfs.yml`; per mirrored file `origin` up/down — the site serves R2 **only where `origin` is `down`** (DECISION-32 amendment); `status:archived` = released from R2 because the Internet Archive holds the identical bytes (`wb` = capture time; served via web.archive.org while `origin` is `down`, DECISION-37) | `{_meta:{base}, files:{"<origin url>":{status,key?,sha256?,bytes?,origin?,miss?,checked?,topper,paper,source,was?}}}` |
 | `data/syllabus.json` | hand-authored UPSC syllabus, GS1–4 + Essay, 2 levels; `nodes[].kw` = lowercase phrases scored against each question | `{version, papers:{GS1:{name, nodes:[{id,t,kw:[]}]}, …}}` |
+| `data/syllabus-optionals.json` | hand-authored syllabus per optional subject (key = subject as `optionals.json` spells it), Paper I/II groups `g`; scored with `min` 3 and word-start keyword matching; IFS reuses GS via `same`; not deployed (DECISION-39) | `{version, min, papers:{Sociology:{name, nodes:[{id,g,t,kw:[]}]}, "Forest Service (IFS)":{same:[…]}}}` |
 | `data/syllabus-overrides.json` | pin a question to node(s); key = `qKey()` of the text | `{"<qKey>": ["gs2.federalism"]}` |
 | `data/questions.exclude.json` | denylist for junk rows in the mirror, by URL (incl. `#page=N`) or `qKey()` | `{urls:[…], keys:[…]}` — `_`-prefixed ignored |
 | `data/interviews.json` | mirror of upsckata's Personality Test interview transcripts — re-fetch by re-downloading `upsckata.com/data/interviews.json` whole; not credited to upsckata (Hashin, 2026-09-15 — see DECISION-19) | `{meta, docs:[{i,c,u,b,d,y,s,o,st,k,h,e,n,mk,pt,q,w,v,t}]}` — `i`=id, `b`=board, `d`=date, `y`=year, `s`=slot, `o`=optionals, `st`=states, `k`=DAF topics, `h`=hobbies, `e`=education, `n`=candidate name, `mk`=mocks attended, `pt`=personality-test marks/275, `q`/`w`=question/word count, `v`=Telegram views, `t`=full transcript text |
@@ -84,6 +85,8 @@ fragments) are deduped separately as `fragments` (containment only). 5. **Syllab
 - `data/ix-refs.json` — `{b, ids:[copyId], rows:[[index into ids, once per answer]], parts:[[paper, part, first row]], keys:[bucket]}`; a row number is a
   question number, running part by part in each part's file order (questions, then fragments). `data/ix/<key>.json` — `{b, t:{token:[gaps between question numbers]}}`,
   key = the token's first two letters (non `a-z0-9` as `_hex`). `b` stamps a build: numbers only mean something between files with one stamp (DECISION-33, INV-24).
+- `data/topics.json` — `{version, papers:{<paper or optional subject>:{name, nodes:[{id,t,g?}]} | {name, same:[…]}}}`: the syllabus without keywords,
+  the only syllabus file the app reads (pickers, tags). Mathematics/Statistics question text is LaTeX in the source and `mathText()`'d at load (DECISION-39).
 - `stats` = GS/Essay searchable index (JSON-LD, llms.txt, noscript); `stats.all` = the homepage headline.
 
 7b. **Interviews** — `writeInterviews()` maps `data/interviews.json` straight through (facet counts for
@@ -108,7 +111,7 @@ either if Hashin asks.
 ## The app — `index.html` + `assets/app.js` + `assets/style.css` + `sw.js`, vanilla, no build step
 
 - **Boot:** `load('data/copies.json')` → `COPIES` (flat, each with its topper `T` attached), `COPYBYURL`, facets,
-  first 25 cards. Question text is not prefetched (only `syllabus.json` on idle): browsing costs no text. Parts join their paper's shard one by one. Every download goes
+  first 25 cards. Question text is not prefetched (only `topics.json` on idle): browsing costs no text. Parts join their paper's shard one by one. Every download goes
   through one queue (`need()` = whole papers, smallest first; `needParts()` = the parts on screen, ahead of everything), 4 at a time, `-deep` files after parts. After the first search with a text
   match, `trickle()` queues the remaining parts at low priority, 2 at a time, not on Save-Data/2G/3G (DECISION-33).
   Shard arrivals within 150 ms share one re-render, and a plain browse list is not re-rendered at all. Shard requests wait for `copies.json` (it names the parts); a stale or
@@ -120,10 +123,10 @@ either if Hashin asks.
 - **Cards:** one `copyCard()` for every kind of copy; with a text match it lists only the matched questions (`matchedRows()`: fetches the parts holding them, then re-checks with `matches()`),
   otherwise every question from the copy's parts (`copyRows()`, `byCopy` reverse map). `-deep` loads only for a cut row on screen. Every change rebuilds the first
   `state.shown` cards and re-opens the ones that were open; "Show more" appends before its own button.
-- **Questions view** (`#qview`) and the **syllabus filter** (`#syl`, from `data/syllabus.json`) read whole papers via `need()`. **Practice**
-  `<dialog>` (random question, prefers ≥3 answers; "Any" = a paper already here, else one at random; `localStorage tc-practice` = `{seen:{<paper>:[fnv(text)]},
-  s:{d,n,t}}`), **Optionals tab** (subject grid over the same `COPIES`; its search box also matches question
-  text once the `optional` shard is in), **Submit tab** (lazy `assets/extract.js` + `assets/analyse.js`; pdf.js /
+- **Questions view** (`#qview`) and the **syllabus filter** (`#syl`, from `data/topics.json`, GS papers then every optional subject) read whole papers via `need()`. **Practice**
+  `<dialog>` (random question, prefers ≥3 answers; "Any" = a paper already here, else one at random; Optional → Subject → Topic; `localStorage tc-practice` = `{seen:{<paper> | opt:<subject>[:<topic>]:[fnv(text)]},
+  s:{d,n,t}}`), **Optionals tab** (subject grid over the same `COPIES`; a subject's "Show" picker = Copies / Every question / one topic — a topic lists its
+  questions, each opening to the toppers who answered it; its search box also matches question text once the `optional` shard is in), **Submit tab** (lazy `assets/extract.js` + `assets/analyse.js`; pdf.js /
   Tesseract from CDN only on click), URL sync (`?q=` `?paper=` `?syl=`; one `pushState` on empty→non-empty),
   theme toggle (`localStorage tc-theme`), GA4 `G-VTL4V9JQBH` events.
 - **`sw.js`:** stale-while-revalidate for every same-origin GET, except `data/questions-*.json?v=<hash>` and `data/ix/*.json?v=<build>`, which are
@@ -175,7 +178,10 @@ NextIAS (`nextias.com/toppers-answers-ias`, 2,020 GS/Essay + 138 optionals incl.
 SPA route, actual file server-redirects via an HTTP `Refresh` header off `/download-file/<id>`, resolved
 with `fetch(url,{redirect:'manual'})` reading that header — **never navigate the tab straight to a
 `download-file/<id>` or `uploads/downloads/*.pdf` URL, it triggers a real browser save-file prompt**).
-All non-upsckata copies are **link-only** (scanned Drive/PDF, no question text yet).
+All non-upsckata copies start **link-only**; the nightly Gemini OCR (`ocr-gemini.yml`) then reads them. Optional-subject copies are never clustered
+(each is read itself — page anchors are per copy), Mathematics/Statistics are kept (`cleanNotationQuestion()`), and an optional booklet that read NONE
+on every top strip is re-read once as whole pages (DECISION-39). Still unreadable: dead VisionIAS links (all of Psychology) and Drive *folders*
+(57 Lukmaan Pub Ad copies — a folder's files must be listed first).
 
 ForumIAS's optional-test-series page (`academy.forumias.com/optional-test-series/ToppersCopy.html`)
 added 8 PSIR toppers (2026-09-15) — 9 of its 12 listed toppers had real, publicly-fetchable PDFs
@@ -219,9 +225,10 @@ whole; there is no per-transcript scraping in this repo. See DECISION-19.
   optional). Not added — needs Hashin to confirm whether these are the same person (re-attempted with
   a different optional) or two different people, then either merge deliberately (with a name variant if
   they're different) or add the AIR 130/2022 PSIR copy as-is if they're the same.
-- **Questions-only OCR of all link-only copies** — user will trigger later (after compiling more
-  optionals). Plan: Gemini 2.0 Flash on the top page-strip, ~$5 one-time, ~19k pages. Downloads
-  automated by a resumable `ocr-pipeline/` script; output merges into `optionals.json` / `submissions.csv`.
+- ~~Questions-only OCR of all link-only copies — user will trigger later~~ — **stale, corrected 2026-12-01.** It runs:
+  `ocr-gemini.yml` three times a day on the Gemini free tier (no cost), output merged into `optionals.json` / `ocr-questions.csv`;
+  the queue was drained by late November. Left for it: the unclustered optional members and whole-page retries (DECISION-39).
+  Not reachable by it: dead VisionIAS links, and Drive *folder* links (list the folder's files first).
 - `ocr-pipeline.mjs audit-paper` (a maintainer-only diagnostic) still reads the deleted `qmeta.json` /
   `qtext.json`; point it at the `data/questions-*.json` shards before its next use.
 - UnlockIAS deep year-archive (~+400 PDFs) not scraped — only featured toppers done.

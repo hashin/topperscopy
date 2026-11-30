@@ -26,9 +26,12 @@ const BUDGETS = {
   // after cutting the comments down) — feature code that took ~500 KB off the idle prefetch.
   // Raised 26 -> 28 KB 2026-10-04 at Hashin's request: DECISION-29 left it at 25.92, so any next change would have failed.
   // Headroom for planned feature code, not a licence for machinery — DECISION-2 still applies.
+  // Raised 29 -> 30 KB 2026-12-01 for DECISION-39: Practice's optional-subject topic picker and the Optionals tab's topic
+  // view (~0.9 KB) — feature code Hashin asked for ("choose the topic … and compare between toppers").
   // Raised 28 -> 29 KB 2026-11-05 for DECISION-33: the search index reader, per-part loading and the post-search trickle
   // (~1.3 KB net of what they replaced) — feature code that took a browse-only visit from 1,963 to 197 KB of data.
-  'app.js': { ceiling: 29, files: ['assets/app.js'], why: 'DECISION-2: no framework, no bundler; growth here means machinery crept back' },
+  'app.js': { ceiling: 30, files: ['assets/app.js'], why: 'DECISION-2: no framework, no bundler; growth here means machinery crept back' },
+  topics: { ceiling: 13, files: ['data/topics.json'], why: 'every topic picker\'s titles, GS and every optional subject — fetched on idle or when a picker first needs it (DECISION-39)' },
   'shard gs1': { ceiling: 200, shard: 'gs1', why: 'the largest single download a GS1 text query waits on (INTENT-2) — split into parts once it outgrows one file, DECISION-23' },
   'shard gs2': { ceiling: 180, shard: 'gs2', why: '' },
   // gs3 120 -> 150, essay 30 -> 36, other 30 -> 48 KB 2026-10-23: the Gemini OCR pass grew the index 54k -> 76k questions
@@ -57,7 +60,7 @@ const BUDGETS = {
   'interview list': { ceiling: 220, files: ['data/interview-list.json'], why: 'lazy-loaded only when the Interviews tab opens — never part of boot (INTENT-2)' }
 };
 // Every path build.js writes. Must be gitignored and never tracked (DECISION-4).
-const GENERATED = ['/data/copies.json', '/data/questions-*.json', '/data/interview-list.json', '/data/iv/', '/data/ix/', '/data/ix-refs.json',
+const GENERATED = ['/data/copies.json', '/data/questions-*.json', '/data/topics.json', '/data/interview-list.json', '/data/iv/', '/data/ix/', '/data/ix-refs.json',
   '/toppers.html', '/toppers-*.html', '/sitemap.xml',
   '/sitemap-main.xml', '/sitemap-toppers.xml', '/sitemap-questions.xml', '/sitemap-hubs.xml', '/llms.txt', '/robots.txt',
   '/topper/', '/question/', '/paper/', '/optional/', '/dataset/'];
@@ -169,6 +172,28 @@ check('INV-4', 'DECISION-17', 'Every question ref in every shard resolves to a c
   return { ok: !bad, detail: `${refs} refs across ${questions} questions${bad ? ', ' + bad + ' point at no copy' : ', all resolve'}` };
 });
 
+// DECISION-39: Practice and the Optionals tab offer an optional subject's topics. A subject whose questions have no syllabus,
+// or a syllabus whose keywords stopped matching what the OCR now reads, would quietly offer no topics or strand most questions.
+check('INV-25', 'DECISION-39', 'Every optional subject with questions has a syllabus, every topic id exists, and each subject (40+ questions) gives most of them a topic', () => {
+  if (!exists('data/topics.json')) return { ok: false, detail: 'data/topics.json missing' };
+  const T = JSON.parse(read('data/topics.json')).papers, ids = new Set();
+  const nodes = p => !T[p] ? [] : T[p].nodes || (T[p].same || []).flatMap(nodes);
+  for (const p in T) for (const n of nodes(p)) ids.add(n.id);
+  const paperOf = new Map(copies.map(c => [cid(c.u), c.p])), by = {};
+  let unknown = 0;
+  for (const f of shardFiles('optional')) {
+    const d = JSON.parse(read(f));
+    for (const q of d.questions) {
+      const p = paperOf.get(d.ids[q[1][0][0]]), b = by[p] || (by[p] = [0, 0]);
+      b[0]++; if (q[2].length) b[1]++;
+      unknown += q[2].filter(id => !ids.has(id)).length;
+    }
+  }
+  const noSyl = Object.keys(by).filter(p => !nodes(p).length);
+  const low = Object.entries(by).filter(([p, b]) => b[0] >= 40 && b[1] / b[0] < 0.75).map(([p, b]) => `${p} ${Math.round(100 * b[1] / b[0])}%`);
+  const cover = Object.entries(by).map(([p, b]) => `${p} ${Math.round(100 * b[1] / b[0])}%`).join(', ');
+  return { ok: !noSyl.length && !unknown && !low.length, detail: noSyl.length ? 'no syllabus in data/syllabus-optionals.json for: ' + noSyl.join(', ') : unknown ? `${unknown} topic ids not in topics.json` : low.length ? 'under 75 % with a topic (add keywords): ' + low.join(', ') : cover };
+});
 check('INV-18', 'DECISION-28', 'Merging questions never loses an answer: shard refs = question rows counted per copy in copies.json', () => {
   let rows = 0, refs = 0;
   for (const name in DB.toppers) for (const r of DB.toppers[name].copies) rows += r[3];
@@ -272,7 +297,7 @@ check('INV-10', 'DECISION-4', 'Every generated path is gitignored and untracked'
 });
 check('INV-11', 'DECISION-8', 'tools/ and the source-only data files are excluded from the deployed site', () => {
   const dep = read('.github/workflows/deploy.yml');
-  const missing = ['/tools', 'data/questions.csv', 'data/optionals.json', 'data/link-copies.json', 'data/interviews.json'].filter(p => !dep.includes(`--exclude='${p}'`));
+  const missing = ['/tools', 'data/questions.csv', 'data/optionals.json', 'data/link-copies.json', 'data/interviews.json', 'data/syllabus-optionals.json'].filter(p => !dep.includes(`--exclude='${p}'`));
   return { ok: !missing.length, detail: missing.length ? 'deploy.yml would publish: ' + missing.join(', ') : 'excluded' };
 });
 check('INV-12', 'INTENT-3', '#resultmeta is a live region', () => {
