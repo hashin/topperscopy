@@ -1269,3 +1269,12 @@ test overrides (`WAYBACK_BASE`, `_LEDGER`, timings); the 108 local pilot results
 **Needs Hashin.** Review/merge; dispatch "Release R2 copies the Internet Archive holds" (dry) and read the log; then `gh variable set RELEASE_ENABLED --body true`. The Archive ledger must grow first (160 of ~9,000 URLs) — little is releasable until it does.
 **Not committed or pushed.**
 
+
+## 2026-11-30 — R2 usage, and the release to the Internet Archive switched on
+**Asked.** "See how much of R2 storage and remove data that is not required"; then "Yes, enable release".
+**Found.** Bucket (read-only `mirror-usage.yml` run): 5,508 objects, 75.56 GB of the 100 GB cap (~$0.98/month), matching the manifest exactly (0 lost, 0 unrecorded objects). By release eligibility: VisionIAS 1,504 / 14.50 GB (kept for good);
+Archive ledger `ok` 1,680 / 25.23 GB (releasable after proof); ledger failed 1,292 / 21.14 GB (1,045 of those are one night, 2026-11-14, "You need to be logged in to use Save Page Now" — retried after 7 days); not yet in the ledger 1,031 / 14.69 GB.
+`release-r2.yml` had run nightly since ~11-22 but only dry (`RELEASE_ENABLED` never set); its 11-29 sample: 53 of 60 provable. 103 byte-identical copies under two URLs are stored twice (1.65 GB) — by design, one URL = one copy.
+**Did.** `gh variable set RELEASE_ENABLED --body true`; dispatched one real run with `max` 20 (bot commit 6a52566). DECISION-37 amendment, MIRROR.md.
+**Verified.** 19 released / 0.19 GB, 1 kept (different version in the Archive); bucket re-listed: 5,489 objects, 75.37 GB, 0 lost, 0 unrecorded; three released files play back `%PDF-` from the Archive and are 404 on R2. `npm run check` 38/38.
+**Not verified.** A full nightly run (~1,500 files, real Archive rate limits). Expect ~22 GB freed over the next nights, then ~100+ files a night as the ledger grows. Docs change not committed (branch `r2-release-enabled`).
