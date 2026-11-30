@@ -175,6 +175,11 @@ NextIAS (`nextias.com/toppers-answers-ias`, 2,020 GS/Essay + 138 optionals incl.
 SPA route, actual file server-redirects via an HTTP `Refresh` header off `/download-file/<id>`, resolved
 with `fetch(url,{redirect:'manual'})` reading that header — **never navigate the tab straight to a
 `download-file/<id>` or `uploads/downloads/*.pdf` URL, it triggers a real browser save-file prompt**).
+**2026-12-01 re-sweep (DECISION-39):** +1,280 copies — ForumIAS per-topper blog posts 2015–2025 (WordPress REST, category 1231 "Testimonials" + 28), Shankar IAS
+`upsc-toppers-list/{2020,2021,2023,2024,SC2023,SC2024}` (SC = Sociology), Shubhra Ranjan PSIR 2020–24 (page rendered in a browser), Lukmaan IAS Drive folders
+CSE-2023/24/25 (linked from `blog.lukmaanias.com/toppers-best-copy/`), Sleepy Classes Sociology (`/toppers-upsc-statepcs/`), Vishnu IAS 2025 Anthropology (WP media
+library), Level Up (2). Checked and nothing new: VisionIAS, NextIAS, Vajiram (its bucket was renamed `vajiramandravi.sgp1…`; our `vajiramias.sgp1…` links still work),
+LotusArise, SuccessClap, DIAS, IAS Delhi, IMS4Maths, Insights. De Facto Law's Wix page renders no links even in a browser.
 All non-upsckata copies are **link-only** (scanned Drive/PDF, no question text yet).
 
 ForumIAS's optional-test-series page (`academy.forumias.com/optional-test-series/ToppersCopy.html`)
@@ -219,6 +224,10 @@ whole; there is no per-transcript scraping in this repo. See DECISION-19.
   optional). Not added — needs Hashin to confirm whether these are the same person (re-attempted with
   a different optional) or two different people, then either merge deliberately (with a name variant if
   they're different) or add the AIR 130/2022 PSIR copy as-is if they're the same.
+- **Name collisions held out of the 2026-12-01 sweep** (DECISION-39) — need Hashin to say same person or not: ForumIAS: Rohit Kumar 406/2023, Siddharth Singh
+  650/2022, Sanket Kumar 128/2022, Mohit Gupta 195/2022, Shivam Kumar 216/2022, Sanchit Sharma 92/2022, Preeti Kumari 130/2022; Shankar IAS: Preeti Kumari
+  242/2021, Prateek Jain 290/2021, Utkarsh Kumar 55/2020, Manoj Kumar 120/2023; Lukmaan: Vishal Singh 228/2023, Nidhi 691/2023. Re-run the sweep's
+  scratch scripts or add them by hand once decided.
 - **Questions-only OCR of all link-only copies** — user will trigger later (after compiling more
   optionals). Plan: Gemini 2.0 Flash on the top page-strip, ~$5 one-time, ~19k pages. Downloads
   automated by a resumable `ocr-pipeline/` script; output merges into `optionals.json` / `submissions.csv`.
