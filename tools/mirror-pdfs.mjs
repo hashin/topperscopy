@@ -150,11 +150,16 @@ if (cmd === 'plan') {
   const m = load(), moves = fs.existsSync('data/visionias-urls.json') ? JSON.parse(fs.readFileSync('data/visionias-urls.json', 'utf8')) : {};
   const wasOf = {}; for (const [o, n] of Object.entries(moves)) if (!o.startsWith('_')) wasOf[n] = o;
   const base = (m._meta.base || '').replace(/\/$/, '');
-  let added = 0, r2Seen = 0;
+  let added = 0, r2Seen = 0, refreshed = 0;
   for (const [name, t] of Object.entries(cj.toppers)) for (const c of t.copies) {
     const u = c[2].split('#')[0];
     if (base && u.startsWith(base + '/')) { r2Seen++; continue; }          // built without MIRROR=off — origin unknown
-    if (m.files[u]) continue;
+    if (m.files[u]) {
+      // A VisionIAS file can change owner when the URL map is corrected (DECISION-38): keep `was`, topper and paper in step with it.
+      const e = m.files[u];
+      if (wasOf[u] && e.was !== wasOf[u]) { e.was = wasOf[u]; e.topper = name; e.paper = c[0]; refreshed++; }
+      continue;
+    }
     const host = hostOf(u);
     const e = { status: 'pending', topper: name, paper: c[0], source: c[1] };
     if (wasOf[u]) e.was = wasOf[u];
@@ -164,7 +169,7 @@ if (cmd === 'plan') {
   }
   if (r2Seen) { console.error(`copies.json holds ${r2Seen} R2 URLs — rebuild with MIRROR=off first`); process.exit(1); }
   save(m);
-  console.log(`manifest: ${Object.keys(m.files).length} files (+${added} new)`);
+  console.log(`manifest: ${Object.keys(m.files).length} files (+${added} new, ${refreshed} VisionIAS owners updated)`);
   process.exit(0);
 }
 

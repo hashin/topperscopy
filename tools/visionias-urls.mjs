@@ -1,16 +1,21 @@
 // VisionIAS re-hosted every answer booklet under a new, content-hashed URL (2026-11). This pairs each old
 // cdn.visionias.in/toppersanswerbooklet/… link we hold with its new visionias.in/_public/assets/<sha256>.pdf
-// and writes data/visionias-urls.json — the map build.js applies at load time (DECISION-31).
+// and writes data/visionias-urls.json — the map build.js applies at load time (DECISION-31, DECISION-38).
 //
-//   node tools/visionias-urls.mjs            # fetch the listing, pair, write the map + print a report
-//   node tools/visionias-urls.mjs --file tac.json   # use a saved copy of the listing
+//   node tools/visionias-urls.mjs --exact visionias-exact.json   # rebuild the map from exact pairs (authoritative)
+//   node tools/visionias-urls.mjs                                # keep the map, add only unambiguous 1:1 pairs
+//   node tools/visionias-urls.mjs --file tac.json                # use a saved copy of the public listing
 //
-// The listing is what VisionIAS's own "Toppers Answer Copy" page loads: https://visionias.in/_public/resources/tac.json
-// (public, no login; rows with download_available=false have no file at all). It carries no old URL, so pairing is by
-// who + rank + subject: the old filename's test id (…-<student>_<TEST>_…) and the new resource_id both ascend in the
-// order a topper's booklets were added, so within one (name, rank, subject) group the i-th old pairs with the i-th new.
-// A group is paired only when old and new counts are equal and (where the old year is known) the years agree;
-// every other group is reported, never guessed. Re-running keeps earlier pairs and adds new ones.
+// The public listing (https://visionias.in/_public/resources/tac.json, what VisionIAS's own page loads) carries no old URL.
+// A logged-in VisionIAS account sees one more field: POST /student/module/ajax/resources.php?f=resources_data with
+// body type=toppers_answers returns every row's original `location`, whose file name is our old link's file name. Joined
+// with tac.json on resource_id that gives exact old -> new pairs; tools/visionias-exact.js, pasted into the browser console
+// on visionias.in while logged in, saves them as visionias-exact.json ({"<old file name>": "<new url>"}). Only the pairs
+// travel — no login, cookie or token is written anywhere.
+//
+// Without that file the tool only infers pairs that cannot be wrong: a (name, rank, subject) group with exactly one old copy
+// and exactly one listing row. The November rule — sort a group's old links by test number and its new rows by resource_id
+// and pair the i-th with the i-th — is gone: the exact data showed the two orders disagree in 407 of 1,107 groups (DECISION-38).
 import fs from 'node:fs';
 
 const MAP = 'data/visionias-urls.json';
@@ -89,33 +94,45 @@ for (const [url, o] of old) {
 for (const r of listing) g([nk(r.name), +r.rank, baseSubject(r.subject_name)].join('|')).neu.push(r);
 
 // ---- pair
-const prior = fs.existsSync(MAP) ? JSON.parse(fs.readFileSync(MAP, 'utf8')) : {};
+const LIVE = /^https:\/\/visionias\.in\/_public\/assets\/[0-9a-f]{64}\.pdf$/;
+const liveUrls = new Set(listing.filter(r => r.download_available && LIVE.test(r.public_url)).map(r => r.public_url));
+const exactArg = process.argv.indexOf('--exact');
 const moves = {};
-for (const [k, v] of Object.entries(prior)) if (!k.startsWith('_')) moves[k] = v;
-const orphans = [];                                      // available new files in a group where we hold no old copy at all
-const stat = { paired: 0, unique: 0, byOrder: 0, noFile: 0, countMismatch: 0, yearMismatch: 0, noNewRows: 0 };
+const stat = { paired: 0, exact: 0, kept: 0, inferred: 0, noFile: 0, ambiguous: 0, noNewRows: 0, staleExact: 0 };
 const skipped = [];
+if (exactArg > 0) {
+  // Authoritative: the map becomes exactly these pairs for the old links we hold; anything else is dropped.
+  const exact = JSON.parse(fs.readFileSync(process.argv[exactArg + 1], 'utf8'));
+  for (const url of old.keys()) {
+    const n = exact[decodeURIComponent(url.split('/').pop())];
+    if (!n) continue;
+    if (!liveUrls.has(n)) { stat.staleExact++; continue; }          // VisionIAS withdrew it since the file was saved
+    moves[url] = n; stat.exact++;
+  }
+} else {
+  const prior = fs.existsSync(MAP) ? JSON.parse(fs.readFileSync(MAP, 'utf8')) : {};
+  for (const [k, v] of Object.entries(prior)) if (!k.startsWith('_') && old.has(k) && liveUrls.has(v)) { moves[k] = v; stat.kept++; }
+}
+const used = new Set(Object.values(moves));
+const orphans = [];                                      // available new files in a group where we hold no old copy at all
 for (const [k, { old: os, neu }] of groups) {
   if (!os.length) { for (const n of neu) if (n.download_available) orphans.push(n); continue; }
   if (!neu.length) { stat.noNewRows += os.length; skipped.push(['not in listing', k, os.length, 0]); continue; }
-  if (os.length !== neu.length) { stat.countMismatch += os.length; skipped.push(['count differs', k, os.length, neu.length]); continue; }
-  os.sort((a, b) => a.test - b.test || a.url.localeCompare(b.url));
-  neu.sort((a, b) => +a.resource_id - +b.resource_id);
-  os.forEach((o, i) => {
-    const n = neu[i];
-    if (o.year && +n.year !== +o.year) { stat.yearMismatch++; skipped.push(['year differs', k, o.year, n.year]); return; }
-    if (!n.download_available || !/^https:\/\/visionias\.in\/_public\/assets\/[0-9a-f]{64}\.pdf$/.test(n.public_url)) { stat.noFile++; return; }
-    moves[o.url] = n.public_url;
-    stat.paired++; os.length === 1 ? stat.unique++ : stat.byOrder++;
-  });
+  if (exactArg > 0 || os.every(o => moves[o.url])) continue;
+  if (os.length !== 1 || neu.length !== 1) { stat.ambiguous += os.filter(o => !moves[o.url]).length; skipped.push(['more than one booklet', k, os.length, neu.length]); continue; }
+  const [o] = os, [n] = neu;
+  if (o.year && +n.year !== +o.year) { skipped.push(['year differs', k, o.year, n.year]); continue; }
+  if (!n.download_available || !LIVE.test(n.public_url) || used.has(n.public_url)) { stat.noFile++; continue; }
+  moves[o.url] = n.public_url; used.add(n.public_url); stat.inferred++;
 }
+stat.paired = Object.keys(moves).length;
 
 // Available new files with no old counterpart: copies we do not hold yet (or hold under a spelling the pairing missed).
-const used = new Set(Object.values(moves));
 const fresh = listing.filter(r => r.download_available && r.public_url && !used.has(r.public_url));
 stat.freshFiles = fresh.length;
 
-stat.newCopies = orphans.length;
+const newOrphans = orphans.filter(n => !used.has(n.public_url));   // a file an exact pair already claims is not new
+stat.newCopies = newOrphans.length;
 
 // --add-fresh: file the orphans as new link-only copies so they join the OCR list (ocr-pipeline.mjs plans from
 // link-copies.json / optionals.json). Only orphans — a group whose counts differ is left for a human, because adding
@@ -125,7 +142,7 @@ if (process.argv.includes('--add-fresh')) {
   const have = new Set([...lcDoc.entries, ...opDoc.entries].map(e => (e.url || '').split('#')[0]));
   const paperOf = Object.fromEntries(Object.entries(GS).map(([k, v]) => [v, k]));
   let nLc = 0, nOp = 0;
-  for (const n of orphans) {
+  for (const n of newOrphans) {
     if (have.has(n.public_url)) continue;
     const base = { topper: n.name.trim(), url: n.public_url, air: +n.rank, year: +n.year, source: 'VisionIAS' };
     const paper = paperOf[n.subject_name];

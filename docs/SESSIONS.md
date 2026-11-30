@@ -1278,3 +1278,17 @@ Archive ledger `ok` 1,680 / 25.23 GB (releasable after proof); ledger failed 1,2
 **Did.** `gh variable set RELEASE_ENABLED --body true`; dispatched one real run with `max` 20 (bot commit 6a52566). DECISION-37 amendment, MIRROR.md.
 **Verified.** 19 released / 0.19 GB, 1 kept (different version in the Archive); bucket re-listed: 5,489 objects, 75.37 GB, 0 lost, 0 unrecorded; three released files play back `%PDF-` from the Archive and are 404 on R2. `npm run check` 38/38.
 **Not verified.** A full nightly run (~1,500 files, real Archive rate limits). Expect ~22 GB freed over the next nights, then ~100+ files a night as the ledger grows. Docs change not committed (branch `r2-release-enabled`).
+
+## 2026-11-30 — VisionIAS: no missing copies, but 409 links pointed at the wrong booklet
+**Asked.** "Go through the Vision IAS toppers copy website and see if we can add more copies" (visionias.in/resources/toppers-answer-copy/, Chrome logged in).
+**Found.** The page loads the same public `tac.json` as on 11-09 (4,027 rows, 1,525 with a file). 21 live files were not linked from any copy. The logged-in endpoint
+(`resources.php?f=resources_data`) gives each row's original file name, on a private S3 bucket (403 — logging in does not bring back the ~2,500 "File unavailable" booklets).
+Joined on `resource_id` it pairs exactly: all 21 were booklets we already hold under dead links, so **VisionIAS has nothing we lack**. It also showed DECISION-31's order-based pairing
+was wrong: 262 copies opened another booklet of the same topper/paper, 147 opened a file belonging to another booklet, 185 dead links had a live file.
+**Did.** DECISION-38: `tools/visionias-urls.mjs --exact` (authoritative) and 1:1-only inference otherwise; `tools/visionias-exact.js` (console snippet that saves the exact pairs);
+map regenerated (1,523 pairs = every live file, 1,076 unchanged / 262 corrected / 147 removed / 185 added); `mirror-pdfs.mjs plan` refreshes `was`/topper/paper on reassigned files.
+**Verified.** `node build.js && npm run check` 38/38. OCR content check: corrected pairs 12/14 match only the new file, 0 the old (2 unreadable); new pairs 10/10. Re-running the tool
+without `--exact` leaves the map byte-identical. `plan` dry run against the new map: 428 owners updated, 166 old links added as `dead`, no `link-down` issues (old host is not in
+`ISSUE_HOSTS`); the manifest was restored afterwards — the nightly run makes that change. No OCR text was read through a wrong pair (no VisionIAS OCR rows since the move; the 5 optional
+copies OCR'd since are on confirmed pairs).
+**Not done.** Not committed or pushed (branch `visionias-exact-urls`, cut from `r2-release-enabled` at 49dafec, so it carries that docs commit). Not checked on the live site.
