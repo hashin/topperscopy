@@ -61,6 +61,13 @@
           "salvaged": false
         },
         {
+          "page": 15,
+          "question": "Find the orthogonal trajectories of r = a (1 + cos n\\theta).",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 16,
           "question": "Use the variation of parameters method to show that the solution of equation d² y/dx² + k²y = \\phi(x) satisfying the initial conditions y(0) = 0, y'(0) = 0 is y(x) = \\frac{1}{k} \\int_{0}^{x} \\phi(t) \\sin k(x - t) dt. [10]",
           "marks": "",
@@ -3180,6 +3187,13 @@
           "salvaged": false
         },
         {
+          "page": 5,
+          "question": "Union of two subgroups is a subgroup iff one of them is contained in the other.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 12,
           "question": "If $f(x+y) = f(x) + f(y)$ for all $x, y \\in \\mathbb{R}$ and $f$ is continuous at a point of $\\mathbb{R}$, prove that $f$ is uniformly continuous on $\\mathbb{R}$. [15]",
           "marks": "",
@@ -3215,6 +3229,13 @@
           "salvaged": false
         },
         {
+          "page": 21,
+          "question": "If R and S are two rings, then ch (R × S) = 0 if ch R = 0 or ch S = 0 = k where k = l.c.m. (ch R, ch S)",
+          "marks": "15",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 22,
           "question": "A function f is defined on [0, 1] by f(0) = 0 and f(x) = 0, if x be irrational = 1/q, if x = p/q where p, q are positive integers prime to each other. Show that f is integrable on [0, 1] and ∫f = 0. [13]",
           "marks": "",
@@ -3232,6 +3253,13 @@
           "page": 27,
           "question": "Find complete integral of (x^2 - y^2) pq - xy(p^2 - q^2) = 1. [10]",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 27,
+          "question": "Find complete integral of (x^2 - y^2) pq - xy(p^2 - q^2) = 1.",
+          "marks": "10",
           "words": "",
           "salvaged": false
         },
@@ -3260,6 +3288,13 @@
           "page": 31,
           "question": "Solve (D^2 - DD' - 2D'^2) z = (2x^2 + xy - y^2) sin xy - cos xy. [10]",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 31,
+          "question": "Solve (D^2 - DD' - 2D'^2) z = (2x^2 + xy - y^2) sin xy - cos xy.",
+          "marks": "10",
           "words": "",
           "salvaged": false
         },
@@ -3431,6 +3466,13 @@
           "page": 30,
           "question": "Design an algorithm for Runge-Kutta method. [15]",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 30,
+          "question": "Design an algorithm for Runge-Kutta method.",
+          "marks": "15",
           "words": "",
           "salvaged": false
         }
@@ -12063,6 +12105,13 @@
           "salvaged": false
         },
         {
+          "page": 3,
+          "question": "If G/Z(G) is cyclic, show that G is abelian, Where Z(G) is centre of G.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 4,
           "question": "A twice differentiable function f is such that f(a) = f(b) = 0 and f(c) > 0, for a < c < b. Prove that there is at least one value \\(\\xi\\) between a and b for which f''(\\(\\xi\\)) < 0. [10]",
           "marks": "",
@@ -12119,6 +12168,13 @@
           "salvaged": false
         },
         {
+          "page": 15,
+          "question": "Find the g.c.d. of 11 + 7i and 18 - i in Z [i].",
+          "marks": "12",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 16,
           "question": "(i) If u - v = (x - y) (x² + 4xy + y²) and f(z) = u + iv is an analytic function of z = x + iy, find f(z) in terms of z. (ii) The function f(z) has a double pole at z = 0 with residue 2, a simple pole at z = 1 with residue 2, is analytic at all other finite points of the plane and is bounded as |z| → ∞. If f(2) = 5, f(-1) = 2, find f(z). [12]",
           "marks": "",
@@ -12140,9 +12196,23 @@
           "salvaged": false
         },
         {
+          "page": 20,
+          "question": "Solve $(D^2 - 4D'^2)z = (4x/y^2) - (y/x^2)$.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 21,
           "question": "Reduce $y^2(\\partial^2z/\\partial x^2) + x^2(\\partial^2z/\\partial y^2) = 0$ to canonical form [10]",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 21,
+          "question": "Reduce $y^2(\\partial^2z/\\partial x^2) + x^2(\\partial^2z/\\partial y^2) = 0$ to canonical form",
+          "marks": "10",
           "words": "",
           "salvaged": false
         },
@@ -12178,6 +12248,13 @@
           "page": 26,
           "question": "Find a complete integral of 16p²z² + 9q²z² + 4z² - 4 = 0. [08]",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 26,
+          "question": "Find a complete integral of 16p²z² + 9q²z² + 4z² - 4 = 0.",
+          "marks": "08",
           "words": "",
           "salvaged": false
         },
@@ -12321,6 +12398,13 @@
           "salvaged": false
         },
         {
+          "page": 26,
+          "question": "Solve (x²D² - xD + 1)y = (log x sin log x + 1)/x.",
+          "marks": "15",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 29,
           "question": "(i) Find the values of the constants a, b, c so that the directional derivative of \\ \\phi = ax² + by² + cz² at (1, 1, 2) has a maximum magnitude 4 in the direction \\ parallel to y-axis.\\ (ii) Find the angle between the surfaces x² + y² + z² = 9. and z = x² + y² - 3 at the \\ point (2, -1, 2).\\ (iii) Evaluate \\iint_S (\\nabla \\times \\mathbf{F}) \\cdot \\mathbf{n} \\mathrm{d}S, where \\ \\ \\mathbf{F} = (x² + y - 4) \\mathbf{i} + 3xy \\mathbf{j} + (2xz + z²) \\mathbf{k} and S is the surface of the paraboloid z \\ = 4 - (x² + y²) above the xy-plane. [4+4+12=20]",
           "marks": "",
@@ -12355,9 +12439,23 @@
           "salvaged": false
         },
         {
+          "page": 3,
+          "question": "Show that A₄ does not contain a subgroup of order 6.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 4,
           "question": "Prove that x³ - 9 is irreducible over the integers mod 31. [10]",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 4,
+          "question": "Prove that x³ - 9 is irreducible over the integers mod 31.",
+          "marks": "10",
           "words": "",
           "salvaged": false
         },
@@ -12397,9 +12495,23 @@
           "salvaged": false
         },
         {
+          "page": 12,
+          "question": "Find the family orthogonal to \\(\\phi[z(x+y)^2, x^2 - y^2] = 0\\)",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 13,
           "question": "Find complete integral of xp - yq = xqf(z - px - qy). [10]",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 13,
+          "question": "Find complete integral of xp - yq = xqf(z - px - qy).",
+          "marks": "10",
           "words": "",
           "salvaged": false
         },
@@ -12432,6 +12544,13 @@
           "salvaged": false
         },
         {
+          "page": 18,
+          "question": "Solve (D² - DD' + D' - 1)z = cos (x + 2y) + ex.",
+          "marks": "06",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 19,
           "question": "Reduce the equation yr + (x + y) s + xt = 0 to canonical form and hence find its general solution. [14]",
           "marks": "",
@@ -12456,6 +12575,13 @@
           "page": 24,
           "question": "Solve 20x + y - 2z = 17; 3x + 20y - z = -18; 2x - 3y + 20z = 25 by Gauss Seidal method. [10]",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 24,
+          "question": "Solve 20x + y - 2z = 17; 3x + 20y - z = -18; 2x - 3y + 20z = 25 by Gauss Seidal method.",
+          "marks": "10",
           "words": "",
           "salvaged": false
         },
@@ -12532,6 +12658,13 @@
           "page": 20,
           "question": "(i) Solve $(2\\sqrt{xy} - x) dy + y\\ dx = 0$ (ii) Solve $(y + y^3/3 + x^2/2)\\ dx + (1/4) \\times (x + xy^2)\\ dy = 0$. [10]",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 20,
+          "question": "(i) Solve $(2\\sqrt{xy} - x) dy + y\\ dx = 0$ (ii) Solve $(y + y^3/3 + x^2/2)\\ dx + (1/4) \\times (x + xy^2)\\ dy = 0$.",
+          "marks": "10",
           "words": "",
           "salvaged": false
         },
@@ -13851,6 +13984,13 @@
           "salvaged": false
         },
         {
+          "page": 17,
+          "question": "Integrate the function f(x,y) = xy (x^2 + y^2) over the domain R : {-3 <= x^2 - y^2 <= 3, 1 <= xy <= 4}.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 18,
           "question": "A line makes angles alpha, beta, gamma, delta with the four diagonals of a cube; prove that cos^2 alpha + cos^2 beta + cos^2 gamma + cos^2 delta = 4/3. [10]",
           "marks": "",
@@ -14056,7 +14196,16 @@
       "source": "IMS4Maths",
       "note": "Mathematics optional — IMS4Maths test series, Test 6",
       "by": "ims4maths.com",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 8,
+          "question": "Use to evaluate the theorem formula and/ or",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Narwade V. Karbhari",
@@ -14151,6 +14300,13 @@
           "page": 19,
           "question": "Solve $(y + y^3/3 + x^2/2)\\text{ d}x + (1/4) \\times (x + xy^2)\\text{ d}y = 0$. [10]",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 19,
+          "question": "Solve $(y + y^3/3 + x^2/2)\\text{ d}x + (1/4) \\times (x + xy^2)\\text{ d}y = 0$.",
+          "marks": "10",
           "words": "",
           "salvaged": false
         },
@@ -26468,7 +26624,16 @@
       "source": "Sleepy Classes",
       "by": "sleepyclasses.com",
       "note": "Sociology optional — test-series copy (Sectional Test 6)",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 10,
+          "question": "In the age of individualism and digital connectivity, does the idea of ajoint family still hold sociological relevance in India? (20 Marks)",
+          "marks": "20",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Kiran P B",
@@ -52897,9 +53062,23 @@
           "salvaged": false
         },
         {
+          "page": 4,
+          "question": "If f(x) be real value and differentiable on R and f(x+y) = (f(x)+f(y))/(1-f(x)f(y)), then f(x) = tan (x f'(0)).",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 6,
           "question": "If z = (x+y)phi(y/x), where phi is any arbitrary function. Prove that x(dz/dx) + y(dz/dy) = z. [10]",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 6,
+          "question": "If z = (x+y)phi(y/x), where phi is any arbitrary function. Prove that x(dz/dx) + y(dz/dy) = z.",
+          "marks": "10",
           "words": "",
           "salvaged": false
         },
@@ -52939,9 +53118,23 @@
           "salvaged": false
         },
         {
+          "page": 20,
+          "question": "Verify Stoke's theorem for F = - y^3 i + x^3j, where S is the circular disc x^2 + y^2 <= 1, z = 0.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 22,
           "question": "Given the space curve x= t, y = t^2 z = 2/3 t^3, find (i) the curvature k . (ii) the torsion t. [10]",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 22,
+          "question": "Given the space curve x= t, y = t^2 z = 2/3 t^3, find (i) the curvature k . (ii) the torsion t.",
+          "marks": "10",
           "words": "",
           "salvaged": false
         },
@@ -52953,9 +53146,23 @@
           "salvaged": false
         },
         {
+          "page": 23,
+          "question": "Solve x^2 d^2y/dx^2 - 3x dy/dx + y = log x sin log x + 1 / x",
+          "marks": "15",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 25,
           "question": "Investigate (p^2 + 1) (x - y)^2 = (x + yp)^2 for singular solution and extraneous loci. [15]",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 25,
+          "question": "Investigate (p^2 + 1) (x - y)^2 = (x + yp)^2 for singular solution and extraneous loci.",
+          "marks": "15",
           "words": "",
           "salvaged": false
         },
@@ -52967,6 +53174,13 @@
           "salvaged": false
         },
         {
+          "page": 26,
+          "question": "Prove that L{(cos at - cos bt)/t} = 1/2 log (s^2 + b^2)/(s^2 + a^2).",
+          "marks": "07",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 28,
           "question": "By using Laplace transform, solve (D^3 - D^2 - D + 1) y = 8te^t if y = D^2 y = 0; Dy = 0 when t = 0. [13]",
           "marks": "",
@@ -52974,9 +53188,23 @@
           "salvaged": false
         },
         {
+          "page": 28,
+          "question": "By using Laplace transform, solve (D^3 - D^2 - D + 1) y = 8te^t if y = D^2 y = 0; Dy = 0 when t = 0.",
+          "marks": "13",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 30,
           "question": "Solve (D^2 + D) y = t^2 + 2t where y(0) = 4, y'(0) = -2 by using Laplace transformation. [08]",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 30,
+          "question": "Solve (D^2 + D) y = t^2 + 2t where y(0) = 4, y'(0) = -2 by using Laplace transformation.",
+          "marks": "08",
           "words": "",
           "salvaged": false
         },
@@ -65361,7 +65589,44 @@
       "source": "ForumIAS",
       "by": "forumias.com",
       "note": "MGP answer copy — Sample MGP (Optional) Copy",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 3,
+          "question": "Weber established the relationship between history and sociology. Discuss the statement. (10 marks)",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 3,
+          "question": "Weber and Dilthey introduced the concept of Verstehen. Examine the statement. (1 0 marks)",
+          "marks": "0",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 3,
+          "question": "Explain the concept of restitutive and repressive Law. (10 marks)",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 3,
+          "question": "Durkheim also argues in ‘The Division of Labour’ that the form of moral solidarity has changed in modern society, not disappeared. Elaborate the statement with suitable examples from the contemporary society. ( 10 marks)",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 3,
+          "question": "An interesting question is whether Marx remains useful for us today. Which of Marx's theories are hopelessly dated or dead, and which remain a source of new ideas and hypotheses? Discuss the statement with suitable examples from the contemporary times. (15 marks)",
+          "marks": "15",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Abhinav Ashok",
@@ -68023,7 +68288,30 @@
       "source": "Sleepy Classes",
       "by": "sleepyclasses.com",
       "note": "Sociology optional — test-series copy (Sectional Test 1)",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 2,
+          "question": "Examine the evolution of sociology as an independent discipline. How does it compare and contrast with other social science fields? (10 Marks)",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 8,
+          "question": "Critically examine the shortcomings of using quantitative methods in social research while assessing their o~erall effectiveness. (10 Marks)",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 10,
+          "question": "How does triangulation function in research methods, and what is its significance? (10 Marks)",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Tejaswini Singh",
@@ -68034,7 +68322,23 @@
       "source": "Sleepy Classes",
       "by": "sleepyclasses.com",
       "note": "Sociology optional — test-series copy (Sectional Test 2)",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 3,
+          "question": "Outline the key ideas of G.H. Mead along with their limitations. How .are Mead's theories relevant in understanding Indian SQciety? (20 Marks)",
+          "marks": "20",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 13,
+          "question": "To what extent does Durkheim's theory of Division of Labour hold significance in modern times? (10 Marks)",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Tejaswini Singh",
@@ -68045,7 +68349,16 @@
       "source": "Sleepy Classes",
       "by": "sleepyclasses.com",
       "note": "Sociology optional — test-series copy (Sectional Test 3)",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 13,
+          "question": "Do you think Talcott Parsons gave an adequate theory of social change? Justify your answer. (10 Marks)",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Tejaswini Singh",
@@ -68056,7 +68369,23 @@
       "source": "Sleepy Classes",
       "by": "sleepyclasses.com",
       "note": "Sociology optional — test-series copy (Sectional Test 4)",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 2,
+          "question": "In what ways does the elite model of societal power resonate with the power structures observe~ in advanced industrial societies? (10 Marks)",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 9,
+          "question": "How does the concept of lineage help in understanding patterns authority in traditional societies? (10 Marks)",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Tejaswini Singh",
@@ -68518,7 +68847,16 @@
       "source": "Sleepy Classes",
       "by": "sleepyclasses.com",
       "note": "Sociology optional — test-series copy (Paper 1 – Chapters 7, 8 & 9)",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 1,
+          "question": "Ques 1. Examine the intersections of sexal division of labour with other forms of labour division, such as domestic work and caregiving responsibilities, and analyze the cumulative effects on gendered inequalities and work-life balance.",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Ashi Tomar",
@@ -68562,7 +68900,16 @@
       "source": "Sleepy Classes",
       "by": "sleepyclasses.com",
       "note": "Sociology optional — test-series copy (Paper 2 – Part C5, C6 & C7)",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 1,
+          "question": "Do you agree that social movements are caused by opportunity structures that are generated by media?",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Ashi Tomar",
@@ -68584,7 +68931,16 @@
       "source": "Sleepy Classes",
       "by": "sleepyclasses.com",
       "note": "Sociology optional — test-series copy (Half Length Test Paper 2)",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 1,
+          "question": "Ques 1. To what extent does the concept of the underclass provide a comprehensive understanding of social inequality in contemporary society?",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Ashi Tomar",

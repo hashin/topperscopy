@@ -1,8 +1,72 @@
 {
-  "generated": "2026-11-30T09:14:11.483Z",
+  "generated": "2026-11-30T22:44:58.476Z",
   "floor": 8,
   "frac": 0.6,
   "booklets": [
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/32006_1910038950.pdf",
+      "topper": "Rajesh Kumar Mohan",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 1,
+      "optional": false,
+      "pages": 32,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 32,
+      "salvaged": 1,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/PRINCE-BARWALUPSC_IAS_2025_Toppers_AIR_401_Sample_ESSAY_1.pdf",
+      "topper": "Prince Barwal",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 1,
+      "optional": false,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/VARUN-GOWDA-P-UPSC_IAS_2025_Toppers_AIR_462_Sample_MGP_TEST_4.pdf",
+      "topper": "Varun Gowda P",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 1,
+      "optional": false,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2023/05/Navita-Kumari-Rank-251-MGP-Copy-6-Essay.pdf",
+      "topper": "Navita Kumari",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 1,
+      "optional": false,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/VETERANS-T16.pdf",
+      "topper": "Sumeet Chakravarty",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Other",
+      "count": 1,
+      "optional": false,
+      "groupMedian": 1,
+      "low": true
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/VETERANS-T15.pdf",
+      "topper": "Sumeet Chakravarty",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Other",
+      "count": 1,
+      "optional": false,
+      "groupMedian": 1,
+      "low": true
+    },
     {
       "url": "https://www.insightsonindia.com/wp-content/uploads/2025/07/kumud-mishra-upsc-rank-69-essay-topper-copy.pdf",
       "topper": "Kumud Mishra",
@@ -364,7 +428,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 44,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -378,7 +442,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -406,7 +470,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": true
     },
     {
@@ -448,7 +512,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -462,7 +526,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -2544,7 +2608,7 @@
       "subject": "GS4",
       "count": 1,
       "optional": false,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -2616,6 +2680,16 @@
       "low": true
     },
     {
+      "url": "https://ims4maths.com/wp-content/uploads/2021/10/vinayak-narwade-test-6.pdf",
+      "topper": "Narwade V. Karbhari",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 1,
+      "optional": true,
+      "groupMedian": 16.5,
+      "low": true
+    },
+    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/21774_819_Sudhir_Rank_42.pdf",
       "topper": "Sudhir Kumar",
       "coaching": "VisionIAS",
@@ -2627,6 +2701,16 @@
       "geminiPages": 40,
       "salvaged": 0,
       "groupMedian": 14,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2026/04/Socio-test-6-devyanshi_lyst1752741334742.pdf",
+      "topper": "Devyanshi Verma",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 1,
+      "optional": true,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -2738,6 +2822,20 @@
       "low": true
     },
     {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T10-MADHUKANT-R578-1750229693293.pdf",
+      "topper": "Madhukant",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 1,
+      "optional": true,
+      "pages": 48,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 48,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
       "url": "https://academy.forumias.com/optional-test-series/slider%20Image/NIHARIKA.pdf",
       "topper": "Niharika Sinha",
       "coaching": "ForumIAS",
@@ -2749,6 +2847,98 @@
       "geminiPages": 54,
       "salvaged": 1,
       "groupMedian": 11.5,
+      "low": true
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_Test3_lyst1750451216147_lyst1750828592355_compressed.pdf",
+      "topper": "Tejaswini Singh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 1,
+      "optional": true,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/ashi-tomar_socio_test-4Chapter-789.pdf.pdf",
+      "topper": "Ashi Tomar",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 1,
+      "optional": true,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Ashi-tomar_Mains-test-8Paper-2-C-5-to-C-7.pdf.pdf",
+      "topper": "Ashi Tomar",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 1,
+      "optional": true,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Ashi_tomar_HLT-02Chapter-5-to-Chapter-10.pdf.pdf",
+      "topper": "Ashi Tomar",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 1,
+      "optional": true,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/65581_31035_1910077935.pdf",
+      "topper": "Divya Mishra",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 2,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 6,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/06/DEEPANSHU-JINDAL-UPSC-IAS-2025-Toppers-AIR-38-Sample-MGP-Copy-7.pdf",
+      "topper": "Deepanshu Jindal",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 2,
+      "optional": false,
+      "pages": 28,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 28,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/32005_1910038950.pdf",
+      "topper": "Rajesh Kumar Mohan",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 2,
+      "optional": false,
+      "pages": 32,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 32,
+      "salvaged": 2,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://iasparliament.in-maa-1.linodeobjects.com/Nithish%20Jain%20Rank%2022%20Essay.pdf",
+      "topper": "Nitesh Kumar Jain",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Essay",
+      "count": 2,
+      "optional": false,
+      "groupMedian": 2.5,
       "low": true
     },
     {
@@ -3042,7 +3232,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -3056,7 +3246,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 50,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -3070,7 +3260,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": true
     },
     {
@@ -3098,7 +3288,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": true
     },
     {
@@ -3112,7 +3302,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -3168,7 +3358,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": true
     },
     {
@@ -3182,7 +3372,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": true
     },
     {
@@ -3196,7 +3386,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -4378,7 +4568,7 @@
       "subject": "GS2",
       "count": 2,
       "optional": false,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": true
     },
     {
@@ -4388,7 +4578,7 @@
       "subject": "GS4",
       "count": 2,
       "optional": false,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -4398,7 +4588,7 @@
       "subject": "GS4",
       "count": 2,
       "optional": false,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -4614,6 +4804,20 @@
       "low": true
     },
     {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T2-MADHUKANT-R578-1750229823958.pdf",
+      "topper": "Madhukant",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 2,
+      "optional": true,
+      "pages": 44,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 44,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
       "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/PSIR-T2-SANJEEV-KUMAR-R583-1750232267625.pdf",
       "topper": "Sanjeev kumar",
       "coaching": "NextIAS",
@@ -4639,6 +4843,80 @@
       "geminiPages": 7,
       "salvaged": 0,
       "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_Test2_lyst1749842296590_lyst1750047613786_lyst1750325662566.pdf",
+      "topper": "Tejaswini Singh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 2,
+      "optional": true,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_Test4_lyst1750627830056_lyst1750912942077.pdf",
+      "topper": "Tejaswini Singh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 2,
+      "optional": true,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/65086_32033_1910077464.pdf",
+      "topper": "Suchitra Sharma",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 3,
+      "optional": false,
+      "pages": 29,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 29,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/AHIRE-DHANASHRI-JIBHAUUPSCIAS_2025_Toppers_AIR_489_Sample_MGP_TEST_2.pdf",
+      "topper": "Ahire Dhanashri Jibhau",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 3,
+      "optional": false,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/TEJVEERUPSCIAS_2025_Toppers_AIR_476_Sample_MGP_TEST_3.pdf",
+      "topper": "Tejveer",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 3,
+      "optional": false,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2023/05/Kasturi-Panda-Rank-67-MGP-Copy-1-GS-Paper.pdf",
+      "topper": "Kasturi Panda",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 3,
+      "optional": false,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/APEKSH-RAJ-JAKHAR-1128859-MOCK-TEST-ESSAY-AIR-747.pdf",
+      "topper": "Apeksh Raj Jakhar",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Essay",
+      "count": 3,
+      "optional": false,
+      "groupMedian": 2.5,
       "low": true
     },
     {
@@ -5232,7 +5510,7 @@
       "subject": "GS4",
       "count": 3,
       "optional": false,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -5349,6 +5627,170 @@
       "count": 3,
       "optional": true,
       "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_Mains_Test1_lyst1749759031180_lyst1750828566388_compressed.pdf",
+      "topper": "Tejaswini Singh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 3,
+      "optional": true,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/10/Essay-2.pdf",
+      "topper": "Jayant Singh Rathore",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 4,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/Essay.pdf",
+      "topper": "Apala Mishra",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 4,
+      "optional": false,
+      "pages": 28,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 28,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/10/Essay-3.pdf",
+      "topper": "Jayant Singh Rathore",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 4,
+      "optional": false,
+      "pages": 31,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 31,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/10/68615_32072_1910035237-1.pdf",
+      "topper": "Shailja Pandey, Air",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 4,
+      "optional": false,
+      "pages": 25,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 25,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/11/Eassy.pdf",
+      "topper": "Aditya",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 4,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/PRINCE-BARWALUPSC_IAS_2025_Toppers_AIR_401_Sample_ESSAY_2.pdf",
+      "topper": "Prince Barwal",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 4,
+      "optional": false,
+      "pages": 18,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 18,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/65851_32034_1910077464.pdf",
+      "topper": "Suchitra Sharma",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 4,
+      "optional": false,
+      "pages": 31,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 31,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/Essay-.pdf",
+      "topper": "Apala Mishra",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 4,
+      "optional": false,
+      "pages": 31,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 31,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/71018_32035_1910077464.pdf",
+      "topper": "Suchitra Sharma",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 4,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/SUHASINI-MITTAL-UPSC_IAS_2025_Toppers_AIR_413_Sample_ESSAY_TEST_2.pdf",
+      "topper": "Suhasini Mittal",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 4,
+      "optional": false,
+      "pages": 15,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 15,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/71220_32037_1910077464.pdf",
+      "topper": "Suchitra Sharma",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 4,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 7,
       "low": true
     },
     {
@@ -5740,7 +6182,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 38,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -6828,7 +7270,7 @@
       "subject": "GS2",
       "count": 4,
       "optional": false,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": true
     },
     {
@@ -6838,7 +7280,7 @@
       "subject": "GS4",
       "count": 4,
       "optional": false,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -6853,6 +7295,34 @@
       "geminiPages": 63,
       "salvaged": 0,
       "groupMedian": 14,
+      "low": true
+    },
+    {
+      "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/05e79e85886db31c562f8e2fb26b6867/45/mathematics_test_7_shoham-teberiwal-2023-uc.pdf",
+      "topper": "SHOHAM TEBERIWAL",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 4,
+      "optional": true,
+      "pages": 35,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 35,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/05e79e85886db31c562f8e2fb26b6867/46/mathematics_test_8_shoham-teberiwal-2023-uc.pdf",
+      "topper": "SHOHAM TEBERIWAL",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 4,
+      "optional": true,
+      "pages": 41,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 41,
+      "salvaged": 0,
+      "groupMedian": 19,
       "low": true
     },
     {
@@ -6974,6 +7444,16 @@
       "low": true
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2023/05/Navita-Kumari-Rank-251-MGP-Copy-1-GS-Paper.pdf",
+      "topper": "Navita Kumari",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 5,
+      "optional": false,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
       "url": "https://visionias.in/_public/assets/60abca86688161b0c26b1d1d88b3dc24aee05be055f1e41543ec78766bcd827c.pdf",
       "topper": "Mansi Singh",
       "coaching": "VisionIAS",
@@ -7082,7 +7562,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 12,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -7110,7 +7590,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 12,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -8038,6 +8518,20 @@
       "low": true
     },
     {
+      "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/05e79e85886db31c562f8e2fb26b6867/42/mathematics_test_4_shoham-teberiwal-2023-uc.pdf",
+      "topper": "SHOHAM TEBERIWAL",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 5,
+      "optional": true,
+      "pages": 43,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 43,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
       "url": "https://sleepyclasses.com/wp-content/uploads/2026/04/socio-t-1-devyanshi-verma_lyst1750045309970.pdf",
       "topper": "Devyanshi Verma",
       "coaching": "Sleepy Classes",
@@ -8276,6 +8770,58 @@
       "low": true
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/SUVAN-SHARMAUPSC-IAS-2025-Toppers-AIR-148-Sample-SOCIOLOGYCopy-1.pdf",
+      "topper": "Suvan Sharma",
+      "coaching": "ForumIAS",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "groupMedian": 16,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/PANKAJ-SONI-UPSC-IAS-2025-Toppers-AIR-130-Sample-AWFG-Copy-1.pdf",
+      "topper": "Pankaj Soni",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 6,
+      "optional": false,
+      "pages": 10,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 10,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2022/06/Utkarsh-Dwivedi-IAS-Rank-5-Essay-Copy-7.pdf",
+      "topper": "Utkarsh Dwivedi",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 6,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/AKHILESH-GUNDUUPSC_IAS_2025_Toppers_AIR_464_Sample_Essay-Copy.pdf",
+      "topper": "Akhilesh Gundu",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 6,
+      "optional": false,
+      "pages": 29,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 29,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
       "url": "https://visionias.in/_public/assets/037cfab6d8a8034336ca1c08ac4af953858ae716a60c18b77e39fccee1a0595d.pdf",
       "topper": "Simrandeep Kaur",
       "coaching": "VisionIAS",
@@ -8356,7 +8902,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -8384,7 +8930,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -9128,6 +9674,20 @@
       "low": true
     },
     {
+      "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/05e79e85886db31c562f8e2fb26b6867/43/mathematics_test_5_shoham-teberiwal-2023-uc.pdf",
+      "topper": "SHOHAM TEBERIWAL",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 6,
+      "optional": true,
+      "pages": 40,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 40,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
       "url": "https://drive.google.com/file/d/1WAw1eMWvFtmwhfKaeDsZ7yNCSELzXoQF/view",
       "topper": "PRATIK JUIKAR",
       "coaching": "IAS Delhi Institute",
@@ -9184,6 +9744,20 @@
       "low": true
     },
     {
+      "url": "https://ims4maths.com/coaching/files/VARUN-GUNTUPALLI-maths-TEST-4-Copy.pdf",
+      "topper": "Varun Guntupalli",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 6,
+      "optional": true,
+      "pages": 34,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 34,
+      "salvaged": 0,
+      "groupMedian": 16.5,
+      "low": true
+    },
+    {
       "url": "https://www.defactolaw.in/_files/ugd/9bce74_2ed7e09fc0a94e2fb68f6cd61569bd0f.pdf",
       "topper": "Devansh Saraswat",
       "coaching": "De Facto Law",
@@ -9212,6 +9786,48 @@
       "low": true
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/DARSHANA-SINGH-BAGHELUPSC_IAS_2025_Toppers_AIR_383_Sample_ESSAY_1.pdf",
+      "topper": "Darshana Singh Baghel",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 7,
+      "optional": false,
+      "pages": 32,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2022/06/Utkarsh-Dwivedi-IAS-Rank-5-Essay-Copy-5.pdf",
+      "topper": "Utkarsh Dwivedi",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 7,
+      "optional": false,
+      "pages": 31,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 31,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2022/06/Naman-Goyal-AIR-30-Essay.pdf",
+      "topper": "Naman Goyal",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 7,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2012,%20GS%20Crash%20Course.pdf",
       "topper": "Aakriti",
       "coaching": "Shubhra Ranjan (PSIR)",
@@ -9223,6 +9839,16 @@
       "geminiPages": 22,
       "salvaged": 0,
       "groupMedian": 10,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/AKHILESH-GUNDUUPSC_IAS_2025_Toppers_AIR_464_Sample_MGP_TEST_2.pdf",
+      "topper": "Akhilesh Gundu",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 7,
+      "optional": false,
+      "groupMedian": 19,
       "low": true
     },
     {
@@ -9292,7 +9918,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 58,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -9446,7 +10072,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 18,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -9516,7 +10142,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 56,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -10564,7 +11190,7 @@
       "subject": "GS2",
       "count": 7,
       "optional": false,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": true
     },
     {
@@ -11050,6 +11676,132 @@
       "low": true
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/11/Eassy-..pdf",
+      "topper": "Aditya",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 29,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 29,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/31088_1910038950.pdf",
+      "topper": "Rajesh Kumar Mohan",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 8,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 18,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/POL-PRAJAWAL-RAJUUPSC_IAS_2025_Toppers_AIR_434_Sample_ESSAY_TEST_1.pdf",
+      "topper": "Pol Prajawal Raju",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/DIVYA-SRIVASTAVAUPSC_IAS_2025_Toppers_AIR_418_Sample_ESSAY_TEST_1.pdf",
+      "topper": "Divya Srivastava",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 28,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 28,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2022/06/Utkarsh-Dwivedi-IAS-Rank-5-Essay-Copy-6.pdf",
+      "topper": "Utkarsh Dwivedi",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/SHADAB-ALI-KHANUPSC_IAS_2025_Toppers_AIR_415_Sample_ESSAY_TEST_1.pdf",
+      "topper": "Shadab Ali Khan",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/C-YASHWANTH-KUMARUPSC_IAS_2025_Toppers_AIR_409_Sample_ESSAY_TEST.pdf",
+      "topper": "C Yashwanth Kumar",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2022/06/Utkarsh-Dwivedi-IAS-Rank-5-Essay-Copy-4.pdf",
+      "topper": "Utkarsh Dwivedi",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2022/06/Utkarsh-Dwivedi-IAS-Rank-5-Essay-Copy-4-1.pdf",
+      "topper": "Utkarsh Dwivedi",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": false
+    },
+    {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2011,%20GS%20Crash%20Course.pdf",
       "topper": "Aakriti",
       "coaching": "Shubhra Ranjan (PSIR)",
@@ -11061,6 +11813,16 @@
       "geminiPages": 22,
       "salvaged": 0,
       "groupMedian": 10,
+      "low": false
+    },
+    {
+      "url": "https://iasparliament.in-maa-1.linodeobjects.com/Topperlist2021/Shantanu%20%20Malani_Test%201.pdf",
+      "topper": "Shantanu Sunil Malani",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Other",
+      "count": 8,
+      "optional": false,
+      "groupMedian": 1,
       "low": false
     },
     {
@@ -11396,7 +12158,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 58,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -11438,7 +12200,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 62,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -11550,7 +12312,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 56,
       "salvaged": 1,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -11760,7 +12522,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -11788,7 +12550,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 63,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -15192,7 +15954,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 58,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -15220,7 +15982,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -15262,7 +16024,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -15276,7 +16038,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 59,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -15290,7 +16052,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -16214,6 +16976,34 @@
       "low": false
     },
     {
+      "url": "https://assets.zyrosite.com/dWxxVpWEZetoMDNk/air-87-mr-ayan-real-analysis-successclap-Yg21qPMbVXCKar9K.pdf",
+      "topper": "Ayan Jain",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 9,
+      "optional": true,
+      "pages": 17,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 17,
+      "salvaged": 1,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/a5bd5-1217831_4528_bhavika_chopra_rank_25.pdf",
+      "topper": "Bhavika Chopra",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 9,
+      "optional": true,
+      "pages": 87,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 87,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1Oz4GDUBH06T9fyAxRhae8Wgox2FeYe-k/view",
       "topper": "Utkarsh Yadav",
       "coaching": "Level Up IAS",
@@ -16438,6 +17228,20 @@
       "low": false
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/SUHASINI-MITTAL-UPSC_IAS_2025_Toppers_AIR_413_Sample_MGP_TEST_1.pdf",
+      "topper": "Suhasini Mittal",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 10,
+      "optional": false,
+      "pages": 28,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 28,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%203,%20GS%20Sectional.pdf",
       "topper": "Aakriti",
       "coaching": "Shubhra Ranjan (PSIR)",
@@ -16616,7 +17420,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -16630,7 +17434,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 60,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -16658,7 +17462,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 63,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -16672,7 +17476,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 63,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -16714,7 +17518,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 60,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -16728,7 +17532,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -16742,7 +17546,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 42,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -16770,7 +17574,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": true
     },
     {
@@ -16784,7 +17588,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 63,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -16798,7 +17602,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -16812,7 +17616,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 56,
       "salvaged": 2,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -16826,7 +17630,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -16868,7 +17672,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 48,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18192,7 +18996,7 @@
       "subject": "GS2",
       "count": 10,
       "optional": false,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": true
     },
     {
@@ -18202,7 +19006,7 @@
       "subject": "GS4",
       "count": 10,
       "optional": false,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18241,6 +19045,62 @@
       "geminiPages": 50,
       "salvaged": 1,
       "groupMedian": 10,
+      "low": false
+    },
+    {
+      "url": "http://successclap.in/wp-content/uploads/Shivam-Kumar-AIR-19-Calculus-SuccessClap.pdf",
+      "topper": "Shivam Kumar",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 10,
+      "optional": true,
+      "pages": 12,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 12,
+      "salvaged": 0,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
+      "url": "http://successclap.in/wp-content/uploads/Shivam-Kumar-AIR-19-Real-Analysis-SuccessClap.pdf",
+      "topper": "Shivam Kumar",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 10,
+      "optional": true,
+      "pages": 16,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 16,
+      "salvaged": 0,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
+      "url": "http://successclap.in/wp-content/uploads/Shivam-Kumar-AIR-19-Linear-Algebra-SuccessClap.pdf",
+      "topper": "Shivam Kumar",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 10,
+      "optional": true,
+      "pages": 17,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 17,
+      "salvaged": 0,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
+      "url": "http://successclap.in/wp-content/uploads/Shivam-Kumar-AIR-19-ODE-SuccessClap.pdf",
+      "topper": "Shivam Kumar",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 10,
+      "optional": true,
+      "pages": 16,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 16,
+      "salvaged": 0,
+      "groupMedian": 14.5,
       "low": false
     },
     {
@@ -18321,6 +19181,20 @@
       "geminiPages": 52,
       "salvaged": 1,
       "groupMedian": 11,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/2e2fc-548134_1531_prakhar-jain_rank_90.pdf",
+      "topper": "Prakhar Jain",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 10,
+      "optional": true,
+      "pages": 51,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 51,
+      "salvaged": 1,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -18534,6 +19408,20 @@
       "low": false
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/31033_1910038950.pdf",
+      "topper": "Rajesh Kumar Mohan",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 11,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 24,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
       "url": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/strapi/SHREYANSH_SURANA_2022_IAS_Exam_Rank_413_VTS_4_Mains_2_Redacted_1942f3e9db.pdf",
       "topper": "Shreyansh Surana",
       "coaching": "Vajiram & Ravi",
@@ -18642,7 +19530,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 63,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18656,7 +19544,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18670,7 +19558,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18684,7 +19572,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 59,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18698,7 +19586,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18712,7 +19600,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18726,7 +19614,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18740,7 +19628,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18754,7 +19642,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 60,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18768,7 +19656,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18782,7 +19670,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 63,
       "salvaged": 1,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18796,7 +19684,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 63,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18810,7 +19698,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 62,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18824,7 +19712,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18838,7 +19726,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18852,7 +19740,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 63,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18866,7 +19754,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 57,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18880,7 +19768,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 65,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18894,7 +19782,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 62,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18908,7 +19796,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 57,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18922,7 +19810,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 60,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18964,7 +19852,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 65,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18978,7 +19866,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -18992,7 +19880,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -19794,6 +20682,20 @@
       "low": false
     },
     {
+      "url": "https://assets.zyrosite.com/dWxxVpWEZetoMDNk/air-87-mr-ayan-complex-successclap-m6L4j1Ql58cy5N6M.pdf",
+      "topper": "Ayan Jain",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 11,
+      "optional": true,
+      "pages": 20,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1ochz5FEsdxBWPAriLxRM7evABCv9Ke4O/view",
       "topper": "P SRIJA",
       "coaching": "IAS Delhi Institute",
@@ -19976,6 +20878,20 @@
       "low": false
     },
     {
+      "url": "https://ims4maths.com/coaching/files/IMS-varun%20guntupalli-t7-Copy.pdf",
+      "topper": "Varun Guntupalli",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 11,
+      "optional": true,
+      "pages": 36,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 36,
+      "salvaged": 0,
+      "groupMedian": 16.5,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1er1cs6rTEKy0DqyP72PcHtAtBBqtNMi7/view",
       "topper": "NITISH GUPTA",
       "coaching": "IAS Delhi Institute",
@@ -20074,6 +20990,76 @@
       "low": false
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/SHASHWAT-PANDITUPSCIAS_2025_Toppers_AIR_481_Sample_MGP_TEST_2.pdf",
+      "topper": "Shashwat Pandit",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 12,
+      "optional": false,
+      "pages": 64,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 64,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/06/DEEPANSHU-JINDAL-UPSC-IAS-2025-Toppers-AIR-38-Sample-MGP-Copy-4.pdf",
+      "topper": "Deepanshu Jindal",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 12,
+      "optional": false,
+      "pages": 55,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 55,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/VIJAYPAL-BIJARANIYA-UPSC-IAS-2025-Toppers-AIR-653-Sample-MGP-Copy-2.pdf",
+      "topper": "Vijaypal Bijaraniya",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 12,
+      "optional": false,
+      "pages": 60,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 60,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/GS-.pdf",
+      "topper": "Apala Mishra",
+      "coaching": "ForumIAS",
+      "subject": "GS2",
+      "count": 12,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/06/DEEPANSHU-JINDAL-UPSC-IAS-2025-Toppers-AIR-38-Sample-MGP-Copy-3.pdf",
+      "topper": "Deepanshu Jindal",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 12,
+      "optional": false,
+      "pages": 55,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 55,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
       "url": "https://www.insightsonindia.com/wp-content/uploads/2025/07/MADHAVI-upsc-rank-446-gs-2-toppers-copy.pdf",
       "topper": "Madhavi",
       "coaching": "Insights IAS",
@@ -20154,7 +21140,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20168,7 +21154,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 64,
       "salvaged": 1,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20182,7 +21168,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 59,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20196,7 +21182,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 63,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20210,7 +21196,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 58,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20224,7 +21210,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 63,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20238,7 +21224,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 62,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20252,7 +21238,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20266,7 +21252,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20280,7 +21266,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 64,
       "salvaged": 1,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20294,7 +21280,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 61,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20322,7 +21308,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20336,7 +21322,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20350,7 +21336,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 61,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20364,7 +21350,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 63,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20378,7 +21364,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20392,7 +21378,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20406,7 +21392,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 62,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20420,7 +21406,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20434,7 +21420,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20448,7 +21434,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 58,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -21684,6 +22670,20 @@
       "low": false
     },
     {
+      "url": "https://ims4maths.com/images/KANISHAK%20KATARIA%20TEST%2005.pdf",
+      "topper": "Kanishak Kataria",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 12,
+      "optional": true,
+      "pages": 28,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 28,
+      "salvaged": 0,
+      "groupMedian": 16.5,
+      "low": false
+    },
+    {
       "url": "https://s3-us-west-2.amazonaws.com/visionresources/toppersanswerbooklet/d2b2c-106714_1211_srushti_deshmukh_rank_5.pdf",
       "topper": "Srushti Deshmukh",
       "coaching": "IAS Exam Portal",
@@ -21695,6 +22695,20 @@
       "geminiPages": 46,
       "salvaged": 2,
       "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://ims4maths.com/files/suryabhan%20yadav%20test-9.pdf",
+      "topper": "Yadav Suryabhan Achchhelal",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 12,
+      "optional": true,
+      "pages": 32,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "groupMedian": 16.5,
       "low": false
     },
     {
@@ -21908,6 +22922,20 @@
       "low": false
     },
     {
+      "url": "http://successclap.in/wp-content/uploads/Avinash-AIR-540-FLT1-SuccessClap.pdf",
+      "topper": "Avinash Chaudary",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 12,
+      "optional": true,
+      "pages": 39,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 39,
+      "salvaged": 0,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
       "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/PSIR-T6-RAJ-KUMAR-MAHTO-R557-1750231962572.pdf",
       "topper": "Raj Kumar Mahto",
       "coaching": "NextIAS",
@@ -22016,6 +23044,34 @@
       "low": false
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/HARSH-VARDHAN-ASHOKUPSC_IAS_2025_Toppers_AIR_424_Sample_MGP_TEST_3.pdf",
+      "topper": "Harsh Vardhan Ashok",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 13,
+      "optional": false,
+      "pages": 59,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 59,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/PRINCE-BARWALUPSC_IAS_2025_Toppers_AIR_401_Sample_MGP_1.pdf",
+      "topper": "Prince Barwal",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 13,
+      "optional": false,
+      "pages": 66,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 66,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
       "url": "https://www.iasgyan.in/ig-uploads/pdf/paper_4_apti-1.pdf",
       "topper": "Shubham Shukla",
       "coaching": "IAS Gyan",
@@ -22082,7 +23138,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 60,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22096,7 +23152,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22110,7 +23166,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 62,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22124,7 +23180,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22138,7 +23194,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 63,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22152,7 +23208,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22166,7 +23222,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 63,
       "salvaged": 1,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22180,7 +23236,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22194,7 +23250,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22208,7 +23264,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 60,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22222,7 +23278,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22236,7 +23292,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22250,7 +23306,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 61,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22264,7 +23320,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 64,
       "salvaged": 1,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22278,7 +23334,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 58,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -23864,6 +24920,20 @@
       "low": false
     },
     {
+      "url": "https://ims4maths.com/coaching/files/Varun-Guntupalli-Test-3.pdf",
+      "topper": "Varun Guntupalli",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 13,
+      "optional": true,
+      "pages": 56,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 56,
+      "salvaged": 0,
+      "groupMedian": 16.5,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1T0dl4gXRmcPDL3h3fxh31I5xfy4LMQGu/view",
       "topper": "MD Tabish Hasan",
       "coaching": "Level Up IAS",
@@ -23990,6 +25060,20 @@
       "low": false
     },
     {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T4-MADHUKANT-R578-1750229875988.pdf",
+      "topper": "Madhukant",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 13,
+      "optional": true,
+      "pages": 48,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 48,
+      "salvaged": 1,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1moQHJQHU1k-qPv5YPfO8qNMjiFv31ohp/view",
       "topper": "Vinay Verma",
       "coaching": "Level Up IAS",
@@ -24085,6 +25169,44 @@
       "geminiPages": 26,
       "salvaged": 0,
       "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/C-YASHWANTH-KUMARUPSC_IAS_2025_Toppers_AIR_409_Sample_MGP_TEST-1.pdf",
+      "topper": "C Yashwanth Kumar",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 14,
+      "optional": false,
+      "pages": 60,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 60,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/64000_31029_1910046674.pdf",
+      "topper": "Saloni Verma",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 14,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2023/05/Navita-Kumari-Rank-251-MGP-Copy-5-Ethics.pdf",
+      "topper": "Navita Kumari",
+      "coaching": "ForumIAS",
+      "subject": "GS4",
+      "count": 14,
+      "optional": false,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -24196,7 +25318,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -24210,7 +25332,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 36,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -24224,7 +25346,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 57,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -24238,7 +25360,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 48,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -24252,7 +25374,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -24266,7 +25388,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 63,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -24294,7 +25416,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 65,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -24308,7 +25430,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -25880,6 +27002,20 @@
       "low": false
     },
     {
+      "url": "http://successclap.in/wp-content/uploads/Shivam-Kumar-AIR-19-FLT8-SuccessClap.pdf",
+      "topper": "Shivam Kumar",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 14,
+      "optional": true,
+      "pages": 21,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 21,
+      "salvaged": 0,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/0c51d-364372_2298_anshul_hindal_rank_48.pdf",
       "topper": "ANSHUL HINDAL",
       "coaching": "VisionIAS",
@@ -25908,6 +27044,20 @@
       "low": false
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/dfffe-1018150_1995_anand-malhotra_rank67.pdf",
+      "topper": "Anand Malhotra",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 14,
+      "optional": true,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/546df-721089_1531_kasturi_rank-67.pdf",
       "topper": "Kasturi",
       "coaching": "VisionIAS",
@@ -25917,6 +27067,20 @@
       "pages": 62,
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 62,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/b0c0a-45876992_3343_sandesh_jain_rank_161.pdf",
+      "topper": "Sandesh Jain",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 14,
+      "optional": true,
+      "pages": 49,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 49,
       "salvaged": 0,
       "groupMedian": 14,
       "low": false
@@ -26076,6 +27240,20 @@
       "low": false
     },
     {
+      "url": "http://successclap.in/wp-content/uploads/Avinash-AIR-540-FLT4-SuccessClap.pdf",
+      "topper": "Avinash Chaudary",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 14,
+      "optional": true,
+      "pages": 36,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 36,
+      "salvaged": 1,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1r9E6dnOqI5_7yfZOiHsqAhTukGgErQ7J/view",
       "topper": "Birdev Done",
       "coaching": "Level Up IAS",
@@ -26157,6 +27335,72 @@
       "geminiPages": 52,
       "salvaged": 0,
       "groupMedian": 17,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/RISHABH-SHARMAUPSC-IAS-2025-Toppers-AIR-116-Sample-MGP-Copy-3.pdf",
+      "topper": "Rishabh Sharma",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 15,
+      "optional": false,
+      "pages": 58,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 58,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/DARSHANA-SINGH-BAGHELUPSC_IAS_2025_Toppers_AIR_383_Sample_MGP_1.pdf",
+      "topper": "Darshana Singh Baghel",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 15,
+      "optional": false,
+      "pages": 62,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 62,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/TESHUKANT-UPSC-IAS-2025-Toppers-AIR-621-Sample-MGP-Copy-2.pdf",
+      "topper": "Teshukant",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 15,
+      "optional": false,
+      "pages": 58,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 58,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/31035_1910038950.pdf",
+      "topper": "Rajesh Kumar Mohan",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 15,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 36,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/AHIRE-DHANASHRI-JIBHAUUPSCIAS_2025_Toppers_AIR_489_Sample_MGP_TEST_1.pdf",
+      "topper": "Ahire Dhanashri Jibhau",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 15,
+      "optional": false,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -26366,7 +27610,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -26380,7 +27624,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 42,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -26394,7 +27638,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 58,
       "salvaged": 1,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -26408,7 +27652,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -26422,7 +27666,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 62,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -28168,7 +29412,7 @@
       "subject": "GS4",
       "count": 15,
       "optional": false,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -28186,6 +29430,20 @@
       "low": false
     },
     {
+      "url": "https://ims4maths.com/coaching/files/IMS-TEST-10-Nitish-k-Copy.pdf",
+      "topper": "Nitish K",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 15,
+      "optional": true,
+      "pages": 30,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 16.5,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/14pPtpI_h2tcAiQjMjvVQG4yNJngYKM1u/view",
       "topper": "Nausheen",
       "coaching": "Level Up IAS",
@@ -28197,6 +29455,34 @@
       "geminiPages": 52,
       "salvaged": 2,
       "groupMedian": 10,
+      "low": false
+    },
+    {
+      "url": "http://successclap.in/wp-content/uploads/Shivam-Kumar-AIR-19-FLT6-SuccessClap.pdf",
+      "topper": "Shivam Kumar",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 15,
+      "optional": true,
+      "pages": 26,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
+      "url": "https://ims4maths.com/wp-content/uploads/2021/10/vinayak-nanwode.pdf",
+      "topper": "Narwade V. Karbhari",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 15,
+      "optional": true,
+      "pages": 32,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "groupMedian": 16.5,
       "low": false
     },
     {
@@ -28350,7 +29636,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -28770,7 +30056,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 42,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -28798,7 +30084,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -28840,7 +30126,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -28854,7 +30140,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -28868,7 +30154,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 57,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -28882,7 +30168,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -28896,7 +30182,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -28910,7 +30196,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -31280,6 +32566,20 @@
       "low": false
     },
     {
+      "url": "https://ims4maths.com/coaching/files/V-Kranthi1.pdf",
+      "topper": "Valluru Kranthi",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 16,
+      "optional": true,
+      "pages": 48,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 48,
+      "salvaged": 0,
+      "groupMedian": 16.5,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/170mB8s-kbbUgHpj9hn4yAxABtKDTU3m8/view",
       "topper": "Shivika Hans",
       "coaching": "Level Up IAS",
@@ -31305,6 +32605,20 @@
       "geminiPages": 53,
       "salvaged": 0,
       "groupMedian": 15.5,
+      "low": false
+    },
+    {
+      "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/05e79e85886db31c562f8e2fb26b6867/36/maths-1_bhaswata-saikia.pdf",
+      "topper": "BHASWATA SAIKIA",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 16,
+      "optional": true,
+      "pages": 30,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -31808,7 +33122,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -31836,7 +33150,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 66,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -31850,7 +33164,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -34860,6 +36174,20 @@
       "low": false
     },
     {
+      "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/05e79e85886db31c562f8e2fb26b6867/35/mathematics_test_6_ayan-jain-2023-uc.pdf",
+      "topper": "AYAN JAIN",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 17,
+      "optional": true,
+      "pages": 42,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 42,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1IkPWkv5K1NsuE8LfyDjYkhdcm_da3HtL/view",
       "topper": "P SRIJA",
       "coaching": "IAS Delhi Institute",
@@ -34888,6 +36216,20 @@
       "low": false
     },
     {
+      "url": "https://ims4maths.com/coaching/files/Gowtham-Potru-Test-5.pdf",
+      "topper": "Gowtham Potru",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 17,
+      "optional": true,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 16.5,
+      "low": false
+    },
+    {
       "url": "https://forumias.com/blog/wp-content/uploads/2024/04/K-N-CHANDANA-JAHNAVI-UPSC-2023-Rank-48-MGP-Answer-Copy-Sociology-Paper.pdf",
       "topper": "K N CHANDANA JAHNAVI",
       "coaching": "ForumIAS",
@@ -34898,7 +36240,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -35056,6 +36398,20 @@
       "low": false
     },
     {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T4-KANISHAK-AGGARWAL-R279-1750231064840.pdf",
+      "topper": "Kanishak Aggarwal",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 17,
+      "optional": true,
+      "pages": 35,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 35,
+      "salvaged": 1,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
       "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/PSIR-T1-GAUTAM-SINGH-R526-1750231687458.pdf",
       "topper": "Gautam Singh",
       "coaching": "NextIAS",
@@ -35081,6 +36437,20 @@
       "geminiPages": 80,
       "salvaged": 0,
       "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/05e79e85886db31c562f8e2fb26b6867/37/maths-8_bhaswata-saikia.pdf",
+      "topper": "BHASWATA SAIKIA",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 17,
+      "optional": true,
+      "pages": 35,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 35,
+      "salvaged": 2,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35193,6 +36563,118 @@
       "geminiPages": 52,
       "salvaged": 0,
       "groupMedian": 17,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/05/SIDDHARTH-KRISHNA-UPSC-2024-Rank-680-MGP-Sample-Copy.pdf",
+      "topper": "Siddharth Krishna",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 18,
+      "optional": false,
+      "pages": 56,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 56,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/05/NAMIT-MATHUR-UPSC-2024-Rank-395-MGP-Sample-Copy.pdf",
+      "topper": "Namit Mathur",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 18,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/63510_31030_1910046674.pdf",
+      "topper": "Saloni Verma",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 18,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2023/12/Aditya-GS4.pdf",
+      "topper": "Aditya",
+      "coaching": "ForumIAS",
+      "subject": "GS4",
+      "count": 18,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/ANIMESH-MISHRAUPSC_IAS_2025_Toppers_AIR_428_Sample_MGP_TEST_2.pdf",
+      "topper": "Animesh Mishra",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 18,
+      "optional": false,
+      "pages": 51,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 51,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/04/ANNU-KOUSIK-NARASIMHA-UPSC-2024-Rank-225-MGP-Sample-Copy.pdf",
+      "topper": "Annu Kousik Narasimha",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 18,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/05/DEV-DUDEJA-UPSC-2024-Rank-327-MGP-Sample-Copy.pdf",
+      "topper": "Dev Dudeja",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 18,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/67286_31036_1910038950.pdf",
+      "topper": "Rajesh Kumar Mohan",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 18,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35570,7 +37052,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -35584,7 +37066,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35598,7 +37080,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35612,7 +37094,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35626,7 +37108,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 50,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35640,7 +37122,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35738,7 +37220,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35752,7 +37234,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35780,7 +37262,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 43,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35808,7 +37290,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35850,7 +37332,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35864,7 +37346,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -35892,7 +37374,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35906,7 +37388,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35948,7 +37430,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -35976,7 +37458,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -35990,7 +37472,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36004,7 +37486,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36018,7 +37500,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -36032,7 +37514,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36074,7 +37556,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36102,7 +37584,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36116,7 +37598,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36158,7 +37640,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36214,7 +37696,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36228,7 +37710,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36242,7 +37724,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -36270,7 +37752,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36354,7 +37836,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36368,7 +37850,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36424,7 +37906,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36452,7 +37934,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 55,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36466,7 +37948,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -36480,7 +37962,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -41594,6 +43076,34 @@
       "low": false
     },
     {
+      "url": "http://successclap.in/wp-content/uploads/Shivam-Kumar-AIR-19-FLT5-SuccessClap.pdf",
+      "topper": "Shivam Kumar",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 18,
+      "optional": true,
+      "pages": 24,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 24,
+      "salvaged": 0,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
+      "url": "https://ims4maths.com/files/SANKET%20AJMERA%20Test-1.pdf",
+      "topper": "Ajmera Sanketh Kumar",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 18,
+      "optional": true,
+      "pages": 30,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 16.5,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1kU-Ko4yPgKIHoatfUjirLS3atS5Wyz6C/view",
       "topper": "Sachin BG",
       "coaching": "Level Up IAS",
@@ -41619,6 +43129,20 @@
       "geminiPages": 88,
       "salvaged": 0,
       "groupMedian": 17,
+      "low": false
+    },
+    {
+      "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/05e79e85886db31c562f8e2fb26b6867/41/mathematics_test_3_shoham-teberiwal-2023-uc.pdf",
+      "topper": "SHOHAM TEBERIWAL",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 18,
+      "optional": true,
+      "pages": 44,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 44,
+      "salvaged": 1,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -41650,6 +43174,20 @@
       "low": false
     },
     {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T7-ANNU-KOUSIK-NARASIMHA-R225-1750231501133.pdf",
+      "topper": "Annu Kousik Narasimha",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 18,
+      "optional": true,
+      "pages": 41,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 41,
+      "salvaged": 1,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
       "url": "https://forumias.com/blog/wp-content/uploads/2024/04/ISHITA-PANDEY-UPSC-2023-Rank-273-MGP-Answer-Copy-Sociology-Paper.pdf",
       "topper": "Ishita Pandey",
       "coaching": "ForumIAS",
@@ -41660,7 +43198,35 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T05-KANISHAK-AGGARWAL-R279-1750230058525.pdf",
+      "topper": "Kanishak Aggarwal",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 18,
+      "optional": true,
+      "pages": 31,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 31,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T8-KANISHAK-AGGARWAL-R279-1750231178547.pdf",
+      "topper": "Kanishak Aggarwal",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 18,
+      "optional": true,
+      "pages": 36,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 36,
+      "salvaged": 0,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -41748,6 +43314,20 @@
       "low": false
     },
     {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T3-MADHUKANT-R578-1750229847101.pdf",
+      "topper": "Madhukant",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 18,
+      "optional": true,
+      "pages": 52,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
       "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/05e79e85886db31c562f8e2fb26b6867/7/eco-paper-2-test-8_mohd-ashfaq-2023-uc.pdf",
       "topper": "MOHD ASHFAQ",
       "coaching": "NextIAS",
@@ -41773,6 +43353,212 @@
       "geminiPages": 52,
       "salvaged": 0,
       "groupMedian": 17,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2022/06/VIKAS-MAHATO-IAS-Rank-110-Ethics-Copy-4.pdf",
+      "topper": "Vikas Mahato",
+      "coaching": "ForumIAS",
+      "subject": "GS4",
+      "count": 19,
+      "optional": false,
+      "pages": 60,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 60,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/05/MUHAMMED-SALAH-T.A-UPSC-2024-Rank-711-MGP-Sample-Copy.pdf",
+      "topper": "Muhammed Salah T.A",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/POL-PRAJAWAL-RAJUUPSC_IAS_2025_Toppers_AIR_434_Sample_MGP_TEST_1.pdf",
+      "topper": "Pol Prajawal Raju",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2022/10/UTSAV-PANDEY-IAS-Rank-240-GS-Copy-1.pdf",
+      "topper": "Utsav Pandey",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/11/GS-2.pdf",
+      "topper": "Aditya",
+      "coaching": "ForumIAS",
+      "subject": "GS2",
+      "count": 19,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/ANIMESH-MISHRAUPSC_IAS_2025_Toppers_AIR_428_Sample_MGP_TEST_1.pdf",
+      "topper": "Animesh Mishra",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/10/69498_31034_1910045079.pdf",
+      "topper": "Kartik Shrotriya",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2022/06/Naman-Goyal-AIR-30-GS-Paper-1.pdf",
+      "topper": "Naman Goyal",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/HARSH-VARDHAN-ASHOKUPSC_IAS_2025_Toppers_AIR_424_Sample_MGP_TEST_1.pdf",
+      "topper": "Harsh Vardhan Ashok",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2024/04/Aditya-Srivastava-Rank-1-UPSC-Topper-MGP-Sample-Copy.pdf",
+      "topper": "Aditya Srivastava",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/65089_31032_1910046674.pdf",
+      "topper": "Saloni Verma",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2024/04/Aditya-Srivastava-Rank-1-UPSC-Topper-MGP-Sample-Copy-2.pdf2_-2.pdf",
+      "topper": "Aditya Srivastava",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/05/PAWAN-KUMAR-PANDEY-UPSC-2024-Rank-334-MGP-Sample-Copy.pdf",
+      "topper": "Pawan Kumar Pandey",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/VIJAYPAL-BIJARANIYA-UPSC-IAS-2025-Toppers-AIR-653-Sample-MGP-Copy-1.pdf",
+      "topper": "Vijaypal Bijaraniya",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2023/06/Shivin-Chaudhary-Rank-297-MGP-Copy-1-GS-Paper.pdf",
+      "topper": "Shivin Chaudhary",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42234,7 +44020,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -42430,7 +44216,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -42514,7 +44300,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42556,7 +44342,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42598,7 +44384,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42696,7 +44482,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42710,7 +44496,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42724,7 +44510,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42752,7 +44538,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42780,7 +44566,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42822,7 +44608,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42836,7 +44622,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42850,7 +44636,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42892,7 +44678,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42934,7 +44720,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42962,7 +44748,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -42976,7 +44762,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -43018,7 +44804,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -43046,7 +44832,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -43074,7 +44860,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -43088,7 +44874,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -43116,7 +44902,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -43186,7 +44972,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -43228,7 +45014,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -43284,7 +45070,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 60,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -51108,6 +52894,20 @@
       "low": false
     },
     {
+      "url": "https://ims4maths.com/coaching/files/CSE-Successful-Student-AIR-14-UTSAV-KAUSHAL-T-6.pdf",
+      "topper": "Utsav Kaushal",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 19,
+      "optional": true,
+      "pages": 48,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 48,
+      "salvaged": 1,
+      "groupMedian": 16.5,
+      "low": false
+    },
+    {
       "url": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/strapi/DIVYANSHU_PAL_NAGAR_UPSC_IFS_2024_AIR_18_GS_2_15799a45c7.pdf",
       "topper": "Divyanshu Pal Nagar",
       "coaching": "Vajiram & Ravi",
@@ -51136,6 +52936,48 @@
       "low": false
     },
     {
+      "url": "http://successclap.in/wp-content/uploads/Shivam-Kumar-AIR-19-FLT1-SuccessClap.pdf",
+      "topper": "Shivam Kumar",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 19,
+      "optional": true,
+      "pages": 28,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 28,
+      "salvaged": 0,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
+      "url": "http://successclap.in/wp-content/uploads/Shivam-Kumar-AIR-19-FLT2-SuccessClap.pdf",
+      "topper": "Shivam Kumar",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 19,
+      "optional": true,
+      "pages": 29,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 29,
+      "salvaged": 1,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
+      "url": "http://successclap.in/wp-content/uploads/Shivam-Kumar-AIR-19-FLT9-SuccessClap.pdf",
+      "topper": "Shivam Kumar",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 19,
+      "optional": true,
+      "pages": 25,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 25,
+      "salvaged": 0,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1crFHdar_IFfMqV236mnOj7nec_l8fRXQ/view",
       "topper": "R Rangamanju",
       "coaching": "Level Up IAS",
@@ -51147,6 +52989,20 @@
       "geminiPages": 82,
       "salvaged": 0,
       "groupMedian": 11,
+      "low": false
+    },
+    {
+      "url": "https://ims4maths.com/files/suryabhan%20test-7.pdf",
+      "topper": "Yadav Suryabhan Achchhelal",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 19,
+      "optional": true,
+      "pages": 32,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "groupMedian": 16.5,
       "low": false
     },
     {
@@ -51248,6 +53104,34 @@
       "low": false
     },
     {
+      "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/05e79e85886db31c562f8e2fb26b6867/39/mathematics_test_1_shoham-teberiwal-2023-uc.pdf",
+      "topper": "SHOHAM TEBERIWAL",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 19,
+      "optional": true,
+      "pages": 49,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 49,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/05e79e85886db31c562f8e2fb26b6867/40/mathematics_test_2_shoham-teberiwal-2023-uc.pdf",
+      "topper": "SHOHAM TEBERIWAL",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 19,
+      "optional": true,
+      "pages": 50,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1AsbKTC1f-du0CsdunQqkPsv1IOB26SCC/view",
       "topper": "Manan Bhat",
       "coaching": "Level Up IAS",
@@ -51287,6 +53171,48 @@
       "geminiPages": 84,
       "salvaged": 1,
       "groupMedian": 11,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T1-KANISHAK-AGGARWAL-R279-1750230884618.pdf",
+      "topper": "Kanishak Aggarwal",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 19,
+      "optional": true,
+      "pages": 43,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 43,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T10-KANISHAK-AGGARWAL-R279-1750230909384.pdf",
+      "topper": "Kanishak Aggarwal",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 19,
+      "optional": true,
+      "pages": 34,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 34,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T11-KANISHAK-AGGARWAL-R279-1750230940655.pdf",
+      "topper": "Kanishak Aggarwal",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 19,
+      "optional": true,
+      "pages": 36,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 36,
+      "salvaged": 0,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -51343,6 +53269,464 @@
       "geminiPages": 83,
       "salvaged": 4,
       "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/05e79e85886db31c562f8e2fb26b6867/38/maths-1_garima-saunakiya.pdf",
+      "topper": "GARIMA SAUNAKIYA",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 19,
+      "optional": true,
+      "pages": 41,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 41,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2022/06/VIKAS-MAHATO-IAS-Rank-110-GS-Copy-1-1.pdf",
+      "topper": "Vikas Mahato",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/64608_31033_1910046674.pdf",
+      "topper": "Saloni Verma",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/ANIMESH-MISHRAUPSC_IAS_2025_Toppers_AIR_428_Sample_MGP_TEST_3.pdf",
+      "topper": "Animesh Mishra",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2022/06/Utkarsh-Dwivedi-IAS-Rank-5-GS-Copy-1-1.pdf",
+      "topper": "Utkarsh Dwivedi",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/POL-PRAJAWAL-RAJUUPSC_IAS_2025_Toppers_AIR_434_Sample_MGP_TEST_2.pdf",
+      "topper": "Pol Prajawal Raju",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/SHASHWAT-PANDITUPSCIAS_2025_Toppers_AIR_481_Sample_MGP_TEST_3.pdf",
+      "topper": "Shashwat Pandit",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2022/06/Utkarsh-Dwivedi-IAS-Rank-5-GS-Copy-1.pdf",
+      "topper": "Utkarsh Dwivedi",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/SHADAB-ALI-KHANUPSC_IAS_2025_Toppers_AIR_415_Sample_MGP_TEST_1.pdf",
+      "topper": "Shadab Ali Khan",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/SHAHIDA-BEGUM-SUPSC_IAS_2025_Toppers_AIR_411_Sample_MGP_TEST_1.pdf",
+      "topper": "Shahida Begum S",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/04/VIDHI-UPSC-2024-Rank-224-MGP-Sample-Copy.pdf",
+      "topper": "Vidhi",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/10/GS-3.pdf",
+      "topper": "Jayant Singh Rathore",
+      "coaching": "ForumIAS",
+      "subject": "GS3",
+      "count": 20,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2023/12/Aditya-GS3.pdf",
+      "topper": "Aditya",
+      "coaching": "ForumIAS",
+      "subject": "GS3",
+      "count": 20,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2024/04/Aditya-Srivastava-Rank-1-UPSC-Topper-MGP-Sample-Copy-2.pdf-2.pdf",
+      "topper": "Aditya Srivastava",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/DIVYA-SRIVASTAVAUPSC_IAS_2025_Toppers_AIR_418_Sample_MGP_TEST_1.pdf",
+      "topper": "Divya Srivastava",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/05/YUGANSH-BHATNAGAR-UPSC-2024-Rank-307-MGP-Sample-Copy.pdf",
+      "topper": "Yugansh Bhatnagar",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2022/06/Utkarsh-Dwivedi-IAS-Rank-5-GS-Copy-3.pdf",
+      "topper": "Utkarsh Dwivedi",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/SHASHWAT-PANDITUPSCIAS_2025_Toppers_AIR_481_Sample_MGP_TEST_1.pdf",
+      "topper": "Shashwat Pandit",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/10/70356_31035_1910045079.pdf",
+      "topper": "Kartik Shrotriya",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2022/06/Utkarsh-Dwivedi-IAS-Rank-5-GS-Copy-2.pdf",
+      "topper": "Utkarsh Dwivedi",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2023/12/Aditya-GS1.pdf",
+      "topper": "Aditya",
+      "coaching": "ForumIAS",
+      "subject": "GS1",
+      "count": 20,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/GS-3.pdf",
+      "topper": "Apala Mishra",
+      "coaching": "ForumIAS",
+      "subject": "GS3",
+      "count": 20,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/HARSH-VARDHAN-ASHOKUPSC_IAS_2025_Toppers_AIR_424_Sample_MGP_TEST_2.pdf",
+      "topper": "Harsh Vardhan Ashok",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/09/GS-1-.pdf",
+      "topper": "Apala Mishra",
+      "coaching": "ForumIAS",
+      "subject": "GS1",
+      "count": 20,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/10/GS.pdf",
+      "topper": "Jayant Singh Rathore",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 56,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 56,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/10/gs-4.pdf",
+      "topper": "Jayant Singh Rathore",
+      "coaching": "ForumIAS",
+      "subject": "GS4",
+      "count": 20,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/SHAHIDA-BEGUM-SUPSC_IAS_2025_Toppers_AIR_411_Sample_MGP_TEST_3.pdf",
+      "topper": "Shahida Begum S",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/SHADAB-ALI-KHANUPSC_IAS_2025_Toppers_AIR_415_Sample_MGP_TEST_2.pdf",
+      "topper": "Shadab Ali Khan",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/SHAHIDA-BEGUM-SUPSC_IAS_2025_Toppers_AIR_411_Sample_MGP_TEST_2.pdf",
+      "topper": "Shahida Begum S",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2021/10/GS-2.pdf",
+      "topper": "Jayant Singh Rathore",
+      "coaching": "ForumIAS",
+      "subject": "GS2",
+      "count": 20,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/TESHUKANT-UPSC-IAS-2025-Toppers-AIR-621-Sample-MGP-Copy-1.pdf",
+      "topper": "Teshukant",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/04/C-YASHWANTH-KUMARUPSC_IAS_2025_Toppers_AIR_409_Sample_MGP_TEST-2.pdf",
+      "topper": "C Yashwanth Kumar",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2023/06/Shivin-Chaudhary-Rank-297-MGP-Copy-5-Ethics.pdf",
+      "topper": "Shivin Chaudhary",
+      "coaching": "ForumIAS",
+      "subject": "GS4",
+      "count": 20,
+      "optional": false,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -52378,7 +54762,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -52406,7 +54790,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -52518,7 +54902,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -52756,7 +55140,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -52784,7 +55168,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -52854,7 +55238,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -52924,7 +55308,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53050,7 +55434,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 55,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53120,7 +55504,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53134,7 +55518,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53148,7 +55532,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53232,7 +55616,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53246,7 +55630,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53330,7 +55714,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53344,7 +55728,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53386,7 +55770,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53470,7 +55854,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53484,7 +55868,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53512,7 +55896,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53540,7 +55924,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53568,7 +55952,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53582,7 +55966,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53666,7 +56050,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -53694,7 +56078,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -53736,7 +56120,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -54156,7 +56540,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 18.5,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -70358,6 +72742,20 @@
       "low": false
     },
     {
+      "url": "http://successclap.in/wp-content/uploads/Shivam-Kumar-AIR-19-FLT7-SuccessClap.pdf",
+      "topper": "Shivam Kumar",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 20,
+      "optional": true,
+      "pages": 22,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 22,
+      "salvaged": 0,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Vikas_AIR_27_2025/Test%207,%20PSIR%20Crash%20Course.pdf",
       "topper": "Vikas",
       "coaching": "Shubhra Ranjan (PSIR)",
@@ -70484,6 +72882,90 @@
       "low": false
     },
     {
+      "url": "https://ims4maths.com/coaching/files/Swapnil-Khare-Test-2-Copy.pdf",
+      "topper": "Swapnil Khare",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 20,
+      "optional": true,
+      "pages": 56,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 56,
+      "salvaged": 1,
+      "groupMedian": 16.5,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T12-KANISHAK-AGGARWAL-R279-1750230965119.pdf",
+      "topper": "Kanishak Aggarwal",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 20,
+      "optional": true,
+      "pages": 38,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 38,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T3-KANISHAK-AGGARWAL-R279-1750231020838.pdf",
+      "topper": "Kanishak Aggarwal",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 20,
+      "optional": true,
+      "pages": 43,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 43,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T5-KANISHAK-AGGARWAL-R279-1750231093859.pdf",
+      "topper": "Kanishak Aggarwal",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 20,
+      "optional": true,
+      "pages": 35,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 35,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T6-KANISHAK-AGGARWAL-R279-1750231125993.pdf",
+      "topper": "Kanishak Aggarwal",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 20,
+      "optional": true,
+      "pages": 32,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 32,
+      "salvaged": 1,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T7-KANISHAK-AGGARWAL-R279-1750231152814.pdf",
+      "topper": "Kanishak Aggarwal",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 20,
+      "optional": true,
+      "pages": 40,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 40,
+      "salvaged": 1,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
       "url": "https://www.shankariasparliament.com/uploads/downloads/SHEIK_MOHAMMED_NISHANTH_P2.pdf",
       "topper": "Sheik Mohammed Nishanth",
       "coaching": "Shankar IAS Parliament",
@@ -70509,6 +72991,34 @@
       "geminiPages": 84,
       "salvaged": 1,
       "groupMedian": 11,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T1-MADHUKANT-R578-1750229665342.pdf",
+      "topper": "Madhukant",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 20,
+      "optional": true,
+      "pages": 53,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 53,
+      "salvaged": 1,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://assets.zyrosite.com/dWxxVpWEZetoMDNk/air603-pandu-wilson-test-copy1-successclap-AVL09Jv90pHjv6jp.pdf",
+      "topper": "Pandu Wilson",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 20,
+      "optional": true,
+      "pages": 23,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 23,
+      "salvaged": 1,
+      "groupMedian": 14.5,
       "low": false
     },
     {
@@ -70792,6 +73302,20 @@
       "low": false
     },
     {
+      "url": "https://assets.zyrosite.com/dWxxVpWEZetoMDNk/air-87-mr-ayan-flt-successclap-AR0lMz8BWyfwJrxe.pdf",
+      "topper": "Ayan Jain",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 21,
+      "optional": true,
+      "pages": 34,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 34,
+      "salvaged": 0,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/6ee0b-973996_1526_kushal-jain_rank40.pdf",
       "topper": "Kushal Jain",
       "coaching": "VisionIAS",
@@ -70803,6 +73327,20 @@
       "geminiPages": 82,
       "salvaged": 0,
       "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://ims4maths.com/coaching/files/CSE-Successful-Student-AIR-43-SWAPNIL-KHARE-T-6.pdf",
+      "topper": "Swapnil Khare",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 21,
+      "optional": true,
+      "pages": 47,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 47,
+      "salvaged": 1,
+      "groupMedian": 16.5,
       "low": false
     },
     {
@@ -70873,6 +73411,20 @@
       "geminiPages": 62,
       "salvaged": 0,
       "groupMedian": 17,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T2-KANISHAK-AGGARWAL-R279-1750230992192.pdf",
+      "topper": "Kanishak Aggarwal",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 21,
+      "optional": true,
+      "pages": 44,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 44,
+      "salvaged": 2,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -71376,7 +73928,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 48,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -71436,6 +73988,20 @@
       "low": false
     },
     {
+      "url": "https://ims4maths.com/images/k.%20varun%20reddy%20test%2006.pdf",
+      "topper": "Karnati Varun Reddy",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 24,
+      "optional": true,
+      "pages": 50,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 16.5,
+      "low": false
+    },
+    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/e21e8-1501361_4527_ujjwal_priyank_rank_10.pdf",
       "topper": "Ujjwal Priyank",
       "coaching": "VisionIAS",
@@ -71461,6 +74027,20 @@
       "geminiPages": 88,
       "salvaged": 0,
       "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://ims4maths.com/files/suryabhan%20test%20no%208.pdf",
+      "topper": "Yadav Suryabhan Achchhelal",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 24,
+      "optional": true,
+      "pages": 28,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 28,
+      "salvaged": 0,
+      "groupMedian": 16.5,
       "low": false
     },
     {
@@ -71506,6 +74086,20 @@
       "low": false
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/cd669-1004873_2530_harsita_agrawal_rank_163.pdf",
+      "topper": "Harsita Agrawal",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 24,
+      "optional": true,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/49ee3-869775_3343_priya_kumari_rank_232.pdf",
       "topper": "Priya kumari",
       "coaching": "VisionIAS",
@@ -71531,6 +74125,20 @@
       "geminiPages": 80,
       "salvaged": 0,
       "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-AN-T2-MADHUKANT-R578-1750229636499.pdf",
+      "topper": "Madhukant",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 24,
+      "optional": true,
+      "pages": 84,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 84,
+      "salvaged": 0,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -71572,7 +74180,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 60,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -71741,6 +74349,20 @@
       "geminiPages": 86,
       "salvaged": 1,
       "groupMedian": 8,
+      "low": false
+    },
+    {
+      "url": "https://ims4maths.com/files/yadav%20suryabhan%20test-6.pdf",
+      "topper": "Yadav Suryabhan Achchhelal",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 25,
+      "optional": true,
+      "pages": 30,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 16.5,
       "low": false
     },
     {
@@ -71982,6 +74604,20 @@
       "low": false
     },
     {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T6-ANNU-KOUSIK-NARASIMHA-R225-1750231475025.pdf",
+      "topper": "Annu Kousik Narasimha",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 26,
+      "optional": true,
+      "pages": 62,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 62,
+      "salvaged": 2,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1wNFxv6be-WpXHR_TzclADOWzU7_wPrfE/view",
       "topper": "Priyasha Verma",
       "coaching": "Level Up IAS",
@@ -72122,6 +74758,20 @@
       "low": false
     },
     {
+      "url": "http://successclap.in/wp-content/uploads/Avinash-AIR-540-FLT3-SuccessClap.pdf",
+      "topper": "Avinash Chaudary",
+      "coaching": "SuccessClap",
+      "subject": "Mathematics",
+      "count": 27,
+      "optional": true,
+      "pages": 34,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 34,
+      "salvaged": 0,
+      "groupMedian": 14.5,
+      "low": false
+    },
+    {
       "url": "https://next-ias-cf.nextias.com/file_library/pdf/original/cc80e7c81f00eaa4f15f78533b4a4ad5/27/mts_2025_unchecked_mt25ptmr052_pm2514.pdf",
       "topper": "Aditya Talwar",
       "coaching": "NextIAS",
@@ -72164,6 +74814,62 @@
       "low": false
     },
     {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T10-ANNU-KOUSIK-NARASIMHA-R225-1750231251828.pdf",
+      "topper": "Annu Kousik Narasimha",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 28,
+      "optional": true,
+      "pages": 84,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 84,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T3-ANNU-KOUSIK-NARASIMHA-R225-1750231313584.pdf",
+      "topper": "Annu Kousik Narasimha",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 28,
+      "optional": true,
+      "pages": 84,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 84,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T5-ANNU-KOUSIK-NARASIMHA-R225-1750231452266.pdf",
+      "topper": "Annu Kousik Narasimha",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 28,
+      "optional": true,
+      "pages": 84,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 84,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T9-ANNU-KOUSIK-NARASIMHA-R225-1750231526027.pdf",
+      "topper": "Annu Kousik Narasimha",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 28,
+      "optional": true,
+      "pages": 84,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 84,
+      "salvaged": 1,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
       "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/05e79e85886db31c562f8e2fb26b6867/1/eco-1_ayush-agrawal.pdf",
       "topper": "AYUSH AGRAWAL",
       "coaching": "NextIAS",
@@ -72178,6 +74884,20 @@
       "low": false
     },
     {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-AN-T1-MADHUKANT-R578-1750228624629.pdf",
+      "topper": "Madhukant",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 28,
+      "optional": true,
+      "pages": 84,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 84,
+      "salvaged": 1,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
       "url": "https://forumias.com/blog/wp-content/uploads/2024/05/KUSH-MOTWANI-UPSC-2023-Rank-11-MGP-Answer-Copy-Ethics-Paper.pdf",
       "topper": "Kush Motwani",
       "coaching": "ForumIAS",
@@ -72188,7 +74908,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 59,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -72245,6 +74965,62 @@
       "geminiPages": 68,
       "salvaged": 0,
       "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T1-VAIBHAV-SARVESH-PANDEY-R201-1750226874502.pdf",
+      "topper": "Vaibhav Sarvesh Pandey",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 29,
+      "optional": true,
+      "pages": 83,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 83,
+      "salvaged": 1,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T3-VAIBHAV-SARVESH-PANDEY-R201-1750226916642.pdf",
+      "topper": "Vaibhav Sarvesh Pandey",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 29,
+      "optional": true,
+      "pages": 83,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 83,
+      "salvaged": 1,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T5-VAIBHAV-SARVESH-PANDEY-R201-1750226948356.pdf",
+      "topper": "Vaibhav Sarvesh Pandey",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 29,
+      "optional": true,
+      "pages": 84,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 84,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T4-ANNU-KOUSIK-NARASIMHA-R225-1750231423040.pdf",
+      "topper": "Annu Kousik Narasimha",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 29,
+      "optional": true,
+      "pages": 84,
+      "model": "gemini-3.1-flash-lite-preview",
+      "geminiPages": 84,
+      "salvaged": 1,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -72385,6 +75161,20 @@
       "geminiPages": 61,
       "salvaged": 0,
       "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/MATHS-T2-ANNU-KOUSIK-NARASIMHA-R225-1750231285686.pdf",
+      "topper": "Annu Kousik Narasimha",
+      "coaching": "NextIAS",
+      "subject": "Mathematics",
+      "count": 31,
+      "optional": true,
+      "pages": 84,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 84,
+      "salvaged": 3,
+      "groupMedian": 19,
       "low": false
     },
     {
