@@ -1292,3 +1292,15 @@ without `--exact` leaves the map byte-identical. `plan` dry run against the new 
 `ISSUE_HOSTS`); the manifest was restored afterwards — the nightly run makes that change. No OCR text was read through a wrong pair (no VisionIAS OCR rows since the move; the 5 optional
 copies OCR'd since are on confirmed pairs).
 **Not done.** Not committed or pushed (branch `visionias-exact-urls`, cut from `r2-release-enabled` at 49dafec, so it carries that docs commit). Not checked on the live site.
+
+## 2026-12-01 — Re-sweep of the other coaching sites: +1,280 copies
+**Asked.** "Check other coaching sites for new copies."
+**Found / did.** DECISION-39. Added (link-only): ForumIAS 499 (2015–2025 MGP copies from per-topper posts), Shankar IAS 472 (2020–24 GS/Essay/test copies + 59
+Sociology), Shubhra Ranjan 168 (PSIR 2020–24, 15 Essay), Sleepy Classes 74 (Sociology, 9 toppers), Lukmaan IAS 54 (Drive folders, 42 toppers 2023–25; 19 of its
+folders are empty and were skipped), Vishnu IAS 11 (2025 Anthropology), Level Up 2. Nothing new at VisionIAS, NextIAS (all 2,158 held), Vajiram (bucket renamed,
+old links live), LotusArise, SuccessClap, DIAS, IAS Delhi (4 re-listed duplicates), IMS4Maths, Insights. Left out: state-PCS posts, 404s (ForumIAS 9, Shankar 23),
+30 ForumIAS optional copies whose subject is not stated, 13 uncertain name collisions (CLAUDE.md open items), a Sleepy "Mains FLT-1" of unknown paper.
+**Verified.** Build: 9,112 → 10,392 copies, 1,702 → 1,926 toppers; `npm run check` 38/38; every added file answered 200 + PDF (Drive folders/files not probed);
+same-name-same-year AIR conflicts 13 before and after (none new). **Not verified:** the contents of individual PDFs (only names, sizes, and the publisher's own labels).
+**Process note.** Another session had uncommitted work in the main checkout (app.js, build.js, optionals.json OCR questions…); my first edit landed there and was
+removed exactly (my 328 appended entries, verified as the file's tail) before redoing the work in `.claude/worktrees/more-coaching-copies`. Not committed.
