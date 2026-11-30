@@ -132,6 +132,54 @@ function isAnswerFragment(question, marks, words, paper) {
   return ANSWER_FRAGMENT_RX.test(q) && letters < 130;
 }
 
+// Mathematics / Statistics questions arrive from the OCR as LaTeX ("$\frac{dy}{dx}$"). A student reads them on a phone
+// and searches them by word, so they are rewritten once, here, as plain Unicode text ("(dy)/(dx)", "∫₀¹", "α"). Not a
+// typesetter: an unknown command keeps its name, a matrix stays a row of numbers. Source files keep the LaTeX.
+const TEX_SYM = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', vartheta: 'θ',
+  iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', upsilon: 'υ', phi: 'φ',
+  varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω', Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π', Sigma: 'Σ',
+  Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω', infty: '∞', int: '∫', iint: '∬', iiint: '∭', oint: '∮', sum: '∑', prod: '∏', partial: '∂',
+  nabla: '∇', to: '→', rightarrow: '→', Rightarrow: '⇒', leftarrow: '←', Leftrightarrow: '⇔', iff: '⇔', implies: '⇒', mapsto: '↦',
+  le: '≤', leq: '≤', ge: '≥', geq: '≥', neq: '≠', ne: '≠', approx: '≈', equiv: '≡', sim: '∼', times: '×', cdot: '·', div: '÷',
+  pm: '±', mp: '∓', in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆', supset: '⊃', cup: '∪', cap: '∩', emptyset: '∅',
+  forall: '∀', exists: '∃', neg: '¬', wedge: '∧', vee: '∨', circ: '∘', degree: '°', ldots: '…', cdots: '⋯', dots: '…',
+  mid: '|', vert: '|', lvert: '|', rvert: '|', langle: '⟨', rangle: '⟩', perp: '⊥', angle: '∠', star: '*', prime: '′' };
+const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻', '=': '⁼', '(': '⁽', ')': '⁾', n: 'ⁿ', i: 'ⁱ', x: 'ˣ', T: 'ᵀ', t: 'ᵗ', '′': '′' };
+const SUB = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉', '+': '₊', '-': '₋', '=': '₌', '(': '₍', ')': '₎', n: 'ₙ', i: 'ᵢ', j: 'ⱼ', k: 'ₖ', x: 'ₓ', r: 'ᵣ' };
+function mathText(s) {
+  s = String(s || '').replace(/\\u([0-9a-fA-F]{4})/g, (m, h) => String.fromCharCode(parseInt(h, 16)));   // "ℝ" Gemini left escaped
+  // innermost {…} first, so \frac{\sqrt{x}}{2} resolves from the inside out
+  const group = '\\{([^{}]*)\\}';
+  const script = (txt, map, mark) => [...txt].every(ch => map[ch]) ? [...txt].map(ch => map[ch]).join('') : mark + (txt.length > 1 ? '(' + txt + ')' : txt);
+  for (let i = 0; i < 8; i++) {
+    const before = s;
+    s = s.replace(new RegExp('\\\\[dt]?frac\\s*' + group + '\\s*' + group, 'g'), (m, a, b) => (/^\w+$/.test(a) ? a : '(' + a + ')') + '/' + (/^\w+$/.test(b) ? b : '(' + b + ')'))
+      .replace(new RegExp('\\\\sqrt\\s*\\[([^\\]]*)\\]\\s*' + group, 'g'), (m, n, a) => script(n, SUP, '^') + '√(' + a + ')')
+      .replace(new RegExp('\\\\sqrt\\s*' + group, 'g'), (m, a) => '√' + (/^\w$/.test(a) ? a : '(' + a + ')'))
+      .replace(new RegExp('\\\\(?:vec|overrightarrow)\\s*' + group, 'g'), '$1⃗').replace(new RegExp('\\\\hat\\s*' + group, 'g'), '$1̂')
+      .replace(new RegExp('\\\\(?:bar|overline)\\s*' + group, 'g'), '$1̄').replace(new RegExp('\\\\dot\\s*' + group, 'g'), '$1̇')
+      .replace(new RegExp('\\\\(?:text|mathrm|mathbf|mathit|mathbb|mathcal|operatorname|textbf|boldsymbol)\\s*' + group, 'g'), (m, a) => a === 'R' ? 'ℝ' : a === 'C' ? 'ℂ' : a === 'N' ? 'ℕ' : a === 'Z' ? 'ℤ' : a === 'Q' ? 'ℚ' : a)
+      .replace(new RegExp('\\^\\s*' + group, 'g'), (m, a) => script(a.trim(), SUP, '^'))
+      .replace(new RegExp('_\\s*' + group, 'g'), (m, a) => script(a.trim(), SUB, '_'));
+    if (s === before) break;
+  }
+  return s
+    .replace(/\\begin\{[a-z*]+\}|\\end\{[a-z*]+\}/g, ' ').replace(/\\\\/g, '; ').replace(/&/g, ' ')
+    .replace(/\\(?:left|right|big|Big|bigg|Bigg)\b\s*/g, '').replace(/\\[,;:! ]|\\q?quad\b/g, ' ')
+    .replace(/\\([{}|%$#_])/g, '$1').replace(/\\[()[\]]/g, '').replace(/\$+/g, '')
+    .replace(/(\w?)\\([A-Za-z]+)/g, (m, b, c) => b + (TEX_SYM[c] || (b ? ' ' : '') + c))   // \sin, \log, \lim … keep their name ("z\cos z" → "z cos z")
+    .replace(/\^\s*([0-9a-zA-Z+\-′])/g, (m, c) => SUP[c] || '^' + c).replace(/_\s*([0-9a-zA-Z])/g, (m, c) => SUB[c] || '_' + c)
+    .replace(/\(([^\s()/]{1,2})\)(?=\/)|(?<=\/)\(([^\s()/]{1,2})\)/g, '$1$2')          // "(π)/4" → "π/4"
+    .replace(/[{}]/g, '').replace(/\s+([,.;:)\]])/g, '$1').replace(/([(\[])\s+/g, '$1').replace(/\s{2,}/g, ' ').trim();
+}
+
+// a Maths question's trailing "[10]" / "(15)" is its marks, not part of the question
+const MATH_MARKS_RX = /\s*[[(]\s*(\d{1,2})\s*(?:marks?)?\s*[\])]\s*\.?\s*$/i;
+function mathRow(x) {
+  const t = mathText(x.question), mk = t.match(MATH_MARKS_RX);
+  return [x.page || 0, mk ? t.replace(MATH_MARKS_RX, '') : t, x.marks || (mk ? mk[1] : ''), x.words || ''];
+}
+
 // A row that is a real part of its copy but not a question in its own right: a GS4 case-study
 // sub-part ("(a) ethical issues (b) options" is meaningless without its case), an orphan "(b)"
 // elsewhere, a stray fragment, or scraped answer notes with "->" structure. These still show on
@@ -331,8 +379,9 @@ function buildCopies({ rows, optionals, links }) {
     if (seenOpt.has(base)) { conflicts.push(['duplicated inside optionals.json', o.subject, base]); continue; }
     seenOpt.add(base);
     if (groups.has(base)) optNowSearchable++;
+    const notation = /^(?:mathematics|statistics)$/i.test(o.subject);
     const qs = (Array.isArray(o.questions) ? o.questions : [])
-      .map(x => [x.page || 0, String(x.question || '').trim(), x.marks || '', x.words || ''])
+      .map(x => notation ? mathRow(x) : [x.page || 0, String(x.question || '').trim(), x.marks || '', x.words || ''])
       .filter(([, q]) => q)
       .sort((a, b) => a[0] - b[0]);
     copies.push({ t: o.topper || 'Unknown', c: o.source || '', p: o.subject, u: base, y: o.year || null, r: o.air || null, q: qs, prov: 'submission', link: qs.length === 0, optional: true, note: o.note || '', marks: o.marks || null });
@@ -532,34 +581,57 @@ function dedupeAll(copies) {
  * 6. Syllabus mapping
  * ====================================================================== */
 
+// data/syllabus.json (GS1–4, Essay) and data/syllabus-optionals.json (one paper per optional subject) are one tree here.
+// An optional subject scores with its own lower threshold (`min`, DECISION-40) and may reuse other papers' nodes (`same`).
 function loadSyllabus() {
-  const raw = readJson(path.join(DATA, 'syllabus.json'), null);
-  if (!raw) return null;
-  const byPaper = {}, label = {};
-  for (const [paper, def] of Object.entries(raw.papers || {})) {
-    byPaper[paper] = (def.nodes || []).map(n => ({ id: n.id, kw: (n.kw || []).map(k => k.toLowerCase()) }));
+  const gs = readJson(path.join(DATA, 'syllabus.json'), null);
+  if (!gs) return null;
+  const opt = readJson(path.join(DATA, 'syllabus-optionals.json'), { papers: {} });
+  const papers = Object.assign({}, gs.papers, opt.papers);
+  const byPaper = {}, label = {}, min = {};
+  for (const [paper, def] of Object.entries(papers)) {
+    const nodes = (def.same || []).reduce((all, p) => all.concat(papers[p].nodes), def.nodes || []);
+    byPaper[paper] = nodes.map(n => ({ id: n.id, kw: (n.kw || []).map(k => k.toLowerCase()) }));
     for (const n of def.nodes || []) label[n.id] = `${paper} · ${n.t}`;
+    min[paper] = paper in opt.papers ? opt.min : 8;
   }
   const overrides = readJson(path.join(DATA, 'syllabus-overrides.json'), {});
-  return { version: raw.version, byPaper, label, overrides };
+  return { version: gs.version + '+' + opt.version, papers, byPaper, label, min, overrides };
 }
 
 // Score a question against its own paper's syllabus nodes by keyword hits (a longer phrase is a
-// stronger signal); keep the top two above a small threshold. data/syllabus-overrides.json pins —
+// stronger signal); keep the top two above the paper's threshold. data/syllabus-overrides.json pins —
 // by the kept wording or any wording merged into it (`aka`, DECISION-28).
 function mapSyllabus(text, paper, syl, aka) {
   if (!syl) return [];
   const key = [text].concat(aka || []).map(qKey).find(k => syl.overrides[k]);
   if (key) return syl.overrides[key];
   const t = String(text || '').toLowerCase();
+  // An optional subject's keyword must start a word: its lower threshold makes one hit enough, so "cultural" must not
+  // fire inside "agricultural" nor "sco" inside "Moscow". GS keeps plain substring matching (its mapping is unchanged).
+  const has = syl.min[paper] === 8 ? kw => t.indexOf(kw) >= 0 : kw => {
+    for (let i = t.indexOf(kw); i >= 0; i = t.indexOf(kw, i + 1)) if (!i || !/[a-z0-9]/.test(t[i - 1])) return true;
+    return false;
+  };
   const scored = [];
   for (const n of syl.byPaper[paper] || []) {
     let s = 0;
-    for (const kw of n.kw) if (t.indexOf(kw) >= 0) s += Math.min(kw.length, 24);
+    for (const kw of n.kw) if (has(kw)) s += Math.min(kw.length, 24);
     if (s) scored.push([n.id, s]);
   }
   scored.sort((a, b) => b[1] - a[1]);
-  return scored.slice(0, 2).filter(x => x[1] >= 8).map(x => x[0]);
+  return scored.slice(0, 2).filter(x => x[1] >= (syl.min[paper] || 8)).map(x => x[0]);
+}
+
+// data/topics.json — what the app needs of the syllabus: each paper's topic ids, titles and Paper I/II group, no keywords.
+// (~5 KB gzip for every paper and optional subject; the keyword files are ~4× that and only build.js reads them.)
+function writeTopics(syl) {
+  if (!syl) return;
+  const papers = {};
+  for (const [p, def] of Object.entries(syl.papers)) {
+    papers[p] = def.same ? { name: def.name, same: def.same } : { name: def.name, nodes: def.nodes.map(n => (n.g ? { id: n.id, t: n.t, g: n.g } : { id: n.id, t: n.t })) };
+  }
+  fs.writeFileSync(path.join(DATA, 'topics.json'), JSON.stringify({ version: syl.version, papers }));
 }
 
 /* ======================================================================
@@ -1640,6 +1712,7 @@ function build() {
 
   const byPaper = dedupeAll(copies);
   const syl = loadSyllabus();
+  writeTopics(syl);
   let mapped = 0, total = 0, refs = 0;
   for (const [paper, P] of Object.entries(byPaper)) {
     for (const q of P.questions) { q.s = mapSyllabus(q.text, paper, syl, q.aka); q.p = paper; if (q.s.length) mapped++; total++; }
@@ -1647,6 +1720,9 @@ function build() {
     refs += P.questions.concat(P.fragments).reduce((n, q) => n + q.refs.length, 0);
   }
   console.log(`questions    ${total} distinct (+${Object.values(byPaper).reduce((n, P) => n + P.fragments.length, 0)} fragments) from ${refs} refs · ${mapped} syllabus-mapped`);
+  const optCover = Object.entries(byPaper).filter(([p]) => syl && syl.min[p] && syl.min[p] !== 8 && byPaper[p].questions.length)
+    .map(([p, P]) => `${p} ${Math.round(100 * P.questions.filter(q => q.s.length).length / P.questions.length)}%`);
+  if (optCover.length) console.log(`topics       optional questions with a topic: ${optCover.join(' · ')}`);
 
   const shards = writeShards(byPaper, syl, generated);
   writeCopies(copies, toppers, stats, generated, shards);

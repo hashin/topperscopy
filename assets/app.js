@@ -8,7 +8,8 @@
  *                                 a long question carries only its first ~250 chars and a key; the rest is in
  *   data/questions-<paper>[-N]-deep.json  { tails: [[key, rest], …] }, fetched only when someone searches, opens
  *                                 a card or practises (DECISION-28)
- *   data/syllabus.json            the hand-written syllabus tree, for filter labels
+ *   data/topics.json              every paper's and optional subject's syllabus topics (ids, titles, Paper I/II),
+ *                                 written by build.js from the hand-written syllabus files — for topic pickers and tags
  *   data/interview-list.json      every interview transcript's metadata — fetched only when the
  *                                 Interviews tab opens, never part of boot
  *   data/iv/<id>.json             one interview's transcript as a JSON string — fetched only when
@@ -105,7 +106,7 @@
   var IX_T = {};          // bucket key -> { token: [question numbers] }
   var IX_ERR = false, IX_RETRIED = false;
   var IX_REFS = 'data/ix-refs.json';
-  var SYL = null;         // data/syllabus.json
+  var SYL = null;         // data/topics.json
   var IV = null;          // data/interview-list.json — every interview's metadata, no transcript text
   var LOADS = {};         // url -> promise; one fetch per file, ever
 
@@ -258,8 +259,8 @@
     return IX.byCopy[c.u] || [];
   }
   function ensureSyllabus() {
-    if (SYL || LOADS['data/syllabus.json']) return;
-    load('data/syllabus.json').then(function (s) { SYL = s; fillSyllabus(); fillPracticeSyl(); }, function () {});
+    if (SYL || LOADS['data/topics.json']) return;
+    load('data/topics.json').then(function (s) { SYL = s; fillSyllabus(); fillPracticeSyl(); }, function () {});
   }
   // The Interviews tab is a wholly separate corpus nobody browsing copies asked for, so unlike the
   // question shards it is never prefetched on idle — only fetched once that tab is actually opened.
@@ -358,8 +359,8 @@
   var state = {
     view: 'browse', q: '', mode: 'all', paper: 'all',
     topper: '', source: '', year: '', sort: 'best', shown: PAGE,
-    qview: 'copies', syl: '', pp: '', psyl: '',
-    optSubject: 'all', optQ: '', optShown: PAGE,
+    qview: 'copies', syl: '', pp: '', psyl: '', ptopic: '',
+    optSubject: 'all', optQ: '', optShown: PAGE, optTopic: '',
     ivQ: '', ivBoard: '', ivYear: '', ivOptional: '', ivState: '', ivShown: PAGE
   };
   var LASTCOUNT = 0;
@@ -625,12 +626,33 @@
     var frag = document.createDocumentFragment();
     frag.appendChild(el('option', { value: '' }, ['Whole syllabus']));
     Object.keys(SYL.papers).forEach(function (p) {
-      var og = el('optgroup', { label: p });
-      (SYL.papers[p].nodes || []).forEach(function (n) { og.appendChild(el('option', { value: n.id }, [n.t + (counts[n.id] ? ' (' + counts[n.id] + ')' : '')])); });
+      if (!SYL.papers[p].nodes) return;
+      var og = el('optgroup', { label: isOptional(p) ? 'Optional — ' + p : p });
+      SYL.papers[p].nodes.forEach(function (n) { og.appendChild(el('option', { value: n.id }, [n.t + (counts[n.id] ? ' (' + counts[n.id] + ')' : '')])); });
       frag.appendChild(og);
     });
     sel.replaceChildren(frag);
     sel.value = state.syl;
+  }
+  // a paper's topics — its own, or (Forest Service) the GS papers it reuses
+  function sylNodes(p) {
+    var d = SYL && SYL.papers[p];
+    return !d ? [] : d.nodes || [].concat.apply([], (d.same || []).map(sylNodes));
+  }
+  // <option>s for the topics of paper p that have questions (counts), under Paper I / Paper II where the syllabus has them
+  function topicOptions(sel, p, counts) {
+    var box = {};
+    sylNodes(p).forEach(function (n) {
+      if (!counts[n.id]) return;
+      var g = n.g || '', to = box[g] || (box[g] = g ? sel.appendChild(el('optgroup', { label: g })) : sel);
+      to.appendChild(el('option', { value: n.id }, [n.t + ' · ' + counts[n.id]]));
+    });
+  }
+  // how many questions of `subject` (optional shard) each topic has
+  function topicCounts(subject) {
+    var c = {};
+    if (SHARDS.optional) SHARDS.optional.questions.forEach(function (q) { if (q.p === subject) q.s.forEach(function (id) { c[id] = (c[id] || 0) + 1; }); });
+    return c;
   }
   function sylLabel(id) {
     if (!SYL) return id;
@@ -1038,21 +1060,23 @@
     $$('#practice-papers button').forEach(function (b) {
       b.addEventListener('click', function () {
         if (b.disabled) return;
-        state.pp = b.dataset.pp; state.psyl = '';
+        state.pp = b.dataset.pp; state.psyl = state.ptopic = '';
         if (state.pp) need([shardOf(state.pp)]);   // its topic list counts its questions
         $$('#practice-papers button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.pp === state.pp)); });
         fillPracticeSyl();
       });
     });
-    $('#practice-syl').addEventListener('change', function (e) { state.psyl = e.target.value; track('practice_topic', { paper: state.pp, topic: e.target.value || '(any)' }); });
+    $('#practice-syl').addEventListener('change', function (e) { state.psyl = e.target.value; state.ptopic = ''; fillPracticeTopic(); track('practice_topic', { paper: state.pp, topic: e.target.value || '(any)' }); });
+    // (guarded: a cached index.html from before the topic picker may still be on screen with this script)
+    if ($('#practice-topic')) $('#practice-topic').addEventListener('change', function (e) { state.ptopic = e.target.value; track('practice_topic', { paper: state.psyl, topic: e.target.value || '(any)' }); });
     $('#practice-next').addEventListener('click', nextPracticeQ);
     $('#practice-open').classList.toggle('nudge', !practicedToday());
   }
-  // deep link from an /optional/<subject>/ page or the Optionals tab: practise one subject
-  function openPracticeFor(want, from) {
+  // deep link from an /optional/<subject>/ page or the Optionals tab: practise one subject (and, from the tab, one topic)
+  function openPracticeFor(want, from, topic) {
     var norm = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
     var match = Object.keys(optSubjects()).filter(function (s) { return norm(s) === norm(want); })[0];
-    state.pp = 'Optional'; state.psyl = match || '';
+    state.pp = 'Optional'; state.psyl = match || ''; state.ptopic = match && topic || '';
     $$('#practice-papers button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.pp === 'Optional')); });
     openPracticeDialog();
     setTimeout(function () { fillPracticeSyl(); if (match) nextPracticeQ(); else renderPractice(); }, 0);
@@ -1075,8 +1099,10 @@
       if (!(state.psyl && subs[state.psyl])) state.psyl = '';
       sel.value = state.psyl;
       wrap.hidden = Object.keys(subs).length === 0;
+      fillPracticeTopic();
       return;
     }
+    fillPracticeTopic();
     lbl.textContent = 'Topic';
     var sh = p && SHARDS[shardOf(p)];
     if (!p || !SYL || !SYL.papers[p] || !sh) {
@@ -1087,10 +1113,21 @@
     var counts = {};
     sh.questions.forEach(function (q) { q.s.forEach(function (id) { counts[id] = (counts[id] || 0) + 1; }); });
     sel.innerHTML = '<option value="">Any topic in ' + p + '</option>';
-    (SYL.papers[p].nodes || []).forEach(function (n) { if (counts[n.id]) sel.appendChild(el('option', { value: n.id }, [n.t + ' · ' + counts[n.id]])); });
+    topicOptions(sel, p, counts);
     if (!(state.psyl && counts[state.psyl])) state.psyl = '';
     sel.value = state.psyl;
     wrap.hidden = false;
+  }
+  // Optional → subject → topic: the chosen subject's syllabus topics that have questions
+  function fillPracticeTopic() {
+    var wrap = $('#practice-topic-wrap'), sel = $('#practice-topic'), sub = state.pp === 'Optional' && state.psyl;
+    if (!sel) return;
+    var counts = sub ? topicCounts(sub) : {};
+    sel.innerHTML = '<option value="">Any topic</option>';
+    topicOptions(sel, sub, counts);
+    if (!counts[state.ptopic]) state.ptopic = '';
+    sel.value = state.ptopic;
+    wrap.hidden = sel.options.length < 2;
   }
   function renderPractice() {
     var s = pStore().s || {};
@@ -1100,7 +1137,7 @@
     if (!body.dataset.has) body.innerHTML = '<p class="hint">Pick a paper (GS, Essay or Optional) and, if you like, a topic — then hit the button for a random Mains question and the toppers who answered it.</p>';
   }
   function nextPracticeQ() {
-    var pp = state.pp || '', psyl = state.psyl || '', isOpt = pp === 'Optional';
+    var pp = state.pp || '', psyl = state.psyl || '', isOpt = pp === 'Optional', pt = isOpt && psyl && state.ptopic;
     var names = isOpt ? ['optional'] : pp ? [shardOf(pp)] : SHARDS_ALL.filter(function (n) { return n !== 'optional'; });
     // "Any" must not cost the whole corpus: a paper already here, else one at random.
     if (!pp) { var have = names.filter(ready); names = have.length ? have : [ANY_PICK = ANY_PICK || names[Math.floor(Math.random() * names.length)]]; }
@@ -1110,13 +1147,13 @@
     var base = [];
     names.forEach(function (n) {
       SHARDS[n].questions.forEach(function (q) {
-        if (isOpt ? (psyl && q.p !== psyl) : (psyl && q.s.indexOf(psyl) < 0)) return;
+        if (isOpt ? (psyl && q.p !== psyl) || (pt && q.s.indexOf(pt) < 0) : (psyl && q.s.indexOf(psyl) < 0)) return;
         base.push(q);
       });
     });
     if (!base.length) {
-      var what = psyl ? '“' + (isOpt ? psyl : sylLabel(psyl).split(' · ').pop()) + '”' : '';
-      $('#practice-body').innerHTML = '<p class="hint">No questions ' + (what ? 'for ' + what + ' yet — try ' + (isOpt ? '“Any optional subject”.' : '“Any topic”.') : (isOpt ? 'from OCR yet.' : 'for that paper yet.')) + '</p>';
+      var what = psyl ? '“' + (isOpt && !pt ? psyl : sylLabel(pt || psyl).split(' · ').pop()) + '”' : '';
+      $('#practice-body').innerHTML = '<p class="hint">No questions ' + (what ? 'for ' + what + ' yet — try ' + (isOpt && !pt ? '“Any optional subject”.' : '“Any topic”.') : (isOpt ? 'from OCR yet.' : 'for that paper yet.')) + '</p>';
       return;
     }
     // prefer questions several toppers answered — more likely a genuine repeated PYQ, more to compare
@@ -1126,7 +1163,7 @@
     if (pool.length < 10) pool = base.filter(function (q) { return liveRefs(q).length >= 1; });
     if (pool.length < 10) pool = base;
     var o = pStore(); o.seen = o.seen || {};
-    var key = isOpt ? 'opt:' + (psyl || 'any') : (pp || 'any');
+    var key = isOpt ? 'opt:' + (psyl || 'any') + (pt ? ':' + pt : '') : (pp || 'any');
     var seen = o.seen[key] || [];
     var fresh = pool.filter(function (q) { return seen.indexOf(q.id) < 0; });
     if (!fresh.length) { fresh = pool; seen = []; }
@@ -1156,9 +1193,20 @@
       renderOptionals();
     }, 150));
   }
+  // a subject's "Show" picker: its copies (default), every question, or the questions of one syllabus topic
+  function optTopicRow() {
+    var counts = topicCounts(state.optSubject), n = optSubjects()[state.optSubject];
+    if (!n) return null;
+    var sel = el('select', { 'aria-label': 'Show this subject\'s copies, or its questions by topic' }, [el('option', { value: '' }, ['Copies']), el('option', { value: '*' }, ['Every question · ' + n])]);
+    topicOptions(sel, state.optSubject, counts);
+    if (state.optTopic !== '*' && !counts[state.optTopic]) state.optTopic = '';
+    sel.value = state.optTopic;
+    sel.addEventListener('change', function () { state.optTopic = sel.value; state.optShown = PAGE; renderOptionals(); track('optional_topic', { subject: state.optSubject, topic: sel.value || '(copies)' }); });
+    return el('label', { class: 'practice-syl opt-topic' }, [el('span', {}, ['Show']), sel]);
+  }
   function renderOptionals() {
     if (!DB) return;
-    var body = $('#opt-body'); body.innerHTML = '';
+    var body = $('#opt-body'), open = openIds(body); body.innerHTML = '';
     var opts = COPIES.filter(function (c) { return isOptional(c.p); });
     var counts = {};
     opts.forEach(function (c) { counts[c.p] = (counts[c.p] || 0) + 1; });
@@ -1167,16 +1215,20 @@
       need(['optional']);
       var back = el('div', { class: 'backrow' }, [el('button', { class: 'backbtn' }, ['← All subjects']), el('h2', {}, [state.optSubject === 'all' ? 'Search results' : state.optSubject])]);
       back.querySelector('.backbtn').addEventListener('click', function () {
-        state.optSubject = 'all'; state.optQ = ''; state.optShown = PAGE; $('#opt-q').value = ''; renderOptionals();
+        state.optSubject = 'all'; state.optQ = state.optTopic = ''; state.optShown = PAGE; $('#opt-q').value = ''; renderOptionals();
       });
       if (state.optSubject !== 'all' && optSubjects()[state.optSubject]) {
         var pbtn = el('button', { class: 'practice-btn', type: 'button' }, ['Practise a ' + state.optSubject + ' question']);
-        pbtn.addEventListener('click', function () { openPracticeFor(state.optSubject, 'optionals_tab'); });
+        pbtn.addEventListener('click', function () { openPracticeFor(state.optSubject, 'optionals_tab', state.optTopic !== '*' && state.optTopic); });
         back.appendChild(pbtn);
       }
       body.appendChild(back);
-      var ts = tokens(state.optQ), sh = SHARDS.optional;
-      var list = opts.filter(function (c) {
+      var ts = tokens(state.optQ), sh = SHARDS.optional, row = state.optSubject !== 'all' && loaded('optional') && optTopicRow();
+      if (row) body.appendChild(row);
+      // a topic picked: that topic's questions, most-answered first, each opening to the toppers who answered it
+      var byTopic = row && state.optTopic, list = byTopic ? sh.questions.filter(function (q) {
+        return q.p === state.optSubject && (byTopic === '*' || q.s.indexOf(byTopic) >= 0) && (!ts.length || matches(q.lc, ts, 'all'));
+      }).sort(function (a, b) { return b.refs.length - a.refs.length || a.txt.localeCompare(b.txt); }) : opts.filter(function (c) {
         if (state.optSubject !== 'all' && c.p !== state.optSubject) return false;
         if (!ts.length) return true;
         var blob = (c.t + ' ' + c.note + ' ' + c.c).toLowerCase();
@@ -1185,12 +1237,13 @@
       });
       if (!list.length) {
         body.appendChild(el('div', { class: 'empty' }, [el('div', { class: 'big' }, ['Nothing here yet']),
-          el('div', {}, ['No ' + (state.optSubject === 'all' ? 'optional' : state.optSubject) + ' copies match. ']),
+          el('div', {}, [byTopic ? 'No question here matches. ' : 'No ' + (state.optSubject === 'all' ? 'optional' : state.optSubject) + ' copies match. ']),
           el('a', { href: '#submit', 'data-goto': 'submit' }, ['Add the first one →'])]));
         return;
       }
       var shown = state.optShown || PAGE;
-      list.slice(0, shown).forEach(function (c) { body.appendChild(copyCard(c, [], false, true, ts)); });
+      if (byTopic) body.appendChild(el('p', { class: 'hint' }, [fmt(list.length) + (list.length === 1 ? ' question' : ' questions') + ' — open one to compare the toppers who answered it']));
+      list.slice(0, shown).forEach(function (x) { body.appendChild(byTopic ? questionCard(x, !!open[String(x.id)], ts) : copyCard(x, [], false, true, ts)); });
       if (list.length > shown) {
         var more = el('button', { class: 'more' }, ['Show ' + Math.min(PAGE, list.length - shown) + ' more  ·  ' + (list.length - shown) + ' hidden']);
         more.addEventListener('click', function () { state.optShown = shown + PAGE; renderOptionals(); });
@@ -1205,7 +1258,7 @@
       var card = el('button', { class: 'subject-card', 'data-has': n ? '1' : '0', style: '--accent-bar:' + BAR[i % BAR.length] }, [
         el('div', { class: 'sname' }, [sub]), el('div', { class: 'scount' }, [n ? n + (n === 1 ? ' copy' : ' copies') : 'no copies yet'])]);
       card.addEventListener('click', function () {
-        state.optSubject = sub; state.optShown = PAGE; renderOptionals(); window.scrollTo(0, 0);
+        state.optSubject = sub; state.optTopic = ''; state.optShown = PAGE; renderOptionals(); window.scrollTo(0, 0);
         track('optional_subject_view', { subject: sub, copies: n });
       });
       grid.appendChild(card);

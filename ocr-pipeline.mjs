@@ -90,6 +90,9 @@ function resolve(url) {
 
 /* ---------- Stage 2: per-source test key (the clustering key) ---------- */
 function testKey(e) {
+  // An optional-subject copy is never clustered: emit gives questions only to the copy actually read (page anchors are
+  // per copy), so a clustered member got none and stayed out of Practice and the topic lists. Each one is read itself.
+  if (e.kind === 'opt') return null;
   const src = e.source || '';
   const fn = decode(norm(e.url).split('/').pop() || '');
   const full = decode(norm(e.url));
@@ -636,6 +639,28 @@ function cleanGeminiQuestion(s, essay, gs4) {
   return s;
 }
 
+/** Mathematics / Statistics questions are notation, not prose. Gemini returns them with LaTeX, which every prose filter
+ *  here (letter ratio, directive verb, MATHS_RX) throws away — so those subjects get this cleaner instead: strip the
+ *  numbering and the trailing "(10)" marks, drop rubric lines, keep the LaTeX. build.js renders it as readable text. */
+const NOTATION_RX = /mathematics|statistics/i;
+function cleanNotationQuestion(chunk) {
+  let s = String(chunk || '')
+    .replace(/\s*<{1,3}\s*CUT\s*>{1,3}\s*$/i, '')
+    .replace(/\\n(?![a-zA-Z])/g, ' ')                         // literal "\n" — but not \nabla, \neq, \nu
+    .replace(/[ऀ-ॿ]+/g, ' ').replace(/```(?:json|latex)?/gi, '')
+    .replace(/\s+/g, ' ').trim()
+    .replace(/^(?:Q\.?\s*)?\d{1,2}\s*[.)]?\s*(?=\(?[a-e]\)|[A-Z(])/i, '')   // "Q.2 ", "4.", "8"
+    .replace(/^\(?\s*(?:[a-e]|[ivx]{1,3})\s*\)\s*/i, '')        // "(c) ", "a) ", "(ii) "
+    .trim();
+  const marks = (s.match(/[[(]\s*(\d{1,2})\s*(?:marks?)?\s*[\])]\s*\.?$/i) || s.match(/\b(\d{1,2})\s*marks?\s*\.?$/i) || [])[1] || '';
+  s = s.replace(/\s*[[(]\s*\d{1,2}\s*(?:marks?)?\s*[\])]\s*\.?$/i, '').replace(/\s*\b\d{1,2}\s*marks?\s*\.?$/i, '').trim();
+  if (/^none\b/i.test(s) || s.length < 15 || s.length > 1500) return null;
+  if (RUBRIC_RX.test(s) || (INSTRUCTION_RX.test(s) && !/^(?:evaluate|find)\b/i.test(s))) return null;
+  const prose = s.replace(/\$[^$]*\$|\\\(.*?\\\)|\\\[.*?\\\]/g, ' ');          // the words outside the formulae
+  if (!/[A-Za-z]{3,}/.test(prose)) return null;                             // a bare formula is not a question
+  return { question: s.charAt(0).toUpperCase() + s.slice(1), marks };
+}
+
 /** Second-chance pass for a Gemini chunk that `cleanGeminiQuestion` threw out.
  *  Gemini was told to return ONLY printed question text (or "NONE"), so a
  *  non-NONE chunk is its judgement that this IS a question — most rejects are a
@@ -759,6 +784,11 @@ function questionsFromOcr(text, pageNo, opts = {}) {
   if (opts.engine === 'gemini') {
     const out = [];
     for (const chunk of String(text || '').split(/\s*\|\|\s*|\n(?=\s*\d{1,2}[.)]\s)/)) {
+      if (NOTATION_RX.test(opts.paper || '')) {
+        const n = cleanNotationQuestion(chunk);
+        if (n) out.push({ page: pageNo, question: n.question, salvaged: false, marks: n.marks, words: '' });
+        continue;
+      }
       let q = cleanGeminiQuestion(chunk, essay, gs4), salvaged = false;
       if (!q && opts.salvage !== false) { q = salvageGeminiQuestion(chunk, essay); salvaged = !!q; }
       if (q) out.push({ page: pageNo, question: q, salvaged, marks: (chunk.match(/\b(\d{1,3})\s*marks?\b/i) || [])[1] || '', words: (chunk.match(/\b(\d{2,3})\s*words?\b/i) || [])[1] || '' });
@@ -797,6 +827,11 @@ function questionConfidence(q) {
   if (/(.)\1{4,}/.test(t)) c -= 2;               // "aaaaa" garbage
   return c;
 }
+
+// a booklet's cached Gemini pages: wipe them before a re-read; allNone = it was read and no page had a printed question
+const rawPages = sha => { try { return fs.readdirSync(path.join(CACHE, 'graw')).filter(f => f.startsWith(sha + '_p')); } catch { return []; } };
+const wipeRaw = sha => { for (const f of rawPages(sha)) try { fs.unlinkSync(path.join(CACHE, 'graw', f)); } catch {} };
+const allNone = sha => { const f = rawPages(sha); return f.length > 0 && f.every(x => /^\s*none\s*$/i.test(fs.readFileSync(path.join(CACHE, 'graw', x), 'utf8'))); };
 
 function unitsNeedingOcr(clusters) {
   return clusters.filter(c => (c.redo || (c.freepassDone && !c.freepassHit)) && !c.error && !c.needsManual);
@@ -1347,7 +1382,14 @@ if (cmd === 'gemini') {
         // queued re-OCR: wipe the stale read, keep a breadcrumb of what it was
         rec.redoHistory = (rec.redoHistory || []).concat([{ was: (rec.questions || []).length, model: rec.geminiModel || null, at: new Date().toISOString().slice(0, 10) }]);
         rec.questions = []; rec.geminiPages = []; rec.geminiDone = false; rec.error = null; rec.engine = 'gemini';
-        try { for (const f of fs.readdirSync(path.join(CACHE, 'graw'))) if (f.startsWith(sha + '_p')) fs.unlinkSync(path.join(CACHE, 'graw', f)); } catch {}
+        wipeRaw(sha);
+      }
+      // An optional-subject booklet whose every top strip came back NONE prints its questions lower on the page
+      // (Shubhra Ranjan's PSIR tests, some NextIAS and Level Up booklets): read it once more as whole pages.
+      if (!c.redo && rec.geminiDone && !(rec.questions || []).length && !rec.wholePage && /^Optional/.test(c.paper || '') && allNone(sha)) {
+        rec.redoHistory = (rec.redoHistory || []).concat([{ was: 0, model: rec.geminiModel || null, at: new Date().toISOString().slice(0, 10), why: 'every strip NONE → whole page' }]);
+        rec.geminiPages = []; rec.geminiDone = false; rec.wholePage = true;
+        wipeRaw(sha);
       }
       if (rec.geminiDone || rec.error) continue;
       if (rec.engine === 'tesseract' && rec.residuePages && rec.residuePages.length) pages = rec.residuePages.slice();
@@ -1390,7 +1432,7 @@ if (cmd === 'gemini') {
       return;
     }
     const heightPts = meta.pageHeightPts || 842;
-    const frac = getArg('strip') ? +getArg('strip') : STRIP_BY_PAPER(job.c.paper || job.rec.paper);
+    const frac = getArg('strip') ? +getArg('strip') : job.rec.wholePage ? 1 : STRIP_BY_PAPER(job.c.paper || job.rec.paper);
     job.rec.numPages = meta.numPages || job.rec.numPages;
     const cap = fetchUrl.startsWith(DRIVE_FOLDER) ? DRIVE_FOLDER_MAX_PAGES : 120;
     let pages = job.pages || Array.from({ length: Math.min(meta.numPages || 0, cap) }, (_, i) => i + 1);
@@ -1562,6 +1604,11 @@ if (cmd === 'salvage') {
     pages.sort((a, b) => a.page - b.page);
     const harvest = (text, page) => {
       for (const chunk of String(text).split(/\s*\|\|\s*|\n(?=\s*\d{1,2}[.)]\s)/)) {
+        if (NOTATION_RX.test(c.paper || rec.paper || '')) {
+          const n = cleanNotationQuestion(chunk), k = n && qKey(n.question);
+          if (k && !seen.has(k)) { seen.add(k); added.push({ page, question: n.question, via: 'reextract', marks: n.marks, words: '' }); }
+          continue;
+        }
         const clean = cleanGeminiQuestion(chunk, essay, gs4);
         const marks = (chunk.match(/\b(\d{1,3})\s*marks?\b/i) || [])[1] || '';
         const words = (chunk.match(/\b(\d{2,3})\s*words?\b/i) || [])[1] || '';
@@ -1631,14 +1678,11 @@ if (cmd === 'emit') {
   const opByBase = new Map(opDoc.entries.map(e => [norm(e.url), e]));
   const optQ = new Map();                          // base url -> [{page,question,marks,words}]
   const rows = [];
-  let units = 0, skippedFlagged = 0, optUnits = 0, optOrphans = 0, skippedMaths = 0, salvagedRows = 0;
+  let units = 0, skippedFlagged = 0, optUnits = 0, optOrphans = 0, salvagedRows = 0;
 
-  // Mathematics / Statistics answer copies are pure notation — no useful searchable
-  // question text comes out of them by any OCR route. Don't extract questions for them.
-  const NO_QUESTION_SUBJECTS = new Set(['Mathematics', 'Statistics']);
-
+  // Mathematics / Statistics were skipped here until 2026-12-01 ("pure notation"); they are kept now —
+  // cleanNotationQuestion() reads them and build.js renders the LaTeX — so Practice covers every optional.
   const take = (m, questions) => {
-    if (m.kind === 'opt' && NO_QUESTION_SUBJECTS.has(m.subject)) { skippedMaths++; return; }
     if (m.kind === 'opt') {
       const base = norm(m.url);
       if (!opByBase.has(base)) { optOrphans++; }   // not in optionals.json — fall through to CSV
@@ -1689,11 +1733,6 @@ if (cmd === 'emit') {
       .filter(q => { const k = qk(q.question); if (!k || seen.has(k)) return false; seen.add(k); return true; });
     optMerged++;
   }
-  // strip any stale questions[] off subjects we no longer extract for
-  let optCleared = 0;
-  for (const e of opDoc.entries) {
-    if (NO_QUESTION_SUBJECTS.has(e.subject) && Array.isArray(e.questions) && e.questions.length) { delete e.questions; optCleared++; }
-  }
   const HEADER = 'topper,coaching,subject,page_number,question,metadata,url\n';
   const csvPath = path.join(DATA, 'ocr-questions.csv');
   // Read the 7th (url) field of a CSV row properly — a quoted question or a url that itself
@@ -1740,7 +1779,7 @@ if (cmd === 'emit') {
   fs.writeFileSync(path.join(DATA, 'optionals.json'), JSON.stringify(opDoc, null, 2) + '\n');
   fs.writeFileSync(csvPath, HEADER + finalRows.join('\n') + (finalRows.length ? '\n' : ''));
   console.log(`wrote data/ocr-questions.csv · ${finalRows.length} rows (${rows.length} fresh from ${units} units, ${skippedFlagged} held back` + (salvagedRows ? `, ${salvagedRows} salvaged` : '') + `)`);
-  console.log(`optionals.json · folded questions into ${optMerged} entries from ${optUnits} OCR'd units` + (optOrphans ? ` (${optOrphans} not in optionals.json → CSV)` : '') + (skippedMaths ? ` · ${skippedMaths} Maths/Statistics units skipped` : '') + (optCleared ? ` · cleared ${optCleared} stale Maths entries` : ''));
+  console.log(`optionals.json · folded questions into ${optMerged} entries from ${optUnits} OCR'd units` + (optOrphans ? ` (${optOrphans} not in optionals.json → CSV)` : ''));
 
   // Sweep the redo queue: an entry is honoured once its unit has actually been
   // re-read this cycle (record exists, geminiDone, no redoHistory pending). What

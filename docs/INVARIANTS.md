@@ -46,6 +46,7 @@ npm run check        # ~2 seconds, plain Node, no browser
 | `INV-16` | A shard part carries no build date — its bytes change only when one of its questions does | DECISION-27 |
 | `INV-17` | Every cut long question has exactly one rest in its `-deep` file, keyed by app.js's own `fnv(paper\|full text)` — its practice id | DECISION-28 |
 | `INV-24` | The search index holds exactly the words of every question (rebuilt from the shard text and compared bucket by bucket), every file carries one build stamp, and each question number's copies match its row in its part | DECISION-33 |
+| `INV-25` | Every optional subject with questions has a syllabus in `syllabus-optionals.json`, every topic id in a shard exists in `topics.json`, and each subject with 40+ questions gives ≥ 75 % of them a topic | DECISION-40 |
 | `INV-18` | Merging questions never loses an answer: refs across all shards = question rows counted per copy in `copies.json` | DECISION-28 |
 
 ## Gzip budgets — INTENT-2, speed is the product
@@ -58,7 +59,8 @@ on 2026-09-15 plus ~10 % headroom, so nothing regresses quietly. When the corpus
 | Budget | Covers | Ceiling |
 |---|---|---:|
 | `boot` | `index.html` + CSS + `app.js` + both fonts + `data/copies.json` — everything before the first 25 cards paint, with every topper name searchable | 450 KB |
-| `app.js` | `assets/app.js` alone (DECISION-2) | 29 KB |
+| `app.js` | `assets/app.js` alone (DECISION-2) | 30 KB |
+| `topics` | `data/topics.json` — every topic picker's titles, GS and optional subjects (DECISION-40) | 13 KB |
 | `search index` | `data/ix-refs.json` — fetched once when someone starts to search (DECISION-33) | 150 KB |
 | `index bucket` | the largest `data/ix/<two letters>.json` — one per query term (DECISION-33) | 60 KB |
 | `deep part` | the largest single `questions-*-deep.json` | 160 KB |
