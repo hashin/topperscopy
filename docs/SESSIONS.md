@@ -1353,3 +1353,15 @@ fallback only after main models are spent, time budget leaves unfinished booklet
 independent). That run spent part of Hydrogen's and 3.6 Flash's 20/day, which is why they answered only 7 and 9 of 15 batches.
 **Not verified.** A real nightly run with the new set (first one after merge); Gemma's daily throughput is an estimate. Committed and pushed (branch
 `ocr-all-models`, PR #36).
+
+## 2026-12-01 — Optional Drive folders split into one copy per PDF
+**Asked** (by the session doing DECISION-40, for Hashin): list each public Drive folder copy without credentials and, once Hashin approves the shape, replace it with one entry per PDF.
+**Found.** `embeddedfolderview?id=<id>` lists a public folder with no login (file id, name, type). 67 optional folder copies on main (64 Lukmaan, 3 Sociology incl. one issue-#14
+submission): 302 PDFs, 3 empty folders. No byte-identical files; rendering pages side by side found 3 re-uploads of one booklet under another name, and 5 test numbers sat twice
+(other year / date / institute). Main moved during the session: DECISION-41 (PR #34) now OCRs a folder as one joined booklet — kept for the folders not split.
+**Did.** DECISION-43: `tools/drive-folders.mjs` (dry by default; `--hash`, `--cache`, `--json`, `--write`); `optionals.json` 67 folder entries → 299 PDF entries, 3 skipped (SKIP),
+3 empty folders removed, labels from covers (NOTE); CLAUDE.md shape row. Hashin approved: drop the re-uploads, label sittings by series year, remove empty folders, keep `folder`.
+**Verified.** Every other entry byte-identical and in order (1,316); URLs unique; no folder left; a re-run adds nothing (303 already present or skipped); `node build.js && npm run check` 40/40.
+The sub-folder rule caught a GS4 "ETHICS" folder that the first run had filed under Soham Shailendra.
+**Not done.** Not committed or pushed (branch `claude/pensive-jennings-e688c4`, at origin/main ab4bffd). The 246 Lukmaan folder copies in `link-copies.json` (GS4/Essay/Other) are untouched.
+D Kudiarasu keeps two folders (2020 AIR 676, 2021 AIR 604) whose test numbers overlap — different attempts, left as is.

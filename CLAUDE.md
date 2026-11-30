@@ -40,7 +40,7 @@ with `node -e` / `head` / `wc`. This file is the source of truth for their shape
 | `data/submissions.csv` | accepted GS/Essay copies **with** extracted question text | same 7 cols |
 | `data/ocr-questions.csv` | questions read off scanned copies by `ocr-pipeline.mjs` (Gemini) | same 7 cols |
 | `data/link-copies.json` | GS/Essay copies that are **only a link** | `{entries:[{topper,paper,url,air?,year?,source?,note?,verified}]}` |
-| `data/optionals.json` | optional-subject copies, some with OCR'd `questions[]` | `{entries:[{topper,subject,url,air?,year?,marks?,source?,note?,verified,questions?:[{page,question,marks,words}]}]}` |
+| `data/optionals.json` | optional-subject copies, some with OCR'd `questions[]`; `folder` = the Drive folder a PDF was split out of by `tools/drive-folders.mjs` (DECISION-43) | `{entries:[{topper,subject,url,air?,year?,marks?,source?,note?,verified,folder?,questions?:[{page,question,marks,words}]}]}` |
 | `data/toppers.overrides.json` | maintainer AIR/year/marks corrections | `{"<name>":{air,year,verified,marks:{},sources:[]}}` — `_`-keys ignored |
 | `data/telegram.json` | topper Telegram channels, matched by name tokens | `{entries:{"<informal name>": url}}` |
 | `data/visionias-urls.json` | old `cdn.visionias.in` booklet URL → VisionIAS's new `visionias.in/_public/assets/<sha256>.pdf`; written by `node tools/visionias-urls.mjs --exact <file>` from exact file-name pairs (DECISION-38; `tools/visionias-exact.js` saves them in a logged-in browser), applied by `build.js` at load (DECISION-31); sources keep the old URL | `{"<old>": "<new>"}`, `_note` ignored |
