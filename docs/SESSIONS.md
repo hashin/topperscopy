@@ -1304,3 +1304,11 @@ old links live), LotusArise, SuccessClap, DIAS, IAS Delhi (4 re-listed duplicate
 same-name-same-year AIR conflicts 13 before and after (none new). **Not verified:** the contents of individual PDFs (only names, sizes, and the publisher's own labels).
 **Process note.** Another session had uncommitted work in the main checkout (app.js, build.js, optionals.json OCR questions…); my first edit landed there and was
 removed exactly (my 328 appended entries, verified as the file's tail) before redoing the work in `.claude/worktrees/more-coaching-copies`. Not committed.
+
+## 2026-12-01 — OCR reads Google Drive folders (Lukmaan IAS)
+**Asked.** "Make the OCR pipeline read Lukmaan Drive folders too" (after: will the new copies be OCR'd nightly? — yes, all but the 54 new Lukmaan folders).
+**Did.** DECISION-41: `ocr-pipeline.mjs` — `resolve()` gives a folder a `gdrive-folder:<id>` fetch URL; `driveFolderPdf()` lists the folder's own PDFs, downloads each (usercontent,
+`confirm=t`), joins them with `pdfunite`; folder page cap 400; Lukmaan added to known-scan sources; folders sorted after single booklets in the Gemini queue.
+**Verified.** 6 real folders fetched + joined (16–344 pages), deep pages render with the printed question at the top; `plan`/`freepass`/`status`: 314 Lukmaan units now queued
+for vision (were all skipped); `npm run check` 38/38; patch applies cleanly over the other session's `ocr-pipeline.mjs` changes. **Not verified:** a real Gemini call (no key locally).
+**Not committed** (branch `ocr-drive-folders` in `.claude/worktrees/more-coaching-copies`).

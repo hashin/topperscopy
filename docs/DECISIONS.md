@@ -1785,3 +1785,23 @@ Ranjan's 2020–24 PSIR copies, Lukmaan's 2023–25 Drive folders, Sleepy Classe
    AIR conflict (13 before, the same 13 after).
 **Rejected.** *Tagging every uncertain name `(AIR n)`* — splits re-attempters into two profiles on a guess. *Downloading every file to hash it* — ~20 GB;
 size plus the publisher's own page is enough to catch re-uploads.
+
+
+## DECISION-41 — The OCR pipeline reads a Google Drive folder as one booklet
+*2026-12-01. Extends DECISION-31's `resolve()` and the nightly Gemini OCR; supersedes nothing. (DECISION-40 is taken on the `optionals-practice-ocr-syllabus` branch.)*
+**Context.** Lukmaan IAS files a topper's test copies as a Drive *folder*, and each folder is one copy in our data (~310 copies after DECISION-39). The pipeline
+only read single PDFs, so `resolve()` returned no URL for a folder and every Lukmaan copy stayed out of search. Hashin: "make the OCR pipeline read Lukmaan Drive folders too".
+**Decision.**
+1. `resolve()` maps a folder link to `gdrive-folder:<id>`; `getPdf()` lists the folder's **own** files from Drive's public `embeddedfolderview` (not its
+   subfolders — a Lukmaan topper folder's subfolders are separate copies in our data), keeps those that start `%PDF-`, in natural name order, fetches each
+   from `drive.usercontent.google.com/download?…&confirm=t` (no virus-scan interstitial on large files), and joins them with `pdfunite` (poppler, already
+   installed in CI). Everything downstream — caching by URL hash, page rendering, Gemini, emit — works on that one booklet unchanged; page N is page N of the join.
+2. A folder may be read up to 400 pages (a single booklet stays at 120): one folder is a whole test series.
+3. Lukmaan joins the known-scan sources (free-pass download skipped): 6 of 6 sampled folders had no usable text layer, and skipping it saves fetching each folder twice.
+4. In the Gemini queue, folders come after single booklets (after the re-OCR queue), so a quota-limited run spends itself on booklets first.
+**Evidence.** Six real Lukmaan folders: all files fetched and joined (2–6 PDFs each, 16–344 pages, 7–133 MB); pages 1, 200 and 344 of the largest render, and page 200 carries the
+printed question at the top as the strip OCR expects. `plan` → `freepass` → `status` puts all 314 Lukmaan units in the vision queue. The patch also applies cleanly on top of
+the `optionals-practice-ocr-syllabus` branch's `ocr-pipeline.mjs`.
+**Not verified.** A Gemini call on a joined folder (no API key locally) — the first nightly run is the test. A question's `#page=N` anchor on a folder link opens the folder,
+not the page (Drive has no page anchor for a folder); harmless.
+**Cost.** Measured folders average ~130 pages, so ~41,000 pages ≈ 6,900 Gemini requests on the free tier — weeks of nightly quota, queued behind single booklets.

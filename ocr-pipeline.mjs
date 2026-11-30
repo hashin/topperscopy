@@ -82,7 +82,7 @@ function resolve(url) {
   let m = u.match(/drive\.google\.com\/file\/d\/([^/?]+)/);
   if (m) return { fetchUrl: `https://drive.google.com/uc?export=download&id=${m[1]}`, note: 'drive-file' };
   m = u.match(/drive\.google\.com\/(?:drive\/(?:u\/\d+\/)?folders|drive\/folders)\/([^/?]+)/);
-  if (m) return { fetchUrl: null, note: 'drive-folder' }; // needs folder enumeration — handled separately
+  if (m) return { fetchUrl: DRIVE_FOLDER + m[1], note: 'drive-folder' }; // getPdf() joins the folder's PDFs into one booklet
   m = u.match(/drive\.google\.com\/open\?id=([^&]+)/);
   if (m) return { fetchUrl: `https://drive.google.com/uc?export=download&id=${m[1]}`, note: 'drive-open' };
   return { fetchUrl: u, note: 'direct' };
@@ -165,6 +165,40 @@ function linesFromItems(items) {
   rows.sort((a, b) => b.y - a.y);
   return rows.map(r => (r.parts.sort((a, b) => a.x - b.x), r.parts.map(p => p.s).join(' ').replace(/\s+/g, ' ').trim())).filter(Boolean);
 }
+/* A Google Drive folder is one copy in our data (Lukmaan IAS files a topper's test copies as a folder). It has no file URL,
+ * so it is read as one booklet: the folder's own PDFs (not its subfolders — those are separate copies in our data), in
+ * natural name order, joined with pdfunite. Page N of the OCR is page N of that joined booklet. The listing comes from
+ * Drive's public embedded folder view; each file is fetched from drive.usercontent.google.com with confirm=t, which also
+ * serves files too large for Drive's virus scan without the HTML interstitial. */
+const DRIVE_FOLDER = 'gdrive-folder:';
+const DRIVE_FOLDER_MAX_PAGES = 400;   // a folder holds a whole test series; the 120-page booklet cap would cut it short
+async function driveFolderPdf(id, outPath) {
+  const UA = { 'User-Agent': 'Mozilla/5.0' };
+  const html = await (await fetch(`https://drive.google.com/embeddedfolderview?id=${id}`, { headers: UA, signal: AbortSignal.timeout(45000) })).text();
+  const files = [...html.matchAll(/drive\.google\.com\/file\/d\/([\w-]+)\/view[^"]*"[\s\S]*?<div class="flip-entry-title">([^<]*)</g)]
+    .map(m => ({ id: m[1], name: m[2] }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true, sensitivity: 'base' }));
+  if (!files.length) throw new Error('empty-drive-folder');
+  const tmp = fs.mkdtempSync(path.join(CACHE, 'gdf-'));
+  try {
+    const parts = [];
+    for (const [i, f] of files.entries()) {
+      const r = await fetch(`https://drive.usercontent.google.com/download?id=${f.id}&export=download&confirm=t`, { headers: UA, signal: AbortSignal.timeout(180000) });
+      const buf = r.ok ? Buffer.from(await r.arrayBuffer()) : null;
+      if (!buf || buf.subarray(0, 5).toString() !== '%PDF-') continue;     // not a PDF (an image, a doc, a removed file) — skip it
+      const p = path.join(tmp, `${String(i).padStart(3, '0')}.pdf`);
+      fs.writeFileSync(p, buf); parts.push(p);
+    }
+    if (!parts.length) throw new Error('no-pdf-in-drive-folder');
+    if (parts.length === 1) fs.copyFileSync(parts[0], outPath);
+    else {
+      const r = sh('pdfunite', [...parts, outPath]);
+      if (r.status !== 0 || !fs.existsSync(outPath)) throw new Error('pdfunite failed: ' + String(r.stderr || '').slice(0, 120));
+    }
+    return { files: files.length, joined: parts.length };
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+
 async function getPdf(url, opts = {}) {
   const key = sha1(url);
   const pdfPath = path.join(PDFDIR, key + '.pdf');
@@ -177,12 +211,18 @@ async function getPdf(url, opts = {}) {
 
   const meta = { url, key };
   try {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 45000);
-    const r = await fetch(url, { signal: ctrl.signal, redirect: 'follow' });
-    clearTimeout(t);
-    if (!r.ok) { meta.error = `HTTP ${r.status}`; fs.writeFileSync(metaPath, JSON.stringify(meta)); return meta; }
-    const buf = new Uint8Array(await r.arrayBuffer());
+    let buf;
+    if (url.startsWith(DRIVE_FOLDER)) {
+      meta.folder = await driveFolderPdf(url.slice(DRIVE_FOLDER.length), pdfPath);
+      buf = new Uint8Array(fs.readFileSync(pdfPath));
+    } else {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 45000);
+      const r = await fetch(url, { signal: ctrl.signal, redirect: 'follow' });
+      clearTimeout(t);
+      if (!r.ok) { meta.error = `HTTP ${r.status}`; fs.writeFileSync(metaPath, JSON.stringify(meta)); return meta; }
+      buf = new Uint8Array(await r.arrayBuffer());
+    }
     meta.sizeKB = Math.round(buf.length / 1024);
     if (meta.sizeKB < 4) { meta.error = 'not-a-pdf'; fs.writeFileSync(metaPath, JSON.stringify(meta)); return meta; }
     fs.writeFileSync(pdfPath, buf);
@@ -222,7 +262,8 @@ let KEEP_PDFS = false;
 
 // sources confirmed by sampling to be pure image scans (0 text layer) — no point
 // downloading them for the free text-layer pass; they go straight to "needs vision".
-const KNOWN_SCAN_SOURCES = new Set(['VisionIAS', 'NextIAS', 'Vajiram & Ravi', 'Shubhra Ranjan (PSIR)', 'IAS Exam Portal']);
+const KNOWN_SCAN_SOURCES = new Set(['VisionIAS', 'NextIAS', 'Vajiram & Ravi', 'Shubhra Ranjan (PSIR)', 'IAS Exam Portal',
+  'Lukmaan IAS']);   // Drive folders of phone scans: 0 free-pass hits in 6 of 6 sampled (2026-12-01); skipping saves fetching each folder twice
 
 async function pool(items, n, fn) {
   const q = items.slice();
@@ -1316,7 +1357,10 @@ if (cmd === 'gemini') {
     jobs.push({ sha, c, rec, outPath, pages });
     if (jobs.length >= unitLimit) break;
   }
-  jobs.sort((a, b) => (b.c.redo ? 1 : 0) - (a.c.redo ? 1 : 0));   // re-OCR queue first — a quota-short run still clears it
+  // re-OCR queue first — a quota-short run still clears it; Drive folders last: one folder is a whole test series (~150 pages,
+  // ~25 requests), so a run spends its quota on single booklets before them
+  const isFolder = j => (resolve(j.c.representative).fetchUrl || '').startsWith(DRIVE_FOLDER);
+  jobs.sort((a, b) => ((b.c.redo ? 1 : 0) - (a.c.redo ? 1 : 0)) || ((isFolder(a) ? 1 : 0) - (isFolder(b) ? 1 : 0)));
   let rr = 0;
   const pickModel = () => { const l = live(); return l.length ? l[rr++ % l.length] : null; };
   const redoCount = jobs.filter(j => j.c.redo).length;
@@ -1348,7 +1392,8 @@ if (cmd === 'gemini') {
     const heightPts = meta.pageHeightPts || 842;
     const frac = getArg('strip') ? +getArg('strip') : STRIP_BY_PAPER(job.c.paper || job.rec.paper);
     job.rec.numPages = meta.numPages || job.rec.numPages;
-    let pages = job.pages || Array.from({ length: Math.min(meta.numPages || 0, 120) }, (_, i) => i + 1);
+    const cap = fetchUrl.startsWith(DRIVE_FOLDER) ? DRIVE_FOLDER_MAX_PAGES : 120;
+    let pages = job.pages || Array.from({ length: Math.min(meta.numPages || 0, cap) }, (_, i) => i + 1);
     const doneSet = new Set(job.rec.geminiPages);
     pages = pages.filter(p => !doneSet.has(p));
     const qKey = t => t.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 64);
