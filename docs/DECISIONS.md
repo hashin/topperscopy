@@ -1519,6 +1519,7 @@ mark the copy question-only).
 
 
 ## DECISION-31 — VisionIAS's new URLs are substituted at build time from a map; the source files keep the old ones
+> **Pairing rule superseded by DECISION-38 (2026-11-30):** the order-based pairing in point 1 was wrong for 409 of 1,485 pairs; the map is now built from exact file names.
 **Context.** 2026-11-09: VisionIAS re-hosted its answer booklets (DECISION-30's 403s were this). Each file now lives at
 `visionias.in/_public/assets/<sha256>.pdf` (content-hashed, `cache-control: immutable`, public, no login). The listing its own page
 loads is `https://visionias.in/_public/resources/tac.json` — 4,027 rows `{name, rank, year, subject_name, resource_id, download_available,
@@ -1734,3 +1735,33 @@ Archive copy can be re-verified by `release --dry`-style proof, but there is no 
 interrupted run is deleted; a key owned by an `ok` entry is not; second run deletes nothing; `--dry` changes nothing. `npm run check` 38/38, and INV-23 fails when an Archive-served copy's origin is not down. **Not verified:**
 the workflow on GitHub, `release` against the real bucket, or the CDX proof at scale against real Archive rate limits.
 **Amendment 2026-11-30 — switched on.** `RELEASE_ENABLED=true`. First real run (dispatched, `max` 20): 19 released (0.19 GB), 1 kept (the Archive holds a different version); the bucket listing then read 5,489 objects / 75.37 GB with 0 lost and 0 unrecorded; three released files play back `%PDF-` from `web.archive.org/web/<wb>id_/…` and are 404 on R2. Still not verified: the CDX proof at full nightly scale (~1,500 files).
+
+
+## DECISION-38 — The VisionIAS URL map is built from exact file names, not from booklet order
+*2026-11-30. Supersedes DECISION-31's pairing rule (points 1 and 5); its build-time substitution (points 2–4) stands.*
+**Context.** Asked to look for copies VisionIAS has that we lack, the public `tac.json` showed 21 live files no copy pointed at. A logged-in VisionIAS
+account (Hashin's, in Chrome) sees one more field: `POST /student/module/ajax/resources.php?f=resources_data` (body `type=toppers_answers`) returns every
+row's original `location` (`visionresources.s3.amazonaws.com/toppersanswerbooklet/<file>` — a private bucket, 403 to everyone), and `<file>` is exactly
+the file name of our old `cdn.visionias.in` link. Joined with `tac.json` on `resource_id`, that is an exact old → new pairing. It showed DECISION-31's
+inference was wrong: in **407 of 1,107** multi-booklet (name, rank, subject) groups the test-number order and the `resource_id` order disagree. Of the
+1,485 pairs in the map, 1,076 were right, **262 opened another booklet** of the same topper and paper, and **147 opened a file that belongs to another
+booklet** while VisionIAS has no file for theirs. The 21 "new" files were all booklets we hold under dead links. VisionIAS serves no copy we lack.
+**Decision.**
+1. `tools/visionias-urls.mjs --exact <file>` rebuilds the map from exact pairs (`{"<old file name>": "<new url>"}`), authoritative: an old link it does not
+   name is left unpaired. `tools/visionias-exact.js`, pasted into the browser console on visionias.in while logged in, saves that file. Only the pairs are
+   saved — no cookie or token. The map now holds **1,523 pairs = every distinct live VisionIAS file**, each claimed once.
+2. Without `--exact` the tool keeps the map and infers only a pair that cannot be wrong: a group with exactly one old copy and one listing row. The
+   order-based rule is deleted. A re-run without the file leaves today's map byte-identical (checked).
+3. `mirror-pdfs.mjs plan` refreshes `was`, `topper` and `paper` on an existing manifest entry when the map gives its file a different owner, so the
+   nightly run corrects the 428 stale entries itself (the manifest is the bot's file; it is not edited by hand).
+**Evidence.** Content check by OCR (tesseract) of the page holding each copy's first stored question: of 14 random corrected pairs, 12 match only the new
+file, 0 match the old one, 2 unreadable on both; of 10 random newly paired copies, 10 match (3 a page off from the stored page). Spot check: Aayushi
+Bansal's three 2024 Essay booklets were reversed. OCR text was not affected: no VisionIAS row in `ocr-questions.csv` was added after the move, and the 5
+optional copies OCR'd since went through pairs the exact data confirms — every question was read from the right booklet; only links were wrong.
+**Effect.** 262 copies now open the right PDF, 185 dead copies open again, 147 go back to "no longer serves this copy" — honest, where they used to open
+someone else's test.
+**Rejected.** *Keep inferring multi-booklet groups by another order (year, page count)* — the exact data exists; any heuristic re-creates silent swaps.
+*Commit the logged-in response* — it is VisionIAS's private data; the map already is the useful part of it. *Hand-edit `pdf-mirror.json`* — the nightly
+bot commits it; the `plan` fix converges without a merge conflict.
+**Reverse if.** VisionIAS publishes the old URL in `tac.json` (then read it from there), or the endpoint stops returning `location` (then the map stands
+as it is and new booklets are paired 1:1 only).

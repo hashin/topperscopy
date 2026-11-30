@@ -11,7 +11,7 @@ The site links every copy to **its publisher**. A copy of each PDF we could fetc
 
 | Piece | Role |
 |---|---|
-| `data/visionias-urls.json` | old `cdn.visionias.in` URL → VisionIAS's new `visionias.in/_public/assets/<sha256>.pdf`. Applied by `build.js` at load. Written by `node tools/visionias-urls.mjs [--add-fresh]`. |
+| `data/visionias-urls.json` | old `cdn.visionias.in` URL → VisionIAS's new `visionias.in/_public/assets/<sha256>.pdf`. Applied by `build.js` at load. Written by `node tools/visionias-urls.mjs --exact visionias-exact.json` (exact pairs saved by `tools/visionias-exact.js` in a logged-in browser, DECISION-38); without `--exact` it only adds unambiguous 1:1 pairs. |
 | `data/pdf-mirror.json` | the record: one line per copy URL — `status`, `key`, `sha256`, `bytes`, `topper`, `paper`, `source`, `was` (old VisionIAS URL, which OCR rows still carry), and for mirrored files `origin` (`up`/`down`), `miss`, `checked`. `_meta.base` = the public bucket URL. Never delete lines from it. |
 | `tools/mirror-pdfs.mjs` | `plan` `status` `run` `check` `verify [--repair]` `usage` `selftest`. Own SigV4, zero dependencies. |
 | `.github/workflows/mirror-pdfs.yml` | nightly 02:30 UTC (and manual): plan → **check originals** → verify/repair → mirror (**VisionIAS first**, then the rest) → **open/close `link-down` issues** → commit manifest → trigger deploy. |
