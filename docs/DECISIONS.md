@@ -1785,3 +1785,46 @@ Ranjan's 2020–24 PSIR copies, Lukmaan's 2023–25 Drive folders, Sleepy Classe
    AIR conflict (13 before, the same 13 after).
 **Rejected.** *Tagging every uncertain name `(AIR n)`* — splits re-attempters into two profiles on a guess. *Downloading every file to hash it* — ~20 GB;
 size plus the publisher's own page is enough to catch re-uploads.
+
+## DECISION-40 — Optional subjects get their own syllabus topics; every optional copy is OCR'd on its own, Maths included
+*2026-12-01 · active · cites INTENT-1, INTENT-18 · amends DECISION-17's "Optional chip = subject list" Practice shape*
+**Asked.** Hashin: Practice for all optionals, OCR that covers them, and "the topic linkages of individual questions so that the student can choose
+the topic from which they see the questions and compare between toppers" (INTENT-18). Before this: optional questions had no topic at all
+(`data/syllabus.json` is GS1–4 + Essay; issue #13), Practice could pick a subject only, and Mathematics/Statistics were thrown away at `emit`.
+**Decision.**
+1. **Topics.** `data/syllabus-optionals.json` (hand-authored, source-only, not deployed) holds one paper per optional subject, keyed exactly as
+   `optionals.json` spells it: the official UPSC syllabus as nodes grouped `g` = Paper I / Paper II, each with lowercase keywords, scored by the same
+   `mapSyllabus()` as GS. Two differences, both only for optional subjects: the threshold is `min` = 3 (one subject term is evidence inside one subject;
+   GS keeps 8), and a keyword must start a word (one hit now suffices, so "cultural" must not fire inside "agricultural", "sco" inside "Moscow"). GS mapping
+   is unchanged byte for byte. Forest Service (IFS) Mains questions are GS-style, so it reuses the GS nodes (`same`). Psychology has no readable copy yet, so no syllabus.
+2. **What the app reads.** `build.js` writes `data/topics.json` — ids, titles, Paper I/II groups for GS and every optional subject, no keywords —
+   and the app loads it instead of `syllabus.json`: 10.8 KB gzip, *less* than the 11.4 KB `syllabus.json` it replaces while covering 13 more subjects.
+3. **The app.** Practice → Optional → Subject → **Topic** (a third picker, Paper I/II groups, counts); the seen-list key includes the topic. The Optionals
+   tab's subject view gets a "Show" picker: Copies (default), Every question, or one topic — a topic lists its questions most-answered first, each opening
+   to the toppers who answered it (the same `questionCard()` as the Questions view), and its Practise button carries the topic. Optional topics also appear
+   in Browse's syllabus filter and `?syl=` links.
+4. **OCR.** `ocr-pipeline.mjs`: an optional-subject copy is never clustered (`testKey()` returns null). `emit` gives questions only to the copy actually read
+   (page anchors are per copy), so a clustered member — 102 VisionIAS Sociology, 79 Shubhra Ranjan PSIR, 10 Vishnu IAS Anthropology… — got none, ever.
+   Each is now read itself by the nightly Gemini run (~2,000 requests, about a night of the free quota, which has sat idle at 0 units since late November).
+   Mathematics/Statistics are kept: `cleanNotationQuestion()` replaces the prose filters for them (keeps the LaTeX, strips numbering and the trailing "(10)"
+   marks), and `build.js` `mathText()` renders LaTeX as Unicode text ("(dy)/(dx)", "∫₀¹", "λ₁") for display and search; the source keeps the LaTeX.
+   An optional booklet whose every top strip came back NONE is re-read once as whole pages (`wholePage` on its record).
+**Measured.** Offline `plan → salvage → emit` over the real nightly cache (no API calls): Mathematics 0 → 76 copies / 1,319 questions (937 distinct after
+dedupe), Sociology +5 copies; committed in `optionals.json` (1,390 questions added, nothing else changed — compared field by field). Topic coverage of
+distinct optional questions: Sociology 93 %, PSIR 88, Public Administration 99, Law 93, History 89, Anthropology 94, Mathematics 86, Geography 90,
+Medical Science 91, IFS 80, Economics 83, Chemistry 96, Philosophy 92. Samples of 15–40 per subject read by hand; the misfires found (substring hits,
+over-generic words like "demand", "management", "z =") were fixed. Most of what stays unmapped is a context-less sub-part ("What is the gold standard
+test?") or a GS question filed under an optional in the source data.
+**Rejected.**
+- *Topics in the optional shard rows only, no titles file* — the pickers need titles before any shard arrives; `topics.json` is smaller than what it replaced.
+- *Keep the keywords in `syllabus.json` and serve it* — 4× the bytes, read only by `build.js`.
+- *Copy a cluster representative's questions to every member with no page* — the copy's own PDF is a click away; a question with no page, possibly from a
+  different printing, is worse than reading the copy. The quota was idle.
+- *Typeset Maths with KaTeX from a CDN* — another lazy dependency for 4 % of questions; the Unicode text reads fine on a phone and stays searchable.
+- *Ask Gemini for the topic in the OCR pass* — the open question in INTENT.md; still not green-lit, and keywords got 80–99 % for free.
+**Reverse if.** A subject's coverage falls under 75 % (INV-25 fails: add keywords, it means the OCR now reads a new vocabulary), or students report a
+topic holding questions that do not belong — tighten that node's keywords before touching `min`. If a whole-page re-read still yields nothing, the booklet
+has no printed question (handwritten prompt) — leave it.
+**Enforced by.** INV-25 (every optional subject with questions has a syllabus, every topic id exists, ≥ 75 % coverage per subject with 40+ questions);
+BUDGET `topics` (13 KB); BUDGET `app.js` raised 29 → 30 KB for the pickers (~0.9 KB); INV-10/INV-11 cover `topics.json` (generated) and
+`syllabus-optionals.json` (not deployed).

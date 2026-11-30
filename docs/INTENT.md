@@ -281,6 +281,16 @@ The `tools/wayback-save.mjs` pilot (so the site can later offer an archived copy
 
 R2 had grown to 75.56 GB (5,508 files, none served — every original was up). He chose to keep the VisionIAS copies in R2 permanently and to release every other mirrored file as the Internet Archive ledger covers it, as a step of the nightly Actions rather than by hand. Done as DECISION-37.
 
+## INTENT-18 — Practice, OCR and topic links for every optional subject
+*2026-12-01 · Hashin, in chat*
+
+> "Ensure that the "practice a question" feature is implemented for all optionals, Also, ensure that the O C R covers through them. Also find out
+> the topic linkages of individual questions so that the student can choose the topic from which they see the questions and compare between toppers."
+
+Three wants: every optional subject practisable; the OCR reaching every optional copy (it skipped clustered members and all of Mathematics); and each
+optional question tied to its syllabus topic, so a student picks a topic, sees its questions, and compares the toppers who answered each. Done as
+DECISION-40. Not reachable yet: Psychology (all four copies are dead VisionIAS links) and the Public Administration copies that are Drive folders (64 after the re-sweep).
+
 ## Open questions Hashin has not settled
 
 Record them here rather than guessing. Move them into an `INTENT-n` once he decides.
