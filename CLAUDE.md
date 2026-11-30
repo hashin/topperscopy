@@ -201,6 +201,8 @@ different people. Needs a human to confirm identity before it's added — see `d
 topper names/ranks but every "download" link goes to `/login?redirect=downloads` with no PDF URL
 recoverable without an account. Same bucket as GS SCORE/theIAShub — skip, don't re-host.
 
+**Drive folders are OCR'd** (DECISION-41): `ocr-pipeline.mjs` joins a folder's own PDFs (`pdfunite`) into one booklet, up to 400 pages, queued after single booklets.
+
 **Interviews** (2026-09-15): `data/interviews.json` is a separate, whole-file mirror of
 `upsckata.com/data/interviews.json` — 3,863 UPSC Personality Test transcripts, unrelated to the GS/Essay
 `questions.csv` core above. Per Hashin's instruction this source is **not credited** (unlike the

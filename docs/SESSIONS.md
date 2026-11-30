@@ -1322,3 +1322,11 @@ answered by 5 toppers with pages; its Practise button carries the topic; GS2 top
 1–2 nights after merge; not run against the real API here. Psychology and the Pub Ad Drive folders still have no questions (a folder needs listing
 its files first — a separate job). Not committed or pushed (branch `optionals-practice-ocr-syllabus`). `data/syllabus.json` is still deployed for
 old cached app.js; drop it from the deploy later.
+
+## 2026-12-01 — OCR reads Google Drive folders (Lukmaan IAS)
+**Asked.** "Make the OCR pipeline read Lukmaan Drive folders too" (after: will the new copies be OCR'd nightly? — yes, all but the 54 new Lukmaan folders).
+**Did.** DECISION-41: `ocr-pipeline.mjs` — `resolve()` gives a folder a `gdrive-folder:<id>` fetch URL; `driveFolderPdf()` lists the folder's own PDFs, downloads each (usercontent,
+`confirm=t`), joins them with `pdfunite`; folder page cap 400; Lukmaan added to known-scan sources; folders sorted after single booklets in the Gemini queue.
+**Verified.** 6 real folders fetched + joined (16–344 pages), deep pages render with the printed question at the top; `plan`/`freepass`/`status`: 314 Lukmaan units now queued
+for vision (were all skipped); `npm run check` 38/38; patch applies cleanly over the other session's `ocr-pipeline.mjs` changes. **Not verified:** a real Gemini call (no key locally).
+**Not committed** (branch `ocr-drive-folders` in `.claude/worktrees/more-coaching-copies`).
