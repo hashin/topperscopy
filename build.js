@@ -582,7 +582,7 @@ function dedupeAll(copies) {
  * ====================================================================== */
 
 // data/syllabus.json (GS1–4, Essay) and data/syllabus-optionals.json (one paper per optional subject) are one tree here.
-// An optional subject scores with its own lower threshold (`min`, DECISION-39) and may reuse other papers' nodes (`same`).
+// An optional subject scores with its own lower threshold (`min`, DECISION-40) and may reuse other papers' nodes (`same`).
 function loadSyllabus() {
   const gs = readJson(path.join(DATA, 'syllabus.json'), null);
   if (!gs) return null;

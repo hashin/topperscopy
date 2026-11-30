@@ -1293,13 +1293,25 @@ without `--exact` leaves the map byte-identical. `plan` dry run against the new 
 copies OCR'd since are on confirmed pairs).
 **Not done.** Not committed or pushed (branch `visionias-exact-urls`, cut from `r2-release-enabled` at 49dafec, so it carries that docs commit). Not checked on the live site.
 
-## 2026-12-01 — Optionals: Practice for every subject, OCR for every copy, syllabus topics (DECISION-39, INTENT-18)
+## 2026-12-01 — Re-sweep of the other coaching sites: +1,280 copies
+**Asked.** "Check other coaching sites for new copies."
+**Found / did.** DECISION-39. Added (link-only): ForumIAS 499 (2015–2025 MGP copies from per-topper posts), Shankar IAS 472 (2020–24 GS/Essay/test copies + 59
+Sociology), Shubhra Ranjan 168 (PSIR 2020–24, 15 Essay), Sleepy Classes 74 (Sociology, 9 toppers), Lukmaan IAS 54 (Drive folders, 42 toppers 2023–25; 19 of its
+folders are empty and were skipped), Vishnu IAS 11 (2025 Anthropology), Level Up 2. Nothing new at VisionIAS, NextIAS (all 2,158 held), Vajiram (bucket renamed,
+old links live), LotusArise, SuccessClap, DIAS, IAS Delhi (4 re-listed duplicates), IMS4Maths, Insights. Left out: state-PCS posts, 404s (ForumIAS 9, Shankar 23),
+30 ForumIAS optional copies whose subject is not stated, 13 uncertain name collisions (CLAUDE.md open items), a Sleepy "Mains FLT-1" of unknown paper.
+**Verified.** Build: 9,112 → 10,392 copies, 1,702 → 1,926 toppers; `npm run check` 38/38; every added file answered 200 + PDF (Drive folders/files not probed);
+same-name-same-year AIR conflicts 13 before and after (none new). **Not verified:** the contents of individual PDFs (only names, sizes, and the publisher's own labels).
+**Process note.** Another session had uncommitted work in the main checkout (app.js, build.js, optionals.json OCR questions…); my first edit landed there and was
+removed exactly (my 328 appended entries, verified as the file's tail) before redoing the work in `.claude/worktrees/more-coaching-copies`. Not committed.
+
+## 2026-12-01 — Optionals: Practice for every subject, OCR for every copy, syllabus topics (DECISION-40, INTENT-18)
 **Asked.** Practice for all optionals; OCR covering them; topic links per question so a student picks a topic and compares toppers.
 **Found.** Practice already took optional questions, but only by subject, and only subjects with OCR'd text. The nightly Gemini run had 0 units left
 (queue drained). Gaps, from the real OCR cache (`ocr-cache` branch) against `optionals.json`: clustered optional members never get questions (emit
 gives them only to the copy read) — ~200 copies; Mathematics/Statistics discarded at emit (51 records already had questions); ~70 optional booklets
 read NONE on every top strip; 200+ dead VisionIAS links (Psychology: all 4) and 60 Drive folders (Lukmaan Pub Ad) — no file to read.
-**Did.** DECISION-39: `data/syllabus-optionals.json` (13 subjects, Paper I/II, ~280 nodes; IFS reuses GS); `build.js` merges it, word-start matching and
+**Did.** DECISION-40: `data/syllabus-optionals.json` (13 subjects, Paper I/II, ~280 nodes; IFS reuses GS); `build.js` merges it, word-start matching and
 `min` 3 for optionals, writes `data/topics.json`, `mathText()` for Maths; `ocr-pipeline.mjs` no clustering for optionals, `cleanNotationQuestion()`,
 whole-page re-read of all-NONE optional booklets; `optionals.json` +1,390 questions (offline salvage/emit over the real cache); `app.js` Practice topic
 picker + Optionals tab "Show" picker (topic → questions → toppers); INV-25, `topics` budget, `app.js` 29 → 30 KB; deploy excludes the new source file.

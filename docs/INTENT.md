@@ -289,7 +289,7 @@ R2 had grown to 75.56 GB (5,508 files, none served — every original was up). H
 
 Three wants: every optional subject practisable; the OCR reaching every optional copy (it skipped clustered members and all of Mathematics); and each
 optional question tied to its syllabus topic, so a student picks a topic, sees its questions, and compares the toppers who answered each. Done as
-DECISION-39. Not reachable yet: Psychology (all four copies are dead VisionIAS links) and the 57 Public Administration copies that are Drive folders.
+DECISION-40. Not reachable yet: Psychology (all four copies are dead VisionIAS links) and the Public Administration copies that are Drive folders (64 after the re-sweep).
 
 ## Open questions Hashin has not settled
 

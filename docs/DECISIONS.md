@@ -1766,7 +1766,27 @@ bot commits it; the `plan` fix converges without a merge conflict.
 **Reverse if.** VisionIAS publishes the old URL in `tac.json` (then read it from there), or the endpoint stops returning `location` (then the map stands
 as it is and new booklets are paired 1:1 only).
 
-## DECISION-39 — Optional subjects get their own syllabus topics; every optional copy is OCR'd on its own, Maths included
+
+## DECISION-39 — Rules for a bulk re-sweep of coaching sites
+*2026-12-01. Extends DECISION-22 (name collisions); supersedes nothing.*
+**Context.** A sweep of every ingested coaching site found 1,280 copies we did not hold (ForumIAS's per-topper blog posts, Shankar IAS's 2020–24 lists, Shubhra
+Ranjan's 2020–24 PSIR copies, Lukmaan's 2023–25 Drive folders, Sleepy Classes, Vishnu IAS, Level Up). At that volume each copy cannot be opened by hand.
+**Decision.**
+1. **Find, don't guess:** the site's own listing (sitemap toppers page, WordPress REST `posts?categories=` / `media?mime_type=application/pdf`, a Drive folder's
+   `embeddedfolderview`, a server-rendered list), or the page as the browser renders it. Never call a private API by guessing its headers.
+2. **In scope:** UPSC CSE Mains answer copies (topper's own test-series or mock copies). Out: state PCS (UPPSC, TGPSC…), IFoS posts, notes, model answers,
+   question papers, schedules, and "how I prepared" articles.
+3. **Duplicates:** a URL we hold (decoded, case-folded; Drive by file id, a Lukmaan topper folder also by its subfolders and files) is skipped; a file of
+   the same topper with the same byte size as a held or another new file is a re-upload and skipped. A file must answer 200 with a PDF content type.
+4. **Paper:** from the file name or link text (GS I–IV, Essay, the optional's name); an unlabelled "Test N" / "MGP Copy N" is `Other` (as NextIAS's
+   unlabelled booklets). An optional copy whose subject neither the page nor our own data for that topper names is left out.
+5. **Names:** a match to an existing topper with a different AIR in a different year is the same person re-attempting when the name is distinctive;
+   for a common name (Rohit Kumar, Manoj Kumar, Preeti Kumari…) it is **held out** for Hashin, not tagged and not merged. The batch adds no new same-year
+   AIR conflict (13 before, the same 13 after).
+**Rejected.** *Tagging every uncertain name `(AIR n)`* — splits re-attempters into two profiles on a guess. *Downloading every file to hash it* — ~20 GB;
+size plus the publisher's own page is enough to catch re-uploads.
+
+## DECISION-40 — Optional subjects get their own syllabus topics; every optional copy is OCR'd on its own, Maths included
 *2026-12-01 · active · cites INTENT-1, INTENT-18 · amends DECISION-17's "Optional chip = subject list" Practice shape*
 **Asked.** Hashin: Practice for all optionals, OCR that covers them, and "the topic linkages of individual questions so that the student can choose
 the topic from which they see the questions and compare between toppers" (INTENT-18). Before this: optional questions had no topic at all
