@@ -238,7 +238,9 @@ whole; there is no per-transcript scraping in this repo. See DECISION-19.
   scratch scripts or add them by hand once decided.
 - ~~Questions-only OCR of all link-only copies — user will trigger later~~ — **stale, corrected 2026-12-01.** It runs:
   `ocr-gemini.yml` three times a day on the Gemini free tier (no cost), output merged into `optionals.json` / `ocr-questions.csv`;
-  the queue was drained by late November. Left for it: the unclustered optional members and whole-page retries (DECISION-40).
+  the queue was drained by late November. Models (DECISION-42): `OCR_MODELS` = every free model that read as well as Flash-Lite in
+  `ocr-pipeline.mjs bench --truth`, then `OCR_FALLBACK` = Gemma 4 (14,400/day each, weaker on small print) once those are spent;
+  limits per model in `MODEL_LIMITS`, read off AI Studio → Rate limits (the docs no longer print them). Quotas are per project, not per key. Left for it: the unclustered optional members and whole-page retries (DECISION-40).
   Not reachable by it: dead VisionIAS links, and Drive *folder* links (list the folder's files first).
 - `ocr-pipeline.mjs audit-paper` (a maintainer-only diagnostic) still reads the deleted `qmeta.json` /
   `qtext.json`; point it at the `data/questions-*.json` shards before its next use.

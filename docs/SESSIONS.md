@@ -1330,3 +1330,18 @@ old cached app.js; drop it from the deploy later.
 **Verified.** 6 real folders fetched + joined (16–344 pages), deep pages render with the printed question at the top; `plan`/`freepass`/`status`: 314 Lukmaan units now queued
 for vision (were all skipped); `npm run check` 38/38; patch applies cleanly over the other session's `ocr-pipeline.mjs` changes. **Not verified:** a real Gemini call (no key locally).
 **Not committed** (branch `ocr-drive-folders` in `.claude/worktrees/more-coaching-copies`).
+
+## 2026-12-01 — Every free Gemini/Gemma model in the nightly OCR, benchmarked first (DECISION-42, INTENT-19)
+**Asked.** Which Gemini models and keys the OCR uses, and every free-tier option; then "benchmark them" and, as copies were added, "integrate all models accordingly".
+**Found.** One key (`GEMINI_API_KEY`, project "Topper's Copy" `gen-lang-client-0366269482`). The four-name rotation was two quotas (AI Studio → Rate limits, and
+October run logs). Google's docs no longer print free limits; AI Studio does (read in Hashin's signed-in Chrome). Gemma 4's API ids: `gemma-4-26b-a4b-it`, `gemma-4-31b-it`.
+**Did.** `ocr-pipeline.mjs`: `MODEL_LIMITS` + per-model pacer (rpm and tpm) + one `askModel()` shared by `gemini` and `bench` (thinking level low, thought parts
+skipped, 4-minute timeout); `gemini --fallback`, `--minutes`; `bench --truth N` against typed questions, models running independently. `ocr-gemini.yml`:
+`OCR_MODELS` / `OCR_FALLBACK`, `--minutes 300`, `--concurrency 12`, dropped the `requests` input.
+**Verified.** Real bench (Hashin pasted the key into a hidden terminal prompt; it never reached the chat): table in DECISION-42. Mock Gemini endpoint (a
+`--import` preload patching `fetch`, nothing test-only in the pipeline): per-model spacing, daily-429 drop, minute-429 back-off, thought parts filtered,
+fallback only after main models are spent, time budget leaves unfinished booklets resumable. `npm run check` 40/40.
+**Process note.** The first bench stalled: three models held requests silently and the bench waited for every model per batch — fixed (timeout, models
+independent). That run spent part of Hydrogen's and 3.6 Flash's 20/day, which is why they answered only 7 and 9 of 15 batches.
+**Not verified.** A real nightly run with the new set (first one after merge); Gemma's daily throughput is an estimate. Not committed or pushed (branch
+`ocr-all-models` in `.claude/worktrees/ocr-all-models`, cut from `main` at 92893d7).

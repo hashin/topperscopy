@@ -1848,3 +1848,44 @@ the `optionals-practice-ocr-syllabus` branch's `ocr-pipeline.mjs`.
 **Not verified.** A Gemini call on a joined folder (no API key locally) — the first nightly run is the test. A question's `#page=N` anchor on a folder link opens the folder,
 not the page (Drive has no page anchor for a folder); harmless.
 **Cost.** Measured folders average ~130 pages, so ~41,000 pages ≈ 6,900 Gemini requests on the free tier — weeks of nightly quota, queued behind single booklets.
+
+## DECISION-42 — The nightly OCR uses every free model that reads as well as Flash-Lite, with Gemma 4 as overflow
+*2026-12-01. Changes `ocr-pipeline.mjs gemini` / `bench` and `ocr-gemini.yml`; supersedes the flash-lite-only rotation (2026-09-19 addendum to DECISION-21's
+concurrency fix) and its 550-request cap. (DECISION-40 is taken on the `optionals-practice-ocr-syllabus` branch.)*
+**Context.** The OCR queue is growing again (DECISION-39's +1,280 copies; DECISION-41's Lukmaan folders alone ~6,900 requests). AI Studio → Rate limits for the
+project (read 2026-12-01) showed the old four-name rotation was really **two** quotas: `gemini-flash-lite-latest` and the retired `gemini-3.1-flash-lite-preview`
+(shut down 2026-05-25, still answering) draw on the 3.5 and 3.1 Flash-Lite counters — 40+ October run logs agree (each pair summed to ~500/day; best day 961).
+The same page lists every free model: 3.x Flash-Lite 15/min · 250K tokens/min · 500/day; Gemini 4 Hydrogen, 3.8 / 3.6 / 3 Flash 5/min · 20/day;
+**Gemma 4 26B and 31B 30/min · 16K tokens/min · 14,400/day**; the rest are zero, audio, embedding or yes/no-only (Decision 1).
+**Evidence — `bench --truth 5 --pages 18`.** Five upsckata booklets (Essay, GS1–4), 15 six-page batches per model, scored against the 32 questions upsckata typed
+for those pages. Three of the 32 are upsckata noise (a line of handwritten answer, an answer outline, a sub-part list) that no model returns, so 29 is the
+ceiling; a GS4 case study read as separate A/B parts counts as a miss plus extras. Recall below is on the batches each model answered.
+
+| model | answered | recall | s/request | input tokens | note |
+|---|---|---|---|---|---|
+| `gemini-3.1-flash-lite` | 15/15 | 91 % (29/32 — every real one) | 13 | 6,797 | best |
+| `gemini-3.5-flash-lite` | 15/15 | 84 % (27/32) | 6 | 6,797 | gap is A/B splitting, not misses |
+| `gemini-3-flash-preview` | 15/15 | 84 % | 7 | 6,797 | same reads as 3.5 |
+| `gemini-4-hydrogen` | 7/15 | 67 % (6/9) | 14 | 6,836 | 20/day spent (part of it by a stalled first run) |
+| `gemini-3.6-flash` | 9/15 | 80 % (12/15) | 105 | 6,783 | 20/day spent; slow |
+| `gemini-3.8-flash` | 0/15 | — | — | — | 503 "high demand" on every request |
+| `gemma-4-26b-a4b-it` | 15/15 | 78 % (25/32) | 73 | 1,820 | missed GS4 sub-parts on pp. 7–13 |
+| `gemma-4-31b-it` | 10/15 | 81 % (17/21) | 68 | 1,820 | 5 batches lost to 503s |
+
+Gemma downsizes each page to ~300 tokens (Gemini: ~1,130), and on the dense whole-page GS4 strips it returned nothing where 3.1 Flash-Lite read
+"Gandhi…", "Kant's categorical imperative…", "Emotional intelligence…". Everywhere else it read the same questions, worded the same (fidelity 0.86–0.89 for all).
+**Decision.**
+1. `MODEL_LIMITS` in `ocr-pipeline.mjs` holds each model's free limits; every model is paced by its own requests/min **and** input tokens/min (at the tokens
+   its requests have actually cost), replacing the single global gap. Each batch goes to the main model free soonest, ties to the earlier name.
+2. `OCR_MODELS` (strongest first): 3.1 Flash-Lite, 3.5 Flash-Lite, 3 Flash Preview, Hydrogen, 3.6 Flash. Left out: 3.8 Flash (503s), the two aliases (no quota of their own).
+3. `OCR_FALLBACK`: Gemma 4 26B, then 31B — used **only after every main model has spent its day**, so Gemma never reads a batch a better model could;
+   it still finds ~86 % of the real questions, against 0 % for a booklet left in the queue.
+4. Gemma's quota outlasts any run, so "every model 429'd" no longer ends one: `--minutes 300` stops new requests in time to commit inside the 350-minute
+   job timeout (a run was already killed by it once, 2026-09-18). Booklets not finished are left un-done and resumed next run. `--concurrency 12`.
+5. Every request has a 4-minute limit (`AbortSignal.timeout`): an overloaded model can hold a request silently, and Node waits 5 minutes per attempt otherwise.
+6. `bench --truth N` scores models against `questions.csv`'s typed questions; models run side by side, each at its own pace.
+**Not verified.** A real nightly run: Gemma throughput is an estimate — ~70 s a request and 12 workers ≈ 10 requests/min once Flash-Lite is spent, so roughly
+1,000 + ~60 + ~7,000 requests a day against ~1,000 before. Whether Gemma's thinking can be switched off (it spent ~2,300 thinking tokens a request). Optional
+subjects and Drive folders were not in the bench sample.
+**Revisit when** a Flash-Lite successor appears, 3.8 Flash stops returning 503, or the nightly yield report shows Gemma-read GS4 booklets running low — each
+question records its `model`, so those can be re-queued for Flash-Lite with `redo`.
