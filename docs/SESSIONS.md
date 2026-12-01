@@ -1396,3 +1396,13 @@ unredacted (email, mobile, roll number). Not added: duplicates, and they would p
 **Did.** `toppers.overrides.json`: `"Utkarsh Dwivedi": {marks: {PSIR: 314}, sources: [issue #29]}`: the submitter's figure for his UPSC PSIR score. It goes in the override, not in
 an `optionals.json` entry's `marks`, because that column means the score on that one test copy. Not marked `verified`: no marksheet seen.
 **Verified.** `node build.js && npm run check` 40/40; `copies.json` has `marks: {PSIR: 314}`; `topper/utkarsh-dwivedi/` reads "marks — PSIR 314".
+
+## 2026-12-02 — Issue #2: 167 missing AIRs and 395 missing years recovered (DECISION-45)
+**Asked.** "Look at issue #2 about missing AIRs", then "Yes, fix them".
+**Found.** 226 toppers without an AIR and 462 without a year, mostly from `build.js` dropping data we hold: a link entry's AIR/year was discarded once OCR made its
+PDF searchable (159 toppers, Tina Dabi among them), and `rank_N` hints were read from VisionIAS's new hash URLs instead of the old names.
+**Did.** `build.js`: `loadSources()` returns `was`, and `buildCopies()` keeps the skipped entry's AIR/year (`sa`/`sy`, range-checked) and the old-name rank (`ro`). In
+`buildToppers()` these fill only blanks, after DECISION-34's hint. Doc updates: DECISION-45 and one line in CLAUDE.md.
+**Verified.** Diffed every topper against a build of main: AIR missing 226 → 59, year missing 462 → 67, 0 existing AIRs/years changed, 0 copy lists changed. The first
+attempt changed 4 AIRs; the tier order and range check that fixed them are in DECISION-45. `npm run check` 40/40. Top new AIRs match known results.
+**Not done.** The 59 left (9 conflicting names, the rest absent from our data) are for `tools/missing-air.mjs`. Not committed (branch `fix-missing-airs`, worktree `../topperscopy-airs`).

@@ -61,7 +61,7 @@ untapped?…") are dropped by `isAnswerFragment()`; anything it misses goes in `
 
 1. **Parse** the CSVs + JSONs above (exclude list applied). 2. **Canonicalise names.** 3. **Copies + toppers
 table** — every copy `{t,c,p,u,y,r,q,prov,link,optional,note}`; optional-subject copies have the subject as
-`p`; AIR/year resolve once per topper (first copy in source order that carries one, then overrides).
+`p`; AIR/year resolve once per topper (first copy in source order that carries one; for a blank, a unanimous `rank_N` file-name hint, old VisionIAS names included, then the AIR a searchable copy's link entry states — DECISION-34/45; then overrides).
 4. **Dedupe questions** per paper — containment merge: bucket by the first 60 normalised chars, longest text
 first, a text that is a substring of a kept text merges into it (refs move over) unless the kept text
 continues with another numbered question. Then `mergeNearDuplicates()` (DECISION-28) merges OCR spellings of one
