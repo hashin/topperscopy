@@ -1408,3 +1408,13 @@ Gemma-read booklets, mostly Lukmaan GS4) and a deploy. Gemma ~4 requests/min aga
 25 h) shows Flash-Lite dropped "until 08:02 UTC", Gemma carrying, then "Pacific day turned · back in use" and Flash-Lite taking the batches again; the timing lines count
 the mock's timeout and network error. `node build.js && npm run check` 40/40.
 **Not done.** No real run with these changes yet; the 16:40 UTC run (46695658857, old code) is the first with fresh Gemini quota and is still running.
+
+## 2026-12-02 — Issue #2: 167 missing AIRs and 395 missing years recovered (DECISION-45)
+**Asked.** "Look at issue #2 about missing AIRs", then "Yes, fix them".
+**Found.** 226 toppers without an AIR and 462 without a year, mostly from `build.js` dropping data we hold: a link entry's AIR/year was discarded once OCR made its
+PDF searchable (159 toppers, Tina Dabi among them), and `rank_N` hints were read from VisionIAS's new hash URLs instead of the old names.
+**Did.** `build.js`: `loadSources()` returns `was`, and `buildCopies()` keeps the skipped entry's AIR/year (`sa`/`sy`, range-checked) and the old-name rank (`ro`). In
+`buildToppers()` these fill only blanks, after DECISION-34's hint. Doc updates: DECISION-45 and one line in CLAUDE.md.
+**Verified.** Diffed every topper against a build of main: AIR missing 226 → 59, year missing 462 → 67, 0 existing AIRs/years changed, 0 copy lists changed. The first
+attempt changed 4 AIRs; the tier order and range check that fixed them are in DECISION-45. `npm run check` 40/40. Top new AIRs match known results.
+**Not done.** The 59 left (9 conflicting names, the rest absent from our data) are for `tools/missing-air.mjs`; issue #2 stays open for them. Shipped as PR #40.

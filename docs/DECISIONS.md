@@ -1949,3 +1949,25 @@ Hashin approved the dry run as proposed (2026-12-01). Result: 246 folders → **
 **Rejected.** *Keep the joined read for GS* — wrong paper for mixed folders, re-uploads read twice, one card per series. *Paper from the folder only* — the "Other" folders are mostly
 GS4/GS2. *Merge the two Gupta folders by name* — two people (DECISION-22).
 **Reverse if.** As DECISION-43. A cover read wrong is a one-line `COVER` fix and a re-run of `--write` does not re-add skipped files (they are pinned in `SKIP`).
+
+## DECISION-45 — A missing AIR/year is also read from a searchable copy's link entry and from VisionIAS's old file names
+*2026-12-02 · active · GitHub issue #2 · extends DECISION-34 (its tier comes first, unchanged) · cites DECISION-31, DECISION-32*
+**Context.** After DECISION-34, 226 of 1,927 toppers had no AIR and 462 no year, Tina Dabi (AIR 1, 2015) among them. Two causes, both in `build.js`, neither missing data:
+1. When the nightly OCR reads a `link-copies.json` copy, its PDF becomes searchable and `buildCopies()` skipped the link entry, and that entry's `air`/`year`
+   with it. The OCR rows carry neither. Tina Dabi's 10 entries all say `air: 1`, but all 13 of her copies came from the searchable set. As the OCR reads more copies,
+   the number of toppers losing an AIR keeps growing.
+2. `fromFilename()` read the URL after `loadSources()` rewrote it. VisionIAS's new names are hashes (DECISION-31) and an R2 key is ours (DECISION-32), so the
+   `…_rank_73.pdf` hint DECISION-34 relies on was gone for every moved copy.
+**Decision.** `loadSources()` returns `was` (served URL → recorded URLs). A searchable copy reads AIR/year from its recorded names when the served one has none, and
+keeps a rank hint `ro` that counts both. A skipped link entry for the same topper leaves its AIR/year on the copy as `sa`/`sy`; an AIR outside 1..1100 or a year outside
+2013..2030 is ignored, because a few VisionIAS entries carry the file number (4513) as the AIR. `buildToppers()` fills a *blank* AIR in order: the served-name hint
+(DECISION-34), the hint including recorded names, then the stated AIR. Each tier applies only when all of the person's copies agree. The year is filled the same way from `sy`.
+A copy's own AIR/year (question pages, `dataset/`) take `sa`/`sy` after the people are resolved.
+**Result** (diffed against the main build, every topper): AIR missing 226 → **59** (+167), year missing 462 → **67** (+395), **0** existing AIRs or years changed, 0 copy lists changed.
+Spot-checked: Tina Dabi 1/2015, Anudeep Durishetty 1/2017, Gaurav Agrawal 1/2013, Artika Shukla 4/2015, Nidhi Gupta 3/2014.
+**Rejected.** *Stated AIR before the rank hint* — changed 2 AIRs that DECISION-34 had filled: Nirmal Kumar 82 → 92, and Rahul Sehkhar 75 → 4513, a file number. *Recorded-name hints
+in the first tier* — Bhanu Pratap Singh (372 and 619) and Bharti Meena (483 and 669; one VisionIAS student id, so probably two attempts) would have lost their AIR to the
+disagreement. *Set the copy's `r` from the entry directly* — it would join "first copy wins" and could replace an AIR the person already had.
+**Left.** 59 without an AIR: 9 whose sources disagree (Ravi Kumar 84/337, Vivek Yadav 272/361/487, Rajnish Patel, …, probably two people under one name: DECISION-22),
+the rest are in no data we hold: `node tools/missing-air.mjs dump`. Many are first names only ("Aakriti", 21 copies), a separate name-quality problem.
+**Reverse if.** A "Report a problem" shows a wrong AIR from a link entry: fix the entry, or add an override for the person.
