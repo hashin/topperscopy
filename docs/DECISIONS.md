@@ -1889,3 +1889,56 @@ Gemma downsizes each page to ~300 tokens (Gemini: ~1,130), and on the dense whol
 subjects and Drive folders were not in the bench sample.
 **Revisit when** a Flash-Lite successor appears, 3.8 Flash stops returning 503, or the nightly yield report shows Gemma-read GS4 booklets running low — each
 question records its `model`, so those can be re-queued for Flash-Lite with `redo`.
+
+## DECISION-43 — An optional copy that is a Google Drive folder is split into one entry per PDF
+*2026-12-01 · active · cites DECISION-17, DECISION-22, DECISION-40 · narrows where DECISION-41 applies (its folder reader stays for every folder not split)*
+**Context.** 67 optional copies (64 Lukmaan IAS Public Administration and Sociology, after DECISION-39's re-sweep added 8) were Drive *folder* links. A folder
+is one row on the site but holds a topper's whole test series. DECISION-41 lets the OCR read a folder as one joined booklet, but a joined booklet is still one card
+with no test named, its `#page=N` anchors open the folder rather than the page, and one folder is ~130 pages of Gemini quota in a single unit. Drive lists a
+public folder to anyone at `drive.google.com/embeddedfolderview?id=<id>` (plain HTML: file id, name and type per item; no login, no key).
+**Decision.** `tools/drive-folders.mjs` (dry by default, `--write`) replaces each optional folder entry with one entry per PDF in it:
+`https://drive.google.com/file/d/<id>/view`, the folder entry's topper/subject/air/year/marks/source/by/verified unchanged, `note` = the test ("Test 11",
+"Mock Test 4", "Test 4 · 2018 series"), `folder` = the folder's URL (build.js ignores it; a re-run lists the folder again and appends only new PDFs). Each URL is
+one copy (DECISION-17); the topper is the folder's, so no name is matched to anyone (DECISION-22). Result: 67 folders → **299 entries** (290 Public
+Administration, 9 Sociology). A folder's `questions` are never copied to its files (their pages would be the join's); there were none yet.
+Hashin chose, on the dry run:
+1. **The same booklet uploaded twice is skipped.** No two files were byte-identical, but pages rendered side by side found 3 re-uploads (Nupur Goel Tests 4
+   and 5, Priyanka Goel Test 2): identical pages, different bytes. They are in the tool's `SKIP`, with the reason.
+2. **A test sat twice is labelled by its sitting**, read off the cover (`NOTE`): another year's series or another date — Nupur Goel, Anushka Jain, Satvik
+   Sharma, and Swati Arya (2024 mocks, 2025-26 tests, and four booklets on another institute's answer sheet, "other series"). Files named only after the
+   topper get their test number from the cover. Anything else that repeats is numbered "(1)", "(2)".
+3. **An empty folder is removed.** Rohit Singhal, Jayant Puri and Avnish Tripathi's folders list fine but hold nothing for a logged-out visitor.
+A sub-folder is listed too, unless it is a copy of its own in either source file: one Lukmaan PA folder contains an "ETHICS" folder that is a separate GS4 copy
+in `link-copies.json`, and without that rule its two files were filed as Soham Shailendra's Public Administration tests.
+**Rejected.** *Leave optional folders to DECISION-41's joined read* — works, but one card per series with no test named and no page anchors. *One entry per
+folder pointing at its first PDF* — hides every other test. *Byte hash alone for duplicates* — missed all three re-uploads. *The Drive API* — needs a key.
+**Not done.** The 246 folder copies in `link-copies.json` (Lukmaan GS4/Essay/Other) are untouched; DECISION-41 reads them. The tool is written for `optionals.json`'s
+shape; splitting those is a separate choice (GS copies are question-searchable, so it touches more of the site).
+**Reverse if.** Drive stops serving `embeddedfolderview` without login (the split entries stand; new files need adding by hand), or Lukmaan replaces files in place
+(a removed file id 404s and the nightly `mirror-pdfs.yml` check reports it like any dead link).
+
+## DECISION-44 — A GS/Essay copy that is a Google Drive folder is split into one entry per PDF, its paper read per file
+*2026-12-01 · active · extends DECISION-43 to `link-copies.json` · cites DECISION-17, DECISION-22 · leaves DECISION-41's folder reader with no folder to read (kept for any added later)*
+**Context.** DECISION-43 split the optional folders and left the 246 Lukmaan GS/Essay folder copies in `link-copies.json` (GS4 152, Essay 59, Other 34, GS2 1) to
+DECISION-41's joined read. Listing them (`embeddedfolderview`, 693 PDFs, 9.0 GB hashed) showed a folder's paper is not its files' paper, and a folder is not always its topper's:
+- Riddhima Shrivastava's "Ethics" folder holds four essay tests; Nelli Harika's Essay folder has an ETHICS sub-folder; the "Other" folders ("Gs Test Copies") are 1 each of
+  GS1–4 by test, and only the cover says which ("GS TEST 12" is printed "TEST XII (MOCK TEST IV) · PAPER I"). A joined read files them all under one paper.
+- Riddhima Shrivastava's link opens Chandrima Attri's folder (5 files byte-identical to hers, her name on the covers); Pratyush Pandey's GS folder holds one Navneet Mann booklet.
+- Lukmaan linked 11 toppers' folders twice, a year apart (one per year's post): the same booklets re-uploaded, which a joined read would OCR and show twice.
+**Decision.** `tools/drive-folders.mjs --file data/link-copies.json` (dry by default) replaces each folder entry with one entry per PDF, as DECISION-43 does, plus:
+1. **Paper per file**: a file whose name (sub-folder included) says Essay / Ethics / case study / Polity / GS 2 takes that paper; otherwise the folder's. `COVER` (file id →
+   [paper, label]) holds 137 covers read by eye (rendered with `pdftoppm`), mostly the "Other" folders. Result: GS4 464, Essay 145, GS2 22, GS3 12, GS1 9, Other 2 (a Paper II & III
+   booklet, and one with no cover).
+2. **Duplicates across folders**: byte hash across every folder (`--hash`), and same page count + identical renders for re-uploads with other bytes (27, in `SKIP`). A folder entry
+   whose every PDF is already a copy is removed (11). The first-listed folder's copy stays.
+3. **Labels** from the file name ("Test N", "Mock Test N", "Ethics SURE Day N", "Case Study Day N", Lukmaan's spellings "tets -3", "Ethics T3", "lkm 1", "( E4)"), else the cover;
+   one test number sat in two series is labelled by the series printed on the cover ("Test 3 · 2024 series"). Numbering "(1)/(2)" counts per paper.
+4. **Wrong topper**, only where the cover name agrees with our record (DECISION-22): `WRONG` removes Riddhima Shrivastava's Lukmaan folder entry (its files are Chandrima Attri's,
+   already copies); `MOVE` files the Navneet Mann booklet under Navneet Mann (AIR 33, 2019 = our record) and the "Aayush Gupta" AIR 98/2020 folder's two booklets under
+   **Ayush Gupta** — the covers say AYUSH, and they are other answer books than AIR 74 Aayush Gupta's for the same tests (marked 116.5 vs 106).
+5. Not answer copies are skipped (a printed test schedule; Manuj Jindal's typed essay-strategy note). Empty folders are removed as in DECISION-43 (6; Neeharika Tomar leaves the site).
+Hashin approved the dry run as proposed (2026-12-01). Result: 246 folders → **654 entries**; site 10,624 → 11,032 copies, toppers 1,927 (−Neeharika Tomar, +Ayush Gupta).
+`ocr-questions.csv` held no row for any folder URL (the folder reader had merged hours earlier and no OCR run had followed), so nothing was orphaned.
+**Rejected.** *Keep the joined read for GS* — wrong paper for mixed folders, re-uploads read twice, one card per series. *Paper from the folder only* — the "Other" folders are mostly
+GS4/GS2. *Merge the two Gupta folders by name* — two people (DECISION-22).
+**Reverse if.** As DECISION-43. A cover read wrong is a one-line `COVER` fix and a re-run of `--write` does not re-add skipped files (they are pinned in `SKIP`).

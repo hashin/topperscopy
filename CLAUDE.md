@@ -39,8 +39,8 @@ with `node -e` / `head` / `wc`. This file is the source of truth for their shape
 | `data/questions.csv` | mirror of upsckata.com — append-mostly; sanctioned hand-edits are correcting a wrong `subject`, and disambiguating a `topper` name that collides two different real people (see DECISION-22) — never reflow rows, keep CRLF | `topper,coaching,subject,page_number,question,metadata,url` (subject = GS1..GS4/Essay) |
 | `data/submissions.csv` | accepted GS/Essay copies **with** extracted question text | same 7 cols |
 | `data/ocr-questions.csv` | questions read off scanned copies by `ocr-pipeline.mjs` (Gemini) | same 7 cols |
-| `data/link-copies.json` | GS/Essay copies that are **only a link** | `{entries:[{topper,paper,url,air?,year?,source?,note?,verified}]}` |
-| `data/optionals.json` | optional-subject copies, some with OCR'd `questions[]` | `{entries:[{topper,subject,url,air?,year?,marks?,source?,note?,verified,questions?:[{page,question,marks,words}]}]}` |
+| `data/link-copies.json` | GS/Essay copies that are **only a link**; `folder` = the Drive folder a PDF was split out of by `tools/drive-folders.mjs --file data/link-copies.json` (DECISION-44) | `{entries:[{topper,paper,url,air?,year?,source?,note?,verified,folder?}]}` |
+| `data/optionals.json` | optional-subject copies, some with OCR'd `questions[]`; `folder` = the Drive folder a PDF was split out of by `tools/drive-folders.mjs` (DECISION-43) | `{entries:[{topper,subject,url,air?,year?,marks?,source?,note?,verified,folder?,questions?:[{page,question,marks,words}]}]}` |
 | `data/toppers.overrides.json` | maintainer AIR/year/marks corrections | `{"<name>":{air,year,verified,marks:{},sources:[]}}` — `_`-keys ignored |
 | `data/telegram.json` | topper Telegram channels, matched by name tokens | `{entries:{"<informal name>": url}}` |
 | `data/visionias-urls.json` | old `cdn.visionias.in` booklet URL → VisionIAS's new `visionias.in/_public/assets/<sha256>.pdf`; written by `node tools/visionias-urls.mjs --exact <file>` from exact file-name pairs (DECISION-38; `tools/visionias-exact.js` saves them in a logged-in browser), applied by `build.js` at load (DECISION-31); sources keep the old URL | `{"<old>": "<new>"}`, `_note` ignored |
@@ -185,8 +185,8 @@ library), Level Up (2). Checked and nothing new: VisionIAS, NextIAS, Vajiram (it
 LotusArise, SuccessClap, DIAS, IAS Delhi, IMS4Maths, Insights. De Facto Law's Wix page renders no links even in a browser.
 All non-upsckata copies start **link-only**; the nightly Gemini OCR (`ocr-gemini.yml`) then reads them. Optional-subject copies are never clustered
 (each is read itself — page anchors are per copy), Mathematics/Statistics are kept (`cleanNotationQuestion()`), and an optional booklet that read NONE
-on every top strip is re-read once as whole pages (DECISION-40). Still unreadable: dead VisionIAS links (all of Psychology) and Drive *folders*
-(64 Lukmaan Pub Ad copies after the 2026-12-01 re-sweep — a folder's files must be listed first).
+on every top strip is re-read once as whole pages (DECISION-40). Still unreadable: dead VisionIAS links (all of Psychology).
+Lukmaan's Drive *folders* (64 optional + 246 GS/Essay copies) were split into one copy per PDF on 2026-12-01 (DECISION-43/44), so the OCR reads each file.
 
 ForumIAS's optional-test-series page (`academy.forumias.com/optional-test-series/ToppersCopy.html`)
 added 8 PSIR toppers (2026-09-15) — 9 of its 12 listed toppers had real, publicly-fetchable PDFs
@@ -201,7 +201,9 @@ different people. Needs a human to confirm identity before it's added — see `d
 topper names/ranks but every "download" link goes to `/login?redirect=downloads` with no PDF URL
 recoverable without an account. Same bucket as GS SCORE/theIAShub — skip, don't re-host.
 
-**Drive folders are OCR'd** (DECISION-41): `ocr-pipeline.mjs` joins a folder's own PDFs (`pdfunite`) into one booklet, up to 400 pages, queued after single booklets.
+**Drive folders are split, one copy per PDF** (DECISION-43 optionals, DECISION-44 GS/Essay): `node tools/drive-folders.mjs [--file data/link-copies.json] [--hash --cache <f>] [--write]`
+lists a public folder without login; dry by default; a re-run adds only PDFs Lukmaan uploaded since. No folder link is left in any source file (2026-12-01).
+DECISION-41's joined-folder OCR in `ocr-pipeline.mjs` stays for any folder added by hand later.
 
 **Interviews** (2026-09-15): `data/interviews.json` is a separate, whole-file mirror of
 `upsckata.com/data/interviews.json` — 3,863 UPSC Personality Test transcripts, unrelated to the GS/Essay
@@ -241,7 +243,7 @@ whole; there is no per-transcript scraping in this repo. See DECISION-19.
   the queue was drained by late November. Models (DECISION-42): `OCR_MODELS` = every free model that read as well as Flash-Lite in
   `ocr-pipeline.mjs bench --truth`, then `OCR_FALLBACK` = Gemma 4 (14,400/day each, weaker on small print) once those are spent;
   limits per model in `MODEL_LIMITS`, read off AI Studio → Rate limits (the docs no longer print them). Quotas are per project, not per key. Left for it: the unclustered optional members and whole-page retries (DECISION-40).
-  Not reachable by it: dead VisionIAS links, and Drive *folder* links (list the folder's files first).
+  Not reachable by it: dead VisionIAS links. (Drive *folder* links were split into single PDFs 2026-12-01 — DECISION-43/44.)
 - `ocr-pipeline.mjs audit-paper` (a maintainer-only diagnostic) still reads the deleted `qmeta.json` /
   `qtext.json`; point it at the `data/questions-*.json` shards before its next use.
 - UnlockIAS deep year-archive (~+400 PDFs) not scraped — only featured toppers done.

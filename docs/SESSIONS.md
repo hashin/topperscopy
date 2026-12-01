@@ -1353,3 +1353,30 @@ fallback only after main models are spent, time budget leaves unfinished booklet
 independent). That run spent part of Hydrogen's and 3.6 Flash's 20/day, which is why they answered only 7 and 9 of 15 batches.
 **Not verified.** A real nightly run with the new set (first one after merge); Gemma's daily throughput is an estimate. Committed and pushed (branch
 `ocr-all-models`, PR #36).
+
+## 2026-12-01 — Optional Drive folders split into one copy per PDF
+**Asked** (by the session doing DECISION-40, for Hashin): list each public Drive folder copy without credentials and, once Hashin approves the shape, replace it with one entry per PDF.
+**Found.** `embeddedfolderview?id=<id>` lists a public folder with no login (file id, name, type). 67 optional folder copies on main (64 Lukmaan, 3 Sociology incl. one issue-#14
+submission): 302 PDFs, 3 empty folders. No byte-identical files; rendering pages side by side found 3 re-uploads of one booklet under another name, and 5 test numbers sat twice
+(other year / date / institute). Main moved during the session: DECISION-41 (PR #34) now OCRs a folder as one joined booklet — kept for the folders not split.
+**Did.** DECISION-43: `tools/drive-folders.mjs` (dry by default; `--hash`, `--cache`, `--json`, `--write`); `optionals.json` 67 folder entries → 299 PDF entries, 3 skipped (SKIP),
+3 empty folders removed, labels from covers (NOTE); CLAUDE.md shape row. Hashin approved: drop the re-uploads, label sittings by series year, remove empty folders, keep `folder`.
+**Verified.** Every other entry byte-identical and in order (1,316); URLs unique; no folder left; a re-run adds nothing (303 already present or skipped); `node build.js && npm run check` 40/40.
+The sub-folder rule caught a GS4 "ETHICS" folder that the first run had filed under Soham Shailendra.
+**Not done.** Not committed or pushed (branch `claude/pensive-jennings-e688c4`, at origin/main ab4bffd). The 246 Lukmaan folder copies in `link-copies.json` (GS4/Essay/Other) are untouched.
+D Kudiarasu keeps two folders (2020 AIR 676, 2021 AIR 604) whose test numbers overlap — different attempts, left as is.
+
+## 2026-12-01 — GS/Essay Drive folders split into one copy per PDF (DECISION-44)
+**Asked** (side session for Hashin): decide whether the 246 Lukmaan GS/Essay folder copies in `link-copies.json` should be split like DECISION-43's optionals; if yes, do it.
+**Found.** 693 PDFs (9.0 GB, all hashed). Folders mix papers (essays in an Ethics folder, "Gs Test Copies" = GS1–4 by test, only the cover says which); Riddhima Shrivastava's
+link is Chandrima Attri's folder; one Navneet Mann booklet in Pratyush Pandey's folder; "Aayush Gupta" AIR 74 and AIR 98 (2020) are two people (covers: AAYUSH / AYUSH); 11
+toppers' folders linked twice with the same booklets re-uploaded (27 same-pages + 5 same-bytes); a test schedule and an essay-strategy note; 6 empty folders. No OCR rows for folders yet.
+**Did.** `tools/drive-folders.mjs`: `--file data/link-copies.json` mode (per-file paper, `COVER` table of 137 cover reads, cross-folder byte dedupe, `WRONG`, `MOVE`, duplicate-only
+folders removed, more label patterns, per-paper numbering). Hashin approved the dry run; `link-copies.json` 246 folders → 654 entries. CLAUDE.md shape row + folder notes; DECISION-44.
+The branch also carries DECISION-43's commit 834a104 applied uncommitted (it was not on main); SESSIONS conflict resolved by keeping both entries.
+**Verified.** Written file byte-identical to the reviewed dry run; every non-folder entry unchanged and in order (7,712); URLs unique; no folder URL left in any source file;
+re-runs add nothing (link-copies 663 skipped, optionals 303); `node build.js && npm run check` 40/40; copies 10,624 → 11,032, toppers 1,927 (−Neeharika Tomar, +Ayush Gupta).
+**Committed** as two commits (optionals split, then this) on `claude/serene-benz-be21c7`, rebased onto main after PR #36 took the number DECISION-42 — the
+optionals split is DECISION-43, this DECISION-44. The OCR run that landed meanwhile (2c3790c) wrote no row for a folder URL and no question onto a folder entry.
+**Not done.** Five booklets have no readable test number ("Test copy"). Pratyush Pandey's Lukmaan GS folder is gone
+(its one file was Navneet Mann's).
