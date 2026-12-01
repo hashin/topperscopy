@@ -1916,3 +1916,29 @@ folder pointing at its first PDF* — hides every other test. *Byte hash alone f
 shape; splitting those is a separate choice (GS copies are question-searchable, so it touches more of the site).
 **Reverse if.** Drive stops serving `embeddedfolderview` without login (the split entries stand; new files need adding by hand), or Lukmaan replaces files in place
 (a removed file id 404s and the nightly `mirror-pdfs.yml` check reports it like any dead link).
+
+## DECISION-44 — A GS/Essay copy that is a Google Drive folder is split into one entry per PDF, its paper read per file
+*2026-12-01 · active · extends DECISION-43 to `link-copies.json` · cites DECISION-17, DECISION-22 · leaves DECISION-41's folder reader with no folder to read (kept for any added later)*
+**Context.** DECISION-43 split the optional folders and left the 246 Lukmaan GS/Essay folder copies in `link-copies.json` (GS4 152, Essay 59, Other 34, GS2 1) to
+DECISION-41's joined read. Listing them (`embeddedfolderview`, 693 PDFs, 9.0 GB hashed) showed a folder's paper is not its files' paper, and a folder is not always its topper's:
+- Riddhima Shrivastava's "Ethics" folder holds four essay tests; Nelli Harika's Essay folder has an ETHICS sub-folder; the "Other" folders ("Gs Test Copies") are 1 each of
+  GS1–4 by test, and only the cover says which ("GS TEST 12" is printed "TEST XII (MOCK TEST IV) · PAPER I"). A joined read files them all under one paper.
+- Riddhima Shrivastava's link opens Chandrima Attri's folder (5 files byte-identical to hers, her name on the covers); Pratyush Pandey's GS folder holds one Navneet Mann booklet.
+- Lukmaan linked 11 toppers' folders twice, a year apart (one per year's post): the same booklets re-uploaded, which a joined read would OCR and show twice.
+**Decision.** `tools/drive-folders.mjs --file data/link-copies.json` (dry by default) replaces each folder entry with one entry per PDF, as DECISION-43 does, plus:
+1. **Paper per file**: a file whose name (sub-folder included) says Essay / Ethics / case study / Polity / GS 2 takes that paper; otherwise the folder's. `COVER` (file id →
+   [paper, label]) holds 137 covers read by eye (rendered with `pdftoppm`), mostly the "Other" folders. Result: GS4 464, Essay 145, GS2 22, GS3 12, GS1 9, Other 2 (a Paper II & III
+   booklet, and one with no cover).
+2. **Duplicates across folders**: byte hash across every folder (`--hash`), and same page count + identical renders for re-uploads with other bytes (27, in `SKIP`). A folder entry
+   whose every PDF is already a copy is removed (11). The first-listed folder's copy stays.
+3. **Labels** from the file name ("Test N", "Mock Test N", "Ethics SURE Day N", "Case Study Day N", Lukmaan's spellings "tets -3", "Ethics T3", "lkm 1", "( E4)"), else the cover;
+   one test number sat in two series is labelled by the series printed on the cover ("Test 3 · 2024 series"). Numbering "(1)/(2)" counts per paper.
+4. **Wrong topper**, only where the cover name agrees with our record (DECISION-22): `WRONG` removes Riddhima Shrivastava's Lukmaan folder entry (its files are Chandrima Attri's,
+   already copies); `MOVE` files the Navneet Mann booklet under Navneet Mann (AIR 33, 2019 = our record) and the "Aayush Gupta" AIR 98/2020 folder's two booklets under
+   **Ayush Gupta** — the covers say AYUSH, and they are other answer books than AIR 74 Aayush Gupta's for the same tests (marked 116.5 vs 106).
+5. Not answer copies are skipped (a printed test schedule; Manuj Jindal's typed essay-strategy note). Empty folders are removed as in DECISION-43 (6; Neeharika Tomar leaves the site).
+Hashin approved the dry run as proposed (2026-12-01). Result: 246 folders → **654 entries**; site 10,624 → 11,032 copies, toppers 1,927 (−Neeharika Tomar, +Ayush Gupta).
+`ocr-questions.csv` held no row for any folder URL (the folder reader had merged hours earlier and no OCR run had followed), so nothing was orphaned.
+**Rejected.** *Keep the joined read for GS* — wrong paper for mixed folders, re-uploads read twice, one card per series. *Paper from the folder only* — the "Other" folders are mostly
+GS4/GS2. *Merge the two Gupta folders by name* — two people (DECISION-22).
+**Reverse if.** As DECISION-43. A cover read wrong is a one-line `COVER` fix and a re-run of `--write` does not re-add skipped files (they are pinned in `SKIP`).
