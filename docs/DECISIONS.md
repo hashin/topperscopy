@@ -1889,6 +1889,13 @@ Gemma downsizes each page to ~300 tokens (Gemini: ~1,130), and on the dense whol
 subjects and Drive folders were not in the bench sample.
 **Revisit when** a Flash-Lite successor appears, 3.8 Flash stops returning 503, or the nightly yield report shows Gemma-read GS4 booklets running low — each
 question records its `model`, so those can be re-queued for Flash-Lite with `redo`.
+**Amendment (2026-12-01, first real run).** Run 46597017862 (the 01:00 UTC cron, started by GitHub at 07:16) began before the 08:00 UTC Pacific
+reset with every Gemini quota already spent, and a model dropped for its day stayed dropped for the whole run: ~1,060 Gemini requests went unused for 4 h.
+Gemma carried it (26B 853, 31B 314, Gemini 21) at ~4 requests/min, not the ~10 estimated above; 25 timeouts, 31 network errors, 15 batches left for the next
+run. Its GS4 yield matched Gemini's (102 booklets, 13.9 questions against a median of 15.0; Gemini 14.1 / 14.8); its 18 handwritten Lukmaan Essay booklets read poorly.
+Two changes: (1) a per-day 429 drops a model **until the next Pacific midnight** (`nextPacificMidnight()`, +2 min), after which it is used again with a fresh
+cap; (2) the run ends with `timing` lines per model (answered, median / p90 latency, slot waits, failures by kind) and the workers' download and render time,
+since `pdftoppm` is synchronous and stalls every worker. Concurrency is unchanged until a run's timing lines say what limits Gemma.
 
 ## DECISION-43 — An optional copy that is a Google Drive folder is split into one entry per PDF
 *2026-12-01 · active · cites DECISION-17, DECISION-22, DECISION-40 · narrows where DECISION-41 applies (its folder reader stays for every folder not split)*
