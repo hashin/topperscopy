@@ -1387,3 +1387,12 @@ optionals split is DECISION-43, this DECISION-44. The OCR run that landed meanwh
 and under the topper on `optional/<subject>/` hubs; one `.note` rule in `MINI_CSS`. Question pages unchanged (a topper rarely answers one question twice). The app already showed notes.
 **Verified.** `node build.js && npm run check` 40/40; `topper/abhilash-mishra/` shows Mock Test 4 / Test 11 / Test 5 / Test 7; `optional/public-administration/` shows Nupur Goel's seven tests incl. both Test 4 sittings; rendered page checked in a browser.
 **Not done.** Not committed (branch `topper-page-labels`, worktree `.claude/worktrees/topper-page-labels`, off main 5caee84). Rows keep source order, not test-number order.
+
+## 2026-12-01 — Submission issues #14 and #29 triaged; Utkarsh Dwivedi's PSIR marks added
+**Asked.** Check the two "add a topper" issues, add what is missing, close them; then "add the 314 PSIR marks for Utkarsh Dwivedi".
+**Found.** #14 (Rajeshwari, Sociology Drive folder) was already live, split into Tests 1/2/4/5 (DECISION-43). #29 (Utkarsh Dwivedi, PSIR Drive folder `1iuGzRTzPRo2mHKnFbraSKgzDDHaXhJ8d`):
+its 3 PDFs are the same scans as the Shubhra Ranjan Crash Course Tests 2, 4, 5 already in `optionals.json`. All 52 pages match except the cover, which in the folder is
+unredacted (email, mobile, roll number). Not added: duplicates, and they would publish personal details. Both issues closed with a comment.
+**Did.** `toppers.overrides.json`: `"Utkarsh Dwivedi": {marks: {PSIR: 314}, sources: [issue #29]}`: the submitter's figure for his UPSC PSIR score. It goes in the override, not in
+an `optionals.json` entry's `marks`, because that column means the score on that one test copy. Not marked `verified`: no marksheet seen.
+**Verified.** `node build.js && npm run check` 40/40; `copies.json` has `marks: {PSIR: 314}`; `topper/utkarsh-dwivedi/` reads "marks — PSIR 314".
