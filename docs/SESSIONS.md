@@ -1331,6 +1331,14 @@ old cached app.js; drop it from the deploy later.
 for vision (were all skipped); `npm run check` 38/38; patch applies cleanly over the other session's `ocr-pipeline.mjs` changes. **Not verified:** a real Gemini call (no key locally).
 **Not committed** (branch `ocr-drive-folders` in `.claude/worktrees/more-coaching-copies`).
 
+## 2026-11-30 (cont.) — First full R2 release run
+**Asked.** "Run it now" (the full release, after the nightly schedule had skipped 11-30); "check R2 usage after"; "log this in the session notes and commit".
+**Did.** Dispatched `release-r2.yml` (`dry=false`, `max` 0), run 46486805866, 18:40 UTC, ~90 min; bot commit 8c0c7de (on main as ab4bffd). DECISION-37 amendment extended.
+**Result.** 1,661 tried, **1,385 released (20.89 GB)**, 37 left for the next run. With the 20-file test: 1,404 archived / 21.08 GB. R2 **75.56 → 54.48 GB** (76 % → 54 % of the cap, ~$0.98 → ~$0.67/month), 4,104 objects.
+Not released: 2,323 not in the Archive yet, 122 R2 read-back `fetch failed`, 46 captures did not play back, 39 different versions in the Archive, 32 no 200 capture, 1 publisher link not confirmed up. VisionIAS 1,504 / 14.5 GB kept by design.
+**Verified.** `mirror-usage.yml` re-listing: 4,104 objects, 54.48 GB, 0 lost, 0 unrecorded. Four random released files: `%PDF-` from `web.archive.org/web/<wb>id_/…`, 404 on R2.
+**Open.** The scheduled 11-30 release run never started (GitHub skipped it); watch that nightly runs keep coming. The 122 `fetch failed` R2 read-backs were not investigated — retried nightly; if they persist, look at the R2 read timeout.
+
 ## 2026-12-01 — Every free Gemini/Gemma model in the nightly OCR, benchmarked first (DECISION-42, INTENT-19)
 **Asked.** Which Gemini models and keys the OCR uses, and every free-tier option; then "benchmark them" and, as copies were added, "integrate all models accordingly".
 **Found.** One key (`GEMINI_API_KEY`, project "Topper's Copy" `gen-lang-client-0366269482`). The four-name rotation was two quotas (AI Studio → Rate limits, and
@@ -1343,5 +1351,5 @@ skipped, 4-minute timeout); `gemini --fallback`, `--minutes`; `bench --truth N` 
 fallback only after main models are spent, time budget leaves unfinished booklets resumable. `npm run check` 40/40.
 **Process note.** The first bench stalled: three models held requests silently and the bench waited for every model per batch — fixed (timeout, models
 independent). That run spent part of Hydrogen's and 3.6 Flash's 20/day, which is why they answered only 7 and 9 of 15 batches.
-**Not verified.** A real nightly run with the new set (first one after merge); Gemma's daily throughput is an estimate. Not committed or pushed (branch
-`ocr-all-models` in `.claude/worktrees/ocr-all-models`, cut from `main` at 92893d7).
+**Not verified.** A real nightly run with the new set (first one after merge); Gemma's daily throughput is an estimate. Committed and pushed (branch
+`ocr-all-models`, PR #36).
