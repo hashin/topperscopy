@@ -1396,3 +1396,15 @@ unredacted (email, mobile, roll number). Not added: duplicates, and they would p
 **Did.** `toppers.overrides.json`: `"Utkarsh Dwivedi": {marks: {PSIR: 314}, sources: [issue #29]}`: the submitter's figure for his UPSC PSIR score. It goes in the override, not in
 an `optionals.json` entry's `marks`, because that column means the score on that one test copy. Not marked `verified`: no marksheet seen.
 **Verified.** `node build.js && npm run check` 40/40; `copies.json` has `marks: {PSIR: 314}`; `topper/utkarsh-dwivedi/` reads "marks — PSIR 314".
+
+## 2026-12-01 — First nightly OCR run on the new models read; reset revival and timing lines (DECISION-42 amendment)
+**Asked.** "Check the log after the next run", then "Yes, fix both" (the missed quota reset, and timing in the log).
+**Found.** Run 46597017862 started 6 h late (07:16 UTC), before the Pacific reset, with all Gemini quotas spent; after the reset at 08:00 the dropped models stayed dropped.
+`done. 1188 requests` (Gemma 26B 853, 31B 314, Gemini 21) · 130 units · time budget reached; job 306 of 350 min; bot commit f0b5466 (+1,570 questions, 1,458 from
+Gemma-read booklets, mostly Lukmaan GS4) and a deploy. Gemma ~4 requests/min against ~10 estimated. The 08:20 run never started (GitHub skipped it).
+**Did.** `ocr-pipeline.mjs gemini`: per-day 429 → `revive` at the next Pacific midnight, `dayStart` so the cap counts from the reset; "drained" logged once per model;
+`timing` lines at the end. DECISION-42 amendment.
+**Verified.** `nextPacificMidnight()` on PST, PDT and both 2026 DST-change nights; a mock run (fetch and `Date.now` patched: Flash-Lite spent, then the clock jumps
+25 h) shows Flash-Lite dropped "until 08:02 UTC", Gemma carrying, then "Pacific day turned · back in use" and Flash-Lite taking the batches again; the timing lines count
+the mock's timeout and network error. `node build.js && npm run check` 40/40.
+**Not done.** No real run with these changes yet; the 16:40 UTC run (46695658857, old code) is the first with fresh Gemini quota and is still running.
