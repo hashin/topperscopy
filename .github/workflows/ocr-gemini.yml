@@ -1,43 +1,41 @@
 name: OCR — Gemini vision pass
 
 # PRIMARY OCR for the link-only booklets: renders the printed-question strip of
-# every page and reads it with a rotation of gemini *-flash-lite models on the
-# FREE tier. The daily 500-request cap is PER MODEL, so one booklet per model
-# round-robin gives N×500/day at $0. Each model stops clean on its own per-day
-# 429 and is dropped from the rotation. Progress is cached in .ocr/ so each run
-# resumes where it stopped. Only *-flash-lite has the 500/day free quota
-# (full/preview flash = 20/day, pro = 0). The rotation is the 3 confirmed-
-# working flash-lite models plus `gemini-flash-lite-latest` (2026-09-19): that
-# 4th name is an alias, so it's unverified whether it's a real separate
-# 500/day bucket or just points at (and shares quota with) 3.5-flash-lite —
-# harmless either way, since a shared-quota 429 just drops that name from the
-# rotation like any other dead model. `gemini-2.5-flash-lite` was probed and
-# confirmed 404 ("no longer available to new users") — not worth retrying.
+# every page and reads it with every free-tier model that reads images and
+# passed `ocr-pipeline.mjs bench` (DECISION-42). Free quotas are per model per
+# project (AI Studio → Rate limits, 2026-12-01): the 3.x Flash-Lite models 500
+# requests/day each, the stronger Gemini 4 Hydrogen / 3.x Flash models 20/day
+# each, the Gemma 4 models 14,400/day each but only 16K input tokens/min (about
+# eight 6-page requests a minute). `ocr-pipeline.mjs` paces each model at its own
+# limits (MODEL_LIMITS) and gives each batch to the model free soonest, ties to
+# the earlier name in the list — so list the strongest first. Gemma reads small
+# print worse, so it is OCR_FALLBACK: used only once the others have spent the
+# day's quota, which at today's queue is most of each run. Aliases add
+# nothing: `gemini-flash-lite-latest` and the retired
+# `gemini-3.1-flash-lite-preview` draw on the 3.5 / 3.1 Flash-Lite quota.
 #
-# Draining every model's quota, delay-proof — the per-day counter resets at
-# midnight US-Pacific (07:00 UTC PDT / 08:00 UTC PST). A run drains whatever
-# quota is available when it lands and stops only when EVERY model has 429'd
-# (`gemini` keeps rotating until all are dead), and `.ocr` caches progress so a
-# later run the same day picks up the rest. Three runs, 8 h apart, cover the
-# whole 24 h with margin around the reset — GitHub would have to skip or delay
-# all three out of one Pacific-day for a day's quota to be lost. The
-# `concurrency` group serialises them; a run that lands while another is going
-# just queues, then drains the residue and exits fast.
+# Gemma's quota outlasts any run, so a run no longer ends when every model has
+# 429'd: it stops starting requests after --minutes (300), leaving time to save
+# the cache and commit inside the 350-minute job timeout. `.ocr` caches progress
+# page by page, so the next run picks up where this one stopped. Three runs,
+# 8 h apart, keep the queue moving around the clock; the per-day counters reset
+# at midnight US-Pacific (07:00 UTC PDT / 08:00 UTC PST). The `concurrency`
+# group serialises them.
 on:
   schedule:
-    - cron: "20 8 * * *"        # 08:20 UTC — primary, right after the Pacific reset
-    - cron: "40 16 * * *"       # 16:40 UTC — mid-day catch-up (delayed/short morning run)
-    - cron: "0 1 * * *"         # 01:00 UTC — last drain before the next reset
+    - cron: "20 8 * * *"        # 08:20 UTC — right after the Pacific reset
+    - cron: "40 16 * * *"       # 16:40 UTC
+    - cron: "0 1 * * *"         # 01:00 UTC
   workflow_dispatch:
     inputs:
-      requests:
-        description: "Per-model request cap (paranoia limit; 550 lets the real per-day 429 stop each model)"
-        required: true
-        default: "550"
       models:
-        description: "Comma-separated model rotation (each has its own 500/day)"
-        required: true
-        default: "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.1-flash-lite-preview,gemini-flash-lite-latest"
+        description: "Comma-separated models, strongest first (blank = the standard set in OCR_MODELS below)"
+        required: false
+        default: ""
+      minutes:
+        description: "Stop starting requests after this many minutes (blank = 300)"
+        required: false
+        default: ""
       redo:
         description: "Comma-separated booklet URLs to re-OCR (low-yield fixes; see `yield` report). Blank = normal run."
         required: false
@@ -54,6 +52,14 @@ on:
         description: "Page top-fraction to render, 0..1 (blank = 0.38, or 0.92 for GS4). 1 = whole page."
         required: false
         default: ""
+
+env:
+  # Strongest first, by `bench` against typed questions (DECISION-42); each is paced at its own free-tier limits
+  # (MODEL_LIMITS in ocr-pipeline.mjs). Left out: gemini-3.8-flash (503 "high demand" on every request, 2026-12-01).
+  OCR_MODELS: "gemini-3.1-flash-lite,gemini-3.5-flash-lite,gemini-3-flash-preview,gemini-4-hydrogen,gemini-3.6-flash"
+  # Used only after every model above has spent its day: Gemma 4 has 14,400 requests/day each but misses small print
+  # on dense pages (it found 25 of 29 typed questions where 3.1 Flash-Lite found 29).
+  OCR_FALLBACK: "gemma-4-26b-a4b-it,gemma-4-31b-it"
 
 permissions:
   contents: write
@@ -113,8 +119,10 @@ jobs:
           node ocr-pipeline.mjs plan
           node ocr-pipeline.mjs freepass --concurrency 8
           node ocr-pipeline.mjs gemini \
-            --models "${{ github.event.inputs.models || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.1-flash-lite-preview,gemini-flash-lite-latest' }}" \
-            --requests ${{ github.event.inputs.requests || '550' }} \
+            --models "${{ github.event.inputs.models || env.OCR_MODELS }}" \
+            --fallback "${{ env.OCR_FALLBACK }}" \
+            --minutes ${{ github.event.inputs.minutes || 300 }} \
+            --concurrency 12 \
             ${{ github.event.inputs.dpi && format('--dpi {0}', github.event.inputs.dpi) || '' }} \
             ${{ github.event.inputs.strip && format('--strip {0}', github.event.inputs.strip) || '' }}
 

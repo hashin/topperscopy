@@ -291,6 +291,16 @@ Three wants: every optional subject practisable; the OCR reaching every optional
 optional question tied to its syllabus topic, so a student picks a topic, sees its questions, and compares the toppers who answered each. Done as
 DECISION-40. Not reachable yet: Psychology (all four copies are dead VisionIAS links) and the Public Administration copies that are Drive folders (64 after the re-sweep).
 
+## INTENT-19 — Use every free Gemini model that can do the OCR, benchmarked first
+*2026-12-01 · Hashin, in chat*
+
+> "check the gemini to see if any better Models are available for the daily OCR runs … give me a detailed list of all available options that I can use
+> in free tier." Then: "Yes, benchmark them" and "also i have added some copies now, so volume will pick up. integrate all models accordingly".
+
+Two wants: more free capacity for the nightly OCR, because the queue is growing again (DECISION-39's +1,280 copies, DECISION-41's Lukmaan folders
+at ~6,900 requests), and no drop in reading quality to get it — a model joins the nightly set only after `bench` scores it against typed questions.
+Done as DECISION-42. Still free: no paid tier, no billing on the project.
+
 ## Open questions Hashin has not settled
 
 Record them here rather than guessing. Move them into an `INTENT-n` once he decides.
