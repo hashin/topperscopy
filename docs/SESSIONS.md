@@ -1380,3 +1380,10 @@ re-runs add nothing (link-copies 663 skipped, optionals 303); `node build.js && 
 optionals split is DECISION-43, this DECISION-44. The OCR run that landed meanwhile (2c3790c) wrote no row for a folder URL and no question onto a folder entry.
 **Not done.** Five booklets have no readable test number ("Test copy"). Pratyush Pandey's Lukmaan GS folder is gone
 (its one file was Navneet Mann's).
+
+## 2026-12-01 — Static topper pages show each copy's note
+**Asked.** "Yes, add labels" — after the live check of the Drive-folder split (DECISION-43/44) showed `/topper/<slug>/` listing one topper's tests as identical rows ("Public Administration · Lukmaan IAS — Open copy" ×3).
+**Did.** `build.js`: `noteLine(c)` puts the copy's `note` ("Test 4 · 2018 series", "VisionIAS answer booklet — Essay") as a muted line under the paper/subject on topper pages (GS and optional tables)
+and under the topper on `optional/<subject>/` hubs; one `.note` rule in `MINI_CSS`. Question pages unchanged (a topper rarely answers one question twice). The app already showed notes.
+**Verified.** `node build.js && npm run check` 40/40; `topper/abhilash-mishra/` shows Mock Test 4 / Test 11 / Test 5 / Test 7; `optional/public-administration/` shows Nupur Goel's seven tests incl. both Test 4 sittings; rendered page checked in a browser.
+**Not done.** Not committed (branch `topper-page-labels`, worktree `.claude/worktrees/topper-page-labels`, off main 5caee84). Rows keep source order, not test-number order.

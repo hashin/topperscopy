@@ -895,6 +895,7 @@ const MINI_CSS = `
   table{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:6px}
   th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
   th{color:var(--muted);font-weight:600}
+  .note{display:block;color:var(--muted);font-size:.82rem}
   .tag{display:inline-block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:2px 8px;margin:0 6px 6px 0}
   .qtext{font-size:1.2rem;line-height:1.5;margin:10px 0 14px;font-weight:500}
   .kicker{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0}
@@ -939,6 +940,10 @@ ${body}
 // topper/<slug>/index.html — one crawlable page per person. Returns name -> slug, which every
 // other writer uses so links between generated pages agree (two different "Aditya Srivastava"s
 // become aditya-srivastava and aditya-srivastava-2). "Unknown" is not a person and gets no page.
+// A copy's note ("Test 4 · 2018 series", "VisionIAS answer booklet — Essay") under its paper or topper: without it, one
+// topper's tests from a split Drive folder (DECISION-43) are rows that read the same.
+const noteLine = c => c.note ? `<span class="note">${esc(c.note)}</span>` : '';
+
 function writeTopperPages(copies, toppers) {
   const dir = path.join(ROOT, 'topper');
   fs.rmSync(dir, { recursive: true, force: true });
@@ -954,10 +959,10 @@ function writeTopperPages(copies, toppers) {
     const total = list.length + opts.length;
 
     const rows = list.slice().sort((a, b) => a.p.localeCompare(b.p)).map(c =>
-      `      <tr><td>${esc(c.p)}</td><td>${esc(c.c || '—')}</td><td>${c.link ? '—' : c.q.length}</td><td><a href="${safeHref(c.u)}" target="_blank" rel="nofollow noopener">${c.link ? 'Open copy' : 'source PDF'}</a></td></tr>`
+      `      <tr><td>${esc(c.p)}${noteLine(c)}</td><td>${esc(c.c || '—')}</td><td>${c.link ? '—' : c.q.length}</td><td><a href="${safeHref(c.u)}" target="_blank" rel="nofollow noopener">${c.link ? 'Open copy' : 'source PDF'}</a></td></tr>`
     ).join('\n');
     const optRows = opts.map(c =>
-      `      <tr><td>${esc(c.p)}</td><td>${esc(c.c || '—')}</td><td>${c.marks ? esc(c.marks) : '—'}</td><td><a href="${safeHref(c.u)}" target="_blank" rel="nofollow noopener">Open copy</a></td></tr>`
+      `      <tr><td>${esc(c.p)}${noteLine(c)}</td><td>${esc(c.c || '—')}</td><td>${c.marks ? esc(c.marks) : '—'}</td><td><a href="${safeHref(c.u)}" target="_blank" rel="nofollow noopener">Open copy</a></td></tr>`
     ).join('\n');
 
     const samples = [];
@@ -1145,7 +1150,7 @@ ${qItems || '    <li>Coming soon.</li>'}
     const rows = entries.slice(0, 400).map(c => {
       const s = nameToSlug.get(c.t);
       const tLink = s ? `<a href="${SITE}/topper/${s}/">${esc(c.t)}</a>` : esc(c.t || '—');
-      return `      <tr><td>${tLink}</td><td>${esc(c.c || '—')}</td><td>${c.marks ? esc(c.marks) : '—'}</td><td><a href="${safeHref(c.u)}" rel="nofollow noopener">Open copy</a></td></tr>`;
+      return `      <tr><td>${tLink}${noteLine(c)}</td><td>${esc(c.c || '—')}</td><td>${c.marks ? esc(c.marks) : '—'}</td><td><a href="${safeHref(c.u)}" rel="nofollow noopener">Open copy</a></td></tr>`;
     }).join('\n');
     const practisable = optQuestions.filter(q => q.p === subject).length;
     const practiceCta = practisable
