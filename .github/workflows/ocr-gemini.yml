@@ -133,7 +133,10 @@ jobs:
           path: .ocr
           key: ocr-gemini-${{ github.run_id }}
 
+      # Also after a failed Gemini pass: its pages are already in .ocr, and a run that dies at the end must not strand its hours of
+      # work until the next run (46695658857, 2026-12-01).
       - name: Validate, emit, commit, deploy
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

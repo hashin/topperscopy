@@ -1896,6 +1896,13 @@ run. Its GS4 yield matched Gemini's (102 booklets, 13.9 questions against a medi
 Two changes: (1) a per-day 429 drops a model **until the next Pacific midnight** (`nextPacificMidnight()`, +2 min), after which it is used again with a fresh
 cap; (2) the run ends with `timing` lines per model (answered, median / p90 latency, slot waits, failures by kind) and the workers' download and render time,
 since `pdftoppm` is synchronous and stalls every worker. Concurrency is unchanged until a run's timing lines say what limits Gemma.
+**Amendment 2 (2026-12-01, second run).** Run 46695658857 (16:40 cron, first with a full day of Gemini quota) used all of it as designed: the three 20/day models were
+spent by 17:18, both Flash-Lites by 18:26 (~1,060 requests in 98 min), Gemma read the rest, 1,535 requests in all. It then **failed with exit code 13** (unsettled top-level await)
+at the end of the time budget, printed no summary, and the commit step was skipped: a request's 4-minute limit is `AbortSignal.timeout`, an unref'd timer, so when the other
+workers had finished and one request was still hung, Node exited instead of waiting for the abort. Reproduced on a mock (a request answered only by its abort signal: old code
+exits 13). Fixes: a ref'd `setInterval` keeps the process alive while workers run; a **watchdog** ends the run 12 min after `--minutes` (`--grace` for tests), logging what each
+stuck worker was waiting on; the commit step now runs `if: !cancelled()`, so a failed Gemini pass still commits what is in `.ocr`. The 1,535 requests' pages were saved to
+the cache; the next run's emit commits them.
 
 ## DECISION-43 — An optional copy that is a Google Drive folder is split into one entry per PDF
 *2026-12-01 · active · cites DECISION-17, DECISION-22, DECISION-40 · narrows where DECISION-41 applies (its folder reader stays for every folder not split)*

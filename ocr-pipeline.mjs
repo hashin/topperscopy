@@ -1549,6 +1549,8 @@ if (cmd === 'gemini') {
   let unitsDone = 0, allDead = false;
   // where the run's time went, printed at the end: the log is the only window into a scheduled run
   const stage = { download: 0, render: 0 };
+  const busy = new Map();                                            // job → {what, since}: what each worker is waiting on
+  const at = (job, what) => busy.set(job, { what, since: Date.now() });
   const fail = (m, why) => { m.fails[why] = (m.fails[why] || 0) + 1; };
 
   // Concurrency is across JOBS, not page-batches within one job, so a job's
@@ -1562,6 +1564,7 @@ if (cmd === 'gemini') {
     if (!fetchUrl) return;
     KEEP_PDFS = true;
     let t0 = Date.now();
+    at(job, 'downloading ' + fetchUrl);
     const meta = await getPdf(fetchUrl, { needFile: true });
     stage.download += Date.now() - t0;
     const pdfPath = path.join(PDFDIR, sha1(fetchUrl) + '.pdf');
@@ -1606,6 +1609,7 @@ if (cmd === 'gemini') {
         jm.waitMs += wait;
         if (wait) await new Promise(r => setTimeout(r, wait));
         const tq = Date.now();
+        at(job, 'waiting on ' + jm.name + ' for ' + (job.c.key || job.c.representative.slice(-42)));
         try {
           const res = await askModel(jm, parts, KEY);
           if (res.status) fail(jm, res.status === 429 && !res.perDay ? '429/min' : 'HTTP ' + res.status);
@@ -1652,27 +1656,44 @@ if (cmd === 'gemini') {
       job.rec.engine = 'gemini';
       fs.writeFileSync(job.outPath, JSON.stringify(job.rec));       // checkpoint after every request
     }
+    busy.delete(job);
     try { fs.unlinkSync(pdfPath); } catch {}
     if (!pages.length || (!allDead && !stopped)) { job.rec.geminiDone = true; unitsDone++; }
     fs.writeFileSync(job.outPath, JSON.stringify(job.rec));
     console.log(`  ${(job.c.key || job.c.representative.slice(-42))} · ${job.rec.questions.length} q · ${totalUsed()} req total`);
   }
 
+  // A request's 4-minute limit is an AbortSignal.timeout, and Node does not keep itself alive for that timer: if everything else
+  // has finished it exits with code 13 (unsettled await) instead of waiting for the abort — run 46695658857 did, after the
+  // time budget, and lost its commit step. A held handle prevents that; the watchdog ends a run whose workers are stuck.
+  const keepAlive = setInterval(() => {}, 30000);
+  const summary = () => {
+    const leftover = M.filter(m => !m.dead && m.used - m.dayStart < m.L.rpd).map(m => `${m.name.replace('gemini-', '')} had ~${m.L.rpd - m.used + m.dayStart} left`);
+    console.log(`\ndone. ${totalUsed()} requests${M.length > 1 ? ' (' + M.map(m => m.name.replace('gemini-', '') + ':' + m.used + (m.dead ? '✓' : '')).join(' ') + ')' : ''} · ${unitsDone} units${timeUp() ? ' · time budget reached' : ''}`);
+    const sec = ms => (ms / 1000).toFixed(0) + 's', min = ms => (ms / 60000).toFixed(0) + ' min';
+    for (const m of M.filter(m => m.ms.length || Object.keys(m.fails).length)) {
+      const t = [...m.ms].sort((a, b) => a - b), q = f => t.length ? sec(t[Math.min(t.length - 1, Math.floor(f * t.length))]) : '-';
+      console.log(`  timing ${m.name}: ${t.length} answered · median ${q(0.5)} · p90 ${q(0.9)} · slot waits ${min(m.waitMs)} (all workers)` +
+        (Object.keys(m.fails).length ? ' · failed ' + Object.entries(m.fails).map(([k, v]) => k + ' ' + v).join(', ') : ''));
+    }
+    console.log(`  timing workers (${CONCURRENCY}): downloading ${min(stage.download)} · rendering ${min(stage.render)} (blocks all workers)`);
+    if (leftover.length && cursor < jobs.length) console.log(`NOTE: stopped with work and quota left — ${leftover.join(', ')}. The next run picks it up.`);
+  };
+  const GRACE = (getArg('grace') ? +getArg('grace') : 12) * 60000;                                          // after --minutes, for jobs to finish their last batch
+  const watchdog = setInterval(() => {
+    if (Date.now() < deadline + GRACE) return;
+    console.log(`\nwatchdog: ${busy.size} worker(s) still busy ${GRACE / 60000} min after the time budget — ending the run; their finished pages are saved:`);
+    for (const [, w] of busy) console.log(`  ${((Date.now() - w.since) / 60000).toFixed(0)} min: ${w.what}`);
+    summary(); process.exit(0);
+  }, 15000);
+
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
     let job;
     while ((job = nextJob())) await runJob(job);
   }));
 
-  const leftover = M.filter(m => !m.dead && m.used - m.dayStart < m.L.rpd).map(m => `${m.name.replace('gemini-', '')} had ~${m.L.rpd - m.used + m.dayStart} left`);
-  console.log(`\ndone. ${totalUsed()} requests${M.length > 1 ? ' (' + M.map(m => m.name.replace('gemini-', '') + ':' + m.used + (m.dead ? '✓' : '')).join(' ') + ')' : ''} · ${unitsDone} units${timeUp() ? ' · time budget reached' : ''}`);
-  const sec = ms => (ms / 1000).toFixed(0) + 's', min = ms => (ms / 60000).toFixed(0) + ' min';
-  for (const m of M.filter(m => m.ms.length || Object.keys(m.fails).length)) {
-    const t = [...m.ms].sort((a, b) => a - b), q = f => t.length ? sec(t[Math.min(t.length - 1, Math.floor(f * t.length))]) : '-';
-    console.log(`  timing ${m.name}: ${t.length} answered · median ${q(0.5)} · p90 ${q(0.9)} · slot waits ${min(m.waitMs)} (all workers)` +
-      (Object.keys(m.fails).length ? ' · failed ' + Object.entries(m.fails).map(([k, v]) => k + ' ' + v).join(', ') : ''));
-  }
-  console.log(`  timing workers (${CONCURRENCY}): downloading ${min(stage.download)} · rendering ${min(stage.render)} (blocks all workers)`);
-  if (leftover.length && cursor < jobs.length) console.log(`NOTE: stopped with work and quota left — ${leftover.join(', ')}. The next run picks it up.`);
+  clearInterval(keepAlive); clearInterval(watchdog);
+  summary();
   process.exit(0);
 }
 
