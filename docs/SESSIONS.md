@@ -1397,6 +1397,23 @@ unredacted (email, mobile, roll number). Not added: duplicates, and they would p
 an `optionals.json` entry's `marks`, because that column means the score on that one test copy. Not marked `verified`: no marksheet seen.
 **Verified.** `node build.js && npm run check` 40/40; `copies.json` has `marks: {PSIR: 314}`; `topper/utkarsh-dwivedi/` reads "marks — PSIR 314".
 
+## 2026-12-02 — UPSC Mains previous-year questions: the PYQs tab, Practice from UPSC papers, 515 static pages (DECISION-46, INTENT-20)
+**Asked.** "Take all previous year questions from [upsckata.com/pyq-mains/gs1] and add it to our website. Also include these questions in the practice a question option. Present a design to me before implementing."
+After the design: "Yes, build it. Also, add IFos questions, create static seo pages as well, also optimise for load times and don't affect the overall performance of the website."
+**Found.** upsckata publishes the data as `/data/mains-pyq/<subject>.json` (44 subjects, 24,607 questions, 2016–2026, each with its upsc.gov.in paper PDF) — no scraping of HTML needed. Only ~12 % of GS/Essay
+PYQs already appear in our topper copies (most of our copies are test-series answers), so PYQs had to be a question bank of their own with topper answers as a bonus. Our keyword syllabus tagged only 46 % of GS1 PYQs; upsckata's section/topic tag covers ~100 %.
+**Did.** `tools/pyq-fetch.mjs` → `data/pyq.json`; `build.js` 7c (`loadPyq`, `matchPyq`, `pyqTopics`, `writePyqData`, `writePyqPages`, sitemap, llms.txt, cross-links on `/question/`, `/paper/`, `/optional/`);
+`assets/pyq.js` (lazy tab + Practice source) with a ~0.4 KB hook in `app.js`; `index.html` tab/toggle; `sw.js` cache-first for `data/pyq/*.json?v=`; INV-26 + two budgets; `deploy.yml` excludes the 8.8 MB source; docs.
+The matcher was hand-read twice (385 → 335 pairs): wrong pairs from a swapped word ("Anger"/"Hatred"), a different formula under the same lead-in, a longer same-theme question — each closed by a rule (see DECISION-46 §5).
+**Verified (2026-12-02).** `npm run check` 43/43. Against a build of `main` (`git archive` + `node build.js` in the scratchpad): all 38 `questions-*.json`, `ix/`, `ix-refs.json`, `copies.json` (ignoring the date) and `topics.json`
+byte-identical; boot gzip +0.74 KB (index.html +318 B, app.js +419 B, of 433 KB). Real Chrome, phone slow-4G (1.6 Mbps/150 ms/4× CPU), 3 runs each, one build after the other: first 25 cards 2,649 → 2,651 ms, bytes 774 → 774 KB, TBT 116 → 116 ms;
+`?q=ethics` complete 3,750 → 3,750 ms; repeat 702 → 731 ms. `tools/perf/pyq.cjs`: a plain visit requests no `pyq/` file and no `pyq.js`; the tab cold fetches `index.json` + `gs1.json`; a return visit with the HTTP cache cleared
+reads `gs1.json` from the worker (0 network); Practice from UPSC papers draws a question; no console errors. Built-in browser: PYQs tab (filters, answers open to copies), Practice → UPSC papers → Optional → Sociology → 2023, the old `?practice=sociology` link
+still opens topper-copy mode, 375 px layout (six tabs fit), static pages at 375 px.
+**Not verified / known.** Not on the live site (not pushed). A first run of `perf/browser.cjs` with both builds overlapping gave noisy, non-comparable numbers — discarded; the sequential run above is the one to trust. upsckata's typing vs UPSC's
+printed papers is only hand-sampled; 28 questions (of 24,607) carry a markdown table as pipe text — the paper link is the fallback. IFoS PYQs and optionals without OCR'd copies get no topper answers. An unmatched true pair is missed rather than risk a false one.
+**Process note.** `main` already held DECISION-42–45 (OCR, Drive folders, AIR/year recovery), so this is DECISION-46; INTENT-20 may need renumbering if another branch took it. Built in worktree `.claude/worktrees/mains-pyq`, branch `mains-pyq`; the other session's uncommitted work in the main checkout was not touched. Not committed.
+
 ## 2026-12-01 — First nightly OCR run on the new models read; reset revival and timing lines (DECISION-42 amendment)
 **Asked.** "Check the log after the next run", then "Yes, fix both" (the missed quota reset, and timing in the log).
 **Found.** Run 46597017862 started 6 h late (07:16 UTC), before the Pacific reset, with all Gemini quotas spent; after the reset at 08:00 the dropped models stayed dropped.

@@ -8,7 +8,9 @@ Live: **https://topperscopy.hashin.me**
 
 The question-level database — which topper answered which question, on which page of which PDF —
 comes from **[upsckata.com — "Topper Copies"](https://toppercopies.upsckata.com/)**. This repo is an
-independent, non-commercial mirror. It adds:
+independent, non-commercial mirror. The previous-year-question bank (`data/pyq.json`, the `/pyq/` pages and Practice's
+"UPSC papers" source) is likewise typed from UPSC's published question papers by upsckata.com — each question links to the
+UPSC PDF it comes from. It adds:
 
 - an **Optionals** section (Sociology, Anthropology, History, PSIR, Geography, …), which the source
   database doesn't cover — compiled from institute pages and community submissions, and searchable
@@ -38,6 +40,7 @@ data/link-copies.json       GS/Essay copies that are only a link
 data/optionals.json         optional-subject copies (some with OCR'd questions)
 data/toppers.overrides.json maintainer-verified AIR / marks corrections
 data/interviews.json        mirror of upsckata's Personality Test interview transcripts
+data/pyq.json               UPSC Mains previous-year questions (CSE GS/Essay/optionals + IFoS), as typed from UPSC's papers by upsckata.com — tools/pyq-fetch.mjs refreshes it
         |
   build.js
         |

@@ -86,6 +86,7 @@
     <a class="brand" href="/"><span class="mark">T</span><span>Topper's&nbsp;Copy</span></a>
     <nav class="tabs" aria-label="Sections">
       <button data-view="browse" aria-current="page">Browse</button>
+      <button data-view="pyq">PYQs</button>
       <button data-view="optionals">Optionals</button>
       <button data-view="interviews">Interviews</button>
       <button data-view="submit">Submit</button>
@@ -177,6 +178,7 @@
     <p><strong><a href="toppers.html">Open the full static index of all 1719 toppers and every copy &rarr;</a></strong>
     &nbsp;·&nbsp; <a href="data/copies.json">machine-readable data (JSON)</a>
     &nbsp;·&nbsp; <a href="/llms.txt">llms.txt</a></p>
+    <p><a href="/pyq/">UPSC Mains previous year questions</a> — every GS, Essay, optional and IFoS paper since 2016, year-wise and topic-wise.</p>
     <p>Preparing for your own Personality Test? The <a href="/#interviews">Interviews tab</a> has
     3,863 UPSC interview transcripts — real board-by-board questions, DAF topics and candidate
     backgrounds — to see what boards actually ask.</p>
@@ -385,6 +387,18 @@
     </div>
     <p class="resultmeta" id="iv-resultmeta" role="status" aria-live="polite" aria-atomic="true"></p>
     <div id="iv-results"></div>
+  </section>
+
+  <!-- PYQs: assets/pyq.js builds this the first time the tab opens (DECISION-42) -->
+  <section class="view" id="view-pyq" hidden aria-label="UPSC Mains previous year questions">
+    <div class="hero">
+      <h2>Previous year questions</h2>
+      <p class="lead">
+        Every question UPSC set in Mains since 2016 — CSE GS1–4, Essay and every optional, and IFoS — as printed,
+        year by year and topic by topic. Where a topper's copy answers one, it opens to that copy.
+      </p>
+    </div>
+    <div id="pyq-root"><a href="/pyq/">Browse every paper as a page →</a></div>
   </section>
 
   <!-- SUBMIT -->
@@ -600,6 +614,12 @@
       <span id="practice-streak" class="pstreak"></span>
       <button type="button" id="practice-close" aria-label="Close">✕</button>
     </div>
+    <div class="practice-papers practice-src" id="practice-src" role="group" aria-label="Questions from">
+      <button type="button" data-src="" aria-pressed="true">From topper copies</button>
+      <button type="button" data-src="pyq" aria-pressed="false">UPSC papers (PYQ)</button>
+    </div>
+    <div id="practice-pyq" hidden></div>
+    <div id="practice-cp">
     <div class="practice-papers" id="practice-papers" role="group" aria-label="Pick a paper">
       <button data-pp="" aria-pressed="true">Any</button>
       <button data-pp="GS1">GS1</button>
@@ -621,6 +641,7 @@
         <option value="">Any topic</option>
       </select>
     </label>
+    </div>
     <div id="practice-body"></div>
     <div class="practice-foot">
       <button type="button" id="practice-next" class="btn">Give me a question</button>

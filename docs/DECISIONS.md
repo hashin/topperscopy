@@ -1957,6 +1957,45 @@ Hashin approved the dry run as proposed (2026-12-01). Result: 246 folders → **
 GS4/GS2. *Merge the two Gupta folders by name* — two people (DECISION-22).
 **Reverse if.** As DECISION-43. A cover read wrong is a one-line `COVER` fix and a re-run of `--write` does not re-add skipped files (they are pinned in `SKIP`).
 
+
+## DECISION-46 — UPSC's own Mains questions are a separate, lazily-loaded question bank; the topper-copy shards stay byte-identical
+*2026-12-02 · active · cites INTENT-2, INTENT-20 · extends DECISION-17's Practice, adds a source file; supersedes nothing*
+**Asked.** Hashin, with `upsckata.com/pyq-mains/gs1`: "Take all previous year questions from this and add it to our website. Also include these questions in the
+practice a question option." Then, after a design was shown: also IFoS, static SEO pages, "optimise for load times and don't affect the overall performance".
+**What the source is.** upsckata transcribes UPSC's question papers into `/data/mains-pyq/<subject>.json` — 44 subjects, 24,607 questions 2016–2026: CSE GS1–4 (956 with
+Essay), 26 CSE optionals, 14 IFoS optionals; each row has year, paper, question number and sub-part, marks, words, page, a two-level syllabus tag, and the paper's `upsc.gov.in` PDF.
+**Decision.**
+1. **Source file.** `data/pyq.json` (8.8 MB, tracked, not deployed) is a whole-file refresh by `tools/pyq-fetch.mjs`, like `interviews.json`; their syllabus tree is dropped.
+   Credit stays where DECISION-20 puts it: `README.md`, not the live site; every question links to UPSC's own PDF (`#page=N`).
+2. **A separate bank, not extra rows in the shards.** The PYQs are `data/pyq/<subject>.json` (+ `index.json`, one row per subject with the file's content hash → `?v=`),
+   fetched only when the PYQs tab or Practice's "UPSC papers" source is used, one subject at a time (GS1 11.8 KB gzip … Civil Engineering 91 KB; nothing else at boot).
+   The existing `questions-*.json`, `ix/`, `ix-refs.json`, `copies.json` and `topics.json` are **byte-identical** to a build of `main` (compared file by file, 2026-12-02), so no returning visitor's
+   cached shard is invalidated and boot grows only by the tab button, a dialog toggle and ~0.4 KB of `app.js` (+0.74 KB gzip of 433 KB).
+3. **App code is lazy.** `assets/pyq.js` (5.6 KB gzip, injected on first use, not precached) holds the PYQs tab and the Practice source; `app.js` keeps a ~0.4 KB hook (`withPyq`, `setPSrc`). Its CSS lives
+   in the script, so `style.css` (boot) is unchanged. `sw.js` serves `data/pyq/*.json?v=` cache-first like the shards; `VERSION` is not bumped (the old shell reads the new data fine).
+4. **Topics are upsckata's own two levels** (syllabus section → topic), ~100 % coverage. Our keyword mapping left about half of the GS PYQs untagged (GS1 only 46 % tagged; it was tuned on coaching-test wording). Essay has no tag, so it takes our Essay themes.
+5. **Which topper answered a PYQ** (`matchPyq()`): a deduped topper question of the same paper counts when it passes the near-duplicate rule (DECISION-28) **plus** `pyqSame()`
+   (a PYQ is clean text, so a word only each side has is a different question — "Anger…" ≠ "Hatred…"; at most max(2, a third) extra words) and shares ≥ 50 % of all tokens (≥ 80 % for a formula,
+   where `nearWords()` drops everything a formula is made of); a copy question that reads like two PYQs counts for the closer one. Result: 330 of 24,607 PYQs (GS1 29, GS2 12, GS3 18, GS4 35, Essay 9,
+   Sociology 88, Mathematics 27, …); optionals without OCR'd copies and all IFoS get none. About 12 % of GS PYQs match because most of our copies are test-series answers, not real exam copies.
+   A hand-read of the ~335 first-pass pairs found false matches (different formula, one-word swap, a longer question on the same theme) — each fixed by the rules above; a few true ones are now missed ("ten" vs "10" plus a spelling), on purpose.
+6. **Static pages** (`/pyq/`, `/pyq/<subject>/`, `/pyq/<subject>/<year>/` — 515 pages, own `sitemap-pyq.xml`): a year page is the whole paper in printed order with marks, words, topic, the official PDF and, where matched, the
+   topper answers (`/question/<slug>/` for GS/Essay, topper pages for optionals); a subject page is year links + every question by section/topic with the text cut at ~160 characters (Civil Engineering in full was 400 KB).
+   Matched topper questions get "A UPSC previous year question: UPSC CSE Mains 2021, Q1b" on their `/question/` page; the paper and optional hubs link to `/pyq/`. LaTeX is rendered with `mathText()` (DECISION-40).
+7. **Practice.** A source toggle: *From topper copies* (unchanged, default) | *UPSC papers (PYQ)*: GS1–4 / Essay / Optional / IFoS, Subject, Year, Topic; uniform random with the same seen-list (`pyq:<subject>[:year][:topic]`); no
+   "prefer answered" bias — a PYQ session should cover the paper. The choice is remembered (`tc-practice.src`). The PYQs tab's own filters (subject, year, topic, "with topper answers", text) end in a Practise button.
+**Rejected.**
+- *Fold PYQs into the existing shards and search index* — changes every shard's hash (a re-download for every returning visitor) and adds ~25,000 questions to a search that today reads 130 KB of refs; PYQ text would also turn up as fake "answers" in Browse.
+- *Tag matched topper questions with their PYQ year in the shard rows* — same cost as above for a label; the static pages and the PYQ list already show the link.
+- *All PYQs in one file* — 5.7 MB raw, ~1.5 MB gzip, for a visitor who wants GS1.
+- *Our keyword syllabus for PYQ topics* — half the GS PYQs untagged. *Client-side KaTeX* — a CDN dependency; the Unicode text is what the site already does for optionals.
+- *Static pages per question* — 24,607 near-empty pages; the year page is the unit UPSC itself uses and what people search ("UPSC Mains 2023 GS1 question paper").
+**Reverse if.** A student reports a PYQ shown with the wrong topper answers (tighten `pyqSame()`/`pyqClose()` first), upsckata's transcription proves unreliable (diff `pyq.json` against UPSC's PDFs for a sample), or `/pyq/`
+pages hurt crawl budget for the main pages (drop optional/IFoS year pages from the sitemap, keep them linked).
+**Enforced by.** INV-26 (every subject file exists with its index hash and row count, every row has a year and text, every paper link is `upsc.gov.in`, every answer resolves to a copy, a static page exists for every year);
+BUDGETs `pyq.js` (8 KB) and `pyq subject` (110 KB, the largest single file); INV-4/INV-17/INV-24 and the unchanged shard hashes prove the existing data did not move; `app.js` stays within 30 KB (30.0 measured).
+**Not covered.** Whether upsckata's typing matches UPSC's printed paper beyond a hand-read sample; figures and tables in questions (the paper link is the fallback); matched answers for IFoS and for optionals with no OCR'd copies.
+
 ## DECISION-45 — A missing AIR/year is also read from a searchable copy's link entry and from VisionIAS's old file names
 *2026-12-02 · active · GitHub issue #2 · extends DECISION-34 (its tier comes first, unchanged) · cites DECISION-31, DECISION-32*
 **Context.** After DECISION-34, 226 of 1,927 toppers had no AIR and 462 no year, Tina Dabi (AIR 1, 2015) among them. Two causes, both in `build.js`, neither missing data:
