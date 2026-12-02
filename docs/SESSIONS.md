@@ -1444,3 +1444,14 @@ Cause: `AbortSignal.timeout` timers are unref'd; with one request hung and all o
 `ocr-gemini.yml`: commit step `if: !cancelled()`. DECISION-42 amendment 2.
 **Verified.** Mock with a hung request: old code exit 13 with the same "unsettled top-level await"; new code prints the watchdog report naming the stuck booklet, then the summary, exit 0.
 **Not done.** Not tested on a real run. Why Gemma runs at ~4 requests/min is still open: this run's timing lines (from PR #41) will say.
+
+## 2026-12-02 — First OCR run on the merged code read; page rendering no longer freezes the workers (DECISION-42 amendment 3)
+**Asked.** "Check the log after the next run", then "Yes, fix both" (the render stall and the watchdog's stale list).
+**Found.** Run 46820277935 succeeded: revival at 08:02:02, 1,414 requests, +349 booklets committed (run 2's included), deploy ran. Rendering took 233 of 300 min and
+blocked every worker; Gemma had 970 HTTP 503 against 399 answers; 47 of the watchdog's 55 entries were failed downloads never removed; Gemma reads as well as Gemini.
+**Did.** `ocr-pipeline.mjs`: `renderPageAsync` with a core-bound semaphore, pages of a request rendered in parallel; `busy.delete` in a `finally`; a body timeout in
+`getPdf`; a `download failed` log line. DECISION-42 amendment 3.
+**Verified.** Mock (24 booklets from a real 23-page PDF, 12 workers, fake 300 ms Gemini): old code 281 s, new code 80 s, both 96 requests / 24 units; median latency 10 s
+→ 0 s. A mock with two 404 downloads and one hung request: the new watchdog lists only the hung job and logs both failed downloads. A stalled body (local server) is
+aborted by the timer shape used. `node build.js && npm run check` 43/43.
+**Not done.** Not seen on a real run. The ~47 Drive download failures have no reason yet; the new log line will give it.
