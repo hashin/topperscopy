@@ -57,9 +57,9 @@ const BUDGETS = {
   'index bucket': { ceiling: 60, files: [], ixBucket: true, why: 'largest data/ix/<two letters>.json — one per query term' },
   // A -deep file is fetched on its own (two papers at a time), so the ceiling is per file, like the part budgets.
   'deep part': { ceiling: 160, files: [], deepPart: true, why: 'largest single questions-*-deep.json (GS4 case studies)' },
-  // DECISION-45, measured 2026-12-02: pyq.js 5.4 KB; largest subject file ~93 KB (Civil Engineering — long numericals). Neither is
+  // DECISION-46, measured 2026-12-02: pyq.js 5.4 KB; largest subject file ~93 KB (Civil Engineering — long numericals). Neither is
   // part of boot: pyq.js loads when the PYQs tab or Practice's "UPSC papers" is first used, then one subject file at a time.
-  'pyq.js': { ceiling: 8, files: ['assets/pyq.js'], why: 'the PYQs tab + Practice from UPSC papers, fetched on first use only (DECISION-45)' },
+  'pyq.js': { ceiling: 8, files: ['assets/pyq.js'], why: 'the PYQs tab + Practice from UPSC papers, fetched on first use only (DECISION-46)' },
   'pyq subject': { ceiling: 110, files: [], pyqFile: true, why: 'largest data/pyq/<subject>.json — the one file a PYQ view or practice question waits on' },
   'interview list': { ceiling: 220, files: ['data/interview-list.json'], why: 'lazy-loaded only when the Interviews tab opens — never part of boot (INTENT-2)' }
 };
@@ -198,7 +198,7 @@ check('INV-25', 'DECISION-40', 'Every optional subject with questions has a syll
   const cover = Object.entries(by).map(([p, b]) => `${p} ${Math.round(100 * b[1] / b[0])}%`).join(', ');
   return { ok: !noSyl.length && !unknown && !low.length, detail: noSyl.length ? 'no syllabus in data/syllabus-optionals.json for: ' + noSyl.join(', ') : unknown ? `${unknown} topic ids not in topics.json` : low.length ? 'under 75 % with a topic (add keywords): ' + low.join(', ') : cover };
 });
-check('INV-26', 'DECISION-45', 'Every PYQ subject file named in data/pyq/index.json exists with that hash, every question has a year and text, every paper link is UPSC\'s own, every answer resolves to a copy, and each subject has a static page per year', () => {
+check('INV-26', 'DECISION-46', 'Every PYQ subject file named in data/pyq/index.json exists with that hash, every question has a year and text, every paper link is UPSC\'s own, every answer resolves to a copy, and each subject has a static page per year', () => {
   if (!exists('data/pyq/index.json')) return { ok: false, detail: 'data/pyq/index.json missing' };
   const ids = new Set(copies.map(c => cid(c.u))), bad = [];
   let n = 0, answered = 0, pages = 0;

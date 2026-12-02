@@ -1075,7 +1075,7 @@
     $$('#practice-src button').forEach(function (b) { b.addEventListener('click', function () { setPSrc(b.dataset.src); }); });
     $('#practice-open').classList.toggle('nudge', !practicedToday());
   }
-  // Practice from topper copies ('') or UPSC papers ('pyq', assets/pyq.js, DECISION-45); no #practice-pyq = an old cached index.html
+  // Practice from topper copies ('') or UPSC papers ('pyq', assets/pyq.js, DECISION-46); no #practice-pyq = an old cached index.html
   function setPSrc(src) {
     var o = pStore(), pp = $('#practice-pyq');
     if (pp) {

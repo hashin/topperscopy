@@ -1889,6 +1889,13 @@ Gemma downsizes each page to ~300 tokens (Gemini: ~1,130), and on the dense whol
 subjects and Drive folders were not in the bench sample.
 **Revisit when** a Flash-Lite successor appears, 3.8 Flash stops returning 503, or the nightly yield report shows Gemma-read GS4 booklets running low — each
 question records its `model`, so those can be re-queued for Flash-Lite with `redo`.
+**Amendment (2026-12-01, first real run).** Run 46597017862 (the 01:00 UTC cron, started by GitHub at 07:16) began before the 08:00 UTC Pacific
+reset with every Gemini quota already spent, and a model dropped for its day stayed dropped for the whole run: ~1,060 Gemini requests went unused for 4 h.
+Gemma carried it (26B 853, 31B 314, Gemini 21) at ~4 requests/min, not the ~10 estimated above; 25 timeouts, 31 network errors, 15 batches left for the next
+run. Its GS4 yield matched Gemini's (102 booklets, 13.9 questions against a median of 15.0; Gemini 14.1 / 14.8); its 18 handwritten Lukmaan Essay booklets read poorly.
+Two changes: (1) a per-day 429 drops a model **until the next Pacific midnight** (`nextPacificMidnight()`, +2 min), after which it is used again with a fresh
+cap; (2) the run ends with `timing` lines per model (answered, median / p90 latency, slot waits, failures by kind) and the workers' download and render time,
+since `pdftoppm` is synchronous and stalls every worker. Concurrency is unchanged until a run's timing lines say what limits Gemma.
 
 ## DECISION-43 — An optional copy that is a Google Drive folder is split into one entry per PDF
 *2026-12-01 · active · cites DECISION-17, DECISION-22, DECISION-40 · narrows where DECISION-41 applies (its folder reader stays for every folder not split)*
@@ -1944,7 +1951,7 @@ GS4/GS2. *Merge the two Gupta folders by name* — two people (DECISION-22).
 **Reverse if.** As DECISION-43. A cover read wrong is a one-line `COVER` fix and a re-run of `--write` does not re-add skipped files (they are pinned in `SKIP`).
 
 
-## DECISION-45 — UPSC's own Mains questions are a separate, lazily-loaded question bank; the topper-copy shards stay byte-identical
+## DECISION-46 — UPSC's own Mains questions are a separate, lazily-loaded question bank; the topper-copy shards stay byte-identical
 *2026-12-02 · active · cites INTENT-2, INTENT-20 · extends DECISION-17's Practice, adds a source file; supersedes nothing*
 **Asked.** Hashin, with `upsckata.com/pyq-mains/gs1`: "Take all previous year questions from this and add it to our website. Also include these questions in the
 practice a question option." Then, after a design was shown: also IFoS, static SEO pages, "optimise for load times and don't affect the overall performance".
@@ -1981,3 +1988,25 @@ pages hurt crawl budget for the main pages (drop optional/IFoS year pages from t
 **Enforced by.** INV-26 (every subject file exists with its index hash and row count, every row has a year and text, every paper link is `upsc.gov.in`, every answer resolves to a copy, a static page exists for every year);
 BUDGETs `pyq.js` (8 KB) and `pyq subject` (110 KB, the largest single file); INV-4/INV-17/INV-24 and the unchanged shard hashes prove the existing data did not move; `app.js` stays within 30 KB (30.0 measured).
 **Not covered.** Whether upsckata's typing matches UPSC's printed paper beyond a hand-read sample; figures and tables in questions (the paper link is the fallback); matched answers for IFoS and for optionals with no OCR'd copies.
+
+## DECISION-45 — A missing AIR/year is also read from a searchable copy's link entry and from VisionIAS's old file names
+*2026-12-02 · active · GitHub issue #2 · extends DECISION-34 (its tier comes first, unchanged) · cites DECISION-31, DECISION-32*
+**Context.** After DECISION-34, 226 of 1,927 toppers had no AIR and 462 no year, Tina Dabi (AIR 1, 2015) among them. Two causes, both in `build.js`, neither missing data:
+1. When the nightly OCR reads a `link-copies.json` copy, its PDF becomes searchable and `buildCopies()` skipped the link entry, and that entry's `air`/`year`
+   with it. The OCR rows carry neither. Tina Dabi's 10 entries all say `air: 1`, but all 13 of her copies came from the searchable set. As the OCR reads more copies,
+   the number of toppers losing an AIR keeps growing.
+2. `fromFilename()` read the URL after `loadSources()` rewrote it. VisionIAS's new names are hashes (DECISION-31) and an R2 key is ours (DECISION-32), so the
+   `…_rank_73.pdf` hint DECISION-34 relies on was gone for every moved copy.
+**Decision.** `loadSources()` returns `was` (served URL → recorded URLs). A searchable copy reads AIR/year from its recorded names when the served one has none, and
+keeps a rank hint `ro` that counts both. A skipped link entry for the same topper leaves its AIR/year on the copy as `sa`/`sy`; an AIR outside 1..1100 or a year outside
+2013..2030 is ignored, because a few VisionIAS entries carry the file number (4513) as the AIR. `buildToppers()` fills a *blank* AIR in order: the served-name hint
+(DECISION-34), the hint including recorded names, then the stated AIR. Each tier applies only when all of the person's copies agree. The year is filled the same way from `sy`.
+A copy's own AIR/year (question pages, `dataset/`) take `sa`/`sy` after the people are resolved.
+**Result** (diffed against the main build, every topper): AIR missing 226 → **59** (+167), year missing 462 → **67** (+395), **0** existing AIRs or years changed, 0 copy lists changed.
+Spot-checked: Tina Dabi 1/2015, Anudeep Durishetty 1/2017, Gaurav Agrawal 1/2013, Artika Shukla 4/2015, Nidhi Gupta 3/2014.
+**Rejected.** *Stated AIR before the rank hint* — changed 2 AIRs that DECISION-34 had filled: Nirmal Kumar 82 → 92, and Rahul Sehkhar 75 → 4513, a file number. *Recorded-name hints
+in the first tier* — Bhanu Pratap Singh (372 and 619) and Bharti Meena (483 and 669; one VisionIAS student id, so probably two attempts) would have lost their AIR to the
+disagreement. *Set the copy's `r` from the entry directly* — it would join "first copy wins" and could replace an AIR the person already had.
+**Left.** 59 without an AIR: 9 whose sources disagree (Ravi Kumar 84/337, Vivek Yadav 272/361/487, Rajnish Patel, …, probably two people under one name: DECISION-22),
+the rest are in no data we hold: `node tools/missing-air.mjs dump`. Many are first names only ("Aakriti", 21 copies), a separate name-quality problem.
+**Reverse if.** A "Report a problem" shows a wrong AIR from a link entry: fix the entry, or add an override for the person.

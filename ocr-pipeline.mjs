@@ -874,7 +874,16 @@ const PAID_LIMITS = { rpm: 1000, tpm: 1e9, rpd: 1e6 };
 // whichever is tighter, its rpm or its tpm at the tokens a request has been costing (first guess: 7,000).
 function modelPacer(name, paid = false) {
   const L = paid ? PAID_LIMITS : (MODEL_LIMITS[name] || { rpm: 15, tpm: 250e3, rpd: 500 });
-  return { name, L, think: paid ? null : (MODEL_LIMITS[name] || {}).think || null, used: 0, dead: false, next: 0, tok: 7000 };
+  return { name, L, think: paid ? null : (MODEL_LIMITS[name] || {}).think || null, used: 0, dead: false, next: 0, tok: 7000,
+    dayStart: 0, revive: 0, ms: [], waitMs: 0, fails: {} };
+}
+// The free per-day counters reset at midnight US-Pacific. A run can span that moment (GitHub starts scheduled runs hours
+// late, 2026-12-01), so a model dropped for its day is taken back once the Pacific date has turned. Twice a year the day
+// is 23 or 25 hours and this lands an hour off; too early only earns another per-day 429, which sets a correct time.
+function nextPacificMidnight(now = Date.now()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hourCycle: 'h23',
+    hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(new Date(now)).map(x => [x.type, x.value]));
+  return now - ((+p.hour * 60 + +p.minute) * 60 + +p.second) * 1000 - now % 1000 + 86400000 + 120000;  // +2 min margin
 }
 function reserveSlot(m) {
   const now = Date.now(), at = Math.max(now, m.next);
@@ -1464,7 +1473,11 @@ if (cmd === 'gemini') {
   // cap is a paranoia limit only — 10 % above each model's quota, so the API's own per-day 429 is what stops it
   const capOf = m => getArg('requests') ? +getArg('requests') : Math.ceil(m.L.rpd * 1.1);
   const live = () => {
-    const ok = M.filter(m => !m.dead && m.used < capOf(m)), main = ok.filter(m => !m.fb);
+    for (const m of M) if (m.dead && m.revive && Date.now() >= m.revive) {
+      Object.assign(m, { dead: false, revive: 0, dayStart: m.used, next: 0 });
+      console.log(`  ${m.name}: Pacific day turned · back in use`);
+    }
+    const ok = M.filter(m => !m.dead && m.used - m.dayStart < capOf(m)), main = ok.filter(m => !m.fb);
     return main.length ? main : ok;
   };
   const perReq = 6;                                                  // page images per request
@@ -1534,6 +1547,9 @@ if (cmd === 'gemini') {
   fs.mkdirSync(GRAW, { recursive: true });
   const totalUsed = () => M.reduce((a, m) => a + m.used, 0);
   let unitsDone = 0, allDead = false;
+  // where the run's time went, printed at the end: the log is the only window into a scheduled run
+  const stage = { download: 0, render: 0 };
+  const fail = (m, why) => { m.fails[why] = (m.fails[why] || 0) + 1; };
 
   // Concurrency is across JOBS, not page-batches within one job, so a job's
   // own pages stay strictly in order — the <<CUT>> stitch across a page
@@ -1545,7 +1561,9 @@ if (cmd === 'gemini') {
     const { fetchUrl } = resolve(job.c.representative);
     if (!fetchUrl) return;
     KEEP_PDFS = true;
+    let t0 = Date.now();
     const meta = await getPdf(fetchUrl, { needFile: true });
+    stage.download += Date.now() - t0;
     const pdfPath = path.join(PDFDIR, sha1(fetchUrl) + '.pdf');
     if (meta.error || !fs.existsSync(pdfPath)) {
       fs.writeFileSync(job.outPath, JSON.stringify({ ...job.rec, error: meta.error || 'no-pdf' }));
@@ -1568,6 +1586,7 @@ if (cmd === 'gemini') {
       const slice = pages.slice(i, i + perReq);
       const parts = [{ text: PROMPT }];
       const rendered = [];
+      t0 = Date.now();                                               // pdftoppm is synchronous: this time stalls every worker
       for (const p of slice) {
         const prefix = path.join(PAGEDIR, `g_${job.sha}_p${p}`);
         let img = null;
@@ -1576,6 +1595,7 @@ if (cmd === 'gemini') {
         parts.push({ inline_data: { mime_type: 'image/png', data: fs.readFileSync(img).toString('base64') } });
         rendered.push({ p, img });
       }
+      stage.render += Date.now() - t0;
       if (!rendered.length) continue;
 
       let texts = null, jm = null;
@@ -1583,11 +1603,19 @@ if (cmd === 'gemini') {
         jm = pickModel();                                        // fresh model each attempt: the live one free soonest
         if (!jm) { allDead = true; break; }
         const wait = reserveSlot(jm);
+        jm.waitMs += wait;
         if (wait) await new Promise(r => setTimeout(r, wait));
+        const tq = Date.now();
         try {
           const res = await askModel(jm, parts, KEY);
+          if (res.status) fail(jm, res.status === 429 && !res.perDay ? '429/min' : 'HTTP ' + res.status);
           if (res.status === 429) {
-            if (res.perDay) { jm.dead = true; console.log(`  ${jm.name}: daily quota drained · ${live().length} model(s) left`); continue; }  // next attempt picks another model, no wait
+            if (res.perDay) {                                    // next attempt picks another model, no wait
+              const first = !jm.dead;                            // requests already in flight 429 too: say it once
+              Object.assign(jm, { dead: true, revive: nextPacificMidnight() });
+              if (first) console.log(`  ${jm.name}: daily quota drained until ${new Date(jm.revive).toISOString().slice(11, 16)} UTC · ${live().length} model(s) left`);
+              continue;
+            }
             console.log(`  ${jm.name} minute-limited, ${res.wait}s (${attempt + 1}/12)`);
             jm.next = Math.max(jm.next, Date.now() + res.wait * 1000);   // other jobs skip it meanwhile
             continue;
@@ -1596,7 +1624,8 @@ if (cmd === 'gemini') {
           if (res.status >= 500) { await new Promise(r => setTimeout(r, 4000 + attempt * 4000)); continue; }
           if (res.status) { console.log(`  ${jm.name} HTTP ${res.status}: ${res.msg}`); texts = []; break; }
           texts = res.arr.length ? res.arr : res.out ? rendered.map((_, k) => k === 0 ? res.out : '') : [];
-        } catch (e) { console.log(`  request failed (${attempt + 1}/12): ${e.message}`); await new Promise(r => setTimeout(r, 3000)); }
+          jm.ms.push(Date.now() - tq);
+        } catch (e) { fail(jm, e.name === 'TimeoutError' ? 'timeout' : 'network'); console.log(`  request failed (${attempt + 1}/12): ${e.message}`); await new Promise(r => setTimeout(r, 3000)); }
       }
       if (allDead) { console.log('  every model 429\'d — daily quota fully drained, stopping'); break; }
       if (texts === null) { console.log('  batch failed after retries, will retry next run'); continue; }  // pages stay unmarked
@@ -1634,8 +1663,15 @@ if (cmd === 'gemini') {
     while ((job = nextJob())) await runJob(job);
   }));
 
-  const leftover = M.filter(m => !m.dead && m.used < m.L.rpd).map(m => `${m.name.replace('gemini-', '')} had ~${m.L.rpd - m.used} left`);
+  const leftover = M.filter(m => !m.dead && m.used - m.dayStart < m.L.rpd).map(m => `${m.name.replace('gemini-', '')} had ~${m.L.rpd - m.used + m.dayStart} left`);
   console.log(`\ndone. ${totalUsed()} requests${M.length > 1 ? ' (' + M.map(m => m.name.replace('gemini-', '') + ':' + m.used + (m.dead ? '✓' : '')).join(' ') + ')' : ''} · ${unitsDone} units${timeUp() ? ' · time budget reached' : ''}`);
+  const sec = ms => (ms / 1000).toFixed(0) + 's', min = ms => (ms / 60000).toFixed(0) + ' min';
+  for (const m of M.filter(m => m.ms.length || Object.keys(m.fails).length)) {
+    const t = [...m.ms].sort((a, b) => a - b), q = f => t.length ? sec(t[Math.min(t.length - 1, Math.floor(f * t.length))]) : '-';
+    console.log(`  timing ${m.name}: ${t.length} answered · median ${q(0.5)} · p90 ${q(0.9)} · slot waits ${min(m.waitMs)} (all workers)` +
+      (Object.keys(m.fails).length ? ' · failed ' + Object.entries(m.fails).map(([k, v]) => k + ' ' + v).join(', ') : ''));
+  }
+  console.log(`  timing workers (${CONCURRENCY}): downloading ${min(stage.download)} · rendering ${min(stage.render)} (blocks all workers)`);
   if (leftover.length && cursor < jobs.length) console.log(`NOTE: stopped with work and quota left — ${leftover.join(', ')}. The next run picks it up.`);
   process.exit(0);
 }

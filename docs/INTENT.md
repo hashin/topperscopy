@@ -349,4 +349,4 @@ Record them here rather than guessing. Move them into an `INTENT-n` once he deci
 > "Take all previous year questions from this [upsckata.com/pyq-mains/gs1] and add it to our website. Also include these questions in the practice a question option." Then: "Yes, build it. Also, add IFos questions,
 > create static seo pages as well, also optimise for load times and don't affect the overall performance of the website."
 
-Wants: the PYQs themselves (not just the ones toppers happened to answer) browsable and practisable; IFoS included; static pages people can find by search; no cost to a visitor who never opens them. Done as DECISION-45.
+Wants: the PYQs themselves (not just the ones toppers happened to answer) browsable and practisable; IFoS included; static pages people can find by search; no cost to a visitor who never opens them. Done as DECISION-46.

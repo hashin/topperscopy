@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Re-download the UPSC Mains previous-year questions (CSE GS/Essay/optionals + IFoS optionals) that upsckata.com
-// transcribed from UPSC's own question papers, into data/pyq.json — the source file build.js reads (DECISION-45).
+// transcribed from UPSC's own question papers, into data/pyq.json — the source file build.js reads (DECISION-46).
 // Whole-file refresh, like data/interviews.json: run it once a year after UPSC posts the new papers, then build.
 //
 //   node tools/pyq-fetch.mjs            # writes data/pyq.json

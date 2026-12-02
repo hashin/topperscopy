@@ -1397,14 +1397,14 @@ unredacted (email, mobile, roll number). Not added: duplicates, and they would p
 an `optionals.json` entry's `marks`, because that column means the score on that one test copy. Not marked `verified`: no marksheet seen.
 **Verified.** `node build.js && npm run check` 40/40; `copies.json` has `marks: {PSIR: 314}`; `topper/utkarsh-dwivedi/` reads "marks — PSIR 314".
 
-## 2026-12-02 — UPSC Mains previous-year questions: the PYQs tab, Practice from UPSC papers, 515 static pages (DECISION-45, INTENT-20)
+## 2026-12-02 — UPSC Mains previous-year questions: the PYQs tab, Practice from UPSC papers, 515 static pages (DECISION-46, INTENT-20)
 **Asked.** "Take all previous year questions from [upsckata.com/pyq-mains/gs1] and add it to our website. Also include these questions in the practice a question option. Present a design to me before implementing."
 After the design: "Yes, build it. Also, add IFos questions, create static seo pages as well, also optimise for load times and don't affect the overall performance of the website."
 **Found.** upsckata publishes the data as `/data/mains-pyq/<subject>.json` (44 subjects, 24,607 questions, 2016–2026, each with its upsc.gov.in paper PDF) — no scraping of HTML needed. Only ~12 % of GS/Essay
 PYQs already appear in our topper copies (most of our copies are test-series answers), so PYQs had to be a question bank of their own with topper answers as a bonus. Our keyword syllabus tagged only 46 % of GS1 PYQs; upsckata's section/topic tag covers ~100 %.
 **Did.** `tools/pyq-fetch.mjs` → `data/pyq.json`; `build.js` 7c (`loadPyq`, `matchPyq`, `pyqTopics`, `writePyqData`, `writePyqPages`, sitemap, llms.txt, cross-links on `/question/`, `/paper/`, `/optional/`);
 `assets/pyq.js` (lazy tab + Practice source) with a ~0.4 KB hook in `app.js`; `index.html` tab/toggle; `sw.js` cache-first for `data/pyq/*.json?v=`; INV-26 + two budgets; `deploy.yml` excludes the 8.8 MB source; docs.
-The matcher was hand-read twice (385 → 335 pairs): wrong pairs from a swapped word ("Anger"/"Hatred"), a different formula under the same lead-in, a longer same-theme question — each closed by a rule (see DECISION-45 §5).
+The matcher was hand-read twice (385 → 335 pairs): wrong pairs from a swapped word ("Anger"/"Hatred"), a different formula under the same lead-in, a longer same-theme question — each closed by a rule (see DECISION-46 §5).
 **Verified (2026-12-02).** `npm run check` 43/43. Against a build of `main` (`git archive` + `node build.js` in the scratchpad): all 38 `questions-*.json`, `ix/`, `ix-refs.json`, `copies.json` (ignoring the date) and `topics.json`
 byte-identical; boot gzip +0.74 KB (index.html +318 B, app.js +419 B, of 433 KB). Real Chrome, phone slow-4G (1.6 Mbps/150 ms/4× CPU), 3 runs each, one build after the other: first 25 cards 2,649 → 2,651 ms, bytes 774 → 774 KB, TBT 116 → 116 ms;
 `?q=ethics` complete 3,750 → 3,750 ms; repeat 702 → 731 ms. `tools/perf/pyq.cjs`: a plain visit requests no `pyq/` file and no `pyq.js`; the tab cold fetches `index.json` + `gs1.json`; a return visit with the HTTP cache cleared
@@ -1412,4 +1412,26 @@ reads `gs1.json` from the worker (0 network); Practice from UPSC papers draws a 
 still opens topper-copy mode, 375 px layout (six tabs fit), static pages at 375 px.
 **Not verified / known.** Not on the live site (not pushed). A first run of `perf/browser.cjs` with both builds overlapping gave noisy, non-comparable numbers — discarded; the sequential run above is the one to trust. upsckata's typing vs UPSC's
 printed papers is only hand-sampled; 28 questions (of 24,607) carry a markdown table as pipe text — the paper link is the fallback. IFoS PYQs and optionals without OCR'd copies get no topper answers. An unmatched true pair is missed rather than risk a false one.
-**Process note.** `main` already held DECISION-42/43/44 (OCR) and the main checkout's search-prototype branch claims 42 too, so this is DECISION-45; INTENT-20 may need renumbering if another branch took it. Built in worktree `.claude/worktrees/mains-pyq`, branch `mains-pyq`; the other session's uncommitted work in the main checkout was not touched. Not committed.
+**Process note.** `main` already held DECISION-42–45 (OCR, Drive folders, AIR/year recovery), so this is DECISION-46; INTENT-20 may need renumbering if another branch took it. Built in worktree `.claude/worktrees/mains-pyq`, branch `mains-pyq`; the other session's uncommitted work in the main checkout was not touched. Not committed.
+
+## 2026-12-01 — First nightly OCR run on the new models read; reset revival and timing lines (DECISION-42 amendment)
+**Asked.** "Check the log after the next run", then "Yes, fix both" (the missed quota reset, and timing in the log).
+**Found.** Run 46597017862 started 6 h late (07:16 UTC), before the Pacific reset, with all Gemini quotas spent; after the reset at 08:00 the dropped models stayed dropped.
+`done. 1188 requests` (Gemma 26B 853, 31B 314, Gemini 21) · 130 units · time budget reached; job 306 of 350 min; bot commit f0b5466 (+1,570 questions, 1,458 from
+Gemma-read booklets, mostly Lukmaan GS4) and a deploy. Gemma ~4 requests/min against ~10 estimated. The 08:20 run never started (GitHub skipped it).
+**Did.** `ocr-pipeline.mjs gemini`: per-day 429 → `revive` at the next Pacific midnight, `dayStart` so the cap counts from the reset; "drained" logged once per model;
+`timing` lines at the end. DECISION-42 amendment.
+**Verified.** `nextPacificMidnight()` on PST, PDT and both 2026 DST-change nights; a mock run (fetch and `Date.now` patched: Flash-Lite spent, then the clock jumps
+25 h) shows Flash-Lite dropped "until 08:02 UTC", Gemma carrying, then "Pacific day turned · back in use" and Flash-Lite taking the batches again; the timing lines count
+the mock's timeout and network error. `node build.js && npm run check` 40/40.
+**Not done.** No real run with these changes yet; the 16:40 UTC run (46695658857, old code) is the first with fresh Gemini quota and is still running.
+
+## 2026-12-02 — Issue #2: 167 missing AIRs and 395 missing years recovered (DECISION-45)
+**Asked.** "Look at issue #2 about missing AIRs", then "Yes, fix them".
+**Found.** 226 toppers without an AIR and 462 without a year, mostly from `build.js` dropping data we hold: a link entry's AIR/year was discarded once OCR made its
+PDF searchable (159 toppers, Tina Dabi among them), and `rank_N` hints were read from VisionIAS's new hash URLs instead of the old names.
+**Did.** `build.js`: `loadSources()` returns `was`, and `buildCopies()` keeps the skipped entry's AIR/year (`sa`/`sy`, range-checked) and the old-name rank (`ro`). In
+`buildToppers()` these fill only blanks, after DECISION-34's hint. Doc updates: DECISION-45 and one line in CLAUDE.md.
+**Verified.** Diffed every topper against a build of main: AIR missing 226 → 59, year missing 462 → 67, 0 existing AIRs/years changed, 0 copy lists changed. The first
+attempt changed 4 AIRs; the tier order and range check that fixed them are in DECISION-45. `npm run check` 40/40. Top new AIRs match known results.
+**Not done.** The 59 left (9 conflicting names, the rest absent from our data) are for `tools/missing-air.mjs`; issue #2 stays open for them. Shipped as PR #40.

@@ -1,4 +1,4 @@
-/* UPSC Mains previous-year questions (DECISION-45): the PYQs tab and Practice's "UPSC papers" source.
+/* UPSC Mains previous-year questions (DECISION-46): the PYQs tab and Practice's "UPSC papers" source.
    Loaded by app.js the first time either is used, so a visitor who never opens them pays nothing; app.js hands
    over the few helpers it needs as TC.app. Data: data/pyq/index.json (one row per subject, with each file's
    content hash), then data/pyq/<subject>.json?v=<hash> for the subject on screen only — the service worker keeps

@@ -10,7 +10,7 @@
    Search index (DECISION-33): data/ix/<key>.json?v=<build> follows the same cache-first rule. data/ix-refs.json, which names
    the build, is stale-while-revalidate like the rest: old refs and old buckets still agree with each other. When a bucket
    from a newer build shows up, the app asks for the refs with cache:'reload', and that one must reach the network.
-   UPSC PYQs (DECISION-45): data/pyq/<subject>.json?v=<hash> is cache-first too — the hash comes from data/pyq/index.json,
+   UPSC PYQs (DECISION-46): data/pyq/<subject>.json?v=<hash> is cache-first too — the hash comes from data/pyq/index.json,
    which is stale-while-revalidate like the rest. assets/pyq.js is not precached: most visitors never load it.
    Bump VERSION on any shell change to force a full refresh. */
 var VERSION = 'tc-v31';

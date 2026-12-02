@@ -259,19 +259,26 @@ function loadSources() {
   const mirror = readJson(path.join(DATA, 'pdf-mirror.json'), {});
   const mbase = process.env.MIRROR === 'off' ? '' : String((mirror._meta || {}).base || '').replace(/\/$/, '');
   const mfiles = mirror.files || {};
+  const to = (b, n) => {
+    const f = mbase && mfiles[n];
+    if (f && f.status === 'ok' && f.key && f.origin === 'down') return mbase + '/' + f.key;           // the publisher's link by default; R2 only while it is dead
+    // A copy whose R2 object was released because the Internet Archive provably holds the identical file (DECISION-37) falls back to that snapshot instead.
+    if (f && f.status === 'archived' && /^\d{14}$/.test(f.wb || '') && f.origin === 'down') return 'https://web.archive.org/web/' + f.wb + 'id_/' + n;
+    return n;
+  };
+  // The URL a copy is served at may not be the one we recorded: VisionIAS's new names are hashes and an R2 key is ours, so the
+  // file name that says "rank_73" (fromFilename) is only in the old URL. `was` keeps it, served URL -> recorded URLs (DECISION-45).
+  const was = new Map();
   const mv = u => {
     const i = (u || '').indexOf('#'), b = i < 0 ? u : u.slice(0, i), tail = i < 0 ? '' : u.slice(i);
-    const n = moves[b] && b !== '_note' ? moves[b] : b;
-    const f = mbase && mfiles[n];
-    if (f && f.status === 'ok' && f.key && f.origin === 'down') return mbase + '/' + f.key + tail;           // the publisher's link by default; R2 only while it is dead
-    // A copy whose R2 object was released because the Internet Archive provably holds the identical file (DECISION-37) falls back to that snapshot instead.
-    if (f && f.status === 'archived' && /^\d{14}$/.test(f.wb || '') && f.origin === 'down') return 'https://web.archive.org/web/' + f.wb + 'id_/' + n + tail;
-    return n + tail;
+    const out = to(b, moves[b] && b !== '_note' ? moves[b] : b);
+    if (out !== b) { const w = was.get(out) || was.set(out, new Set()).get(out); w.add(b); }
+    return out + tail;
   };
   rows.forEach(r => { r.url = mv(r.url); });
   optionals.forEach(o => { o.url = mv(o.url); });
   links.forEach(e => { e.url = mv(e.url); });
-  return { rows, optionals, links };
+  return { rows, optionals, links, was };
 }
 
 /* ======================================================================
@@ -327,7 +334,7 @@ function canonicaliseNames({ rows, optionals, links }) {
 // In memory a copy is { t, c, p, u, y, r, q:[[page, text, marks, words]], prov, link, optional, note, marks }.
 // A PDF lives in exactly ONE copy, and its URL (without the #page fragment) IS the copy's key —
 // everywhere: copies.json, the question shards, the dataset. No id to mint, drift or collide.
-function buildCopies({ rows, optionals, links }) {
+function buildCopies({ rows, optionals, links, was = new Map() }) {
   const groups = new Map();
   for (const r of rows) {
     if (!r.url) continue;
@@ -346,10 +353,12 @@ function buildCopies({ rows, optionals, links }) {
     }).filter(([, q, m, w]) => !isAnswerFragment(q, m, w, paper))
       .sort((a, b) => a[0] - b[0]);
     const { air, rank, year } = fromFilename(base);
+    const old = [...(was.get(base) || [])].map(fromFilename);
+    const first = k => (old.find(h => h[k]) || {})[k] || null;
     copies.push({
       t: rs.map(r => r.topper).find(Boolean) || 'Unknown',
       c: rs.map(r => r.coaching).find(Boolean) || '',
-      p: paper, u: base, y: year, r: air, rk: rank,
+      p: paper, u: base, y: year || first('year'), r: air || first('air'), rk: rank, ro: rank || first('rank'),
       q: qs, prov: provs.length > 1 ? 'mixed' : provs[0], link: false, optional: false, note: ''
     });
   }
@@ -360,10 +369,20 @@ function buildCopies({ rows, optionals, links }) {
   const optUrls = new Set(optionals.map(o => (o.url || '').split('#')[0]).filter(Boolean));
   const IFOS_RX = /UPSC[_ -]?IF(?:o?S)[_ -]?20\d\d|\bIFoS\b|indian forest service/i;
   const conflicts = [];
+  const searchable = new Map(copies.map(c => [c.u, c]));
   for (const e of links) {
     if (!e.url || !e.topper || !e.paper) continue;
     const base = e.url.split('#')[0];
-    if (groups.has(base)) continue;
+    // Already searchable (the nightly OCR read it): the entry adds no copy, but its AIR/year describe this very PDF, and the
+    // OCR rows carry none. Kept as `sa`/`sy`, a fallback only — they never replace an AIR the person already has (DECISION-45).
+    const s = searchable.get(base);
+    if (s) {
+      if (s.t === e.topper) {
+        if (e.air >= 1 && e.air <= 1100) s.sa = e.air;          // a few VisionIAS entries carry the file number (4513) as the AIR
+        if (e.year >= 2013 && e.year <= 2030) s.sy = e.year;
+      }
+      continue;
+    }
     if (optUrls.has(base)) { conflicts.push(['also in optionals.json', e.paper, base]); continue; }
     if (IFOS_RX.test(base) && /^(?:GS[1-4]|Essay)$/i.test(e.paper)) { conflicts.push(['IFoS paper mis-filed as CSE ' + e.paper + ' — belongs in optionals.json as "Forest Service (IFS)"', e.paper, base]); continue; }
     copies.push({ t: e.topper, c: e.source || '', p: e.paper, u: base, y: e.year || null, r: e.air || null, q: [], prov: 'link', link: true, optional: false, note: e.note || '' });
@@ -412,18 +431,29 @@ const SOURCE_ALIAS = {
 function buildToppers(copies, canon) {
   const toppers = {};
   const T = name => toppers[name] || (toppers[name] = { air: null, year: null, verified: false, marks: {}, sources: [], copies: [] });
-  const hints = {};   // name -> Set of "rank_N" file-name hints (see fromFilename)
+  // name -> Set: "rank_N" file-name hints (see fromFilename) in the served URL (rk) and in the served or recorded one (ro); sa/sy (see buildCopies)
+  const hints = {}, oldHints = {}, statedAir = {}, statedYear = {};
+  const add = (m, k, v) => { if (v) (m[k] || (m[k] = new Set())).add(v); };
   for (const c of copies) {
     const t = T(c.t);
     t.copies.push(c);
-    if (c.rk) (hints[c.t] || (hints[c.t] = new Set())).add(c.rk);
+    add(hints, c.t, c.rk); add(oldHints, c.t, c.ro); add(statedAir, c.t, c.sa); add(statedYear, c.t, c.sy);
     if (c.r && !t.air) t.air = c.r;
     if (c.y && !t.year) t.year = c.y;
     if (c.marks && t.marks[c.p] == null) t.marks[c.p] = c.marks;
   }
-  // No copy states an AIR: take the rank_N file-name hint, but only when all of the person's copies give the same number —
-  // two different people sharing a name give two numbers, and then we show none rather than the wrong one.
-  for (const [name, set] of Object.entries(hints)) if (!toppers[name].air && set.size === 1) toppers[name].air = [...set][0];
+  // No copy states an AIR: take, in order, the rank_N hint in the served file names (DECISION-34), the same counting the recorded names
+  // (VisionIAS's old ones), then the AIR stated by a searchable copy's link entry (DECISION-45) — each only when all of the person's copies give
+  // the same number. Two different people sharing a name give two numbers, and then we show none rather than the wrong one. The order keeps
+  // every AIR that DECISION-34 already filled: a later tier only fills a blank.
+  const only = s => (s && s.size === 1 ? [...s][0] : null);
+  for (const [name, t] of Object.entries(toppers)) {
+    if (!t.air) t.air = only(hints[name]) || only(oldHints[name]) || only(statedAir[name]);
+    if (!t.year) t.year = only(statedYear[name]);
+  }
+  // The copy's own AIR/year (question pages, dataset/) also take the entry's: it describes that PDF. Set after the person's are resolved,
+  // so a stated value never outranks an AIR another copy gave first.
+  for (const c of copies) { if (!c.r && c.sa) c.r = c.sa; if (!c.y && c.sy) c.y = c.sy; }
   const ov = readJson(path.join(DATA, 'toppers.overrides.json'), {});
   for (const [name, patch] of Object.entries(ov)) {
     if (name.startsWith('_')) continue;
@@ -859,7 +889,7 @@ function writeInterviews(docs, generated) {
 }
 
 /* ======================================================================
- * 7c. UPSC Mains previous-year questions (DECISION-45)
+ * 7c. UPSC Mains previous-year questions (DECISION-46)
  * ====================================================================== */
 
 // data/pyq.json (tools/pyq-fetch.mjs) holds every question UPSC set in CSE Mains (GS1–4, Essay, 26 optionals) and IFoS
@@ -1330,7 +1360,7 @@ function writeQuestionPages(qList, copyByUrl, nameToSlug, syl) {
     if (q.yr.length) metaBits.push('seen ' + q.yr.join(', '));
 
     const dq = dispQ(q.text);
-    // the UPSC paper(s) that set this question, when one did (DECISION-45)
+    // the UPSC paper(s) that set this question, when one did (DECISION-46)
     const asked = (q.pyq || []).map(({ S, x }) => `<a href="${pyqLink(S, x.y)}#${pyqAnchor(x)}">${pyqExam(S)} ${x.y}, Q${esc(x.no)}</a>`).join(' · ');
     // Not schema.org/QAPage — that needs answer TEXT on the page, and every answer here is a link.
     const jsonLd = {
@@ -1744,7 +1774,7 @@ ${main.map(u => `  <url><loc>${u.loc}</loc><lastmod>${generated}</lastmod><chang
   fs.writeFileSync(path.join(ROOT, 'sitemap-toppers.xml'), urlsetXml(topperUrls, generated));
   fs.writeFileSync(path.join(ROOT, 'sitemap-questions.xml'), urlsetXml(questionUrls, generated));
   fs.writeFileSync(path.join(ROOT, 'sitemap-hubs.xml'), urlsetXml(hubUrls, generated));
-  // /pyq/, each subject, each subject's years (DECISION-45)
+  // /pyq/, each subject, each subject's years (DECISION-46)
   const pyqUrls = [SITE + '/pyq/'].concat(...urlsFromDir('pyq').map(u => [u].concat(urlsFromDir(u.slice(SITE.length + 1, -1)))));
   fs.writeFileSync(path.join(ROOT, 'sitemap-pyq.xml'), urlsetXml(pyqUrls, generated));
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
