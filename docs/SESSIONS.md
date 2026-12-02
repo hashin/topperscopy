@@ -1418,3 +1418,12 @@ PDF searchable (159 toppers, Tina Dabi among them), and `rank_N` hints were read
 **Verified.** Diffed every topper against a build of main: AIR missing 226 → 59, year missing 462 → 67, 0 existing AIRs/years changed, 0 copy lists changed. The first
 attempt changed 4 AIRs; the tier order and range check that fixed them are in DECISION-45. `npm run check` 40/40. Top new AIRs match known results.
 **Not done.** The 59 left (9 conflicting names, the rest absent from our data) are for `tools/missing-air.mjs`; issue #2 stays open for them. Shipped as PR #40.
+
+## 2026-12-01 (cont.) — Second OCR run failed at its end (exit 13); watchdog and keep-alive
+**Asked.** Read the 16:40 run's log (it finished while PR #41 merged). **Found.** Gemini drained in 98 min as designed (20/day models by 17:18, Flash-Lites by 18:26), Gemma
+read on; the Gemini pass then exited 13 at 21:51 with no `done.` line and "Validate, emit, commit, deploy" skipped, so nothing was committed (pages are in the cache).
+Cause: `AbortSignal.timeout` timers are unref'd; with one request hung and all other workers done, the event loop emptied. 124 network errors, 29 timeouts, 17 failed batches.
+**Did.** `ocr-pipeline.mjs gemini`: keep-alive interval, watchdog (+12 min after `--minutes`, `--grace`), per-worker "what am I waiting on" for its report, summary as a function;
+`ocr-gemini.yml`: commit step `if: !cancelled()`. DECISION-42 amendment 2.
+**Verified.** Mock with a hung request: old code exit 13 with the same "unsettled top-level await"; new code prints the watchdog report naming the stuck booklet, then the summary, exit 0.
+**Not done.** Not tested on a real run. Why Gemma runs at ~4 requests/min is still open: this run's timing lines (from PR #41) will say.
