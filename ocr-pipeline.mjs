@@ -35,7 +35,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { spawnSync } from 'node:child_process';
+import { spawnSync, spawn } from 'node:child_process';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import extractMod from './assets/extract.js';
@@ -221,11 +222,12 @@ async function getPdf(url, opts = {}) {
       buf = new Uint8Array(fs.readFileSync(pdfPath));
     } else {
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 45000);
+      let t = setTimeout(() => ctrl.abort(), 45000);
       const r = await fetch(url, { signal: ctrl.signal, redirect: 'follow' });
       clearTimeout(t);
       if (!r.ok) { meta.error = `HTTP ${r.status}`; fs.writeFileSync(metaPath, JSON.stringify(meta)); return meta; }
-      buf = new Uint8Array(await r.arrayBuffer());
+      t = setTimeout(() => ctrl.abort(), 240000);                    // the headers' 45 s ended above; a body that stalls had no limit at all
+      try { buf = new Uint8Array(await r.arrayBuffer()); } finally { clearTimeout(t); }
     }
     meta.sizeKB = Math.round(buf.length / 1024);
     if (meta.sizeKB < 4) { meta.error = 'not-a-pdf'; fs.writeFileSync(metaPath, JSON.stringify(meta)); return meta; }
@@ -317,7 +319,7 @@ function sh(cmd, argv, opts = {}) {
 }
 
 /** Render one page (or its top strip) to PNG. Returns the file path, or null. */
-function renderPage(pdfPath, pageNo, heightPts, outPrefix, dpi = RENDER_DPI, frac = STRIP_FRACTION) {
+function renderArgv(pdfPath, pageNo, heightPts, outPrefix, dpi, frac) {
   const full = pageNo <= FULL_PAGE_UNTIL || frac >= 0.99;
   const argv = ['-png', '-r', String(dpi), '-f', String(pageNo), '-l', String(pageNo), '-aa', 'yes', '-aaVector', 'yes'];
   if (!full && heightPts) {
@@ -325,12 +327,36 @@ function renderPage(pdfPath, pageNo, heightPts, outPrefix, dpi = RENDER_DPI, fra
     argv.push('-x', '0', '-y', '0', '-W', '20000', '-H', String(hPx));
   }
   argv.push(pdfPath, outPrefix);
-  const r = sh('pdftoppm', argv);
-  if (r.status !== 0) return null;
-  // pdftoppm appends -N (zero padded to the page-count width); find whatever it wrote
+  return argv;
+}
+// pdftoppm appends -N (zero padded to the page-count width); find whatever it wrote
+function renderedFile(outPrefix) {
   const dir = path.dirname(outPrefix), base = path.basename(outPrefix);
   const hit = fs.readdirSync(dir).find(f => f.startsWith(base + '-') && f.endsWith('.png'));
   return hit ? path.join(dir, hit) : null;
+}
+function renderPage(pdfPath, pageNo, heightPts, outPrefix, dpi = RENDER_DPI, frac = STRIP_FRACTION) {
+  const r = sh('pdftoppm', renderArgv(pdfPath, pageNo, heightPts, outPrefix, dpi, frac));
+  return r.status !== 0 ? null : renderedFile(outPrefix);
+}
+/** Same, without freezing the process. The main OCR pass used the synchronous one above, and the 2026-12-02 run lost 233 of
+ *  its 300 minutes to it: while pdftoppm ran, none of the 12 workers could send, read or time a request. At most RENDER_PAR
+ *  run at once (the runner has 4 cores), and the rest queue here. */
+const RENDER_PAR = Math.max(1, Math.min(4, (os.availableParallelism ? os.availableParallelism() : os.cpus().length)));
+let renderBusy = 0; const renderQ = [];
+const renderSlot = () => renderBusy < RENDER_PAR ? (renderBusy++, Promise.resolve()) : new Promise(r => renderQ.push(r));
+const renderFree = () => { const n = renderQ.shift(); if (n) n(); else renderBusy--; };
+async function renderPageAsync(pdfPath, pageNo, heightPts, outPrefix, dpi = RENDER_DPI, frac = STRIP_FRACTION) {
+  await renderSlot();
+  try {
+    const code = await new Promise(res => {
+      const c = spawn('pdftoppm', renderArgv(pdfPath, pageNo, heightPts, outPrefix, dpi, frac), { stdio: 'ignore' });
+      const t = setTimeout(() => c.kill('SIGKILL'), 120000);          // a page that never renders must not hold a slot
+      c.on('error', () => { clearTimeout(t); res(-1); });
+      c.on('close', k => { clearTimeout(t); res(k); });
+    });
+    return code === 0 ? renderedFile(outPrefix) : null;
+  } finally { renderFree(); }
 }
 
 /** Tesseract → plain text for one image. */
@@ -1569,6 +1595,7 @@ if (cmd === 'gemini') {
     stage.download += Date.now() - t0;
     const pdfPath = path.join(PDFDIR, sha1(fetchUrl) + '.pdf');
     if (meta.error || !fs.existsSync(pdfPath)) {
+      console.log(`  download failed (${meta.error || "no-pdf"}) after ${((Date.now() - t0) / 1000).toFixed(0)}s: ${fetchUrl.slice(-60)}`);   // the 2026-12-02 run lost ~47 booklets here without saying why
       fs.writeFileSync(job.outPath, JSON.stringify({ ...job.rec, error: meta.error || 'no-pdf' }));
       return;
     }
@@ -1589,15 +1616,14 @@ if (cmd === 'gemini') {
       const slice = pages.slice(i, i + perReq);
       const parts = [{ text: PROMPT }];
       const rendered = [];
-      t0 = Date.now();                                               // pdftoppm is synchronous: this time stalls every worker
-      for (const p of slice) {
-        const prefix = path.join(PAGEDIR, `g_${job.sha}_p${p}`);
-        let img = null;
-        try { img = renderPage(pdfPath, p, heightPts, prefix, RENDER_DPI, frac); } catch {}
-        if (!img) continue;
-        parts.push({ inline_data: { mime_type: 'image/png', data: fs.readFileSync(img).toString('base64') } });
-        rendered.push({ p, img });
-      }
+      t0 = Date.now();
+      const imgs = await Promise.all(slice.map(p =>
+        renderPageAsync(pdfPath, p, heightPts, path.join(PAGEDIR, `g_${job.sha}_p${p}`), RENDER_DPI, frac).catch(() => null)));
+      slice.forEach((p, k) => {                                      // in page order: the <<CUT>> stitch depends on it
+        if (!imgs[k]) return;
+        parts.push({ inline_data: { mime_type: 'image/png', data: fs.readFileSync(imgs[k]).toString('base64') } });
+        rendered.push({ p, img: imgs[k] });
+      });
       stage.render += Date.now() - t0;
       if (!rendered.length) continue;
 
@@ -1676,7 +1702,7 @@ if (cmd === 'gemini') {
       console.log(`  timing ${m.name}: ${t.length} answered · median ${q(0.5)} · p90 ${q(0.9)} · slot waits ${min(m.waitMs)} (all workers)` +
         (Object.keys(m.fails).length ? ' · failed ' + Object.entries(m.fails).map(([k, v]) => k + ' ' + v).join(', ') : ''));
     }
-    console.log(`  timing workers (${CONCURRENCY}): downloading ${min(stage.download)} · rendering ${min(stage.render)} (blocks all workers)`);
+    console.log(`  timing workers (${CONCURRENCY}): downloading ${min(stage.download)} · rendering ${min(stage.render)} (summed over workers)`);
     if (leftover.length && cursor < jobs.length) console.log(`NOTE: stopped with work and quota left — ${leftover.join(', ')}. The next run picks it up.`);
   };
   const GRACE = (getArg('grace') ? +getArg('grace') : 12) * 60000;                                          // after --minutes, for jobs to finish their last batch
@@ -1689,7 +1715,7 @@ if (cmd === 'gemini') {
 
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
     let job;
-    while ((job = nextJob())) await runJob(job);
+    while ((job = nextJob())) { try { await runJob(job); } finally { busy.delete(job); } }   // early returns (failed download) used to leave a stale entry
   }));
 
   clearInterval(keepAlive); clearInterval(watchdog);

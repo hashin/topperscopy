@@ -1904,6 +1904,16 @@ exits 13). Fixes: a ref'd `setInterval` keeps the process alive while workers ru
 stuck worker was waiting on; the commit step now runs `if: !cancelled()`, so a failed Gemini pass still commits what is in `.ocr`. The 1,535 requests' pages were saved to
 the cache; the next run's emit commits them.
 
+**Amendment 3 (2026-12-02, first run on the merged code).** Run 46820277935 (05:52–11:07 UTC) ended on its own with a bot commit (+349 booklets, all Lukmaan IAS; it
+included run 2's saved pages) and a deploy: the reset revival fired at 08:02:02, the watchdog fired once, 1,414 requests. The timing lines then showed why it was slow:
+**233 of its 300 minutes were `pdftoppm`**, run with `spawnSync`, which froze all 12 workers (no request sent, read or timed while a page rendered), so Flash-Lite ran at
+~5 requests/min against its 15 and every latency read ~10× too long. Gemma's other limit is Google's: 970 HTTP 503 against 399 answers (median 75–84 s), which
+more concurrency cannot fix. Quality is unchanged by the model: 27.0 / 27.9 questions per 100 pages for Gemma 26B / 31B against 26.6–28.2 for the Flash-Lites.
+Also found: the watchdog listed 55 "busy" workers, 47 of them stale (a job whose download failed returned before its `busy.delete`); ~47 Lukmaan Drive files failed to
+download without a log line; and `getPdf` cleared its 45 s timer once the headers arrived, so a stalled body had no limit. Fixes: `renderPageAsync` (spawn, at most
+`RENDER_PAR` = min(4, cores) at once, a 120 s kill) renders a request's pages in parallel and in page order (the <<CUT>> stitch needs the order); the busy entry is
+dropped in a `finally`; a 240 s timer covers the body; a failed download logs `download failed (<why>) after Ns: <url>`. The `timing workers` line now reads "summed over workers".
+
 ## DECISION-43 — An optional copy that is a Google Drive folder is split into one entry per PDF
 *2026-12-01 · active · cites DECISION-17, DECISION-22, DECISION-40 · narrows where DECISION-41 applies (its folder reader stays for every folder not split)*
 **Context.** 67 optional copies (64 Lukmaan IAS Public Administration and Sociology, after DECISION-39's re-sweep added 8) were Drive *folder* links. A folder
