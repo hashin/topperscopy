@@ -342,3 +342,11 @@ Record them here rather than guessing. Move them into an `INTENT-n` once he deci
   500/day-per-model bucket — a real multiplier on top of DECISION-21's concurrency fix. Hashin asked
   to hold off until the concurrency fix's real-world effect on a single key is known (2026-09-18).
   If he gets extra keys, `ocr-pipeline.mjs gemini` needs to accept a pool of keys, not just one.
+
+## INTENT-20 — Every UPSC Mains previous-year question, on the site and in Practice
+*2026-12-02 · Hashin, in chat*
+
+> "Take all previous year questions from this [upsckata.com/pyq-mains/gs1] and add it to our website. Also include these questions in the practice a question option." Then: "Yes, build it. Also, add IFos questions,
+> create static seo pages as well, also optimise for load times and don't affect the overall performance of the website."
+
+Wants: the PYQs themselves (not just the ones toppers happened to answer) browsable and practisable; IFoS included; static pages people can find by search; no cost to a visitor who never opens them. Done as DECISION-45.

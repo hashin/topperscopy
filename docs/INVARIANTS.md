@@ -76,3 +76,7 @@ on 2026-09-15 plus ~10 % headroom, so nothing regresses quietly. When the corpus
 - Search semantics (DECISION-33): "All words" = every term starts a word in one question, or in the topper's name; a lone letter or digit
   is a whole word. "Exact phrase" = the terms side by side in order. Case-insensitive, punctuation ignored. Compared with the previous
   build for 22 queries in real Chrome when the index landed; the differences are listed in DECISION-33.
+
+- UPSC PYQs (DECISION-45, INV-26): every `data/pyq/<subject>.json` named in the index exists with that hash and row count; every row has a year and text; every paper link is `upsc.gov.in`;
+  every topper answer resolves to a copy in `copies.json`; each subject has a static page per year. Also proven by comparing against a build of `main`: the shards, `ix/`, `ix-refs.json`, `copies.json`
+  and `topics.json` are byte-identical (2026-12-02) — not a standing check, since it needs a second build.

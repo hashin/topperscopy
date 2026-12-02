@@ -28,7 +28,7 @@ an ADR to `docs/DECISIONS.md` for any non-obvious choice, and `npm run check` mu
 
 `data/copies.json`, `data/questions-*.json`, `data/topics.json`, `data/ix-refs.json`, `data/ix/`, `data/interview-list.json`, `data/iv/`,
 `toppers*.html`, `topper/`, `question/`, `paper/`, `optional/`, `sitemap*.xml`, `llms.txt`, `robots.txt`,
-`dataset/` (all written by `build.js`), and the big source files `data/questions.csv` (9 MB),
+`data/pyq/`, `pyq/`, `dataset/` (all written by `build.js`), and the big source files `data/questions.csv` (9 MB), `data/pyq.json` (8.8 MB),
 `data/link-copies.json` (2.4 MB), `data/optionals.json`, `data/interviews.json` (11.5 MB). Inspect them
 with `node -e` / `head` / `wc`. This file is the source of truth for their shape.
 
@@ -49,6 +49,7 @@ with `node -e` / `head` / `wc`. This file is the source of truth for their shape
 | `data/syllabus-optionals.json` | hand-authored syllabus per optional subject (key = subject as `optionals.json` spells it), Paper I/II groups `g`; scored with `min` 3 and word-start keyword matching; IFS reuses GS via `same`; not deployed (DECISION-40) | `{version, min, papers:{Sociology:{name, nodes:[{id,g,t,kw:[]}]}, "Forest Service (IFS)":{same:[…]}}}` |
 | `data/syllabus-overrides.json` | pin a question to node(s); key = `qKey()` of the text | `{"<qKey>": ["gs2.federalism"]}` |
 | `data/questions.exclude.json` | denylist for junk rows in the mirror, by URL (incl. `#page=N`) or `qKey()` | `{urls:[…], keys:[…]}` — `_`-prefixed ignored |
+| `data/pyq.json` | every UPSC Mains question 2016–2026 (CSE GS1–4, Essay, 26 optionals; IFoS 14 optionals), typed from UPSC's papers by upsckata.com; `tools/pyq-fetch.mjs` re-downloads it whole; DECISION-45 | `{fetched, source, subjects:[{key,exam,name,papers:[{y,n,url,pages}],stems:{<id>:text},questions:[{id,y,n,q,p?,s?,t,m?,w?,pg?,tp?,sy?,st?}]}]}` — `y`=year, `n`=paper no., `q`/`p`=question no./sub-part, `s`=section, `t`=text (LaTeX for maths), `tp`/`sy`=syllabus section/topic, `st`=stem id |
 | `data/interviews.json` | mirror of upsckata's Personality Test interview transcripts — re-fetch by re-downloading `upsckata.com/data/interviews.json` whole; not credited to upsckata (Hashin, 2026-09-15 — see DECISION-19) | `{meta, docs:[{i,c,u,b,d,y,s,o,st,k,h,e,n,mk,pt,q,w,v,t}]}` — `i`=id, `b`=board, `d`=date, `y`=year, `s`=slot, `o`=optionals, `st`=states, `k`=DAF topics, `h`=hobbies, `e`=education, `n`=candidate name, `mk`=mocks attended, `pt`=personality-test marks/275, `q`/`w`=question/word count, `v`=Telegram views, `t`=full transcript text |
 
 **A PDF URL (without `#page`) is a copy's identity, everywhere.** One copy per URL; the same topper may
@@ -88,6 +89,10 @@ fragments) are deduped separately as `fragments` (containment only). 5. **Syllab
 - `data/topics.json` — `{version, papers:{<paper or optional subject>:{name, nodes:[{id,t,g?}]} | {name, same:[…]}}}`: the syllabus without keywords,
   the only syllabus file the app reads (pickers, tags). Mathematics/Statistics question text is LaTeX in the source and `mathText()`'d at load (DECISION-40).
 - `stats` = GS/Essay searchable index (JSON-LD, llms.txt, noscript); `stats.all` = the homepage headline.
+
+7c. **UPSC PYQs** (DECISION-45) — `loadPyq()` reads `data/pyq.json`; `matchPyq()` finds the topper-copy questions that answer each PYQ (strict: `pyqSame()` + token overlap, 330 of 24,607 today);
+`pyqTopics()` takes upsckata's section/topic; `writePyqData()` writes `data/pyq/<subject>.json` (+ `index.json` with each file's `?v=` hash); `writePyqPages()` writes `/pyq/`, `/pyq/<subject>/`, `/pyq/<subject>/<year>/`.
+The topper-copy shards, `ix/`, `copies.json` and `topics.json` do not read any of it. Row shape: see the comment above `writePyqData()`.
 
 7b. **Interviews** — `writeInterviews()` maps `data/interviews.json` straight through (facet counts for
 board/year/optional/state recomputed from the docs, not trusted from the source file's own `meta`) into:
@@ -136,6 +141,8 @@ either if Hashin asks.
   control — served from the HTTP cache, no bytes (DECISION-29).
   Bump `VERSION` on shell changes (it wipes every cache, shard parts included — skip it when the old shell reads the new
   data fine). The one-time `fromV27` tab migration (DECISION-26) was removed 2026-10-04.
+- **PYQs tab / Practice "UPSC papers"** (DECISION-45): `assets/pyq.js`, injected by `withPyq()` in app.js on first use (not boot, not precached; its CSS is inside it). `data/pyq/index.json` → one `data/pyq/<subject>.json?v=<hash>` at a time
+  (cache-first in `sw.js`). Practice has a source toggle (`tc-practice.src`); the tab has subject/year/topic/"with topper answers"/text filters. `?pyq=<subject>#pyq` deep-links (from the `/pyq/` pages).
 - **Interviews tab:** a wholly separate corpus (`data/interview-list.json`), loaded only when that tab
   opens — never prefetched on idle the way copy shards are (DECISION-19). Filters: board, year, optional
   subject, state. Free-text search matches candidate name, board, DAF topics, hobbies and education —
