@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T23:30:32.157Z",
+  "generated": "2026-12-04T06:39:26.480Z",
   "floor": 8,
   "frac": 0.6,
   "booklets": [
@@ -3170,27 +3170,27 @@
       "low": true
     },
     {
-      "url": "https://drive.google.com/file/d/12hQTiM4Z7RjOoz647QgSGPke18K5ALck/view",
-      "topper": "Joshi Mrunalee Avinash",
-      "coaching": "Lukmaan IAS",
-      "subject": "Public Administration",
-      "count": 1,
-      "optional": true,
-      "pages": 50,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 6,
-      "salvaged": 0,
-      "groupMedian": 17,
-      "low": true
-    },
-    {
       "url": "https://ims4maths.com/wp-content/uploads/2021/10/vinayak-narwade-test-6.pdf",
       "topper": "Narwade V. Karbhari",
       "coaching": "IMS4Maths",
       "subject": "Mathematics",
       "count": 1,
       "optional": true,
-      "groupMedian": 15,
+      "groupMedian": 13,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/APURVA_VERMA_AIR_42_2025/Test%204,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Apurva Verma",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 1,
+      "optional": true,
+      "pages": 72,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 72,
+      "salvaged": 0,
+      "groupMedian": 8.5,
       "low": true
     },
     {
@@ -3243,6 +3243,20 @@
       "geminiPages": 55,
       "salvaged": 0,
       "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/18218_819_Priyadarshini_Rank_227.pdf",
+      "topper": "Priyadarshini",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 1,
+      "optional": true,
+      "pages": 40,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 40,
+      "salvaged": 0,
+      "groupMedian": 14,
       "low": true
     },
     {
@@ -5900,6 +5914,28 @@
       "low": true
     },
     {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/NISAR_AMRUTLAL_AIR_19_2025/Test%202,%20PSIR%20Sectional.pdf",
+      "topper": "Nisar Amrutlal",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 2,
+      "optional": true,
+      "pages": 18,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 18,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-04",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 8.5,
+      "low": true
+    },
+    {
       "url": "https://www.defactolaw.in/_files/ugd/f721f3_ca50621479d2497284794ab0fd448655.pdf",
       "topper": "Avinash V",
       "coaching": "De Facto Law",
@@ -5914,17 +5950,17 @@
       "low": true
     },
     {
-      "url": "https://drive.google.com/file/d/1p7vWDlvPyDYYUfe-fKgPLKfpIRriKxUO/view",
-      "topper": "Joshi Mrunalee Avinash",
-      "coaching": "Lukmaan IAS",
-      "subject": "Public Administration",
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/81944-966365_1526_jubin-mahapatra_rank_46.pdf",
+      "topper": "Jubin Mahapatra",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
       "count": 2,
       "optional": true,
-      "pages": 50,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 6,
+      "pages": 55,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 55,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 14,
       "low": true
     },
     {
@@ -7386,17 +7422,17 @@
       "low": true
     },
     {
-      "url": "https://drive.google.com/file/d/1KHSBTcytrP89ZDzl-t8UdgCx-S3gVE_a/view",
-      "topper": "Joshi Mrunalee Avinash",
-      "coaching": "Lukmaan IAS",
-      "subject": "Public Administration",
+      "url": "https://ims4maths.com/wp-content/uploads/2021/10/vinayak-narwale-test-8.pdf",
+      "topper": "Narwade V. Karbhari",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
       "count": 3,
       "optional": true,
-      "pages": 78,
-      "model": "gemma-4-31b-it",
-      "geminiPages": 12,
+      "pages": 32,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -7431,6 +7467,48 @@
       "count": 3,
       "optional": true,
       "groupMedian": 8,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/1536_818_Satyam_Rank_218.pdf",
+      "topper": "Satyam",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 3,
+      "optional": true,
+      "pages": 41,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 41,
+      "salvaged": 1,
+      "groupMedian": 14,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/18218_818_Priyadarshini_Rank_227.pdf",
+      "topper": "Priyadarshini",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 3,
+      "optional": true,
+      "pages": 42,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 42,
+      "salvaged": 1,
+      "groupMedian": 14,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2025/06/MukulKhandelwal-Mains-Sectional-Test-2.pdf",
+      "topper": "Mukul Khandelwal",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 3,
+      "optional": true,
+      "pages": 12,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 12,
+      "salvaged": 0,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -9762,20 +9840,6 @@
       "low": true
     },
     {
-      "url": "https://drive.google.com/file/d/1sV8bxP-azVgjg7mAE5u0OPB5aj-4-tFX/view",
-      "topper": "Ashwini Kumar Pandey",
-      "coaching": "Lukmaan IAS",
-      "subject": "Public Administration",
-      "count": 4,
-      "optional": true,
-      "pages": 49,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 12,
-      "salvaged": 0,
-      "groupMedian": 17,
-      "low": true
-    },
-    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/14207_941_Gaurav_Kumar_Rank_34.pdf",
       "topper": "Gaurav Kumar",
       "coaching": "VisionIAS",
@@ -9853,6 +9917,62 @@
       "geminiPages": 26,
       "salvaged": 0,
       "groupMedian": 4,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1ymWVt12ncbQkKZUNWUQz6i3DtUm0WY9L/view",
+      "topper": "Anup Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 4,
+      "optional": true,
+      "pages": 46,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 18,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1azWXDnFkftAlTCOoaBcefSmja4_8c62c/view",
+      "topper": "Anup Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 4,
+      "optional": true,
+      "pages": 80,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 12,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1u8qoQiNAZDya__spXiR-Ny446Wh35o2W/view",
+      "topper": "Anup Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 4,
+      "optional": true,
+      "pages": 47,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 12,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1BYldUR_2crNIPAk8VHRenUFJPtfEr0WW/view",
+      "topper": "Brij Shankar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 4,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 12,
+      "salvaged": 0,
+      "groupMedian": 18,
       "low": true
     },
     {
@@ -11174,7 +11294,51 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/2a405-104395_2295_pawan_kumar_goel_rank_28.pdf",
+      "topper": "PAWAN KUMAR GOEL",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-04",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 14,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/8b890-104395_2297_pawan_kumar_goel_rank_28.pdf",
+      "topper": "PAWAN KUMAR GOEL",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-04",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 14,
       "low": true
     },
     {
@@ -11234,6 +11398,62 @@
       "low": true
     },
     {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2026/04/socio-test-2-devyanshi_lyst1750489372423.pdf",
+      "topper": "Devyanshi Verma",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 15,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 15,
+      "salvaged": 1,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2026/04/socio-test-3-devyanshi_lyst1751160536706.pdf",
+      "topper": "Devyanshi Verma",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 15,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 15,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2026/04/socio-test-4-devyanshi_lyst1751461291367.pdf",
+      "topper": "Devyanshi Verma",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 11,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 11,
+      "salvaged": 1,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2026/04/socio-test-5-devyanshi_lyst1752418986681.pdf",
+      "topper": "Devyanshi Verma",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 11,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 11,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
       "url": "https://drive.google.com/file/d/1tQxhqygOKMR9j77y5sVwIGTUYYrMjfED/view",
       "topper": "ANCHU WILSON",
       "coaching": "IAS Delhi Institute",
@@ -11245,6 +11465,48 @@
       "geminiPages": 35,
       "salvaged": 0,
       "groupMedian": 13,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/1536_815_Satyam_Rank_218.pdf",
+      "topper": "Satyam",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 36,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 36,
+      "salvaged": 1,
+      "groupMedian": 14,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/18218_815_Priyadarshini_Rank_227.pdf",
+      "topper": "Priyadarshini",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 36,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 36,
+      "salvaged": 1,
+      "groupMedian": 14,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2025/06/Mukul_Khandelwal_Mains-Sectional-Test1.pdf",
+      "topper": "Mukul Khandelwal",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 12,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 12,
+      "salvaged": 0,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -11315,6 +11577,20 @@
       "geminiPages": 12,
       "salvaged": 0,
       "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1of-sAG1VITohrWH7Ih8g2ES-Tl2Wk89K/view",
+      "topper": "Anup Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 5,
+      "optional": true,
+      "pages": 72,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 12,
+      "salvaged": 1,
+      "groupMedian": 18,
       "low": true
     },
     {
@@ -12516,7 +12792,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -12530,7 +12806,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 46,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -12544,7 +12820,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": true
     },
     {
@@ -12582,7 +12858,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": true
     },
     {
@@ -12708,7 +12984,21 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 34,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1zCHqSSNEU656xSuQ24MrZFueEOXr4I76/view",
+      "topper": "Anup Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 6,
+      "optional": true,
+      "pages": 80,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 18,
+      "salvaged": 0,
+      "groupMedian": 18,
       "low": true
     },
     {
@@ -14584,7 +14874,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": true
     },
     {
@@ -14598,7 +14888,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": true
     },
     {
@@ -14612,7 +14902,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": true
     },
     {
@@ -14626,7 +14916,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 27,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": true
     },
     {
@@ -14712,7 +15002,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": true
     },
     {
@@ -14726,7 +15016,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": true
     },
     {
@@ -14740,7 +15030,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": true
     },
     {
@@ -14754,7 +15044,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": true
     },
     {
@@ -14768,21 +15058,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
-      "low": true
-    },
-    {
-      "url": "https://drive.google.com/file/d/1bKl0NXGdFLTgjcNrqFAm4xNkXZ854CmL/view",
-      "topper": "Priyansha Garg",
-      "coaching": "Lukmaan IAS",
-      "subject": "Public Administration",
-      "count": 7,
-      "optional": true,
-      "pages": 84,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 30,
-      "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 8.5,
       "low": true
     },
     {
@@ -14841,6 +15117,76 @@
       "count": 7,
       "optional": true,
       "groupMedian": 15,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Vishwajeet_Gupta_AIR_67_2025/Test%201,%20PSIR%20Sectional.pdf",
+      "topper": "Vishwajeet Gupta",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 30,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Vishwajeet_Gupta_AIR_67_2025/Test%207,%20PSIR%20Sectional.pdf",
+      "topper": "Vishwajeet Gupta",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 30,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Vishwajeet_Gupta_AIR_67_2025/Test%208,%20PSIR%20Sectional.pdf",
+      "topper": "Vishwajeet Gupta",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 30,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Vishwajeet_Gupta_AIR_67_2025/Test%2010,%20PSIR%20Sectional.pdf",
+      "topper": "Vishwajeet Gupta",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Vishwajeet_Gupta_AIR_67_2025/Test%2012,%20PSIR%20Sectional.pdf",
+      "topper": "Vishwajeet Gupta",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 8.5,
       "low": true
     },
     {
@@ -14916,6 +15262,34 @@
       "low": true
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/1536_817_Satyam_Rank_218.pdf",
+      "topper": "Satyam",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 7,
+      "optional": true,
+      "pages": 38,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 38,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/18218_817_Priyadarshini_Rank_227.pdf",
+      "topper": "Priyadarshini",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 7,
+      "optional": true,
+      "pages": 38,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 38,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": true
+    },
+    {
       "url": "https://drive.google.com/file/d/1feH07l-GkY69bJZAEnQJye-wk3hE96KB/view",
       "topper": "Aswini G",
       "coaching": "Level Up IAS",
@@ -14927,6 +15301,20 @@
       "geminiPages": 29,
       "salvaged": 0,
       "groupMedian": 15,
+      "low": true
+    },
+    {
+      "url": "https://ims4maths.com/coaching/files/Varun-Guntupalli-Test-5.pdf",
+      "topper": "Varun Guntupalli",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 7,
+      "optional": true,
+      "pages": 32,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -15120,6 +15508,20 @@
       "low": true
     },
     {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2011,%20GS%20Crash%20Course.pdf",
+      "topper": "Aakriti",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "Other",
+      "count": 8,
+      "optional": false,
+      "pages": 22,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 22,
+      "salvaged": 0,
+      "groupMedian": 10,
+      "low": false
+    },
+    {
       "url": "https://www.shankariasparliament.com/uploads/downloads/KATHIRAVAN_E-ESSAY-MOCK.pdf",
       "topper": "Kathiravan E",
       "coaching": "Shankar IAS Parliament",
@@ -15159,20 +15561,6 @@
       "geminiPages": 30,
       "salvaged": 0,
       "groupMedian": 8,
-      "low": false
-    },
-    {
-      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2011,%20GS%20Crash%20Course.pdf",
-      "topper": "Aakriti",
-      "coaching": "Shubhra Ranjan (PSIR)",
-      "subject": "Other",
-      "count": 8,
-      "optional": false,
-      "pages": 22,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 22,
-      "salvaged": 0,
-      "groupMedian": 10,
       "low": false
     },
     {
@@ -19830,7 +20218,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 27,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -19844,7 +20232,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -19858,7 +20246,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -19872,7 +20260,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -19886,7 +20274,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -19924,7 +20312,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -19938,7 +20326,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -19952,7 +20340,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -19966,7 +20354,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -19980,7 +20368,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -19994,7 +20382,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -20008,7 +20396,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -20022,7 +20410,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -20036,22 +20424,22 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
-      "url": "https://drive.google.com/file/d/1wGzazDJFE6by2R-kxs5J1yJaimGwHxhO/view",
-      "topper": "Joshi Mrunalee Avinash",
-      "coaching": "Lukmaan IAS",
-      "subject": "Public Administration",
+      "url": "https://ims4maths.com/wp-content/uploads/2021/10/vinayak-narwaele-test-7.pdf",
+      "topper": "Narwade V. Karbhari",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
       "count": 8,
       "optional": true,
-      "pages": 78,
+      "pages": 31,
       "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 24,
+      "geminiPages": 31,
       "salvaged": 0,
-      "groupMedian": 17,
-      "low": true
+      "groupMedian": 13,
+      "low": false
     },
     {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/21774_814_Sudhir_Rank_42.pdf",
@@ -20093,6 +20481,76 @@
       "geminiPages": 48,
       "salvaged": 1,
       "groupMedian": 10,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Vishwajeet_Gupta_AIR_67_2025/Test%202,%20PSIR%20Sectional.pdf",
+      "topper": "Vishwajeet Gupta",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 30,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Vishwajeet_Gupta_AIR_67_2025/Test%204,%20PSIR%20Sectional.pdf",
+      "topper": "Vishwajeet Gupta",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 30,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Vishwajeet_Gupta_AIR_67_2025/Test%205,%20PSIR%20Sectional.pdf",
+      "topper": "Vishwajeet Gupta",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 30,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Vishwajeet_Gupta_AIR_67_2025/Test%206,%20PSIR%20Sectional.pdf",
+      "topper": "Vishwajeet Gupta",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 30,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Vishwajeet_Gupta_AIR_67_2025/Test%209,%20PSIR%20Sectional.pdf",
+      "topper": "Vishwajeet Gupta",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 30,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -20144,6 +20602,20 @@
       "low": false
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/1536_814_Satyam_Rank_218.pdf",
+      "topper": "Satyam",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 8,
+      "optional": true,
+      "pages": 38,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 38,
+      "salvaged": 1,
+      "groupMedian": 14,
+      "low": true
+    },
+    {
       "url": "https://drive.google.com/file/d/1ZVtsqovMAZrkrHrH8sTojp1lBf9oBngk/view",
       "topper": "Rahul Patil",
       "coaching": "LotusArise",
@@ -20156,6 +20628,34 @@
       "salvaged": 0,
       "groupMedian": 12,
       "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/18218_814_Priyadarshini_Rank_227.pdf",
+      "topper": "Priyadarshini",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 8,
+      "optional": true,
+      "pages": 38,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 38,
+      "salvaged": 1,
+      "groupMedian": 14,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1HE8wq0bDb-ILfNNKZMDK6SrMYVyUgo_O/view",
+      "topper": "Anup Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 8,
+      "optional": true,
+      "pages": 80,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 24,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": true
     },
     {
       "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/ANTHRO-T2-AMIT-MEENA-R320-1750226405738.pdf",
@@ -21858,7 +22358,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 33,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -21890,6 +22390,20 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/1zHLh5B7AzNx7s1ZR0SYExRrhmaB5Pv3t/view",
+      "topper": "Anya Das",
+      "coaching": "Lukmaan IAS",
+      "subject": "Sociology",
+      "count": 9,
+      "optional": true,
+      "pages": 47,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 47,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/18610_938_Fatima_Rank_62.pdf",
       "topper": "Fatima",
       "coaching": "VisionIAS",
@@ -21901,6 +22415,34 @@
       "geminiPages": 64,
       "salvaged": 0,
       "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/ANIMESH_JAIN_AIR_63_2025/Test%207,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Animesh Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 9,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Vishwajeet_Gupta_AIR_67_2025/Test%203,%20PSIR%20Sectional.pdf",
+      "topper": "Vishwajeet Gupta",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 9,
+      "optional": true,
+      "pages": 32,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -21943,6 +22485,20 @@
       "geminiPages": 30,
       "salvaged": 0,
       "groupMedian": 5,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/25649_821_Garima_Lekhwani_Rank_136.pdf",
+      "topper": "Garima Lekhwani",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 9,
+      "optional": true,
+      "pages": 37,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 37,
+      "salvaged": 1,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -22086,20 +22642,6 @@
       "low": false
     },
     {
-      "url": "https://www.shankariasparliament.com/uploads/downloads/ADIBA-ANAM-ASHFAQUE-AHEMAD-505153-AIR-142-Test-5.pdf",
-      "topper": "Adiba Anam Ashfaque Ahemad",
-      "coaching": "Shankar IAS Parliament",
-      "subject": "Other",
-      "count": 10,
-      "optional": false,
-      "pages": 53,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 53,
-      "salvaged": 0,
-      "groupMedian": 19,
-      "low": true
-    },
-    {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%203,%20GS%20Sectional.pdf",
       "topper": "Aakriti",
       "coaching": "Shubhra Ranjan (PSIR)",
@@ -22126,20 +22668,6 @@
       "salvaged": 0,
       "groupMedian": 10,
       "low": false
-    },
-    {
-      "url": "https://www.shankariasparliament.com/uploads/downloads/VENKATESHWARAN-TEST_16.pdf",
-      "topper": "Venkateshwaran R",
-      "coaching": "Shankar IAS Parliament",
-      "subject": "Other",
-      "count": 10,
-      "optional": false,
-      "pages": 66,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 66,
-      "salvaged": 0,
-      "groupMedian": 19,
-      "low": true
     },
     {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%202,%20GS%20Sectional.pdf",
@@ -22210,6 +22738,34 @@
       "salvaged": 0,
       "groupMedian": 10,
       "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/ADIBA-ANAM-ASHFAQUE-AHEMAD-505153-AIR-142-Test-5.pdf",
+      "topper": "Adiba Anam Ashfaque Ahemad",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Other",
+      "count": 10,
+      "optional": false,
+      "pages": 53,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/VENKATESHWARAN-TEST_16.pdf",
+      "topper": "Venkateshwaran R",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Other",
+      "count": 10,
+      "optional": false,
+      "pages": 66,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 66,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
     },
     {
       "url": "https://www.shankariasparliament.com/uploads/downloads/VENKATESHWARAN-TEST_11.pdf",
@@ -24462,6 +25018,20 @@
       "low": true
     },
     {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/MINAL_NEGI_AIR_66_2025/Test%201,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Minal Negi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 10,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1xUc6Bc8lgyGjKLTljo9D02bTfT6OIP_D/view",
       "topper": "Harsh Nehara",
       "coaching": "Level Up IAS",
@@ -24574,6 +25144,20 @@
       "low": false
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/b1990-654500_2302_amitej_pangtey_rank_212.pdf",
+      "topper": "AMITEJ PANGTEY",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 10,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1d2j3zAcphypfHmQkRMXBF2HHPWFZI1cg/view",
       "topper": "Ankit Agrawal",
       "coaching": "LotusArise",
@@ -24585,6 +25169,20 @@
       "geminiPages": 56,
       "salvaged": 0,
       "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/36774-1038135_2302_sameer_goel_rank_222.pdf",
+      "topper": "SAMEER GOEL",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 10,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -24627,6 +25225,20 @@
       "geminiPages": 32,
       "salvaged": 0,
       "groupMedian": 5,
+      "low": false
+    },
+    {
+      "url": "https://ims4maths.com/coaching/files/Varun-Test-8-Copy.pdf",
+      "topper": "Varun Guntupalli",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 10,
+      "optional": true,
+      "pages": 32,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26716,20 +27328,6 @@
       "low": false
     },
     {
-      "url": "https://drive.google.com/file/d/1vAApyMOuXgousMiL7rM9lbz7LSFg6Wp0/view",
-      "topper": "Priyansha Garg",
-      "coaching": "Lukmaan IAS",
-      "subject": "Public Administration",
-      "count": 11,
-      "optional": true,
-      "pages": 78,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 30,
-      "salvaged": 0,
-      "groupMedian": 17,
-      "low": false
-    },
-    {
       "url": "https://drive.google.com/file/d/116TlU7qBeH01ro1pLKuG9NXPFy4oLyjU/view",
       "topper": "Srujana Gudelli",
       "coaching": "Level Up IAS",
@@ -26828,6 +27426,20 @@
       "low": false
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/1536_820_Satyam_Rank_218.pdf",
+      "topper": "Satyam",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 11,
+      "optional": true,
+      "pages": 60,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 60,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1GtrordLVfWMtXaXVM_H87MvfI4E-tzl1/view",
       "topper": "Rahul Patil",
       "coaching": "LotusArise",
@@ -26884,6 +27496,20 @@
       "low": false
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/18218_820_Priyadarshini_Rank_227.pdf",
+      "topper": "Priyadarshini",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 11,
+      "optional": true,
+      "pages": 60,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 60,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1FoqZDoh-GN8JMIJijmkmdPZdLFNTC-pm/view",
       "topper": "Ankit Raushan",
       "coaching": "Level Up IAS",
@@ -26908,7 +27534,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 36,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -29372,7 +29998,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -29428,21 +30054,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 15,
-      "low": false
-    },
-    {
-      "url": "https://drive.google.com/file/d/1oh8YhQah2Gb5jJ7g5s155eqgm55cDaNJ/view",
-      "topper": "Priyansha Garg",
-      "coaching": "Lukmaan IAS",
-      "subject": "Public Administration",
-      "count": 12,
-      "optional": true,
-      "pages": 80,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 42,
-      "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -29457,6 +30069,48 @@
       "geminiPages": 41,
       "salvaged": 0,
       "groupMedian": 17,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/16TiMrDNwiErwCDfwc6vKHcvIV0LYKuBM/view",
+      "topper": "Anya Das",
+      "coaching": "Lukmaan IAS",
+      "subject": "Sociology",
+      "count": 12,
+      "optional": true,
+      "pages": 48,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1D1SdSaoRT7WplLQ2HeBwu6iiODmjVYZ6/view",
+      "topper": "Anya Das",
+      "coaching": "Lukmaan IAS",
+      "subject": "Sociology",
+      "count": 12,
+      "optional": true,
+      "pages": 48,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1n1f4GTWPMT2FxrpfGTNu-ORbnKPRcXWj/view",
+      "topper": "Khushhali Solanki",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 12,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 53,
+      "salvaged": 2,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -29499,6 +30153,20 @@
       "geminiPages": 52,
       "salvaged": 1,
       "groupMedian": 11,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/121ea-1195934_2098_aayushi-bansal_rank-188.pdf",
+      "topper": "Aayushi Bansal",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 12,
+      "optional": true,
+      "pages": 45,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 39,
+      "salvaged": 0,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -29583,6 +30251,34 @@
       "geminiPages": 52,
       "salvaged": 1,
       "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1OuoEj2Z_fRkJST-QQa9ExTgL240JahmE/view",
+      "topper": "Sumit Kumar Thakur",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 12,
+      "optional": true,
+      "pages": 78,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 36,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/b4e1d-1227181_2298_ishita_sharmarank_268.pdf",
+      "topper": "Ishita Sharma",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 12,
+      "optional": true,
+      "pages": 57,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 42,
+      "salvaged": 0,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -32378,7 +33074,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 2,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -32392,7 +33088,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -32406,7 +33102,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -32434,7 +33130,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 45,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -32480,17 +33176,17 @@
       "low": false
     },
     {
-      "url": "https://drive.google.com/file/d/13_Accemx3-zjfOVyEx4wGvykOQS99yFU/view",
-      "topper": "Priyansha Garg",
-      "coaching": "Lukmaan IAS",
-      "subject": "Public Administration",
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/APURVA_VERMA_AIR_42_2025/Test%202,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Apurva Verma",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
       "count": 13,
       "optional": true,
-      "pages": 80,
+      "pages": 53,
       "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 36,
-      "salvaged": 0,
-      "groupMedian": 17,
+      "geminiPages": 53,
+      "salvaged": 2,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -32505,6 +33201,34 @@
       "geminiPages": 50,
       "salvaged": 1,
       "groupMedian": 10,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/25cb2-719172_1526_k_n_chandana_jahnavi_rank_50.pdf",
+      "topper": "K N CHANDANA JAHNAVI",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 13,
+      "optional": true,
+      "pages": 48,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/14yNt28G7z7SqANXOQUbrJcEp4jBurRtL/view",
+      "topper": "Anya Das",
+      "coaching": "Lukmaan IAS",
+      "subject": "Sociology",
+      "count": 13,
+      "optional": true,
+      "pages": 48,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 3,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -32536,6 +33260,20 @@
       "low": false
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/b2f76-947033_1526_namrata-choubey_rank_73.pdf",
+      "topper": "Namrata Choubey",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 13,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1HMPDPtv3cqbvcSVgzcbAZR0TrYo-XhUK/view",
       "topper": "PRASSANNAKUMAR V",
       "coaching": "IAS Delhi Institute",
@@ -32547,6 +33285,20 @@
       "geminiPages": 43,
       "salvaged": 1,
       "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/11OA4Mj7PNCcfFVVGlc1-b4uH1_wEyRhv/view",
+      "topper": "Krati Raj",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 13,
+      "optional": true,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 1,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -32616,7 +33368,21 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 56,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://ims4maths.com/coaching/files/IMS-Test-9-Varun-G-Copy.pdf",
+      "topper": "Varun Guntupalli",
+      "coaching": "IMS4Maths",
+      "subject": "Mathematics",
+      "count": 13,
+      "optional": true,
+      "pages": 35,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 35,
+      "salvaged": 0,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -35216,7 +35982,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -35262,17 +36028,17 @@
       "low": false
     },
     {
-      "url": "https://drive.google.com/file/d/16-uuZTpT1MSTCj7_p2i3uztKEgh8Mv8H/view",
-      "topper": "Priyansha Garg",
-      "coaching": "Lukmaan IAS",
-      "subject": "Public Administration",
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/APURVA_VERMA_AIR_42_2025/Test%203,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Apurva Verma",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
       "count": 14,
       "optional": true,
-      "pages": 76,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 42,
+      "pages": 53,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -35332,6 +36098,48 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/1hLtx11qV-PfsuLMe2xqEREOyph3995vp/view",
+      "topper": "Krati Raj",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 14,
+      "optional": true,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1W0l4MGzzeiVXueH0y-6__shBOcVacUmB/view",
+      "topper": "Anupriya Sakya",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 14,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/d6fdb-347162_1531_adarsh-kant-shukla_rank_149.pdf",
+      "topper": "Adarsh Kant Shukla",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 14,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/b0c0a-45876992_3343_sandesh_jain_rank_161.pdf",
       "topper": "Sandesh Jain",
       "coaching": "VisionIAS",
@@ -35384,6 +36192,48 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 45,
       "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/d05f9-929243_2098_drishti-jaiswal_rank-255.pdf",
+      "topper": "Drishti Jaiswal",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 14,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1t_KhzMgAL_ZlOPiboSNX7Y2i5-jH_MOL/view",
+      "topper": "Sumit Kumar Thakur",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 14,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 36,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/7b522-1227181_2296_ishita_sharmarank_268.pdf",
+      "topper": "Ishita Sharma",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 14,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 2,
       "groupMedian": 14,
       "low": false
     },
@@ -38428,7 +39278,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -38498,7 +39348,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -38512,7 +39362,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -38540,7 +39390,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -38558,6 +39408,34 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/1CTU7uIARWnT6A4gCzuzZbu_oalki9m5p/view",
+      "topper": "Joshi Mrunalee Avinash",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 15,
+      "optional": true,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1VuYYSq75biCGdDpCfLeMbzhSh56866_w/view",
+      "topper": "Joshi Mrunalee Avinash",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 15,
+      "optional": true,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
       "url": "https://ims4maths.com/wp-content/uploads/2021/10/vinayak-nanwode.pdf",
       "topper": "Narwade V. Karbhari",
       "coaching": "IMS4Maths",
@@ -38568,7 +39446,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -38586,6 +39464,34 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/1_mf3bQ-XdtqimhfkM6pynWuVFqKCtQNJ/view",
+      "topper": "Alok Kumar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 15,
+      "optional": true,
+      "pages": 51,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 51,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1wogUKJlIP-WGGVSvWyY_bYXwzQCOCZCj/view",
+      "topper": "Alok Kumar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 15,
+      "optional": true,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/c6e8f-966415_2526_malavika_g_nair_rank_45.pdf",
       "topper": "Malavika G Nair",
       "coaching": "VisionIAS",
@@ -38595,6 +39501,62 @@
       "pages": 52,
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1GiMtyauCknQkSePC3dJ2RVXiN_YjPnyl/view",
+      "topper": "Khushhali Solanki",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 15,
+      "optional": true,
+      "pages": 44,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 44,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/11WKazFMugVJHMvwlBI1xmd-STC-hyBsi/view",
+      "topper": "Khushhali Solanki",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 15,
+      "optional": true,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/73f46-947033_1527_namrata-choubey_rank_73.pdf",
+      "topper": "Namrata Choubey",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 15,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/78a5f-947033_1529_namrata-choubey_rank_73.pdf",
+      "topper": "Namrata Choubey",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 15,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 46,
       "salvaged": 0,
       "groupMedian": 14,
       "low": false
@@ -38614,6 +39576,34 @@
       "low": false
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/1c5ca-1195934_2216_aayushi_bansal_rank_97.pdf",
+      "topper": "AAYUSHI BANSAL",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 15,
+      "optional": true,
+      "pages": 46,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 46,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1DHHBhTWwneluVoT4oDgUA_bUjc-Yb6Q8/view",
+      "topper": "Naman Upadhyay",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 15,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
       "url": "https://www.shankariasparliament.com/uploads/downloads/AJAY_R_RAJ_P3.pdf",
       "topper": "Ajay R Raj",
       "coaching": "Shankar IAS Parliament",
@@ -38625,6 +39615,76 @@
       "geminiPages": 52,
       "salvaged": 0,
       "groupMedian": 8,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/114bb-833625_1995_antriksh-jain_rank_130.pdf",
+      "topper": "Antriksh Jain",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 15,
+      "optional": true,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1JxsGUwCYKBYWwUDcag9uS8axGJjRPgno/view",
+      "topper": "Anupam Singhal",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 15,
+      "optional": true,
+      "pages": 44,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 44,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1vnDhPHoJUHV-ZUzBWqJpukw4JbwNuPx2/view",
+      "topper": "Deepti Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 15,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/95c1d-347162_1532_adarsh-kant-shukla_rank_149.pdf",
+      "topper": "Adarsh Kant Shukla",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 15,
+      "optional": true,
+      "pages": 49,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 49,
+      "salvaged": 1,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/7c9e4-347162_1533_adarsh-kant-shukla_rank_149.pdf",
+      "topper": "Adarsh Kant Shukla",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 15,
+      "optional": true,
+      "pages": 49,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 49,
+      "salvaged": 3,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -38653,6 +39713,20 @@
       "geminiPages": 52,
       "salvaged": 0,
       "groupMedian": 8,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/a5b81-1195934_2216_aayushi-bansal_rank-188.pdf",
+      "topper": "Aayushi Bansal",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 15,
+      "optional": true,
+      "pages": 46,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 46,
+      "salvaged": 0,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -42446,7 +43520,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -42488,7 +43562,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 2,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -42502,7 +43576,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -42530,7 +43604,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 46,
       "salvaged": 1,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -42544,7 +43618,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 45,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -42558,7 +43632,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 48,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -42572,7 +43646,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 50,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -42586,7 +43660,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 45,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -42601,6 +43675,34 @@
       "geminiPages": 46,
       "salvaged": 0,
       "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1sV8bxP-azVgjg7mAE5u0OPB5aj-4-tFX/view",
+      "topper": "Ashwini Kumar Pandey",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 16,
+      "optional": true,
+      "pages": 49,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 49,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1j6CgMjYt9O2V2ZEOqq8V7bQOP27_rPcd/view",
+      "topper": "Ankur Kaushik",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 16,
+      "optional": true,
+      "pages": 47,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 47,
+      "salvaged": 0,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -42627,6 +43729,20 @@
       "pages": 54,
       "model": "gemini-flash-lite-latest",
       "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/384f0-719172_1529_k_n_chandana_jahnavi_rank_50.pdf",
+      "topper": "K N CHANDANA JAHNAVI",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 16,
+      "optional": true,
+      "pages": 51,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 51,
       "salvaged": 0,
       "groupMedian": 14,
       "low": false
@@ -42702,6 +43818,90 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/1m7ItB2g_JuNvRHtNIEjDuDlpRVrJ_uEL/view",
+      "topper": "Krati Raj",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 16,
+      "optional": true,
+      "pages": 48,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/5a9e1-833625_1999_antriksh-jain_rank_130.pdf",
+      "topper": "Antriksh Jain",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 16,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1sGTB51c45X61YC6N3vyxYQ74DWhg7QTl/view",
+      "topper": "Anupam Singhal",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 16,
+      "optional": true,
+      "pages": 49,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 49,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1IiAQTdG4RHfTedv4SoimMWVd4HVoMfIt/view",
+      "topper": "Khushboo Oberoi",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 16,
+      "optional": true,
+      "pages": 49,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 49,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/e240f-347162_1527_adarsh-kant-shukla_rank_149.pdf",
+      "topper": "Adarsh Kant Shukla",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 16,
+      "optional": true,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1NKQHv94_YClnHjoSR38mRRU3aBidI8IM/view",
+      "topper": "Purna Borah",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 16,
+      "optional": true,
+      "pages": 48,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1meXfxGsSxj1CqryrDyeSUVKXwMCoDntv/view",
       "topper": "Sushir Shrikrushna",
       "coaching": "Level Up IAS",
@@ -42744,6 +43944,20 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/1cSws5_uwJ8NSgSSyTx3u5cgDfLCGYLGe/view",
+      "topper": "Sushant Singh",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 16,
+      "optional": true,
+      "pages": 49,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 49,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/66f11-810715_2529_anupriya_rai_rank_189.pdf",
       "topper": "Anupriya Rai",
       "coaching": "VisionIAS",
@@ -42766,6 +43980,20 @@
       "optional": true,
       "pages": 52,
       "model": "gemini-flash-lite-latest",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/aa7c2-654500_2295_amitej_pangtey_rank_212.pdf",
+      "topper": "AMITEJ PANGTEY",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 16,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
       "groupMedian": 14,
@@ -42810,7 +44038,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 48,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -47426,7 +48654,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -47440,7 +48668,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -47454,7 +48682,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 50,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -47468,7 +48696,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -47482,7 +48710,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -47524,7 +48752,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -47538,7 +48766,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 48,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -47552,7 +48780,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 48,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -47566,7 +48794,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 48,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -47594,7 +48822,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 48,
       "salvaged": 1,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -47608,7 +48836,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 50,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -47650,21 +48878,77 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
       "low": false
     },
     {
-      "url": "https://drive.google.com/file/d/1eKOBKM1Aq1TZkNCAruFf5Z2hiqmrhe7_/view",
-      "topper": "Priyansha Garg",
+      "url": "https://drive.google.com/file/d/12hQTiM4Z7RjOoz647QgSGPke18K5ALck/view",
+      "topper": "Joshi Mrunalee Avinash",
       "coaching": "Lukmaan IAS",
       "subject": "Public Administration",
       "count": 17,
       "optional": true,
-      "pages": 84,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1fEPljSate-JQhbrWUYBsNgFS2jJBzZbl/view",
+      "topper": "Joshi Mrunalee Avinash",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 48,
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 48,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1SXov4etvP-4kv2Ya_sH3PjjxYcgDKRuh/view",
+      "topper": "Alok Kumar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 47,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 47,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/10sNJ7FWW9bfUlvTAzoGE7wk4S7BkEL1Q/view",
+      "topper": "Alok Kumar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 48,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/ec89f-364372_2300_anshul_hindal_rank_48.pdf",
+      "topper": "ANSHUL HINDAL",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 17,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -47696,6 +48980,104 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/1YR56vIqEv3I41AgtTwrsYjdwIJmIGZqk/view",
+      "topper": "Khushhali Solanki",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/13oYfUKtX2l6TTopYCohPLEpvr9JB_Yvr/view",
+      "topper": "Khushhali Solanki",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 54,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1rV55o4T6iCTaUXnqnb_klr1Mxoe-Wz63/view",
+      "topper": "Khushhali Solanki",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 50,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/ANIMESH_JAIN_AIR_63_2025/Test%205,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Animesh Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 17,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 53,
+      "salvaged": 2,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/ANIMESH_JAIN_AIR_63_2025/Test%206,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Animesh Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 17,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/a1232-1018150_1996_anand-malhotra_rank67.pdf",
+      "topper": "Anand Malhotra",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 17,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/c28f1-947033_1528_namrata-choubey_rank_73.pdf",
+      "topper": "Namrata Choubey",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 17,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/a2bd9-1387488_4522_harsh_nehara_rank_74.pdf",
       "topper": "Harsh Nehara",
       "coaching": "VisionIAS",
@@ -47720,7 +49102,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 48,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -47738,6 +49120,34 @@
       "low": false
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/752cc-1195934_2299_aayushi_bansal_rank_97.pdf",
+      "topper": "AAYUSHI BANSAL",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 17,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/9d742-1195934_2300_aayushi_bansal_rank_97.pdf",
+      "topper": "AAYUSHI BANSAL",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 17,
+      "optional": true,
+      "pages": 46,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 46,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1PykZw0vL43RuxlJB9TJx6OYjp5JocYYc/view",
       "topper": "PRASSANNAKUMAR V",
       "coaching": "IAS Delhi Institute",
@@ -47749,6 +49159,188 @@
       "geminiPages": 49,
       "salvaged": 0,
       "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1Hk-D4C4qgIeH1F46IA0f3C5Vgjq7LWlj/view",
+      "topper": "Anupriya Sakya",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 54,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1-i6Q3lzoo3_U8wMn8SA1TCXtudd5d8wt/view",
+      "topper": "Anupriya Sakya",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1Qi-ek72m-Zq5IzDBwZqu2n5F-wXkhtUi/view",
+      "topper": "Anupriya Sakya",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1-oMtLz21AvEdiX166nrImCJ3jR36qAuJ/view",
+      "topper": "Anupriya Sakya",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1NZhzCvkgBwGWMWcnXpjat8unu9Skg8nf/view",
+      "topper": "Anupriya Sakya",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 53,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1IDJ7opv-AqbgdU56JFhmqgVb_Gtn2Akf/view",
+      "topper": "Anupriya Sakya",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/17SCzBlvVYTRASxoW32K5gslVp-eQtoxw/view",
+      "topper": "Anupriya Sakya",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1a0sVXfbuFlbG54ASwWXsVJto-m-pcOvV/view",
+      "topper": "Anupam Singhal",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 48,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1AGIVYjgSXeGMsaXqBVwV2FxswTADjwOG/view",
+      "topper": "Abinash Kumar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1ndkUoEwLfgHDvbmTlghCFlzqzBcMrNPA/view",
+      "topper": "Abhinav",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1y5cVFOFP5fctDukFmp1NhijMpGJwNGcc/view",
+      "topper": "Anant Dwivedi",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 51,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 51,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1tRSwR3eiXDDyrw474rId4zMccN94M5VN/view",
+      "topper": "Sushant Singh",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 46,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 46,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1dQ0nkCmIwkfsFQs29-ur-Meq48Kk9_el/view",
+      "topper": "Sushant Singh",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 17,
+      "optional": true,
+      "pages": 47,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 47,
+      "salvaged": 0,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -47803,6 +49395,34 @@
       "pages": 59,
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 59,
+      "salvaged": 1,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/64d0b-1038135_2300_sameer_goel_rank_222.pdf",
+      "topper": "SAMEER GOEL",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 17,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/18218_821_Priyadarshini_Rank_227.pdf",
+      "topper": "Priyadarshini",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 17,
+      "optional": true,
+      "pages": 60,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 60,
       "salvaged": 1,
       "groupMedian": 14,
       "low": false
@@ -55882,7 +57502,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -55896,7 +57516,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -55910,7 +57530,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 50,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -55924,7 +57544,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 53,
       "salvaged": 1,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -55938,7 +57558,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 54,
       "salvaged": 2,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -55966,7 +57586,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 48,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -55980,7 +57600,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 48,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -55994,7 +57614,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 47,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -56008,7 +57628,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 48,
       "salvaged": 1,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -56022,7 +57642,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 48,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -56036,7 +57656,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 47,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -56078,7 +57698,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 45,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -56092,7 +57712,63 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1p7vWDlvPyDYYUfe-fKgPLKfpIRriKxUO/view",
+      "topper": "Joshi Mrunalee Avinash",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1ky0bVly9NWe68lLov77yYmfnMBnlterU/view",
+      "topper": "Joshi Mrunalee Avinash",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 48,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1wIUssGAomsOnYe5oY_X7skBa_9thxVjJ/view",
+      "topper": "Ankur Kaushik",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 49,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 49,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1xl74zXzYAN08B0mAUgeEh1s66tyuSeIo/view",
+      "topper": "Alok Kumar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 48,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 0,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -56124,6 +57800,34 @@
       "low": false
     },
     {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/KIRAN_KAMATE_AIR%20_53_2025/Test%207,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Kiran Kamate",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 18,
+      "optional": true,
+      "pages": 88,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 88,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/18wEwmcMQuY6RKe5u5FMT_4zU-bELWP6K/view",
+      "topper": "Khushhali Solanki",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
       "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/05e79e85886db31c562f8e2fb26b6867/41/mathematics_test_3_shoham-teberiwal-2023-uc.pdf",
       "topper": "SHOHAM TEBERIWAL",
       "coaching": "NextIAS",
@@ -56135,6 +57839,132 @@
       "geminiPages": 44,
       "salvaged": 1,
       "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/PRIYANKA_CHOUDHARY_AIR_79_2025/Test%201,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Priyanka Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 18,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1RfaIZZiPqpO8VE46Wvxozq4UH9mx-J0L/view",
+      "topper": "Krati Raj",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1bcxTBQWAMZAHFvNDFQJ-wJTKwQVtYWL9/view",
+      "topper": "Krati Raj",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 46,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 46,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1A4qkpvhbPjWwHvTYuIxt8lgpJsnz7UdX/view",
+      "topper": "Anupriya Sakya",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1erOrOfxv3O8xZm4UQFP0QcylslKG3s3L/view",
+      "topper": "Manny Bhushan Singh",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 47,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 47,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1tb7ah2IoPkR_oEPxEPQThBeqpwwDcdfg/view",
+      "topper": "Khushboo Oberoi",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1JUSeRHt0WGJ4RcTSIVuUWSktf81_jQ9z/view",
+      "topper": "Khushboo Oberoi",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1eravSxBzBfAyxQsn5jI_iUGNALmCsLc6/view",
+      "topper": "Abhinav",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 49,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 49,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1Iol11sNC72NjqR3IEEvZEgNqYGy53fYh/view",
+      "topper": "Anant Dwivedi",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 48,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 0,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -56177,6 +58007,34 @@
       "geminiPages": 41,
       "salvaged": 1,
       "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1SStK1ijA5vhxE8PwzqWoiA8T_Fvpoabv/view",
+      "topper": "Sumit Kumar Thakur",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 48,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 48,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/15aE8VgrohqwpyJyrhMApW0LKhlC8VW-h/view",
+      "topper": "Sumit Kumar Thakur",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 18,
+      "optional": true,
+      "pages": 68,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 0,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -68206,7 +70064,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -68220,7 +70078,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 48,
       "salvaged": 1,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -68234,7 +70092,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 48,
       "salvaged": 1,
-      "groupMedian": 15,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -68248,7 +70106,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 50,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -68346,7 +70204,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 46,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -68360,7 +70218,21 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1bKl0NXGdFLTgjcNrqFAm4xNkXZ854CmL/view",
+      "topper": "Priyansha Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 19,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 84,
+      "salvaged": 2,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -68434,6 +70306,76 @@
       "low": false
     },
     {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/KIRAN_KAMATE_AIR%20_53_2025/Test%201,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Kiran Kamate",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 19,
+      "optional": true,
+      "pages": 88,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 88,
+      "salvaged": 2,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1NCDLcmLW-M79DeEM1p-Q2LVFN3nGVtst/view",
+      "topper": "Khushhali Solanki",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 19,
+      "optional": true,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/ANIMESH_JAIN_AIR_63_2025/Test%204,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Animesh Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 19,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 84,
+      "salvaged": 1,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/ANIMESH_JAIN_AIR_63_2025/Test%208,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Animesh Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 19,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/94505-1018150_1997_anand-malhotra_rank67.pdf",
+      "topper": "Anand Malhotra",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 19,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
       "url": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/strapi/AMRISH_YADAV_UPSC_IFS_2024_AIR_72_GS_3_copy_ae6b46f7a7.pdf",
       "topper": "Amrish Yadav",
       "coaching": "Vajiram & Ravi",
@@ -68504,6 +70446,20 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/1al5YJoma3zC-sqmzR7J013QgPRUYaDcI/view",
+      "topper": "Abhinav",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 19,
+      "optional": true,
+      "pages": 47,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 47,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/21b47-810715_2531_anupriya_rai_rank_189.pdf",
       "topper": "Anupriya Rai",
       "coaching": "VisionIAS",
@@ -68529,6 +70485,34 @@
       "geminiPages": 84,
       "salvaged": 1,
       "groupMedian": 11,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1hnfNHJ-F0eSkevqtodxDZFzzAJtXt5Xf/view",
+      "topper": "Sumit Kumar Thakur",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 19,
+      "optional": true,
+      "pages": 48,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1LJVxxGrfuqo7wQrhBfjueCWsiMba5Yo6/view",
+      "topper": "Sumit Kumar Thakur",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 19,
+      "optional": true,
+      "pages": 47,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 47,
+      "salvaged": 0,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -90378,7 +92362,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -90452,6 +92436,20 @@
       "low": false
     },
     {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/ANIMESH_JAIN_AIR_63_2025/Test%201,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Animesh Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 20,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 84,
+      "salvaged": 3,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
       "url": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/strapi/AMRISH_YADAV_UPSC_IFS_2024_AIR_72_GS_1_T_1_copy_c6305d570d.pdf",
       "topper": "Amrish Yadav",
       "coaching": "Vajiram & Ravi",
@@ -90504,7 +92502,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 56,
       "salvaged": 1,
-      "groupMedian": 15,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -90966,7 +92964,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 47,
       "salvaged": 1,
-      "groupMedian": 15,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -90995,6 +92993,20 @@
       "geminiPages": 88,
       "salvaged": 1,
       "groupMedian": 23.5,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/PRIYANKA_CHOUDHARY_AIR_79_2025/Test%202,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Priyanka Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 21,
+      "optional": true,
+      "pages": 55,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 55,
+      "salvaged": 1,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -91274,7 +93286,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -91470,7 +93482,49 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 58,
       "salvaged": 0,
-      "groupMedian": 17,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1wGzazDJFE6by2R-kxs5J1yJaimGwHxhO/view",
+      "topper": "Joshi Mrunalee Avinash",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 23,
+      "optional": true,
+      "pages": 78,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 72,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/KIRAN_KAMATE_AIR%20_53_2025/Test%202,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Kiran Kamate",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 23,
+      "optional": true,
+      "pages": 88,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 88,
+      "salvaged": 3,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/ANIMESH_JAIN_AIR_63_2025/Test%202,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Animesh Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 23,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 84,
+      "salvaged": 3,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -91527,6 +93581,48 @@
       "geminiPages": 84,
       "salvaged": 0,
       "groupMedian": 17,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1_jjMEPfuOe6wgfS1IcDjbxCSZeL83VeS/view",
+      "topper": "Uttam",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 23,
+      "optional": true,
+      "pages": 80,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 80,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1qGgm6vEnQWY1uKP2SZsrXxM_2sUg1eyL/view",
+      "topper": "Kayandepatil Gaurav Gangadhar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 23,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 84,
+      "salvaged": 2,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/adad1-1004873_2527_harsita_agrawal_rank_163.pdf",
+      "topper": "Harsita Agrawal",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 23,
+      "optional": true,
+      "pages": 82,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 76,
+      "salvaged": 0,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -91652,7 +93748,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 50,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -91708,7 +93804,49 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1oh8YhQah2Gb5jJ7g5s155eqgm55cDaNJ/view",
+      "topper": "Priyansha Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 24,
+      "optional": true,
+      "pages": 80,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 80,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/16-uuZTpT1MSTCj7_p2i3uztKEgh8Mv8H/view",
+      "topper": "Priyansha Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 24,
+      "optional": true,
+      "pages": 76,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 76,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1KHSBTcytrP89ZDzl-t8UdgCx-S3gVE_a/view",
+      "topper": "Joshi Mrunalee Avinash",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 24,
+      "optional": true,
+      "pages": 78,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 78,
+      "salvaged": 0,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -91740,6 +93878,62 @@
       "low": false
     },
     {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/KIRAN_KAMATE_AIR%20_53_2025/Test%203,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Kiran Kamate",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 24,
+      "optional": true,
+      "pages": 88,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 88,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/ANIMESH_JAIN_AIR_63_2025/Test%203,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Animesh Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 24,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 84,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1rc1N_SFaXGlDhwl75bH9TR5skjfEhkIi/view",
+      "topper": "Kiran P B",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 24,
+      "optional": true,
+      "pages": 74,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 74,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1Fs8cOZKaKF6Zi_oHLQxG8GgmZ38DpdZ6/view",
+      "topper": "Kiran P B",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 24,
+      "optional": true,
+      "pages": 71,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 71,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
       "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/PSIR-T1-DAMANPREET-ARORA-R103-1750231443028.pdf",
       "topper": "Damanpreet Arora",
       "coaching": "NextIAS",
@@ -91751,6 +93945,34 @@
       "geminiPages": 72,
       "salvaged": 1,
       "groupMedian": 17,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1l01DoSBkwJrd58JiDT5UU75vwKDp0zeQ/view",
+      "topper": "Abinash Kumar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 24,
+      "optional": true,
+      "pages": 66,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 60,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1ZEithE7GLg9FLXgOeKb_y6kHYAlg2ayM/view",
+      "topper": "Kayandepatil Gaurav Gangadhar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 24,
+      "optional": true,
+      "pages": 70,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 70,
+      "salvaged": 0,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -92044,7 +94266,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 86,
       "salvaged": 1,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -92058,7 +94280,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -92073,6 +94295,160 @@
       "geminiPages": 72,
       "salvaged": 0,
       "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Vishwajeet_Gupta_AIR_67_2025/Test%201,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Vishwajeet Gupta",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 25,
+      "optional": true,
+      "pages": 82,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 82,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1kgcnc7b4_yZNfnYkHPohBbZLJF53leTa/view",
+      "topper": "Kiran P B",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 25,
+      "optional": true,
+      "pages": 74,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 74,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1tF9FuUzk67k7WEim5Dz7Dn8nGZidWRdk/view",
+      "topper": "Kiran P B",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 25,
+      "optional": true,
+      "pages": 77,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 77,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1c64F8JVKPoTRSMLA3ZfdXLxwsayVgzGH/view",
+      "topper": "Naman Upadhyay",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 25,
+      "optional": true,
+      "pages": 80,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 80,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1QUz57soe1dpbA2vMWVbvmfO4H8kd676U/view",
+      "topper": "Uttam",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 25,
+      "optional": true,
+      "pages": 80,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 80,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1cb0AINY7w8jKy2QHNKoNv4kF1VthfweL/view",
+      "topper": "Uttam",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 25,
+      "optional": true,
+      "pages": 76,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 76,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1OyJfSbtUwx5E4GY4JrGsEHwMbR8qMehx/view",
+      "topper": "Uttam",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 25,
+      "optional": true,
+      "pages": 72,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 72,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1WCebo8htNSGMxUWMVncB5Q5QT5KnqitK/view",
+      "topper": "Abinash Kumar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 25,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 84,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1f6Cd2s_HPsnX6Uxm2_nqEiR5KQ_PfziB/view",
+      "topper": "Abinash Kumar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 25,
+      "optional": true,
+      "pages": 78,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 78,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/4e6a2-45939676_2526_nelaturu_sreekanth_reddy_rank_151.pdf",
+      "topper": "Nelaturu Sreekanth Reddy",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 25,
+      "optional": true,
+      "pages": 83,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 77,
+      "salvaged": 0,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/e1efe-1004873_2529_harsita_agrawal_rank_163.pdf",
+      "topper": "Harsita Agrawal",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 25,
+      "optional": true,
+      "pages": 83,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 83,
+      "salvaged": 0,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -92254,7 +94630,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 86,
       "salvaged": 1,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -92268,7 +94644,35 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1vAApyMOuXgousMiL7rM9lbz7LSFg6Wp0/view",
+      "topper": "Priyansha Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 26,
+      "optional": true,
+      "pages": 78,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 78,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/13_Accemx3-zjfOVyEx4wGvykOQS99yFU/view",
+      "topper": "Priyansha Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 26,
+      "optional": true,
+      "pages": 80,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 80,
+      "salvaged": 0,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -92286,6 +94690,34 @@
       "low": false
     },
     {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/KIRAN_KAMATE_AIR%20_53_2025/Test%205,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Kiran Kamate",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 26,
+      "optional": true,
+      "pages": 88,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 88,
+      "salvaged": 2,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/KIRAN_KAMATE_AIR%20_53_2025/Test%206,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Kiran Kamate",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 26,
+      "optional": true,
+      "pages": 88,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 88,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1o2LJY2A267Q0D26C0r6lQoXSEaKndI4G/view",
       "topper": "Mohit",
       "coaching": "Level Up IAS",
@@ -92300,6 +94732,34 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/1sZzP-PQvhR4VkoxxS7bvHFGDvumJysUA/view",
+      "topper": "Narwade Vishal Tejrao",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 26,
+      "optional": true,
+      "pages": 78,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 78,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1sb7a7pMSCHM1IFq6FE_G-MyWEd3JI0-2/view",
+      "topper": "Kiran P B",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 26,
+      "optional": true,
+      "pages": 77,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 77,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
       "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/PSIR-T2-DAMANPREET-ARORA-R103-1750231466555.pdf",
       "topper": "Damanpreet Arora",
       "coaching": "NextIAS",
@@ -92311,6 +94771,62 @@
       "geminiPages": 81,
       "salvaged": 0,
       "groupMedian": 17,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1q3l4q3bFZz7R_cLLV72DGIkJ6DCoIVXZ/view",
+      "topper": "Abinash Kumar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 26,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 84,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1CmrQb7RWudrg2ooPNRJaRlrpH-ZX84Ap/view",
+      "topper": "Khushboo Oberoi",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 26,
+      "optional": true,
+      "pages": 80,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 80,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1skxmJQsiI3sYWzY2cfTFY143_iCC_pJi/view",
+      "topper": "Kayandepatil Gaurav Gangadhar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 26,
+      "optional": true,
+      "pages": 80,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 80,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1JqSpI6ZuhlwluD5YNk6ZN1dTC-HFYjUH/view",
+      "topper": "Kayandepatil Gaurav Gangadhar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 26,
+      "optional": true,
+      "pages": 78,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 78,
+      "salvaged": 1,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -92422,7 +94938,21 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 84,
       "salvaged": 2,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1eKOBKM1Aq1TZkNCAruFf5Z2hiqmrhe7_/view",
+      "topper": "Priyansha Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 27,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 84,
+      "salvaged": 0,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -92454,6 +94984,20 @@
       "low": false
     },
     {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/KIRAN_KAMATE_AIR%20_53_2025/Test%208,%20PSIR%20Crash%20Course.pdf",
+      "topper": "Kiran Kamate",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 27,
+      "optional": true,
+      "pages": 88,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 88,
+      "salvaged": 0,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/d821c-45942651_4518_rakhi_rank_65.pdf",
       "topper": "Rakhi",
       "coaching": "VisionIAS",
@@ -92465,6 +95009,104 @@
       "geminiPages": 88,
       "salvaged": 0,
       "groupMedian": 23.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1CvuieN1Jq1ZSeqt8FS2fo7oJFWNcXfSu/view",
+      "topper": "Uttam",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 27,
+      "optional": true,
+      "pages": 74,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 74,
+      "salvaged": 1,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1kk4OAHH5rFbv76YqVJEvsWWqQakuH2CS/view",
+      "topper": "Khushboo Oberoi",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 27,
+      "optional": true,
+      "pages": 80,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 80,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1GVZd6ELNlX5QyYOXDLvOKS_5Pv0tKiY8/view",
+      "topper": "Khushboo Oberoi",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 27,
+      "optional": true,
+      "pages": 78,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 78,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1Vkc_CePIm7JXwHBSCDm5bYVkAUz8_Uzs/view",
+      "topper": "Kayandepatil Gaurav Gangadhar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 27,
+      "optional": true,
+      "pages": 80,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 80,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1R3UW7zr5PQmoNorZc98a_Y0sjU6-RT_I/view",
+      "topper": "Kayandepatil Gaurav Gangadhar",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 27,
+      "optional": true,
+      "pages": 78,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 78,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1lSI5vNJzVaCWxmqKeFa7LnJY0HrN2Rbs/view",
+      "topper": "Deepti Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 27,
+      "optional": true,
+      "pages": 78,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 78,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1TNpZ41HMu8XpZGvXIGi1OKsJ9ypNBAgI/view",
+      "topper": "Deepti Garg",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 27,
+      "optional": true,
+      "pages": 78,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 78,
+      "salvaged": 0,
+      "groupMedian": 18,
       "low": false
     },
     {
@@ -92506,7 +95148,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
       "low": false
     },
     {
@@ -92520,7 +95162,21 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 8.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1GTIlHDCrsRTiQihm_QhOvKFjwXgHVQp3/view",
+      "topper": "Kiran P B",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 28,
+      "optional": true,
+      "pages": 71,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 71,
+      "salvaged": 0,
+      "groupMedian": 18,
       "low": false
     },
     {
