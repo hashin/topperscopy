@@ -40,9 +40,23 @@ const save = () => {
 };
 const recentFail = e => e && !e.ok && e.at && Date.now() - Date.parse(e.at) < RETRY_DAYS * 864e5;
 
-// Unique PDF URLs (a copy's identity ignores #page=), grouped by host.
+// Unique PDF URLs (a copy's identity ignores #page=), grouped by priority tier, then by host.
+// The point of the snapshots is to let release-r2.yml delete R2 copies (DECISION-37), and the Archive saves only ~100 files a night, so the queue is
+// ordered by what a save frees (DECISION-47):
+//   tier 0  the file is in R2 and may be released  — a save here is what shrinks the bucket
+//   tier 1  everything else we can fetch           — the second line of defence behind a dead publisher link (DECISION-36)
+//   tier 2  saves that free nothing and rarely work — VisionIAS (kept in R2 for good), Google Drive/Telegram (`skip`: the Archive stores the viewer page,
+//           not the file), and copies the manifest calls gone/dead. Still tried, but only once tiers 0 and 1 are empty.
 const copies = JSON.parse(fs.readFileSync('data/copies.json', 'utf8'));
-const byHost = {};
+const MANIFEST = process.env.MIRROR_MANIFEST || 'data/pdf-mirror.json';
+const mirror = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')).files || {} : {};
+const KEEP_HOSTS = ['visionias.in'];            // same list as tools/mirror-pdfs.mjs: never released from R2, so saving them frees nothing
+const tierOf = (u, h) => {
+  const st = mirror[u]?.status;
+  if (KEEP_HOSTS.includes(h) || st === 'skip' || st === 'gone' || st === 'dead') return 2;
+  return st === 'ok' ? 0 : 1;
+};
+const tiers = [{}, {}, {}];
 let saved = 0;
 for (const t of Object.values(copies.toppers)) for (const c of t.copies) {
   const u = c[2].split('#')[0];
@@ -50,14 +64,18 @@ for (const t of Object.values(copies.toppers)) for (const c of t.copies) {
   if (SKIP_HOSTS.includes(h)) continue;
   if (ledger[u]?.ok) { saved++; continue; }
   if (recentFail(ledger[u])) continue;
-  (byHost[h] = byHost[h] || new Set()).add(u);
+  const by = tiers[tierOf(u, h)];
+  (by[h] = by[h] || new Set()).add(u);
 }
-// Round-robin over hosts so a limited run covers all of them, and no host is hit back to back.
-const lists = Object.values(byHost).map(s => [...s]);
-const todo = [];
-for (let i = 0; todo.length < limit && lists.some(l => i < l.length); i++)
-  for (const l of lists) if (i < l.length && todo.length < limit) todo.push(l[i]);
-console.log(`${saved} already saved, ${todo.length} URLs to try${keyed ? '' : ' (anonymous endpoint)'}`);
+// Within a tier, round-robin over hosts so a limited run covers all of them, and no host is hit back to back.
+const todo = [], sizes = [];
+for (const by of tiers) {
+  const lists = Object.values(by).map(s => [...s]), before = todo.length;
+  for (let i = 0; todo.length < limit && lists.some(l => i < l.length); i++)
+    for (const l of lists) if (i < l.length && todo.length < limit) todo.push(l[i]);
+  sizes.push(todo.length - before);
+}
+console.log(`${saved} already saved, ${todo.length} URLs to try${keyed ? '' : ' (anonymous endpoint)'} — in R2 and releasable ${sizes[0]}, other ${sizes[1]}, frees nothing ${sizes[2]}`);
 
 async function snapshot(u) {
   const t0 = Date.now();
@@ -89,13 +107,20 @@ async function snapshot(u) {
 // file is already archived (IA refuses a new capture for a year).
 // A dropped connection ("fetch failed") is retried too: the snapshot may even have gone through, in which case the
 // retry gets the "same snapshot" answer and counts as saved.
-const BUSY = /limit of active Save Page Now sessions/, HAVE = /same snapshot had been made/, NET = /^(network:|timeout$)/;
+// "This URL has been already captured N times today" is the same answer in other words — the Archive holds a capture from today (very often the
+// attempt that timed out on our side but went through there; 20+ a night were recorded as failures and retried a week later). The release step
+// does not trust a ledger `ok` anyway: it finds the capture in the CDX index and compares hashes before deleting anything.
+// "You have reached your daily bandwidth limit" is the Archive's account-level cap: every further attempt today fails the same way, so the run
+// stops, and nothing is recorded (the URL is not at fault and must not wait a week for a retry — on 2026-11-30 it cost 285 files exactly that).
+const BUSY = /limit of active Save Page Now sessions/, HAVE = /same snapshot had been made|already captured \d+ times today/, NET = /^(network:|timeout$)/, CAP = /daily bandwidth limit/;
+let capped = false;
 async function attempt(u) {
   for (let n = 0; ; n++) {
     let r;
     try { r = await snapshot(u); }
-    catch (e) { r = { ok: false, err: e.name === 'TimeoutError' ? 'timeout' : 'network: ' + String(e.cause?.code || e.cause?.message || e.message || e).slice(0, 70) }; }
+    catch (e) { r = { ok: false, err: e.name === 'TimeoutError' ? 'timeout' : 'network: ' + String(e.cause?.code || e.cause?.message || e).slice(0, 70) }; }
     if (!r.ok && HAVE.test(r.err)) return { ok: true, already: true };
+    if (!r.ok && CAP.test(r.err)) { capped = true; return { ...r, skipLedger: true }; }
     if (!r.ok && BUSY.test(r.err) && n < 5) { await sleep(WAIT); continue; }
     if (!r.ok && NET.test(r.err) && n < 3) { await sleep(WAIT / 2); continue; }
     return r;
@@ -105,9 +130,11 @@ async function attempt(u) {
 let i = 0, done = 0;
 const tried = [];
 async function worker() {
-  while (i < todo.length && Date.now() < deadline) {
+  while (i < todo.length && Date.now() < deadline && !capped) {
     const u = todo[i++];
-    ledger[u] = { ...(await attempt(u)), at: new Date().toISOString().slice(0, 10) };
+    const r = await attempt(u);
+    if (r.skipLedger) { console.log(`archive.org: ${r.err} — stopping; the next run carries on`); break; }
+    ledger[u] = { ...r, at: new Date().toISOString().slice(0, 10) };
     tried.push(u);
     if (++done % 10 === 0) { save(); console.log(`${done}/${todo.length}`); }
     await sleep(GAP);                             // stay well under IA's per-IP rate limit
