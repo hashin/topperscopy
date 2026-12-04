@@ -1914,6 +1914,13 @@ download without a log line; and `getPdf` cleared its 45 s timer once the header
 `RENDER_PAR` = min(4, cores) at once, a 120 s kill) renders a request's pages in parallel and in page order (the <<CUT>> stitch needs the order); the busy entry is
 dropped in a `finally`; a 240 s timer covers the body; a failed download logs `download failed (<why>) after Ns: <url>`. The `timing workers` line now reads "summed over workers".
 
+**Amendment 4 (2026-12-04, run 46982580457, the first with async rendering).** Gemma-only (all Gemini quota was spent), it made 1,996 requests (26B 1,416, 31B 580),
+243 units, +352 booklets, rendering down to 70 summed minutes. It was then limited by Gemma's 503s (2,540 failed attempts against 1,996 answers) and by our own pacer:
+each Gemma model ran ~7.5 attempts/min, which is its 16k tokens/min at ~2k tokens a request (`slotCost`), with the 503s paying for slots like answers did. A 503 is now
+refunded (`refundSlot`) — the room it reserved goes back, because a request refused as overloaded was probably never counted. **Unverified against Google:** if it does
+count them, the next answer is a per-minute 429, which already waits and retries; the `429/min` figure in the `timing` line is the signal to read (a few is fine; a run of them
+means revert). Rejected for now: raising `--concurrency` (the 503s would just fail faster) and a longer 503 back-off.
+
 ## DECISION-43 — An optional copy that is a Google Drive folder is split into one entry per PDF
 *2026-12-01 · active · cites DECISION-17, DECISION-22, DECISION-40 · narrows where DECISION-41 applies (its folder reader stays for every folder not split)*
 **Context.** 67 optional copies (64 Lukmaan IAS Public Administration and Sociology, after DECISION-39's re-sweep added 8) were Drive *folder* links. A folder
