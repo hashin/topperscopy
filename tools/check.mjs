@@ -53,7 +53,11 @@ const BUDGETS = {
   // DECISION-33 replaced 'prefetch total' (every part, on idle) and 'search total' (every part + -deep, per cold search): no visitor
   // pays either any more. What a search waits for before it can count and rank every copy is the refs file + a bucket per term.
   // 120 KB and 37 KB measured 2026-11-05. Refs grow with answers; a bucket with the words sharing its first two letters.
-  'search index': { ceiling: 150, files: ['data/ix-refs.json'], why: 'question -> copies table, fetched once when someone starts to search (DECISION-33)' },
+  // Raised 150 -> 175 KB 2026-12-05: the corpus grew, nothing regressed. 120 KB on 2026-11-05 (~92k answers) -> 159.3 KB (116,745 answers over 31,039 questions
+  // and 7,895 copies, after the 2026-12-01 re-sweep's +1,280 copies and the nightly OCR). 57 KB of it is the copy-id table (48-bit hashes, incompressible);
+  // the rest is question -> copies. Delta-coding the rows measured -5 KB and deduplicating them 0, and both need client code with app.js at 29.95 of 30 KB.
+  // Paid once, by a visitor's first search, on top of a bucket of ~5-47 KB (DECISION-33 amendment).
+  'search index': { ceiling: 175, files: ['data/ix-refs.json'], why: 'question -> copies table, fetched once when someone starts to search (DECISION-33)' },
   'index bucket': { ceiling: 60, files: [], ixBucket: true, why: 'largest data/ix/<two letters>.json — one per query term' },
   // A -deep file is fetched on its own (two papers at a time), so the ceiling is per file, like the part budgets.
   'deep part': { ceiling: 160, files: [], deepPart: true, why: 'largest single questions-*-deep.json (GS4 case studies)' },

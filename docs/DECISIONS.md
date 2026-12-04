@@ -1661,6 +1661,13 @@ until tapped, since those are the queries with no gain.
 part. `BUDGET search index`, `BUDGET index bucket`, `BUDGET app.js` (raised to 29 KB). Browser behaviour (no text on browse, recovery from a stale stamp, offline, simulated deploy)
 was verified in real Chrome with throwaway scripts, not by `check.mjs`.
 
+**Amendment (2026-12-05) — the `search index` budget goes 150 → 175 KB.** `BUDGET search index` was red on `main` at 159.3 KB (it was 120 KB on 2026-11-05). The cause is growth, not
+a regression: 116,745 answers over 31,039 questions and 7,895 copies after the 2026-12-01 re-sweep (+1,280 copies) and the nightly OCR. Measured on that build: copy-id table 57 KB gzip (48-bit
+hashes, incompressible, and must equal `cid()`, INV-14), question → copies rows 98 KB, the rest 4 KB. *Delta-coding each row* saves ~5 KB (→ ~155 KB: still over); *deduplicating
+identical rows* saves ~3 KB of 98 (31,039 rows have 7,053 distinct values, but the pointer per question costs as much as the row it replaces). Either would also change what `app.js` reads while
+it sits at 29.95 of its 30 KB. So the ceiling was raised, which is what `check.mjs` asks for when the corpus outgrows one. Cost to a visitor: ~9 KB more on the first search (once, then cached).
+**Revisit if** the file passes ~200 KB: then split the rows by paper part (the client already fetches parts separately), so a query reads only the parts it needs.
+
 ## DECISION-34 — A unanimous `rank_N` in a file name fills a missing AIR; the rest are dumped for a human
 *2026-11-10, GitHub issue #2 ("Missing AIRs for certain toppers … create a dump of missing data points and get it rectified via a script").*
 
