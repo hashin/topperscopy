@@ -911,11 +911,17 @@ function nextPacificMidnight(now = Date.now()) {
     hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(new Date(now)).map(x => [x.type, x.value]));
   return now - ((+p.hour * 60 + +p.minute) * 60 + +p.second) * 1000 - now % 1000 + 86400000 + 120000;  // +2 min margin
 }
+const slotCost = m => 1.05 * Math.max(60000 / m.L.rpm, 60000 * m.tok / m.L.tpm);
 function reserveSlot(m) {
   const now = Date.now(), at = Math.max(now, m.next);
-  m.next = at + 1.05 * Math.max(60000 / m.L.rpm, 60000 * m.tok / m.L.tpm);
+  m.next = at + slotCost(m);
   return at - now;
 }
+// A 503 ("high demand") was refused before it was read, so it should cost no rate-limit room: hand the slot back. Gemma 26B and
+// 31B each ran ~7.5 attempts a minute in the 2026-12-03 run, which is exactly their 16k tokens/min at ~2k tokens a request, while
+// 55% of those attempts were 503s that Google probably never counted. If it does count them, the next answer is a per-minute 429,
+// which already waits and retries — the refund then costs nothing but that one retry.
+function refundSlot(m) { m.next = Math.max(Date.now(), m.next - slotCost(m)); }
 
 // One request. Returns { arr, usage } on success, else { status, perDay, wait, msg }. A model that rejects the thinking
 // setting has it dropped and is asked again, once. A request that has not answered in 4 minutes throws (TimeoutError):
@@ -1651,6 +1657,7 @@ if (cmd === 'gemini') {
             continue;
           }
           if (res.status === 404) { jm.dead = true; console.log(`  ${jm.name}: 404 — dropped`); continue; }
+          if (res.status === 503) refundSlot(jm);
           if (res.status >= 500) { await new Promise(r => setTimeout(r, 4000 + attempt * 4000)); continue; }
           if (res.status) { console.log(`  ${jm.name} HTTP ${res.status}: ${res.msg}`); texts = []; break; }
           texts = res.arr.length ? res.arr : res.out ? rendered.map((_, k) => k === 0 ? res.out : '') : [];
