@@ -87,6 +87,7 @@ The repo carries its own context so a new session does not have to re-derive it:
 | [`docs/INVARIANTS.md`](docs/INVARIANTS.md) | What must never break, and the check that proves each one. |
 | [`docs/SESSIONS.md`](docs/SESSIONS.md) | What each session did and learned. |
 | [`docs/archive/`](docs/archive/) | The 2026-09 audits that shaped the code up to DECISION-17 — history, not architecture. |
+| [`wiki/`](wiki/Home.md) | A readable guide: why the project exists, how to use it, how it works and how to run it. A summary — where it disagrees with the code or `docs/`, they win. |
 
 ```bash
 node build.js        # the checks measure real output, so build first
