@@ -1474,3 +1474,11 @@ on Shankar IAS's `iasparliament.in-maa-1.linodeobjects.com` (the host answers 20
 503s too, against 16k tokens/min and answers 429): 18 → 31 answers, with 22 `429/min` retries; the mock starts both from the pacer's 7,000-token first guess, so the gain is partly that.
 `node build.js && npm run check`: 42/43 — **BUDGET search index is red on main itself** (`data/ix-refs.json` 159.3 KB gzip against its 150 KB ceiling, 31,039 questions after the nightly OCR commits), unrelated to this change; raising the ceiling or slimming `ix-refs` is its own decision.
 **Not done.** Not seen on a real run; whether Google counts 503s is the open question and the next Gemma-heavy run's `429/min` count answers it. Not committed.
+
+## 2026-12-05 (cont.) — `BUDGET search index` red on main: ceiling 150 → 175 KB
+**Asked.** "Fix BUDGET search index is failing on main (159.3 KB against a 150 KB limit)."
+**Found.** Growth, not a regression: `data/ix-refs.json` 120 KB (11-05) → 159.3 KB; 116,745 answers, 31,039 questions, 7,895 copies. 57 KB is the copy-id hash table, 98 KB the rows.
+**Tried.** Delta-coded rows: −5 KB (still ~155). Deduplicated rows: ~−3 KB. Both need `app.js` changes with `app.js` at 29.95/30 KB. Not worth it.
+**Did.** `tools/check.mjs` ceiling 175 with the reasoning; DECISION-33 amendment (incl. when to split the file by part instead).
+**Verified.** `node build.js && npm run check` 43/43 (was 42/43); INV-24 still passes, so the index itself is unchanged.
+**Not done.** The 175 KB is measured + ~10%; the next re-sweep may need another look. A split by part is the real answer past ~200 KB.
