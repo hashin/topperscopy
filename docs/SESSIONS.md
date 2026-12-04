@@ -1455,3 +1455,13 @@ blocked every worker; Gemma had 970 HTTP 503 against 399 answers; 47 of the watc
 → 0 s. A mock with two 404 downloads and one hung request: the new watchdog lists only the hung job and logs both failed downloads. A stalled body (local server) is
 aborted by the timer shape used. `node build.js && npm run check` 43/43.
 **Not done.** Not seen on a real run. The ~47 Drive download failures have no reason yet; the new log line will give it.
+
+## 2026-12-04 — Second look at the Gemma limit: 503s no longer pay for a pacer slot (DECISION-42 amendment 4)
+**Asked.** "Yes, test it" (not charging Gemma's 503s to our pacer), after the first run on PR #44 (46982580457).
+**Found.** That run: 1,996 Gemma requests in 313 min (run 1: 1,167), rendering 70 min, no watchdog, commit 4cd30d1 + deploy; 20 `download failed (fetch failed)` after 3 s, all
+on Shankar IAS's `iasparliament.in-maa-1.linodeobjects.com` (the host answers 200 from here: transient). Gemma ran 7.5 attempts/min per model = its 16k tokens/min pacing.
+**Did.** `ocr-pipeline.mjs`: `slotCost()`, `refundSlot()` on HTTP 503. DECISION-42 amendment 4.
+**Verified.** Mock (80 booklets, 12 workers, Gemma 26B+31B, 55% of attempts 503 after 1 s, 2,000 tokens each, 5 min): answers 27 → 46. Worst case (the mock counts every attempt,
+503s too, against 16k tokens/min and answers 429): 18 → 31 answers, with 22 `429/min` retries; the mock starts both from the pacer's 7,000-token first guess, so the gain is partly that.
+`node build.js && npm run check`: 42/43 — **BUDGET search index is red on main itself** (`data/ix-refs.json` 159.3 KB gzip against its 150 KB ceiling, 31,039 questions after the nightly OCR commits), unrelated to this change; raising the ceiling or slimming `ix-refs` is its own decision.
+**Not done.** Not seen on a real run; whether Google counts 503s is the open question and the next Gemma-heavy run's `429/min` count answers it. Not committed.
