@@ -2034,3 +2034,28 @@ disagreement. *Set the copy's `r` from the entry directly* — it would join "fi
 **Left.** 59 without an AIR: 9 whose sources disagree (Ravi Kumar 84/337, Vivek Yadav 272/361/487, Rajnish Patel, …, probably two people under one name: DECISION-22),
 the rest are in no data we hold: `node tools/missing-air.mjs dump`. Many are first names only ("Aakriti", 21 copies), a separate name-quality problem.
 **Reverse if.** A "Report a problem" shows a wrong AIR from a link entry: fix the entry, or add an override for the person.
+
+## DECISION-47 — The Internet Archive queue is ordered by what a save frees from R2; "already captured today" counts as saved; the bandwidth cap ends a run without blame; the job runs twice a day
+*2026-12-05. Amends DECISION-36 (queue order, two answers, schedule); supersedes nothing. Motivation is DECISION-37: R2 only shrinks as fast as the Archive saves files.*
+
+**Found.** R2 stopped falling after the first full release (75.56 → 54.48 GB on 2026-11-30) and went up to 65.75 GB when the 2026-12-01 re-sweep added 1,221 copies (13.94 GB). Release was
+healthy (83–153 files, 1.1–1.7 GB a night) but `release` only touches files whose ledger entry is `ok`, and the ledger gained ~110 saves a night. Of the 62.91 GB in R2 then: 14.7 GB
+VisionIAS (kept for good), 2.7 GB saved and about to go, 19.8 GB tried and failed on the Archive, 25.7 GB never tried. The queue was round-robin over hosts, so slots went to files that free
+nothing: of 5,162 queued URLs, 1,444 were Google Drive links (`skip`; the Archive stores Drive's viewer page, not the file) and 1,136 VisionIAS. Failures were wasted too: ~22 a night were
+"already captured 1 times today" (the Archive *has* a capture — usually our attempt that timed out and went through), and on 2026-11-30 the account's "daily bandwidth limit" answer was recorded
+against 285 URLs, each then barred for 7 days.
+
+**Chose.** (1) `wayback-save.mjs` builds the queue in tiers: 0 = manifest `ok` and not VisionIAS (a save lets `release` delete it), 1 = anything else fetchable, 2 = VisionIAS, `skip`, `gone`,
+`dead` (still tried, but only after 0 and 1 are empty, so DECISION-36's "every copy" still holds in the end). Round-robin over hosts inside a tier. (2) "already captured N times today" is handled
+like "the same snapshot had been made": `ok`, `already:true`. (3) The daily-bandwidth answer stops the run and writes nothing for that URL, so the next run retries it at once. (4) `wayback.yml`
+also runs at 16:15 UTC (the `wayback` concurrency group serialises it with manual runs; the ledger has one writer at a time). `release-r2.yml` is unchanged: it already picks up whatever the ledger holds.
+**Safe because** release never trusts the ledger: it finds a 200 capture in the CDX index whose SHA-1 equals the R2 object's and checks it plays back (DECISION-37). A wrong `ok` costs a skipped
+release, not a lost file.
+
+**Verified** against a mock Save Page Now server (11 URLs in 3 tiers; 16 checks): attempts run tier 0 → 1 → 2 with hosts rotated; `--limit 3` touches only releasable files; "already captured" → ok;
+a 403 still fails; the cap stops the run after 4 attempts, leaves the ledger without the capped URL, and the next run retries it; a missing manifest still runs; saved and recently-failed URLs
+stay skipped. The same 16 checks against the previous script: 8 fail. On the real ledger and manifest the queue is now 2,714 releasable first, 0 in the middle, 2,448 that free nothing last.
+**Not verified.** No real run yet: whether a second daily run gets a fresh share of the Archive's limits, or hits "daily bandwidth limit" sooner, is for the first two days' logs to say.
+**Rejected.** *Biggest files first* — more GB per save, but also more Archive bandwidth per save and the cap was already hit once. *Dropping Drive and VisionIAS from the queue* — they still protect
+those copies if the publisher dies; they are only moved to the back. *A third daily run* — wait and see what two give.
+**Reverse if.** The second run only produces cap/timeout failures: delete its cron line. Estimate, not measured: useful saves a day ~65 → up to ~200, so the ~3,200 R2 files still unsaved take 2–3 weeks instead of 6–8, if the Archive's limits allow it.

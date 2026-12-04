@@ -1456,6 +1456,15 @@ blocked every worker; Gemma had 970 HTTP 503 against 399 answers; 47 of the watc
 aborted by the timer shape used. `node build.js && npm run check` 43/43.
 **Not done.** Not seen on a real run. The ~47 Drive download failures have no reason yet; the new log line will give it.
 
+## 2026-12-05 — Why R2 was not shrinking; Internet Archive queue reordered (DECISION-47)
+**Asked.** "My R2 storage is not dipping despite the nightly runs — see why", then "implement all 3 fixes and verify them".
+**Found.** Not a bug. The bucket equals the manifest (65.75 GB on 12-01, 0 lost, 0 unrecorded); release deletes 1.1–1.7 GB a night but only for files the ledger marks saved, and the Archive saves ~110
+a night. The 12-01 re-sweep added 13.9 GB. Of 62.9 GB: 14.7 VisionIAS (kept), 2.7 releasable now, 19.8 failed on the Archive, 25.7 never tried. 46% of the queue (1,444 Drive, 1,136 VisionIAS) freed nothing.
+**Did.** `tools/wayback-save.mjs`: tiered queue (R2-held first), "already captured N times today" = saved, daily-bandwidth answer stops the run unrecorded. `wayback.yml`: second run at 16:15 UTC.
+DECISION-47, MIRROR.md, CLAUDE.md. Worked in a worktree off `main` (`.claude/worktrees/wayback-prioritise-r2`, branch `wayback-prioritise-r2`); the checkout on `search-server-prototype` was not touched.
+**Verified.** Mock Save Page Now server, 16 checks pass; the same checks on the old script: 8 fail. Real data plan: 2,714 releasable first, 2,448 last. `node build.js && npm run check` 42/43: `BUDGET search index` (159.3 KB vs 150 KB gzip) fails identically on a clean `origin/main` build, so it was red before this work and is not touched here.
+**Not done.** No real run: whether the second daily run helps or just hits the Archive's cap is for the first two days' logs. Nothing committed or pushed. Existing ledger failures keep their 7-day wait.
+
 ## 2026-12-04 — Second look at the Gemma limit: 503s no longer pay for a pacer slot (DECISION-42 amendment 4)
 **Asked.** "Yes, test it" (not charging Gemma's 503s to our pacer), after the first run on PR #44 (46982580457).
 **Found.** That run: 1,996 Gemma requests in 313 min (run 1: 1,167), rendering 70 min, no watchdog, commit 4cd30d1 + deploy; 20 `download failed (fetch failed)` after 3 s, all

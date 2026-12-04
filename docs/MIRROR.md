@@ -51,6 +51,8 @@ On 2026-11-09 the 9,130 copies were: 5,601 mirrorable, 2,537 dead, 992 skip.
 
 - **Release to the Internet Archive (DECISION-37):** `node tools/mirror-pdfs.mjs release --dry [--max 20] [--host H]` needs the R2 secrets (it reads objects to hash them) and `data/wayback.json`; prints what it would free and why the rest stay.
   Turn the deletions on with `gh variable set RELEASE_ENABLED --body true`, off with `false`. VisionIAS (`KEEP_HOSTS`) is never released. To put a released file back in R2: set its entry to `pending` (and drop `wb`, `released`).
+- **Internet Archive queue (DECISION-47):** `wayback.yml` runs 04:15 and 16:15 UTC and attacks files in R2 that may be released first (VisionIAS, Drive and gone/dead copies go last). A log line says
+  "in R2 and releasable N, other N, frees nothing N". To see how far R2 can fall: `releasable` is what is left to save; VisionIAS (~14.7 GB) stays in R2 for good, so that is the floor.
 
 ## 3. Facts worth keeping
 
