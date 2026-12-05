@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T03:17:47.988Z",
+  "generated": "2026-12-05T08:43:47.907Z",
   "floor": 8,
   "frac": 0.6,
   "booklets": [
@@ -3520,6 +3520,50 @@
       "low": true
     },
     {
+      "url": "https://storage.sleepyclasses.com/uploads/Alan_Siby_Test_2_lyst1724647581567_lyst1724908853557.pdf",
+      "topper": "Alan Siby",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 1,
+      "optional": true,
+      "pages": 5,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 5,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/alan_siby_Test_5_lyst1725383250166_lyst1725870393291.pdf",
+      "topper": "Alan Siby",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 1,
+      "optional": true,
+      "pages": 3,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 3,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 5,
+      "low": true
+    },
+    {
       "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Aditya-Keshri_Mains-Test-6.pdf.pdf",
       "topper": "Aditya Keshri",
       "coaching": "Sleepy Classes",
@@ -6482,6 +6526,28 @@
       "low": true
     },
     {
+      "url": "https://storage.sleepyclasses.com/uploads/ALAN%20_%20sociologytest%206.pdf.pdf",
+      "topper": "Alan Siby",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 2,
+      "optional": true,
+      "pages": 7,
+      "model": "gemini-3-flash-preview",
+      "geminiPages": 7,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 5,
+      "low": true
+    },
+    {
       "url": "https://storage.sleepyclasses.com/uploads/AlanSiby_sociologyTEST-7.pdf.pdf",
       "topper": "Alan Siby",
       "coaching": "Sleepy Classes",
@@ -6492,6 +6558,94 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 6,
       "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Alan%20Siby_sociologytest-8.pdf.pdf",
+      "topper": "Alan Siby",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 2,
+      "optional": true,
+      "pages": 5,
+      "model": "gemini-3-flash-preview",
+      "geminiPages": 5,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Aditya-Keshri_Mains-Test-4.pdf.pdf",
+      "topper": "Aditya Keshri",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 2,
+      "optional": true,
+      "pages": 11,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 11,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Ashi-Tomar_Socio_Test-3Chapter-5610.pdf.pdf",
+      "topper": "Ashi Tomar",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 2,
+      "optional": true,
+      "pages": 11,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 11,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Ashi-Tomar_Socio-mains_test6Paper-1-B-3-to-B6.pdf.pdf",
+      "topper": "Ashi Tomar",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 2,
+      "optional": true,
+      "pages": 11,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 11,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
       "groupMedian": 5,
       "low": true
     },
@@ -8002,6 +8156,28 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 11,
       "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Aditya-Keshri_Mains-Test-7.pdf.pdf",
+      "topper": "Aditya Keshri",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 3,
+      "optional": true,
+      "pages": 17,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 17,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
       "groupMedian": 5,
       "low": true
     },
@@ -10496,6 +10672,28 @@
       "low": true
     },
     {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Medha_Test-4-Chapter-78-9.pdf",
+      "topper": "Medha Anand",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 4,
+      "optional": true,
+      "pages": 10,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 10,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 5,
+      "low": true
+    },
+    {
       "url": "https://www.shankariasparliament.com/uploads/downloads/MARIANA_SHARON-TEST51.pdf",
       "topper": "Mariana Sharon F",
       "coaching": "Shankar IAS Parliament",
@@ -12354,6 +12552,28 @@
       "low": true
     },
     {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Kaushik_Mains-test-2Chapter-123.pdf.pdf",
+      "topper": "Kaushik Merugu",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 11,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 11,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 5,
+      "low": true
+    },
+    {
       "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Kaushik_Mains-Test-5-Paper-2-A1-to-B-2.pdf",
       "topper": "Kaushik Merugu",
       "coaching": "Sleepy Classes",
@@ -12392,6 +12612,50 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 12,
       "salvaged": 1,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Aditya-Keshri_Mains-Test-2.pdf.pdf",
+      "topper": "Aditya Keshri",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 11,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 11,
+      "salvaged": 1,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/ashi-tomar_sociology-test-2Chapter-12-3.pdf.pdf",
+      "topper": "Ashi Tomar",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 11,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 11,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
       "groupMedian": 5,
       "low": true
     },
@@ -13771,6 +14035,72 @@
       "geminiPages": 51,
       "salvaged": 0,
       "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490477069770176.pdf",
+      "topper": "Srishti Dabas",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 6,
+      "optional": true,
+      "pages": 51,
+      "model": "gemini-3-flash-preview",
+      "geminiPages": 51,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Aditya-Keshri_Mains-Test-HLT-3.pdf.pdf",
+      "topper": "Aditya Keshri",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 6,
+      "optional": true,
+      "pages": 21,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 21,
+      "salvaged": 1,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Ashi-tomar_Socio_HLT-01Chapter-1-to-Chapter-4.pdf.pdf",
+      "topper": "Ashi Tomar",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 6,
+      "optional": true,
+      "pages": 21,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 21,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -29248,6 +29578,28 @@
       "low": false
     },
     {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490549195286259.pdf",
+      "topper": "Krishna Joshi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 11,
+      "optional": true,
+      "pages": 51,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 51,
+      "salvaged": 3,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 12,
+      "low": false
+    },
+    {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638218331956460879.pdf",
       "topper": "Ishita Kishore",
       "coaching": "Shubhra Ranjan (PSIR)",
@@ -35610,6 +35962,28 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490477069410037.pdf",
+      "topper": "Srishti Dabas",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 51,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 51,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-05",
+          "why": "every strip NONE → whole page"
+        }
+      ],
       "groupMedian": 12,
       "low": false
     },
