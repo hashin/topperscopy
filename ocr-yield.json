@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T22:08:47.752Z",
+  "generated": "2026-12-05T03:17:47.988Z",
   "floor": 8,
   "frac": 0.6,
   "booklets": [
@@ -3190,7 +3190,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 72,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -3271,6 +3271,28 @@
       "geminiPages": 21,
       "salvaged": 0,
       "groupMedian": 9,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1dDiXb_Ej9hKP3bWpTnLdBT_5mqXEI3-I/view",
+      "topper": "Pragya Saini",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 1,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-04",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 18,
       "low": true
     },
     {
@@ -3424,12 +3446,90 @@
       "low": true
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2023/05/Anuja-Trivedi-Rank-80-MGP-Copy-1-Sociology.pdf",
+      "topper": "Anuja Trivedi",
+      "coaching": "ForumIAS",
+      "subject": "Sociology",
+      "count": 1,
+      "optional": true,
+      "pages": 46,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 46,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-04",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 11,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490549194936960.pdf",
+      "topper": "Krishna Joshi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 1,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686047039670766.pdf",
+      "topper": "Sadaf Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 1,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686047040295688.pdf",
+      "topper": "Sadaf Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 1,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
       "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_Test3_lyst1750451216147_lyst1750828592355_compressed.pdf",
       "topper": "Tejaswini Singh",
       "coaching": "Sleepy Classes",
       "subject": "Sociology",
       "count": 1,
       "optional": true,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Aditya-Keshri_Mains-Test-6.pdf.pdf",
+      "topper": "Aditya Keshri",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 1,
+      "optional": true,
+      "pages": 11,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 11,
+      "salvaged": 1,
       "groupMedian": 5,
       "low": true
     },
@@ -5988,7 +6088,7 @@
           "why": "every strip NONE → whole page"
         }
       ],
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -6038,7 +6138,7 @@
           "why": "every strip NONE → whole page"
         }
       ],
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -6053,6 +6153,28 @@
       "geminiPages": 26,
       "salvaged": 2,
       "groupMedian": 4,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1Dbz06vxIkhHkzUVlk8_3809UsMQS-nez/view",
+      "topper": "Pragya Saini",
+      "coaching": "Lukmaan IAS",
+      "subject": "Public Administration",
+      "count": 2,
+      "optional": true,
+      "pages": 44,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 44,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-04",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 18,
       "low": true
     },
     {
@@ -6290,6 +6412,42 @@
       "low": true
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/354011_881441_1910108392.pdf",
+      "topper": "Kashish Kalra",
+      "coaching": "ForumIAS",
+      "subject": "PSIR",
+      "count": 2,
+      "optional": true,
+      "pages": 29,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 29,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-04",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490494894978338.pdf",
+      "topper": "Srishti Dabas",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 2,
+      "optional": true,
+      "pages": 51,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 51,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
       "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_Test2_lyst1749842296590_lyst1750047613786_lyst1750325662566.pdf",
       "topper": "Tejaswini Singh",
       "coaching": "Sleepy Classes",
@@ -6306,6 +6464,34 @@
       "subject": "Sociology",
       "count": 2,
       "optional": true,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Alan_Siby_Test_4___Part_3__lyst1724861732606_lyst1725255125285.pdf",
+      "topper": "Alan Siby",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 2,
+      "optional": true,
+      "pages": 5,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 5,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/AlanSiby_sociologyTEST-7.pdf.pdf",
+      "topper": "Alan Siby",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 2,
+      "optional": true,
+      "pages": 6,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 6,
+      "salvaged": 0,
       "groupMedian": 5,
       "low": true
     },
@@ -7562,7 +7748,7 @@
       "subject": "Sociology",
       "count": 3,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -7572,7 +7758,7 @@
       "subject": "Sociology",
       "count": 3,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -7690,7 +7876,7 @@
       "subject": "Sociology",
       "count": 3,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -7718,6 +7904,28 @@
       "low": true
     },
     {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2023/06/Komal-Aggarwal-Sectional-Test-5-Paper-2-Part-A1-A2-B1-B2-.pdf",
+      "topper": "Shruti Uttam Shrote",
+      "coaching": "Sleepy Classes",
+      "subject": "PSIR",
+      "count": 3,
+      "optional": true,
+      "pages": 11,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 11,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-04",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 5,
+      "low": true
+    },
+    {
       "url": "https://sleepyclasses.com/wp-content/uploads/2023/06/Komal-Aggarwal-Sectional-Test-8-Paper-2-Part-C5-C6-C7.pdf",
       "topper": "Shruti Uttam Shrote",
       "coaching": "Sleepy Classes",
@@ -7732,12 +7940,110 @@
       "low": true
     },
     {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-VISHALI-P-AIR805-TEST8-ED.pdf",
+      "topper": "Vishali P",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 3,
+      "optional": true,
+      "pages": 48,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 48,
+      "salvaged": 1,
+      "groupMedian": 16,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686047039827087.pdf",
+      "topper": "Sadaf Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 3,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
       "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_Mains_Test1_lyst1749759031180_lyst1750828566388_compressed.pdf",
       "topper": "Tejaswini Singh",
       "coaching": "Sleepy Classes",
       "subject": "Sociology",
       "count": 3,
       "optional": true,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/medha-Test-3-Chapter-5-6-10.pdf.pdf",
+      "topper": "Medha Anand",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 3,
+      "optional": true,
+      "pages": 10,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 10,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Kaushik_Test-6.pdf.pdf",
+      "topper": "Kaushik Merugu",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 3,
+      "optional": true,
+      "pages": 11,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 11,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Aditya-Keshri-_HLT4_Sleepy.pdf.pdf",
+      "topper": "Aditya Keshri",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 3,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 26,
+      "salvaged": 2,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2020/08/srushti-test-3-socio03022018_compressed.pdf",
+      "topper": "Srushti Deshmukh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 3,
+      "optional": true,
+      "pages": 38,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 38,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2020/08/TEST-5-SRUSHTI-DESHMUKH_compressed.pdf",
+      "topper": "Srushti Deshmukh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 3,
+      "optional": true,
+      "pages": 43,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 43,
+      "salvaged": 3,
       "groupMedian": 5,
       "low": true
     },
@@ -10074,7 +10380,7 @@
       "subject": "Sociology",
       "count": 4,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -10176,17 +10482,17 @@
       "low": true
     },
     {
-      "url": "https://www.shankariasparliament.com/uploads/downloads/FABIRASHEED-Test6.pdf",
-      "topper": "Fabi Rasheed",
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-VISHALI-P-AIR805-TEST7-ED.pdf",
+      "topper": "Vishali P",
       "coaching": "Shankar IAS Parliament",
       "subject": "Sociology",
       "count": 4,
       "optional": true,
-      "pages": 46,
-      "model": "gemma-4-31b-it",
-      "geminiPages": 12,
-      "salvaged": 0,
-      "groupMedian": 14,
+      "pages": 44,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 44,
+      "salvaged": 1,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -11428,7 +11734,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -11854,6 +12160,28 @@
       "low": true
     },
     {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2023/06/Yash-Vishen-Sectional-Test-4-Chapters-78-and-9.pdf",
+      "topper": "Shruti Uttam Shrote",
+      "coaching": "Sleepy Classes",
+      "subject": "PSIR",
+      "count": 5,
+      "optional": true,
+      "pages": 7,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 7,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-04",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 5,
+      "low": true
+    },
+    {
       "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Nivedita-Das_Mains-Test-4.pdf.pdf",
       "topper": "Shruti Uttam Shrote",
       "coaching": "Sleepy Classes",
@@ -11864,6 +12192,28 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 11,
       "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2023/06/Komal-Aggarwal-Sectional-Test-6-Paper-2-Part-B3-B4-B5-B6.pdf",
+      "topper": "Shruti Uttam Shrote",
+      "coaching": "Sleepy Classes",
+      "subject": "PSIR",
+      "count": 5,
+      "optional": true,
+      "pages": 11,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 11,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-04",
+          "why": "every strip NONE → whole page"
+        }
+      ],
       "groupMedian": 5,
       "low": true
     },
@@ -11902,7 +12252,175 @@
       "subject": "Sociology",
       "count": 5,
       "optional": true,
+      "groupMedian": 11,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490545015297233.pdf",
+      "topper": "Surabhi Srivastava",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 5,
+      "optional": true,
+      "pages": 27,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 27,
+      "salvaged": 1,
       "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686047039983440.pdf",
+      "topper": "Sadaf Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 5,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_Test5_lyst1751314235101_lyst1751705917095.pdf",
+      "topper": "Tejaswini Singh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 11,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 11,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_Test6_lyst1751477651186_lyst1751865962958.pdf",
+      "topper": "Tejaswini Singh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 12,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 12,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_Test7_lyst1752089800069_lyst1752552627991_compressed.pdf",
+      "topper": "Tejaswini Singh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 11,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 11,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_Test_8_lyst1752520232226_lyst1752902900504.pdf",
+      "topper": "Tejaswini Singh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 11,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 11,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Medha-Anand-mains-test-01-Chapter-123.pdf",
+      "topper": "Medha Anand",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 11,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 11,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Kaushik_Mains-Test-5-Paper-2-A1-to-B-2.pdf",
+      "topper": "Kaushik Merugu",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 11,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 11,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/kaushik_test7.pdf.pdf",
+      "topper": "Kaushik Merugu",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 16,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 16,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Kaushik_Test-8.pdf.pdf",
+      "topper": "Kaushik Merugu",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 12,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 12,
+      "salvaged": 1,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Ashi-tomar_Socio_Test-7Paper-2-C-1-to-C4.pdf.pdf",
+      "topper": "Ashi Tomar",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 17,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 17,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Ashi-tomar_Socio_HLT3Paper-2-A-1-to-B-6.pdf.pdf",
+      "topper": "Ashi Tomar",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 5,
+      "optional": true,
+      "pages": 22,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 22,
+      "salvaged": 1,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -12982,7 +13500,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -13006,7 +13524,7 @@
       "subject": "Sociology",
       "count": 6,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -13020,7 +13538,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -13192,6 +13710,28 @@
       "low": true
     },
     {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2023/06/Yash-Vishen-Full-Length-Test-4-.pdf",
+      "topper": "Shruti Uttam Shrote",
+      "coaching": "Sleepy Classes",
+      "subject": "PSIR",
+      "count": 6,
+      "optional": true,
+      "pages": 32,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-04",
+          "why": "every strip NONE → whole page"
+        }
+      ],
+      "groupMedian": 5,
+      "low": true
+    },
+    {
       "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Jatin-Jain_Mains-Test-2-1.pdf-1.pdf",
       "topper": "Shruti Uttam Shrote",
       "coaching": "Sleepy Classes",
@@ -13203,6 +13743,34 @@
       "geminiPages": 13,
       "salvaged": 0,
       "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test15_PSIR_Sectional_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 6,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490472562580793.pdf",
+      "topper": "Srishti Dabas",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 6,
+      "optional": true,
+      "pages": 51,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 51,
+      "salvaged": 0,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15026,7 +15594,7 @@
       "subject": "Sociology",
       "count": 7,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -15050,7 +15618,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15064,7 +15632,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15078,7 +15646,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15092,7 +15660,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 27,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15130,7 +15698,7 @@
       "subject": "Sociology",
       "count": 7,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -15140,7 +15708,7 @@
       "subject": "Sociology",
       "count": 7,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -15178,7 +15746,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15192,7 +15760,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15206,7 +15774,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15220,7 +15788,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15234,7 +15802,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15306,7 +15874,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15320,7 +15888,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15334,7 +15902,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15348,7 +15916,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15362,7 +15930,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -15410,7 +15978,7 @@
       "subject": "Sociology",
       "count": 7,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -15562,7 +16130,7 @@
       "subject": "Sociology",
       "count": 7,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -15572,7 +16140,7 @@
       "subject": "Sociology",
       "count": 7,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -15624,7 +16192,7 @@
       "subject": "Sociology",
       "count": 7,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -15695,6 +16263,244 @@
       "geminiPages": 51,
       "salvaged": 0,
       "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test3_PSIR_Sectional_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test7_PSIR_Sectional_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test8_PSIR_Sectional_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test10_PSIR_Sectional_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test13_PSIR_Sectional_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test14_PSIR_Sectional_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test3_PSIR_Sectional_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test7_PSIR_Sectional_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 24,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 24,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test8_PSIR_Sectional_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test10_PSIR_Sectional_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test12_PSIR_Sectional_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test13_PSIR_Sectional_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test14_PSIR_Sectional_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490479669611092.pdf",
+      "topper": "Kunal Rastogi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 29,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 29,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490479670070946.pdf",
+      "topper": "Kunal Rastogi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 22,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 22,
+      "salvaged": 2,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490479670351117.pdf",
+      "topper": "Kunal Rastogi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 23,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 23,
+      "salvaged": 2,
+      "groupMedian": 12,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896758082806088.pdf",
+      "topper": "Samyak S Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 7,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 12,
       "low": true
     },
     {
@@ -20408,7 +21214,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 27,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20422,7 +21228,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20436,7 +21242,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20450,7 +21256,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20464,7 +21270,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20488,7 +21294,7 @@
       "subject": "Sociology",
       "count": 8,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -20502,7 +21308,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20516,7 +21322,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20530,7 +21336,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20544,7 +21350,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20558,7 +21364,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20572,7 +21378,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20586,7 +21392,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20600,7 +21406,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20614,7 +21420,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20684,7 +21490,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20698,7 +21504,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20712,7 +21518,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20726,7 +21532,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20740,7 +21546,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -20868,7 +21674,7 @@
       "subject": "Sociology",
       "count": 8,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -20878,7 +21684,7 @@
       "subject": "Sociology",
       "count": 8,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -20888,7 +21694,7 @@
       "subject": "Sociology",
       "count": 8,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -20898,7 +21704,7 @@
       "subject": "Sociology",
       "count": 8,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -20988,7 +21794,7 @@
       "subject": "Sociology",
       "count": 8,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -20998,7 +21804,7 @@
       "subject": "Sociology",
       "count": 8,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -21012,7 +21818,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 20,
       "salvaged": 1,
-      "groupMedian": 12,
+      "groupMedian": 11,
       "low": false
     },
     {
@@ -21026,6 +21832,160 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 72,
       "salvaged": 8,
+      "groupMedian": 11,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test2_PSIR_Sectional_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test4_PSIR_Sectional_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test5_PSIR_Sectional_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test6_PSIR_Sectional_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test9_PSIR_Sectional_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test1_PSIR_Sectional_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 30,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test2_PSIR_Sectional_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test4_PSIR_Sectional_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test5_PSIR_Sectional_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test9_PSIR_Sectional_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test16_PSIR_Sectional_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 8,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 0,
       "groupMedian": 12,
       "low": false
     },
@@ -22646,7 +23606,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22660,7 +23620,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -22874,17 +23834,115 @@
       "low": false
     },
     {
-      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-RAJDEEP-GHOSH-Test-2-ED.pdf",
-      "topper": "Rajdeep Ghosh",
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-AJAY-R-RAJ-SIATVM2364021-AIR-730-t9-ED.pdf",
+      "topper": "Ajay R Raj",
       "coaching": "Shankar IAS Parliament",
       "subject": "Sociology",
       "count": 9,
       "optional": true,
-      "pages": 46,
+      "pages": 25,
       "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 36,
+      "geminiPages": 25,
+      "salvaged": 1,
+      "groupMedian": 16,
+      "low": true
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test1_PSIR_Sectional_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 9,
+      "optional": true,
+      "pages": 27,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 27,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490479670500983.pdf",
+      "topper": "Kunal Rastogi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 9,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686045489064088.pdf",
+      "topper": "Ria Dabi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 9,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 4,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686045489689010.pdf",
+      "topper": "Ria Dabi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 9,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 2,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_HLT_2_lyst1750940448910_lyst1751256786929.pdf",
+      "topper": "Tejaswini Singh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 9,
+      "optional": true,
+      "pages": 27,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 27,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": false
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_HLT3_lyst1751920461480_lyst1752122044880.pdf",
+      "topper": "Tejaswini Singh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 9,
+      "optional": true,
+      "pages": 21,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 21,
+      "salvaged": 1,
+      "groupMedian": 5,
+      "low": false
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Kaushik_HLT3.pdf.pdf",
+      "topper": "Kaushik Merugu",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 9,
+      "optional": true,
+      "pages": 22,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 22,
+      "salvaged": 1,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -25138,7 +26196,7 @@
       "subject": "Sociology",
       "count": 10,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -25274,7 +26332,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -25624,7 +26682,147 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 54,
       "salvaged": 1,
+      "groupMedian": 11,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test1_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 10,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 2,
       "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test2_AJ_2024.pdf",
+      "topper": "Abhi Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 10,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638493765101296795.pdf",
+      "topper": "Ravula Jayasimha Reddy",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 10,
+      "optional": true,
+      "pages": 49,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 49,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896770972175162.pdf",
+      "topper": "Arpit Chauhan",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 10,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896758083466105.pdf",
+      "topper": "Samyak S Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 10,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 2,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686048985631244.pdf",
+      "topper": "Vaibhav Rawat",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 10,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 2,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_Mains_HLT1_lyst1750019470482_lyst1750241732096_compressed.pdf",
+      "topper": "Tejaswini Singh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 10,
+      "optional": true,
+      "pages": 27,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 27,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": false
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Tejswini_HLT_4_lyst1752788013437_lyst1753243596148_compressed.pdf",
+      "topper": "Tejaswini Singh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 10,
+      "optional": true,
+      "pages": 26,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 26,
+      "salvaged": 1,
+      "groupMedian": 5,
+      "low": false
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Kaishik_Mains_HLT-2-min.pdf.pdf",
+      "topper": "Kaushik Merugu",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 10,
+      "optional": true,
+      "pages": 23,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 23,
+      "salvaged": 1,
+      "groupMedian": 5,
+      "low": false
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Kaushik_HLT4_compressed.pdf.pdf",
+      "topper": "Kaushik Merugu",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 10,
+      "optional": true,
+      "pages": 27,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 27,
+      "salvaged": 0,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -27962,7 +29160,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12,
+      "groupMedian": 11,
       "low": false
     },
     {
@@ -28004,7 +29202,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 54,
       "salvaged": 3,
-      "groupMedian": 12,
+      "groupMedian": 11,
       "low": false
     },
     {
@@ -28022,17 +29220,129 @@
       "low": false
     },
     {
-      "url": "https://www.shankariasparliament.com/uploads/downloads/FABIRASHEED-Test9.pdf",
-      "topper": "Fabi Rasheed",
-      "coaching": "Shankar IAS Parliament",
-      "subject": "Sociology",
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test3_AJ_2024.pdf",
+      "topper": "Abhi Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 11,
+      "optional": true,
+      "pages": 51,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 51,
+      "salvaged": 4,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490479670211153.pdf",
+      "topper": "Kunal Rastogi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 11,
+      "optional": true,
+      "pages": 27,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 27,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638218331956460879.pdf",
+      "topper": "Ishita Kishore",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 11,
+      "optional": true,
+      "pages": 49,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 49,
+      "salvaged": 4,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896836007663085.pdf",
+      "topper": "Bhavishya",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 11,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686045488907694.pdf",
+      "topper": "Ria Dabi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
       "count": 11,
       "optional": true,
       "pages": 52,
       "model": "gemma-4-31b-it",
-      "geminiPages": 36,
-      "salvaged": 2,
-      "groupMedian": 14,
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686045489376549.pdf",
+      "topper": "Ria Dabi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 11,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686048985162405.pdf",
+      "topper": "Vaibhav Rawat",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 11,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686050788248557.pdf",
+      "topper": "Sai Manasa Nc",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 11,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686050788717339.pdf",
+      "topper": "Sai Manasa Nc",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 11,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -30814,7 +32124,7 @@
       "subject": "Sociology",
       "count": 12,
       "optional": true,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -30888,17 +32198,73 @@
       "low": false
     },
     {
-      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-MALAVIKA-NAIR-AIR-45.pdf",
-      "topper": "Malavika G Nair",
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-SIADEL2453954-TEST-1-ED.pdf",
+      "topper": "Donepudi Vijay Babu",
       "coaching": "Shankar IAS Parliament",
       "subject": "Sociology",
       "count": 12,
       "optional": true,
+      "pages": 46,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 46,
+      "salvaged": 0,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638218331957867071.pdf",
+      "topper": "Ishita Kishore",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 12,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896770972805204.pdf",
+      "topper": "Arpit Chauhan",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 12,
+      "optional": true,
       "pages": 52,
       "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 36,
-      "salvaged": 1,
-      "groupMedian": 14,
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686048985318722.pdf",
+      "topper": "Vaibhav Rawat",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 12,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 4,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686050788404993.pdf",
+      "topper": "Sai Manasa Nc",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 12,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -33502,7 +34868,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 2,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -33516,7 +34882,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -33530,7 +34896,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -33614,7 +34980,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 53,
       "salvaged": 2,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -34118,6 +35484,230 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 54,
       "salvaged": 1,
+      "groupMedian": 11,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-RAJDEEP-GHOSH-Test-2-ED.pdf",
+      "topper": "Rajdeep Ghosh",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 13,
+      "optional": true,
+      "pages": 46,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 46,
+      "salvaged": 0,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test3_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 7,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test4_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 4,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test4_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test7_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test1_AJ_2024.pdf",
+      "topper": "Abhi Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 51,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 51,
+      "salvaged": 5,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638493765101437151.pdf",
+      "topper": "Ravula Jayasimha Reddy",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490481522779702.pdf",
+      "topper": "Swati Sharma",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 2,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490481522938770.pdf",
+      "topper": "Swati Sharma",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490549194365973.pdf",
+      "topper": "Krishna Joshi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 51,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 51,
+      "salvaged": 2,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638218331957398302.pdf",
+      "topper": "Ishita Kishore",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896770972625171.pdf",
+      "topper": "Arpit Chauhan",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686037536716974.pdf",
+      "topper": "Satyam Gandhi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686045488595250.pdf",
+      "topper": "Ria Dabi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 53,
+      "salvaged": 5,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686048985475104.pdf",
+      "topper": "Vaibhav Rawat",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686050789029915.pdf",
+      "topper": "Sai Manasa Nc",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 13,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
       "groupMedian": 12,
       "low": false
     },
@@ -36536,7 +38126,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -36914,7 +38504,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 46,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -36928,7 +38518,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 46,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -37054,21 +38644,119 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 42,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
-      "url": "https://www.shankariasparliament.com/uploads/downloads/ARCHANA-P-Test2.pdf",
-      "topper": "Archana P",
+      "url": "https://www.shankariasparliament.com/uploads/downloads/FABIRASHEED-Test9.pdf",
+      "topper": "Fabi Rasheed",
       "coaching": "Shankar IAS Parliament",
       "subject": "Sociology",
       "count": 14,
       "optional": true,
-      "pages": 48,
+      "pages": 52,
       "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 42,
-      "salvaged": 3,
-      "groupMedian": 14,
+      "geminiPages": 52,
+      "salvaged": 2,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/FABIRASHEED-Test7.pdf",
+      "topper": "Fabi Rasheed",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 14,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 8,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638493765101686909.pdf",
+      "topper": "Ravula Jayasimha Reddy",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 14,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638493765101796945.pdf",
+      "topper": "Ravula Jayasimha Reddy",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 14,
+      "optional": true,
+      "pages": 49,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 49,
+      "salvaged": 6,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490477070299714.pdf",
+      "topper": "Srishti Dabas",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 14,
+      "optional": true,
+      "pages": 51,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 51,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896836008293028.pdf",
+      "topper": "Bhavishya",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 14,
+      "optional": true,
+      "pages": 51,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 51,
+      "salvaged": 4,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896755485970938.pdf",
+      "topper": "Utkarsh Dwivedi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 14,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 46,
+      "salvaged": 2,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896758083206081.pdf",
+      "topper": "Samyak S Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 14,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -39986,7 +41674,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -40238,7 +41926,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -40322,7 +42010,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 46,
       "salvaged": 2,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -40336,7 +42024,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -40420,7 +42108,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12,
+      "groupMedian": 11,
       "low": false
     },
     {
@@ -40616,7 +42304,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 46,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -40714,7 +42402,161 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
+      "groupMedian": 11,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/RAJATH-R-SIAAN238905-t2-ED-AIR-169.pdf",
+      "topper": "Rajath R",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 15,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 2,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test3_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 15,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
       "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638218331957554561.pdf",
+      "topper": "Ishita Kishore",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 15,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 6,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896770972385222.pdf",
+      "topper": "Arpit Chauhan",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 15,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896836008009600.pdf",
+      "topper": "Bhavishya",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 15,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896840833992266.pdf",
+      "topper": "Charu",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 15,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 53,
+      "salvaged": 2,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686045489220286.pdf",
+      "topper": "Ria Dabi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 15,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 7,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686045489532698.pdf",
+      "topper": "Ria Dabi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 15,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637425650308681522.pdf",
+      "topper": "Vaibhav Rawat",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 15,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686050789186079.pdf",
+      "topper": "Sai Manasa Nc",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 15,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Kaushik_Sociology2_FLT_.pdf.pdf",
+      "topper": "Kaushik Merugu",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 15,
+      "optional": true,
+      "pages": 43,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 43,
+      "salvaged": 0,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -44284,7 +46126,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 2,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -44298,7 +46140,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -44648,7 +46490,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 52,
       "salvaged": 2,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -44662,7 +46504,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 46,
       "salvaged": 2,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -45292,7 +47134,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -45306,7 +47148,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -45320,7 +47162,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 51,
       "salvaged": 1,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -45334,21 +47176,189 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 46,
       "salvaged": 3,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
-      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-LAKSHMI-MENON-SIATVM2397924-AIR-310-t4-ED.pdf",
-      "topper": "Lakshmi Menon V",
+      "url": "https://www.shankariasparliament.com/uploads/downloads/ARCHANA-P-Test2.pdf",
+      "topper": "Archana P",
       "coaching": "Shankar IAS Parliament",
       "subject": "Sociology",
       "count": 16,
       "optional": true,
-      "pages": 54,
+      "pages": 48,
       "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 42,
+      "geminiPages": 48,
+      "salvaged": 3,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/RAJATH-R-SIAAN238905-t3-ED-AIR-169.pdf",
+      "topper": "Rajath R",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 16,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test8_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 16,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test7_DA_2024.pdf",
+      "topper": "Damanpreet Arora",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 16,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 78,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638493777902955801.pdf",
+      "topper": "Shashwat Agrawal",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 16,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638218331958023266.pdf",
+      "topper": "Ishita Kishore",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 16,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896755486551008.pdf",
+      "topper": "Utkarsh Dwivedi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 16,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896840834538393.pdf",
+      "topper": "Charu",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 16,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686037536873209.pdf",
+      "topper": "Satyam Gandhi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 16,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 53,
+      "salvaged": 4,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686045489845339.pdf",
+      "topper": "Ria Dabi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 16,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 5,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686050788561149.pdf",
+      "topper": "Sai Manasa Nc",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 16,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 4,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686050788873651.pdf",
+      "topper": "Sai Manasa Nc",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 16,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
       "salvaged": 2,
-      "groupMedian": 14,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Sociology_FLT_compressed_lyst1753073319585_lyst1753244650711.pdf",
+      "topper": "Tejaswini Singh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 16,
+      "optional": true,
+      "pages": 45,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 45,
+      "salvaged": 0,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -49754,7 +51764,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -50062,7 +52072,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 12,
+      "groupMedian": 11,
       "low": false
     },
     {
@@ -50132,7 +52142,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 53,
       "salvaged": 2,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -50146,7 +52156,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -51042,7 +53052,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 46,
       "salvaged": 4,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -51056,7 +53066,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 46,
       "salvaged": 2,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -51070,7 +53080,21 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 14,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-MALAVIKA-NAIR-AIR-45.pdf",
+      "topper": "Malavika G Nair",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 17,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -51082,9 +53106,93 @@
       "optional": true,
       "pages": 49,
       "model": "gemma-4-31b-it",
-      "geminiPages": 48,
+      "geminiPages": 49,
       "salvaged": 2,
-      "groupMedian": 14,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/RAJATH-R-SIAAN238905-t1-ED-AIR-169.pdf",
+      "topper": "Rajath R",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 17,
+      "optional": true,
+      "pages": 51,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 51,
+      "salvaged": 3,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test1_DA_2024.pdf",
+      "topper": "Damanpreet Arora",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 17,
+      "optional": true,
+      "pages": 82,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 82,
+      "salvaged": 4,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896755486290966.pdf",
+      "topper": "Utkarsh Dwivedi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 17,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896840834248194.pdf",
+      "topper": "Charu",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 17,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896840834728436.pdf",
+      "topper": "Charu",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 17,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://sleepyclasses.com/wp-content/uploads/2024/04/Kaushik_Sociology-Paper1_-FLT_.pdf.pdf",
+      "topper": "Kaushik Merugu",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 17,
+      "optional": true,
+      "pages": 49,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 49,
+      "salvaged": 0,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -58966,7 +61074,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -59274,7 +61382,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 88,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -59316,7 +61424,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -59512,7 +61620,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12,
+      "groupMedian": 11,
       "low": false
     },
     {
@@ -60086,7 +62194,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 48,
       "salvaged": 3,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -60100,7 +62208,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 48,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -60114,21 +62222,231 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
-      "url": "https://www.shankariasparliament.com/uploads/downloads/HEMANTH-SANKAR-P-SIAOTP2452077-AIR-223-t8-ED.pdf",
-      "topper": "Hemanth Sankar P",
+      "url": "https://www.shankariasparliament.com/uploads/downloads/FABIRASHEED-Test6.pdf",
+      "topper": "Fabi Rasheed",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 18,
+      "optional": true,
+      "pages": 46,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 46,
+      "salvaged": 0,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-SIAAN2340076-AIR_415-t1-ED.pdf",
+      "topper": "Michael Jom",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 18,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-VIKAS-MEENA-AIR-845-Test-2pdf.pdf",
+      "topper": "Vikas Meena",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 18,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/FABIRASHEED-Test1.pdf",
+      "topper": "Fabi Rasheed",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 18,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 3,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-AKSHAY-DILEEP-SIATVM2333868-t9-ED.pdf",
+      "topper": "Akshay Dileep",
       "coaching": "Shankar IAS Parliament",
       "subject": "Sociology",
       "count": 18,
       "optional": true,
       "pages": 70,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 48,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 58,
       "salvaged": 1,
-      "groupMedian": 14,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-PARGI-BHARADHWAJ-AIR-905-SIADEL2476097_t4-ED.pdf",
+      "topper": "Pargi Bharadhwaj",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 18,
+      "optional": true,
+      "pages": 46,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 46,
+      "salvaged": 1,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-PARGI-BHARADHWAJ-AIR-905-SIADEL2476097_t3-ED.pdf",
+      "topper": "Pargi Bharadhwaj",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 18,
+      "optional": true,
+      "pages": 46,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 46,
+      "salvaged": 1,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test2_SD_2024.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 18,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 2,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test2_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 18,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test5_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 18,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test6_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 18,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490477070059149.pdf",
+      "topper": "Srishti Dabas",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 18,
+      "optional": true,
+      "pages": 51,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 51,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896836008443021.pdf",
+      "topper": "Bhavishya",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 18,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896755486800945.pdf",
+      "topper": "Utkarsh Dwivedi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 18,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637896758082716106.pdf",
+      "topper": "Samyak S Jain",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 18,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://storage.sleepyclasses.com/uploads/Tejaswini_Paper2__FLT_compressed_lyst1753781797766_lyst1754027070234.pdf",
+      "topper": "Tejaswini Singh",
+      "coaching": "Sleepy Classes",
+      "subject": "Sociology",
+      "count": 18,
+      "optional": true,
+      "pages": 45,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 45,
+      "salvaged": 1,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -72242,7 +74560,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 88,
       "salvaged": 2,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -72270,7 +74588,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 84,
       "salvaged": 1,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -72284,7 +74602,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -72760,7 +75078,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 53,
       "salvaged": 1,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -72774,7 +75092,35 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 62,
       "salvaged": 1,
-      "groupMedian": 14,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test1_RC_2024.pdf",
+      "topper": "Rishabh Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 19,
+      "optional": true,
+      "pages": 62,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 62,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test8_DA_2024.pdf",
+      "topper": "Damanpreet Arora",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 19,
+      "optional": true,
+      "pages": 82,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 82,
+      "salvaged": 7,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -94512,7 +96858,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -94596,7 +96942,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 84,
       "salvaged": 3,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -94750,7 +97096,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 54,
       "salvaged": 2,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -94848,6 +97194,34 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 82,
       "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-LAKSHMI-MENON-SIATVM2397924-AIR-310-t4-ED.pdf",
+      "topper": "Lakshmi Menon V",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 20,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 54,
+      "salvaged": 2,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490547338227430.pdf",
+      "topper": "Abhimanyu Malik",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 20,
+      "optional": true,
+      "pages": 78,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 78,
+      "salvaged": 5,
       "groupMedian": 12,
       "low": false
     },
@@ -95212,7 +97586,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 55,
       "salvaged": 1,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -95311,6 +97685,20 @@
       "geminiPages": 83,
       "salvaged": 6,
       "groupMedian": 14.5,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686037536560694.pdf",
+      "topper": "Satyam Gandhi",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 21,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 84,
+      "salvaged": 5,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -95506,7 +97894,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -95576,7 +97964,63 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 70,
       "salvaged": 2,
-      "groupMedian": 14,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-VISHALI-P-AIR805-TEST-9-ED.pdf",
+      "topper": "Vishali P",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 22,
+      "optional": true,
+      "pages": 70,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 70,
+      "salvaged": 1,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-PARGI-BHARADHWAJ-AIR-905-SIADEL2476097_t2-ED.pdf",
+      "topper": "Pargi Bharadhwaj",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 22,
+      "optional": true,
+      "pages": 70,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 70,
+      "salvaged": 0,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test2_DA_2024.pdf",
+      "topper": "Damanpreet Arora",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 22,
+      "optional": true,
+      "pages": 75,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 75,
+      "salvaged": 2,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test5_DA_2024.pdf",
+      "topper": "Damanpreet Arora",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 22,
+      "optional": true,
+      "pages": 83,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 83,
+      "salvaged": 0,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -95744,7 +98188,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 88,
       "salvaged": 3,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -95758,7 +98202,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 84,
       "salvaged": 3,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -95940,7 +98384,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 70,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -96220,7 +98664,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 88,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -96234,7 +98678,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 84,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -96486,7 +98930,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 70,
       "salvaged": 1,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -96528,7 +98972,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 82,
       "salvaged": 0,
-      "groupMedian": 12,
+      "groupMedian": 11,
       "low": false
     },
     {
@@ -96542,21 +98986,63 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 70,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
-      "url": "https://www.shankariasparliament.com/uploads/downloads/OORMILA-JS-SIATVM236279-AIR-563-T7-ED.pdf",
-      "topper": "Oormila J S",
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-AKSHAY-DILEEP-SIATVM2333868-t10-ED.pdf",
+      "topper": "Akshay Dileep",
       "coaching": "Shankar IAS Parliament",
       "subject": "Sociology",
       "count": 24,
       "optional": true,
       "pages": 70,
       "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 66,
-      "salvaged": 1,
-      "groupMedian": 14,
+      "geminiPages": 70,
+      "salvaged": 0,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-RIYAZ-WATSON-AIR-791-SIAAN2362871-t10-ED.pdf",
+      "topper": "Riyaz Watson J",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 24,
+      "optional": true,
+      "pages": 70,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 70,
+      "salvaged": 2,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test3_DA_2024.pdf",
+      "topper": "Damanpreet Arora",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 24,
+      "optional": true,
+      "pages": 82,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 82,
+      "salvaged": 4,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490547338677354.pdf",
+      "topper": "Abhimanyu Malik",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 24,
+      "optional": true,
+      "pages": 98,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 98,
+      "salvaged": 0,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -96766,7 +99252,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 86,
       "salvaged": 1,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -96808,7 +99294,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 82,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -97162,6 +99648,90 @@
       "low": false
     },
     {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/OORMILA-JS-SIATVM236279-AIR-563-T7-ED.pdf",
+      "topper": "Oormila J S",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 25,
+      "optional": true,
+      "pages": 70,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 70,
+      "salvaged": 1,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-AJAY-R-RAJ-SIATVM2364021-AIR-730-t7-ED.pdf",
+      "topper": "Ajay R Raj",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 25,
+      "optional": true,
+      "pages": 70,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 70,
+      "salvaged": 1,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-RIYAZ-WATSON-AIR-791-SIAAN2362871-t9_-ED.pdf",
+      "topper": "Riyaz Watson J",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 25,
+      "optional": true,
+      "pages": 82,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 76,
+      "salvaged": 1,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test6_DA_2024.pdf",
+      "topper": "Damanpreet Arora",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 25,
+      "optional": true,
+      "pages": 82,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 82,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490481521618702.pdf",
+      "topper": "Swati Sharma",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 25,
+      "optional": true,
+      "pages": 86,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 86,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638218331956773263.pdf",
+      "topper": "Ishita Kishore",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 25,
+      "optional": true,
+      "pages": 98,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 98,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
       "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/022c58f3f0988adf83a584c53e9d0ac5/99/mt23fltpa004_tc046-flt-12-gs-4.pdf",
       "topper": "ANIKET KUMAR DWIVEDI",
       "coaching": "NextIAS",
@@ -97284,7 +99854,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 86,
       "salvaged": 1,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -97298,7 +99868,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -97354,7 +99924,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 88,
       "salvaged": 2,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -97368,7 +99938,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 88,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -97732,7 +100302,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 70,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -97761,6 +100331,76 @@
       "geminiPages": 83,
       "salvaged": 1,
       "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/HEMANTH-SANKAR-P-SIAOTP2452077-AIR-223-t8-ED.pdf",
+      "topper": "Hemanth Sankar P",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 26,
+      "optional": true,
+      "pages": 70,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 70,
+      "salvaged": 1,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/AREEBA-NOMAAN-Test2.pdf",
+      "topper": "Areeba Nomaan",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 26,
+      "optional": true,
+      "pages": 70,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 70,
+      "salvaged": 3,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-AKSHAY-DILEEP-SIATVM2333868-t8-ED.pdf",
+      "topper": "Akshay Dileep",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 26,
+      "optional": true,
+      "pages": 70,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 70,
+      "salvaged": 1,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/OORMILA-JS-SIATVM236279-AIR-563-T8-ED.pdf",
+      "topper": "Oormila J S",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 26,
+      "optional": true,
+      "pages": 70,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 70,
+      "salvaged": 1,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-RIYAZ-WATSON-AIR-791-SIAAN2362871-t8_-ED.pdf",
+      "topper": "Riyaz Watson J",
+      "coaching": "Shankar IAS Parliament",
+      "subject": "Sociology",
+      "count": 26,
+      "optional": true,
+      "pages": 70,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 70,
+      "salvaged": 2,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -97816,7 +100456,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 84,
       "salvaged": 2,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -97872,7 +100512,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 88,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -98086,6 +100726,48 @@
       "low": false
     },
     {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test4_DA_2024.pdf",
+      "topper": "Damanpreet Arora",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 27,
+      "optional": true,
+      "pages": 68,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 68,
+      "salvaged": 3,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490481522180772.pdf",
+      "topper": "Swati Sharma",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 27,
+      "optional": true,
+      "pages": 86,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 86,
+      "salvaged": 1,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490547339347578.pdf",
+      "topper": "Abhimanyu Malik",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 27,
+      "optional": true,
+      "pages": 86,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 86,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
       "url": "https://next-ias-cf.nextias.com/file_library/pdf/original/cc80e7c81f00eaa4f15f78533b4a4ad5/27/mts_2025_unchecked_mt25ptmr052_pm2514.pdf",
       "topper": "Aditya Talwar",
       "coaching": "NextIAS",
@@ -98110,7 +100792,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -98124,7 +100806,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 8,
+      "groupMedian": 12,
       "low": false
     },
     {
