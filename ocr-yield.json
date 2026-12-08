@@ -1,8 +1,32 @@
 {
-  "generated": "2026-12-08T05:28:09.761Z",
+  "generated": "2026-12-08T12:45:46.389Z",
   "floor": 8,
   "frac": 0.6,
   "booklets": [
+    {
+      "url": "https://drive.google.com/file/d/1CTvHC95tuQtGQ0qKCEi7o2kOUtCWdLAe/view",
+      "topper": "Yashni Nagarajan",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 1,
+      "optional": false,
+      "pages": 51,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 51,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": true
+    },
+    {
+      "url": "https://spmiasacademy.com/wp-content/uploads/2026/07/Ayushi-Sijeria-UPSC-CSE-AIR-914.pdf",
+      "topper": "Ayushi Sijeria",
+      "coaching": "SPM IAS Academy",
+      "subject": "Other",
+      "count": 1,
+      "optional": false,
+      "groupMedian": 13,
+      "low": true
+    },
     {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Test1_Essay_AK_2024.pdf",
       "topper": "Ajink Kumar",
@@ -1772,7 +1796,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -1786,7 +1810,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -1800,7 +1824,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -1814,7 +1838,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 10,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -1828,7 +1852,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 27,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -1842,7 +1866,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -1856,7 +1880,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -1870,7 +1894,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 29,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -3270,7 +3294,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 21,
       "salvaged": 0,
-      "groupMedian": 9,
+      "groupMedian": 15,
       "low": true
     },
     {
@@ -3442,7 +3466,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 53,
       "salvaged": 1,
-      "groupMedian": 9,
+      "groupMedian": 15,
       "low": true
     },
     {
@@ -3464,7 +3488,7 @@
           "why": "every strip NONE → whole page"
         }
       ],
-      "groupMedian": 11,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -3604,6 +3628,20 @@
       "subject": "Sociology",
       "count": 1,
       "optional": true,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1sa6Rd-Xc_RAlfXoIydZ1TgnaZCXkV7v6/view",
+      "topper": "Devesh Chaturvedi",
+      "coaching": "UnlockIAS",
+      "subject": "Essay",
+      "count": 2,
+      "optional": false,
+      "pages": 27,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 27,
+      "salvaged": 0,
       "groupMedian": 5,
       "low": true
     },
@@ -5644,7 +5682,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 25,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -5658,7 +5696,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 29,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -5672,7 +5710,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -5686,7 +5724,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 29,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -5714,7 +5752,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 29,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -7498,7 +7536,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 27,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -8220,6 +8258,62 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 43,
       "salvaged": 3,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1h_eQ4oK0ah_24dgfNpnXNlAt3Jp8_0oj/view",
+      "topper": "Aditya Bansal",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 4,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.6-flash",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1XBFXD17QqTKoLqLoRyYMkxSSQmxnf4A4/view",
+      "topper": "Aditya Bansal",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 4,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.6-flash",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1kQrc5GiJDGPZG-4zDE6UDAzi1l7fNOty/view",
+      "topper": "Kunal Yadav",
+      "coaching": "UnlockIAS",
+      "subject": "Essay",
+      "count": 4,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/139DYrmEgh1-yYf4-qj4gg2E2eHG95TPl/view",
+      "topper": "Shubhra Kumari",
+      "coaching": "UnlockIAS",
+      "subject": "Essay",
+      "count": 4,
+      "optional": false,
+      "pages": 29,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 29,
+      "salvaged": 0,
       "groupMedian": 5,
       "low": true
     },
@@ -9676,7 +9770,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 20,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -9690,7 +9784,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 29,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -9732,7 +9826,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 18,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -9760,7 +9854,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 18,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -9774,7 +9868,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 18,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -10654,7 +10748,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 9,
+      "groupMedian": 15,
       "low": true
     },
     {
@@ -10691,6 +10785,54 @@
         }
       ],
       "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1VnlsHXoyUhzG6rgwqJbSiHx7Y72tZXyi/view",
+      "topper": "Dabholkar Vasant Prasad",
+      "coaching": "UnlockIAS",
+      "subject": "Essay",
+      "count": 5,
+      "optional": false,
+      "pages": 32,
+      "model": "gemini-3-flash-preview",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1a8ted-QWtX-ODc1tqq8KB0uyHEyhowVL/view",
+      "topper": "Neha Byadwal",
+      "coaching": "UnlockIAS",
+      "subject": "Essay",
+      "count": 5,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1AsQicF9lP6U4H-cd5nqrBfjQQS-_Dx52/view",
+      "topper": "Kunal Yadav",
+      "coaching": "UnlockIAS",
+      "subject": "Essay",
+      "count": 5,
+      "optional": false,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/05/KANISHAK-AGGARWAL-UPSC-2024-Rank-279-GS-Advanced-Sample-Copy.pdf",
+      "topper": "Kanishak Aggarwal",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 5,
+      "optional": false,
+      "groupMedian": 19,
       "low": true
     },
     {
@@ -12450,7 +12592,7 @@
       "subject": "Sociology",
       "count": 5,
       "optional": true,
-      "groupMedian": 11,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -12685,6 +12827,34 @@
       "geminiPages": 22,
       "salvaged": 1,
       "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/04/ARNAV-ANAND-GUPTA-UPSC-2024-Rank-213-EGP-Sample-Copy.pdf",
+      "topper": "Arnav Anand Gupta",
+      "coaching": "ForumIAS",
+      "subject": "Essay",
+      "count": 6,
+      "optional": false,
+      "pages": 27,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 27,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1f16wMVnW3qu84qXqyeX_X5xmyQabVYaN/view",
+      "topper": "Sidhartha Gupta",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 6,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
       "low": true
     },
     {
@@ -14104,6 +14274,48 @@
       "low": true
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/369930_881241_1910008020.pdf",
+      "topper": "Banothu Bharath Kumar",
+      "coaching": "ForumIAS",
+      "subject": "Geography",
+      "count": 6,
+      "optional": true,
+      "pages": 22,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 22,
+      "salvaged": 0,
+      "groupMedian": 20,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1rCIW1zRA6bv2eZT0FkvFq-gv7pv654gC/view",
+      "topper": "Divyanshu Singal",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 7,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1RENE6XwqisOfAPgqzB3jQEJHYjnwO7sZ/view",
+      "topper": "Dabholkar Vasant Prasad",
+      "coaching": "UnlockIAS",
+      "subject": "Essay",
+      "count": 7,
+      "optional": false,
+      "pages": 29,
+      "model": "gemini-3-flash-preview",
+      "geminiPages": 29,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": true
+    },
+    {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2012,%20GS%20Crash%20Course.pdf",
       "topper": "Aakriti",
       "coaching": "Shubhra Ranjan (PSIR)",
@@ -15132,7 +15344,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 24,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": true
     },
     {
@@ -16592,7 +16804,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 7,
+      "groupMedian": 20,
       "low": true
     },
     {
@@ -16834,6 +17046,104 @@
       "low": true
     },
     {
+      "url": "https://drive.google.com/file/d/1lJSOiIAfeyaPnXfGKsBQ1QFfXvAKUPZU/view",
+      "topper": "Jayant Singh Rathore",
+      "coaching": "UnlockIAS",
+      "subject": "Anthropology",
+      "count": 7,
+      "optional": true,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/17Q0IE4LK12JG7Pg1oCWbzPzzdY_VIjI6/view",
+      "topper": "Jayant Singh Rathore",
+      "coaching": "UnlockIAS",
+      "subject": "Anthropology",
+      "count": 7,
+      "optional": true,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 7,
+      "low": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1iMaYjOvNQFN95W4le_20vJn2fE2LSOWr/view",
+      "topper": "T Rahul Kumar Reddy",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 8,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/13z8aIPfuRmzXb646RD-iZXoRtioP4nC1/view",
+      "topper": "Kanika Goyal",
+      "coaching": "UnlockIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 26,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 26,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1JxW5Pdcn-m4M-z4XWbvYP4lnfBi9Kclp/view",
+      "topper": "Anudeep Durishetty",
+      "coaching": "UnlockIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 25,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 25,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/19rMB2PPVW_HP6uNGUmKH3U0FYI6iVamu/view",
+      "topper": "Divya Shakti",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 8,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1RJdOC1ogIk69DF49cYTDsx7ukYTXn8M9/view",
+      "topper": "Dabholkar Vasant Prasad",
+      "coaching": "UnlockIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 32,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "groupMedian": 5,
+      "low": false
+    },
+    {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2011,%20GS%20Crash%20Course.pdf",
       "topper": "Aakriti",
       "coaching": "Shubhra Ranjan (PSIR)",
@@ -16845,6 +17155,16 @@
       "geminiPages": 22,
       "salvaged": 0,
       "groupMedian": 10,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1feleANfh-64Uxue0Eqd6m1JN1qGEa-Zt/view",
+      "topper": "Sachin Gupta",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 8,
+      "optional": false,
+      "groupMedian": 11.5,
       "low": false
     },
     {
@@ -19388,7 +19708,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -19402,7 +19722,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -19416,7 +19736,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -19430,7 +19750,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -19444,7 +19764,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -19458,7 +19778,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -19472,7 +19792,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -19500,7 +19820,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 27,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -19514,7 +19834,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -19528,7 +19848,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -19584,7 +19904,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -19612,7 +19932,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 24,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -19640,7 +19960,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -19654,7 +19974,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -19682,7 +20002,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -22148,7 +22468,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 20,
       "salvaged": 1,
-      "groupMedian": 11,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -22162,7 +22482,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 72,
       "salvaged": 8,
-      "groupMedian": 11,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -22320,6 +22640,34 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/1YizODtCn_OqGlxNTyErgj70hOvg6xCbF/view",
+      "topper": "Bishakha Jain",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1UB1JD0u_Br50oEwdrFmsHfAArVQEQkT-/view",
+      "topper": "Bishakha Jain",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2012,%20GS%20Sectional.pdf",
       "topper": "Aakriti",
       "coaching": "Shubhra Ranjan (PSIR)",
@@ -22331,6 +22679,48 @@
       "geminiPages": 30,
       "salvaged": 0,
       "groupMedian": 10,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1PFHjikUZi9GKI-cGLfPWmRva8tv4NBTm/view",
+      "topper": "T Rahul Kumar Reddy",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1lJXra6lK1AWy8javSpqms177dS3QZern/view",
+      "topper": "Saurav Pandey",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1IUXemGmRBLh-xx2tTH_hjz6YGhzx0DyM/view",
+      "topper": "Bishakha Jain",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
       "low": false
     },
     {
@@ -22348,6 +22738,90 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/1bra4DS-qx8yAL9wARSsGsu18UVUagmVb/view",
+      "topper": "Saurav Pandey",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1nQg_YMcLplfqIgIYsDSqc__6UnLSMjEV/view",
+      "topper": "Aditya Bansal",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1lO9Ufew9jjU3bQo-WDihNPpluY0gXiu-/view",
+      "topper": "Sayali Bhika Pagar",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 23,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 23,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1vME18m98_dxlCGWwJNgGhCYJ9XRDVGHo/view",
+      "topper": "T Rahul Kumar Reddy",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1PMgaoSZMnp3bYvqjiR5AwMM8Nc83mkp0/view",
+      "topper": "Divyanshu Singal",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1HxwirkOGVFIreSWkjHtLBVVQLtLg7t4h/view",
+      "topper": "Sidhartha Gupta",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2010,%20GS%20Crash%20Course.pdf",
       "topper": "Aakriti",
       "coaching": "Shubhra Ranjan (PSIR)",
@@ -22359,6 +22833,48 @@
       "geminiPages": 21,
       "salvaged": 0,
       "groupMedian": 10,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1p_PxEOAOq55D8iy-cHNiJ2pQCITv8F7H/view",
+      "topper": "Saurav Pandey",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1dLViKHZ5XdNi62DH-hBqEfaF7mXfeoUP/view",
+      "topper": "Shikhar Choudhary",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1VlmxbNzzYFeiZTDzr-BBkgXq5QfVbZ4i/view",
+      "topper": "Shikhar Choudhary",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
       "low": false
     },
     {
@@ -24160,7 +24676,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 46,
       "salvaged": 0,
-      "groupMedian": 9,
+      "groupMedian": 15,
       "low": false
     },
     {
@@ -24371,6 +24887,20 @@
       "geminiPages": 31,
       "salvaged": 0,
       "groupMedian": 10,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1HuRfttv0jPGkYe6jP55Yh5nFwWQxz2on/view",
+      "topper": "Sidhartha Gupta",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 10,
+      "optional": false,
+      "pages": 20,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 20,
+      "salvaged": 0,
+      "groupMedian": 11.5,
       "low": false
     },
     {
@@ -25910,7 +26440,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 4,
+      "groupMedian": 5,
       "low": false
     },
     {
@@ -26998,7 +27528,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 9,
+      "groupMedian": 15,
       "low": false
     },
     {
@@ -27012,7 +27542,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 54,
       "salvaged": 1,
-      "groupMedian": 11,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -27153,6 +27683,20 @@
       "geminiPages": 27,
       "salvaged": 0,
       "groupMedian": 5,
+      "low": false
+    },
+    {
+      "url": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/wp/upsc-exam/2025/04/Sure-Shot-2024-T-12-Shakti-Dubey.pdf",
+      "topper": "Shakti Dubey",
+      "coaching": "Vajiram & Ravi",
+      "subject": "Other",
+      "count": 11,
+      "optional": false,
+      "pages": 57,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 57,
+      "salvaged": 0,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -29490,7 +30034,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -29504,7 +30048,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 53,
       "salvaged": 11,
-      "groupMedian": 9,
+      "groupMedian": 15,
       "low": false
     },
     {
@@ -29532,7 +30076,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 54,
       "salvaged": 3,
-      "groupMedian": 11,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -29546,7 +30090,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 9,
+      "groupMedian": 15,
       "low": false
     },
     {
@@ -29695,6 +30239,34 @@
       "geminiPages": 52,
       "salvaged": 3,
       "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1XS2sBtPD-BxZPB2CpTq0hn6-MjSgHmOT/view",
+      "topper": "Pandu Wilson",
+      "coaching": "UnlockIAS",
+      "subject": "GS4",
+      "count": 12,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1ICktnY1knPZqLVrvr_MDqlakYoXNr9lU/view",
+      "topper": "Lovish Garg",
+      "coaching": "UnlockIAS",
+      "subject": "GS4",
+      "count": 12,
+      "optional": false,
+      "pages": 58,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 58,
+      "salvaged": 0,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -30464,7 +31036,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 59,
       "salvaged": 0,
-      "groupMedian": 14.5,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -32617,6 +33189,58 @@
       "geminiPages": 52,
       "salvaged": 0,
       "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1_z3nlbicOrNqkqxjq0ee9MXpbn6yGmc2/view",
+      "topper": "Rishabh Kumar Rewar",
+      "coaching": "UnlockIAS",
+      "subject": "Geography",
+      "count": 12,
+      "optional": true,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 15.5,
+      "low": false
+    },
+    {
+      "url": "https://spmiasacademy.com/wp-content/uploads/2026/07/Rahul-Parmar-UPSC-CSE-AIR-550.pdf",
+      "topper": "Rahul Parmar",
+      "coaching": "SPM IAS Academy",
+      "subject": "Other",
+      "count": 13,
+      "optional": false,
+      "pages": 35,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 35,
+      "salvaged": 0,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1R-QLapOehtzou9N1nD70ozipyEGW4MDD/view",
+      "topper": "Shikhar Choudhary",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 13,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://spmiasacademy.com/wp-content/uploads/2026/07/Ujjwal-Priyank-UPSC-CSE-AIR-10-Test-2.pdf",
+      "topper": "Ujjwal Priyank",
+      "coaching": "SPM IAS Academy",
+      "subject": "Other",
+      "count": 13,
+      "optional": false,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -35836,7 +36460,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 54,
       "salvaged": 1,
-      "groupMedian": 11,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -36083,6 +36707,58 @@
       "geminiPages": 52,
       "salvaged": 3,
       "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/387421_835216_1910086527.pdf",
+      "topper": "Gaurav Pratap Singh",
+      "coaching": "ForumIAS",
+      "subject": "Public Administration",
+      "count": 13,
+      "optional": true,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/MOHD-ABUZAR-ANSARI-UPSC_IAS_2025_Toppers_AIR_671_Sample_Optional_Copy-1.pdf",
+      "topper": "Mohd Abuzar Ansari",
+      "coaching": "ForumIAS",
+      "subject": "Public Administration",
+      "count": 13,
+      "optional": true,
+      "pages": 82,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 82,
+      "salvaged": 0,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1a8yfNvjvoFWKtf2sMqNFY8BgPzkCHmqC/view",
+      "topper": "Lokesh Yadav",
+      "coaching": "UnlockIAS",
+      "subject": "GS4",
+      "count": 14,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1MvuJbfnZhAdhtt8ufkDUNGbactvKuS1G/view",
+      "topper": "Sachin Gupta",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 14,
+      "optional": false,
+      "groupMedian": 11.5,
       "low": false
     },
     {
@@ -39131,6 +39807,62 @@
       "geminiPages": 52,
       "salvaged": 0,
       "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://spmiasacademy.com/wp-content/uploads/2026/07/Shruti-Modi-UPSC-CSE-AIR-569-GS-2.pdf",
+      "topper": "Shruti Modi",
+      "coaching": "SPM IAS Academy",
+      "subject": "GS2",
+      "count": 15,
+      "optional": false,
+      "pages": 38,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 38,
+      "salvaged": 0,
+      "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/146YIU_yufFyS3gFzfBr1Wd7SBTXFs3LR/view",
+      "topper": "Chandrajyoti Singh",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 15,
+      "optional": false,
+      "pages": 46,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 46,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1cL6xmJK3Ektlc6pWyqB-31shl-7V19Mw/view",
+      "topper": "Divyanshu Singal",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 15,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1gUGVv9Z_Dz4M0ISYxxe7eoY1ks12fCwp/view",
+      "topper": "Chandrajyoti Singh",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 15,
+      "optional": false,
+      "pages": 50,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 11.5,
       "low": false
     },
     {
@@ -42482,7 +43214,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -42776,7 +43508,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -42931,6 +43663,76 @@
       "geminiPages": 43,
       "salvaged": 0,
       "groupMedian": 5,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/398545_835217_1910158592.pdf",
+      "topper": "Manjul Raj",
+      "coaching": "ForumIAS",
+      "subject": "Public Administration",
+      "count": 15,
+      "optional": true,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/05/332266_831205_1910134894.pdf",
+      "topper": "Pradhuman Meena",
+      "coaching": "ForumIAS",
+      "subject": "Anthropology",
+      "count": 15,
+      "optional": true,
+      "pages": 82,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 82,
+      "salvaged": 1,
+      "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/05/344094_831203_1910083588.pdf",
+      "topper": "Punit Kumar",
+      "coaching": "ForumIAS",
+      "subject": "Anthropology",
+      "count": 15,
+      "optional": true,
+      "pages": 80,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 80,
+      "salvaged": 0,
+      "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/05/404057_831210_1910083588.pdf",
+      "topper": "Punit Kumar",
+      "coaching": "ForumIAS",
+      "subject": "Anthropology",
+      "count": 15,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 78,
+      "salvaged": 1,
+      "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1lIVYBEe4jTRiPywczZ_QUutEZyQO90x6/view",
+      "topper": "Divyanshu Singal",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 16,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 11.5,
       "low": false
     },
     {
@@ -47736,6 +48538,76 @@
       "low": false
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/400927_835214_1910158592.pdf",
+      "topper": "Manjul Raj",
+      "coaching": "ForumIAS",
+      "subject": "Public Administration",
+      "count": 16,
+      "optional": true,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/400422_835219_1910086527.pdf",
+      "topper": "Gaurav Pratap Singh",
+      "coaching": "ForumIAS",
+      "subject": "Public Administration",
+      "count": 16,
+      "optional": true,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/05/328288_831203_1910134894.pdf",
+      "topper": "Pradhuman Meena",
+      "coaching": "ForumIAS",
+      "subject": "Anthropology",
+      "count": 16,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 84,
+      "salvaged": 0,
+      "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/05/382285_831209_1910134894.pdf",
+      "topper": "Pradhuman Meena",
+      "coaching": "ForumIAS",
+      "subject": "Anthropology",
+      "count": 16,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 78,
+      "salvaged": 0,
+      "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://spmiasacademy.com/wp-content/uploads/2026/07/Rishul-Neema-UPSC-CSE-AIR-267.pdf",
+      "topper": "Rishul Neema",
+      "coaching": "SPM IAS Academy",
+      "subject": "Other",
+      "count": 17,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
       "url": "https://www.shankariasparliament.com/uploads/downloads/MOCK-GS21.pdf",
       "topper": "Sarla Jakher",
       "coaching": "Shankar IAS Parliament",
@@ -48852,7 +49724,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 44,
       "salvaged": 0,
-      "groupMedian": 14.5,
+      "groupMedian": 12,
       "low": false
     },
     {
@@ -50901,7 +51773,7 @@
     },
     {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/8a3fc-1497703_4513_rahul_shekhar_rank_75.pdf",
-      "topper": "Rahul Sehkhar",
+      "topper": "Rahul Shekhar (AIR 75)",
       "coaching": "VisionIAS",
       "subject": "GS4",
       "count": 17,
@@ -52446,7 +53318,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -53567,6 +54439,142 @@
       "geminiPages": 49,
       "salvaged": 0,
       "groupMedian": 5,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/05/344471_831206_1910083588.pdf",
+      "topper": "Punit Kumar",
+      "coaching": "ForumIAS",
+      "subject": "Anthropology",
+      "count": 17,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 84,
+      "salvaged": 1,
+      "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/05/402372_831209_1910083588.pdf",
+      "topper": "Punit Kumar",
+      "coaching": "ForumIAS",
+      "subject": "Anthropology",
+      "count": 17,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 84,
+      "salvaged": 0,
+      "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/05/DEVANSH-MOHAN-DWIVEDI-UPSC-2024-Rank-228-MGP-Sample-Copy.pdf",
+      "topper": "Devansh Mohan Dwivedi",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 18,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/05/ADITYA-MATHUR-UPSC-2024-Rank-328-MGP-Sample-Copy.pdf",
+      "topper": "Aditya Mathur",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 18,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://spmiasacademy.com/wp-content/uploads/2026/07/Shruti-Modi-UPSC-CSE-AIR-569-GS-1.pdf",
+      "topper": "Shruti Modi",
+      "coaching": "SPM IAS Academy",
+      "subject": "GS1",
+      "count": 18,
+      "optional": false,
+      "pages": 46,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 46,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1HT49YsrITLyDMYUbpW0E11C7hVfLAbe5/view",
+      "topper": "Pankaj Gujar",
+      "coaching": "UnlockIAS",
+      "subject": "GS4",
+      "count": 18,
+      "optional": false,
+      "pages": 58,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 58,
+      "salvaged": 0,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/04/ANUP-NAYAK-UPSC-2024-Rank-212-MGP-Sample-Copy.pdf",
+      "topper": "Anup Nayak",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 18,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1KkHyuM1jKVQlaQDHy8E9V141o0VuvJ25/view",
+      "topper": "Utkarsh Ujjwal",
+      "coaching": "UnlockIAS",
+      "subject": "GS3",
+      "count": 18,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 18.5,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/05/SOHAM-SHAILENDRA-UPSC-2024-Rank-235-MGP-Sample-Copy.pdf",
+      "topper": "Soham Shailendra",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 18,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1KLcK5zY28vQ7HUqZXmRMJ7aMEhbtGFAj/view",
+      "topper": "Sachin Gupta",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 18,
+      "optional": false,
+      "groupMedian": 11.5,
       "low": false
     },
     {
@@ -61994,7 +63002,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -62821,6 +63829,90 @@
       "geminiPages": 45,
       "salvaged": 1,
       "groupMedian": 5,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/05/323304_831201_1910134894.pdf",
+      "topper": "Pradhuman Meena",
+      "coaching": "ForumIAS",
+      "subject": "Anthropology",
+      "count": 18,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 84,
+      "salvaged": 0,
+      "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1N0-VxPDSqami9h8hgktGKuKwWnLzh4H-/view",
+      "topper": "Chandrajyoti Singh",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://spmiasacademy.com/wp-content/uploads/2026/07/Ujjwal-Priyank-UPSC-CSE-AIR-10-Test-1.pdf",
+      "topper": "Ujjwal Priyank",
+      "coaching": "SPM IAS Academy",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/04/HIMANSHU-UPSC-2024-Rank-209-MGP-Sample-Copy.pdf",
+      "topper": "Himanshu (AIR 209)",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1qh5dxQ5IW7VrRqbcK7a1up2p9lIrmROE/view",
+      "topper": "Utkarsh Ujjwal",
+      "coaching": "UnlockIAS",
+      "subject": "GS2",
+      "count": 19,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/04/KASHISH-KALRA-UPSC-2024-Rank-111-MGP-Sample-Copy.pdf",
+      "topper": "Kashish Kalra",
+      "coaching": "ForumIAS",
+      "subject": "Other",
+      "count": 19,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -74654,7 +75746,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 19,
+      "groupMedian": 15.5,
       "low": false
     },
     {
@@ -75495,6 +76587,188 @@
       "geminiPages": 82,
       "salvaged": 7,
       "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/366862_811409_1910078164.pdf",
+      "topper": "Nitesh Mali",
+      "coaching": "ForumIAS",
+      "subject": "Sociology",
+      "count": 19,
+      "optional": true,
+      "pages": 53,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/312963_713304_1910090945.pdf",
+      "topper": "Nivedita Chandra",
+      "coaching": "ForumIAS",
+      "subject": "PSIR",
+      "count": 19,
+      "optional": true,
+      "pages": 51,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 51,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/05/326488_831202_1910134894.pdf",
+      "topper": "Pradhuman Meena",
+      "coaching": "ForumIAS",
+      "subject": "Anthropology",
+      "count": 19,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 84,
+      "salvaged": 0,
+      "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/05/341388_831201_1910083588.pdf",
+      "topper": "Punit Kumar",
+      "coaching": "ForumIAS",
+      "subject": "Anthropology",
+      "count": 19,
+      "optional": true,
+      "pages": 84,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 84,
+      "salvaged": 0,
+      "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/11asElQlb-JX3zTqhenwMvLIp3wxaw8QH/view",
+      "topper": "Utkarsh Ujjwal",
+      "coaching": "UnlockIAS",
+      "subject": "GS1",
+      "count": 20,
+      "optional": false,
+      "pages": 58,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 58,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1FYb1Sj5aJDPINZYiZfe8cNe2G12It4KZ/view",
+      "topper": "Shubham Aggarwal",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1odm9FCP1-RuAVZwwR6lPJzMCi1pUXBFM/view",
+      "topper": "Shubham Aggarwal",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 53,
+      "salvaged": 1,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1ggelouN6k_ihcBTKZc2UA5upSMX8O8cr/view",
+      "topper": "Utkarsh Ujjwal",
+      "coaching": "UnlockIAS",
+      "subject": "GS2",
+      "count": 20,
+      "optional": false,
+      "pages": 56,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 56,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1dulGndsPg2r51_epNGIgJoWRduit_4ML/view",
+      "topper": "Shubham Aggarwal",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1EGV6Z11dCJxVialiJImHnUUmN8DkeOq5/view",
+      "topper": "Divya Shakti",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/117vxSjol1khNqdUr5k_nbhnU6nWozopw/view",
+      "topper": "Utkarsh Ujjwal",
+      "coaching": "UnlockIAS",
+      "subject": "GS1",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1lfdzTrjzsiN67gmxCv1nQJYtThvrd4KA/view",
+      "topper": "Chandrajyoti Singh",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 20,
+      "optional": false,
+      "pages": 46,
+      "model": "gemini-3-flash-preview",
+      "geminiPages": 46,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1_C3O372uQsaoM6_5bSIYFmXcGZWxQcpd/view",
+      "topper": "Utkarsh Ujjwal",
+      "coaching": "UnlockIAS",
+      "subject": "GS3",
+      "count": 20,
+      "optional": false,
+      "pages": 56,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 56,
+      "salvaged": 0,
+      "groupMedian": 18.5,
       "low": false
     },
     {
@@ -97600,6 +98874,90 @@
       "low": false
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/401385_811405_1910147582.pdf",
+      "topper": "Vishakha Kadam",
+      "coaching": "ForumIAS",
+      "subject": "Geography",
+      "count": 20,
+      "optional": true,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 20,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/375756_813407_1910147582.pdf",
+      "topper": "Vishakha Kadam",
+      "coaching": "ForumIAS",
+      "subject": "Geography",
+      "count": 20,
+      "optional": true,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 20,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/384487_812410_1910078164.pdf",
+      "topper": "Nitesh Mali",
+      "coaching": "ForumIAS",
+      "subject": "Sociology",
+      "count": 20,
+      "optional": true,
+      "pages": 54,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/295796_712303_1910090945.pdf",
+      "topper": "Nivedita Chandra",
+      "coaching": "ForumIAS",
+      "subject": "PSIR",
+      "count": 20,
+      "optional": true,
+      "pages": 53,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1jVZCAfE7mZA2q7gy2f4zYKLX8djqTZvj/view",
+      "topper": "Shambhavi Tiwari",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 21,
+      "optional": false,
+      "pages": 56,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 56,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1OR2gf68TcdA2vi0fbvLU4VwYbCX__NHr/view",
+      "topper": "Shubham Aggarwal",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 21,
+      "optional": false,
+      "pages": 53,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 53,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
       "url": "https://forumias.com/blog/wp-content/uploads/2025/05/BIPUL-GUPTA-UPSC-2024-Rank-368-MGP-Sample-Copy.pdf",
       "topper": "BIPUL GUPTA",
       "coaching": "ForumIAS",
@@ -98804,6 +100162,30 @@
       "low": false
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/MOHD-ABUZAR-ANSARI-UPSC_IAS_2025_Toppers_AIR_671_Sample_Optional_Copy-3.pdf",
+      "topper": "Mohd Abuzar Ansari",
+      "coaching": "ForumIAS",
+      "subject": "Public Administration",
+      "count": 23,
+      "optional": true,
+      "pages": 82,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 82,
+      "salvaged": 0,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1gAyYeAQkyitf4RAVNMUPWlo_Mg3jf5m9/view",
+      "topper": "Ishitwa Anand",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 24,
+      "optional": false,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
       "url": "https://www.shankariasparliament.com/uploads/downloads/PRINCE-SONU-MAYANK-2023-VETERANS_-AIR499-T-3.pdf",
       "topper": "Prince Sonu Mayank",
       "coaching": "Shankar IAS Parliament",
@@ -99346,7 +100728,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 82,
       "salvaged": 0,
-      "groupMedian": 11,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -99417,6 +100799,20 @@
       "geminiPages": 98,
       "salvaged": 0,
       "groupMedian": 12,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/MOHD-ABUZAR-ANSARI-UPSC_IAS_2025_Toppers_AIR_671_Sample_Optional_Copy-2.pdf",
+      "topper": "Mohd Abuzar Ansari",
+      "coaching": "ForumIAS",
+      "subject": "Public Administration",
+      "count": 24,
+      "optional": true,
+      "pages": 82,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 82,
+      "salvaged": 2,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -100778,6 +102174,20 @@
       "low": false
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/ROHIN-KUMAR-UPSC-IAS-2025-Toppers-AIR-39-Sample-Optional-Copy-1.pdf",
+      "topper": "Rohin Kumar",
+      "coaching": "ForumIAS",
+      "subject": "Geography",
+      "count": 26,
+      "optional": true,
+      "pages": 82,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 82,
+      "salvaged": 0,
+      "groupMedian": 20,
+      "low": false
+    },
+    {
       "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/748520c30390b56bbbd3f8693a3b3ea3/95/aim24gcra017_tc058-test-12-gs-4.pdf",
       "topper": "MOHIT GUPTA",
       "coaching": "NextIAS",
@@ -101450,6 +102860,20 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/1p9ZNHPtiqVA-Vqu7Ije2FKJkOJsbQbA1/view",
+      "topper": "Apurva Verma",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 30,
+      "optional": false,
+      "pages": 466,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 120,
+      "salvaged": 1,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1mNkXGqR8U8MWRz--Yhsy-011hB3EuA3R/view",
       "topper": "Garima Lohia",
       "coaching": "Community sheet",
@@ -101604,6 +103028,20 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/140v7aQ3UwRhLIt_ZCYm3yVGXHrQ4cMX-/view",
+      "topper": "Sonali Jha",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 32,
+      "optional": false,
+      "pages": 176,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 120,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
       "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/7/farkhanda-qureshi-test-5-1753348758386.pdf",
       "topper": "Farkhanda Qureshi",
       "coaching": "NextIAS",
@@ -101702,6 +103140,62 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/1bxGDJuUxF8ljfb65XU4epi-fxWSBaCyY/view",
+      "topper": "Sachin Gupta",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 38,
+      "optional": false,
+      "pages": 274,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 120,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1OHqWVoQa_g1KKkMtjMok_CfeXoeaDZoY/view",
+      "topper": "Asad Aqeel",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 38,
+      "optional": false,
+      "pages": 304,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 120,
+      "salvaged": 1,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/11kubnXW7u37HFMmp4KpP4IuGlsZoTPaf/view",
+      "topper": "Rahul Shekhar (AIR 75)",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 38,
+      "optional": false,
+      "pages": 245,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 120,
+      "salvaged": 1,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/16VT8DY3Nk34tuHQBt0UgTcxbCutQIY0O/view",
+      "topper": "Hardik Garg",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 38,
+      "optional": false,
+      "pages": 106,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 106,
+      "salvaged": 0,
+      "groupMedian": 11.5,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1X32YloeS-Zifk_7xC8W6-eieI_z327NJ/view",
       "topper": "Sumit Kumar",
       "coaching": "Lukmaan IAS",
@@ -101713,6 +103207,20 @@
       "geminiPages": 98,
       "salvaged": 2,
       "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1UvdPgCzAkaG6AQj0kJFe8hc6gu52z6Jv/view",
+      "topper": "Yashvi Jain",
+      "coaching": "UnlockIAS",
+      "subject": "Other",
+      "count": 54,
+      "optional": false,
+      "pages": 130,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 120,
+      "salvaged": 0,
+      "groupMedian": 11.5,
       "low": false
     }
   ]
