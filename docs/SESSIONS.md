@@ -1528,3 +1528,12 @@ limits, suggested order). `ocr-gaps.json` generated: 10,098 OCR-dependent copies
 handwritten GS4 answers produced false hits. `validate` reproduced offline (`plan` + `validate`): 34 flagged clusters, all because one member read 0.
 `redo --gaps read-not-published --dry` lists the expected copies.
 **Not done.** No pipeline fix (asked for the record first). Recall of the question-paper detector is limited (see the doc). Nothing committed.
+
+## 2026-12-08 — One Utkarsh Ujjwal booklet listed twice, both times under the wrong paper
+
+**Did.** Fixed the duplicate found in passing in the hold-outs session above. VisionIAS test 1405 (`863ea-…` and `8c4ef-389463_1405_utkarsh-ujjwal_rank-68.pdf`)
+was listed twice, as GS1 and as GS4. Both new-host files have the same sha256 (`d217befc…`, 13,997,390 bytes, per `data/pdf-mirror.json`). Its questions are economy
+(microcredit, power distribution, gender budgeting, corporate bonds, disinvestment, gig workers), which is GS3. Kept `863ea` (20 OCR rows), relabelled it GS3 with the
+standard VisionIAS GS3 note, and set its 20 OCR rows to GS3. Dropped `8c4ef` and its 18 OCR rows (a subset of the same questions).
+**Left alone.** `data/pdf-mirror.json` keeps its records of both new-host URLs. `plan` never deletes an entry, so the dropped one's R2 object (~14 MB) stays, unused.
+**Verified.** `node build.js && npm run check` 43/43. 11,157 copies (−1). Utkarsh Ujjwal has 20 copies, the kept booklet shows as GS3 with 20 questions.
