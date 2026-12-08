@@ -350,3 +350,13 @@ Record them here rather than guessing. Move them into an `INTENT-n` once he deci
 > create static seo pages as well, also optimise for load times and don't affect the overall performance of the website."
 
 Wants: the PYQs themselves (not just the ones toppers happened to answer) browsable and practisable; IFoS included; static pages people can find by search; no cost to a visitor who never opens them. Done as DECISION-46.
+
+## INTENT-21 — Know exactly which copies OCR has not read fully, so later passes can fix them
+*2026-12-08 · Hashin, in chat*
+
+> "In papers like the one linked, they have given one page full of questions printed and other as handwriting notes … See if they are covered in the OCR …
+> I want it to be clearly recorded with the OCR on which all papers are not properly done. And I want a list of papers for which the entire questions are
+> not abstracted properly … so that on a later iteration, I can work through different algorithms … taken care in future runs of OCRs, GitHub Actions."
+
+Wants: a durable, current list of under-read copies, and the reason for each (question-paper layout in particular), to drive later OCR methods. Done as DECISION-48;
+the fixes themselves are later work (`docs/OCR-GAPS.md`, "Suggested order").

@@ -1498,3 +1498,19 @@ Nothing new: Drishti (62/62), Insights (30/30), Vajiram (276/276), LotusArise, L
 **Verified.** Every added URL answered 200 with a PDF; none is held by URL; none shares a byte size with any held copy (sizes for all 6,742 mirrored + 1,543 held Drive files)
 or with another added one. Same-year AIR clashes unchanged. `node build.js && npm run check` 43/43; 11,149 copies, 1,952 toppers (was 11,032 / 1,926).
 **Not done.** Nothing committed. The new copies are link-only until the nightly OCR reads them.
+
+## 2026-12-08 — OCR gaps: which copies are not fully read, and why (DECISION-48)
+**Asked.** ForumIAS's Anurag Singh Anthropology copy (question paper printed on page 1, handwritten answers after) showed one partial question. Check whether
+such copies are covered, list every copy whose questions are not fully extracted, and record it so later OCR runs and algorithms can target them.
+**Found** (from the `ocr-cache` tarball of run 47994132087, 8,403 records, 378,706 raw pages). That copy: `gemma-4-26b-a4b-it` returned an unclosed JSON array for
+pages 1–6; `askModel()` could not parse it, so `gemini` stored the reply as page 1 and `''` for pages 2–6, all marked read. The 38 % strip would have shown only Q1
+anyway. Corpus-wide: 16,142 pages in 1,352 booklets marked read with no answer; 2,379 pages lost to 5-for-6 short replies (page anchors may be one off);
+`validate` withholds 214 read questions (24 copies) because an empty sibling read "disagrees"; 967 copies with a printed question-paper page (Essay 551, GS4 247,
+Optional 62); 1,592 copies never read (558 of them with a read sibling of the same test).
+**Did** (branch `ocr-gaps`, worktree `.claude/worktrees/ocr-gaps`, off `main` at fb5acae). `ocr-pipeline.mjs`: `gaps` command + `GAP_REASONS`, `redo --gaps R`.
+`ocr-gemini.yml` runs `gaps` after `yield` and commits `ocr-gaps.json`; `deploy.yml` excludes it. `docs/OCR-GAPS.md` (reasons, snapshot, worked example, detection
+limits, suggested order). `ocr-gaps.json` generated: 10,098 OCR-dependent copies, 6,650 incomplete.
+**Verified.** Hand-checked samples of every reason against the raw text. The question-paper detector was tightened twice, after numbered points in
+handwritten GS4 answers produced false hits. `validate` reproduced offline (`plan` + `validate`): 34 flagged clusters, all because one member read 0.
+`redo --gaps read-not-published --dry` lists the expected copies.
+**Not done.** No pipeline fix (asked for the record first). Recall of the question-paper detector is limited (see the doc). Nothing committed.

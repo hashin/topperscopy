@@ -2114,6 +2114,24 @@ function yieldByBooklet() {
   }
   return [...by.values()];
 }
+// `gaps` reason codes, most fundamental first. Each says what went wrong and what would fix it (docs/OCR-GAPS.md).
+const GAP_REASONS = {
+  'never-read':          'No OCR record: not reached yet, or the link was never fetchable. Fix: check the link, then let the nightly run take it.',
+  'drive-folder':        'A Google Drive folder link with no record: its files must be listed first (DECISION-41).',
+  'download-failed':     'The PDF could not be fetched (dead link, 403, broken PDF). Fix: a live link or the R2/Wayback copy.',
+  'in-progress':         'Read has started but not finished; the nightly run continues it. Not a defect yet.',
+  'pages-skipped':       'Marked done but some pages were never read. Fix: re-read the missing pages.',
+  'page-cap':            'Longer than the page cap (120, or 400 for a Drive folder); later pages unread.',
+  'reply-unparsed':      'The model reply for a 6-page batch was not a JSON array: the whole reply landed on its first page and the other pages were saved empty. Fix: re-read those batches (and stop marking such pages done).',
+  'batch-lost':          'Whole 6-page batches saved as read with no answer for any page (empty reply, unparsable reply or HTTP error). Those pages were never read. Fix: re-read them.',
+  'short-reply':         'The model returned fewer answers than page images (usually the 6th is missing): one page unread, and the page numbers of that batch may be one off. Fix: re-read that batch, or send fewer pages per request.',
+  'question-paper-page': 'Printed question-paper layout: several questions printed together on a page (often page 1) and handwritten answers with no printed question after. The top-strip read sees only the first few. Fix: read those pages whole (strip 1.0), or a question-paper reader.',
+  'cut-at-strip':        'A question ran off the bottom of the top strip (<<CUT>>). Fix: a taller strip or whole-page read for those pages.',
+  'junk-text':           'A stored question carries model debris ("NONE", a JSON bracket, <<CUT>>). Fix: clean or re-read.',
+  'read-not-published':  'OCR found questions but the site shows none. Usually `validate` withheld the whole test cluster because another copy of it read 0 questions (an empty read "disagrees"). Fix: no API call — let validate ignore empty reads.',
+  'no-questions':        'Read to the end and nothing came out. Fix: whole-page read, then a different model.',
+  'low-yield':           'Fewer questions than copies of the same source and paper usually give (under 60% of their median, or under a per-paper floor).'
+};
 const median = xs => { if (!xs.length) return 0; const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 if (cmd === 'yield') {
@@ -2157,6 +2175,139 @@ if (cmd === 'yield') {
   process.exit(0);
 }
 
+if (cmd === 'gaps') {
+  // Every copy whose questions depend on OCR, and why its read is incomplete — so a later pass (another model,
+  // whole-page reads, a question-paper reader) can target exactly those. `yield` only ranks counts; this reads the
+  // raw per-page model text (.ocr/graw) to say WHAT went wrong. Writes ocr-gaps.json at the repo root (committed).
+  //   --out FILE   (default ocr-gaps.json)        reason codes and the fix each wants: GAP_REASONS below / docs/OCR-GAPS.md
+  const GRAW = path.join(CACHE, 'graw');
+  const recs = new Map(), recByKey = new Map();
+  for (const f of fs.readdirSync(OCRDIR)) {
+    try { const r = JSON.parse(fs.readFileSync(path.join(OCRDIR, f), 'utf8')); recs.set(f.replace(/\.json$/, ''), r); if (r.key) recByKey.set(r.key, r); } catch {}
+  }
+  // upsckata / submission copies have typed questions: no OCR involved
+  const typed = new Set();
+  for (const f of ['questions.csv', 'submissions.csv']) {
+    const p = path.join(DATA, f); if (!fs.existsSync(p)) continue;
+    for (const m of fs.readFileSync(p, 'utf8').matchAll(/https?:\/\/[^\s,"]+/g)) typed.add(norm(m[0]));
+  }
+  const shown = new Map(), junkQ = new Map();                      // url -> questions the site shows / of them, junk text
+  const JUNK = /^\s*\[|"NONE"|^\s*NONE\b|<<\s*CUT/i;
+  const see = (url, q) => { const u = norm(url); shown.set(u, (shown.get(u) || 0) + 1); if (JUNK.test(q || '')) junkQ.set(u, (junkQ.get(u) || 0) + 1); };
+  for (const l of fs.readFileSync(path.join(DATA, 'ocr-questions.csv'), 'utf8').trim().split('\n').slice(1)) { const f = splitCsvLine(l); see(f[6], f[4]); }
+  const opt = JSON.parse(fs.readFileSync(path.join(DATA, 'optionals.json'), 'utf8')).entries;
+  for (const e of opt) for (const q of e.questions || []) see(e.url, q.question);
+
+  // One page's raw reply → how it was read. "qs" = separate questions on it (the prompt joins a question-paper page's with " || ").
+  // A question number: "Q.3", "Q3)", or "3." at the start of a line or after a sentence. Not "3)" mid-text — that is a
+  // point in a handwritten answer the model transcribed by mistake.
+  const MARK = /(?:^|[\n.?!"”|]\s*)(?:Q\.?\s*\d{1,2}\s*[.):-]?|\d{1,2}\s*\.)\s+(?=[A-Z(“"'])/g;
+  const rawPage = (sha, p) => {
+    let t; try { t = fs.readFileSync(path.join(GRAW, `${sha}_p${p}.txt`), 'utf8').trim(); } catch { return null; }
+    if (!t) return { kind: 'blank' };
+    if (/^none$/i.test(t)) return { kind: 'none' };
+    if (/^[\[{]/.test(t)) return { kind: 'unparsed' };
+    const qs = Math.max(t.split(/\s*\|\|\s*/).filter(s => s && !/^none$/i.test(s)).length, (t.match(MARK) || []).length);
+    const subs = (t.match(/(?:^|\s)\(?[a-e]\s*[.)]\s+(?=[A-Z“"'])/g) || []).length;    // "(a) …", "b. …" sub-parts
+    const head = /answer the following|short notes|attempt any|question paper|time allowed|maximum marks|section\s*[-–:]?\s*a\b|\b\d+\s*[x×*]\s*\d+\s*=\s*\d+/i.test(t);
+    return { kind: 'text', qs, subs, head, cut: /<{1,3}\s*CUT\s*>{1,3}\s*$/i.test(t) };
+  };
+
+  const corpus = loadCorpus().filter(e => !typed.has(norm(e.url)));
+  const rows = [];
+  for (const e of corpus) {
+    const url = norm(e.url);
+    const isOpt = e.kind === 'opt';
+    const paper = isOpt ? e.subject || 'Optional' : e.paper || '?';
+    const rec = recs.get(sha1(url));
+    const row = { url, topper: e.topper || '', source: e.source || '', paper, optional: isOpt, shown: shown.get(url) || 0, reasons: [] };
+    if (!rec && row.shown) { rows.push(row); continue; }             // read before the cache began (or by the free text-layer pass): only yield can judge it
+    if (!rec) {
+      // emit gives questions only to the copy actually read (page anchors are per copy), so a member of a test
+      // cluster stays question-less until it is read itself; `sameTest` names a read copy of the same test paper.
+      row.reasons.push(/drive\.google\.com\/drive\/folders/.test(url) ? 'drive-folder' : 'never-read');
+      const k = !isOpt && testKey(e), sib = k && recByKey.get(k);
+      if (sib && (sib.questions || []).length) row.sameTest = sib.url;
+      rows.push(row); continue;
+    }
+    if (rec.error) { row.reasons.push('download-failed'); row.error = rec.error; rows.push(row); continue; }
+    const sha = sha1(norm(rec.url));
+    const pagesTotal = rec.numPages || 0, read = [...new Set(rec.geminiPages || [])].sort((a, b) => a - b);
+    row.pages = pagesTotal; row.read = read.length;
+    if (rec.wholePage) row.wholePage = true;
+    if (rec.redoHistory) row.redone = rec.redoHistory.length;
+    if (!rec.geminiDone) row.reasons.push('in-progress');
+    else if (pagesTotal && read.length < Math.min(pagesTotal, url.startsWith(DRIVE_FOLDER) ? DRIVE_FOLDER_MAX_PAGES : 120)) row.reasons.push('pages-skipped');
+    if (rec.geminiDone && pagesTotal > (url.startsWith(DRIVE_FOLDER) ? DRIVE_FOLDER_MAX_PAGES : 120)) row.reasons.push('page-cap');
+
+    const tally = { lost: [], short: [], unparsed: [], qpPages: [], cut: [], textPages: [] };
+    const kinds = new Map(read.map(p => [p, rawPage(sha, p)]));
+    for (const [p, r] of kinds) {
+      if (!r) continue;
+      if (r.kind === 'unparsed') tally.unparsed.push(p);
+      else if (r.kind === 'text') { tally.textPages.push(p); if (r.qs >= 3) tally.qpPages.push(p); if (r.cut) tally.cut.push(p); }
+    }
+    // A request carries 6 pages, read in order from page 1. An empty reply for a page is either a lost batch (no page of
+    // its 6 got an answer: an empty or unparsable reply, or an HTTP error, still marked read) or a short reply (the model
+    // returned fewer entries than images — almost always the 6th is missing, so a page is unread and the anchors of
+    // the batch may be one page off).
+    for (let b = 1; b <= (read[read.length - 1] || 0); b += 6) {
+      const ch = read.filter(p => p >= b && p < b + 6).map(p => [p, (kinds.get(p) || {}).kind]);
+      const blanks = ch.filter(([, k]) => k === 'blank').map(([p]) => p);
+      if (!blanks.length) continue;
+      if (ch.every(([, k]) => k === 'blank' || k === 'unparsed' || !k)) tally.lost.push(...blanks); else tally.short.push(...blanks);
+    }
+    if (tally.unparsed.length) { row.reasons.push('reply-unparsed'); row.unparsedPages = tally.unparsed; }
+    if (tally.lost.length) { row.reasons.push('batch-lost'); row.lostPages = tally.lost; }
+    if (tally.short.length) { row.reasons.push('short-reply'); row.shortPages = tally.short; }
+    // Question-paper layout: the questions are printed together on one or two pages (often page 1) and the answer pages
+    // carry none. The top-strip read sees only the first few, so it is flagged unless the booklet was read as whole pages.
+    // Second form: the strip of an early page shows the paper's header or one question with its (a)…(e) sub-parts, and
+    // almost no later page has a printed question — the rest of the paper is lower on that page, unread.
+    const later = tally.textPages.filter(p => p > 3).length;
+    const early = read.filter(p => p <= 3 && kinds.get(p) && (kinds.get(p).kind === 'unparsed' || (kinds.get(p).kind === 'text' && (kinds.get(p).subs >= 2 || kinds.get(p).head))));
+    const qpFirst = early.length && later <= 1 && pagesTotal > 4;
+    if (!rec.wholePage && (tally.qpPages.length || qpFirst)) {
+      row.reasons.push('question-paper-page');
+      row.qpPages = [...new Set([...tally.qpPages, ...(qpFirst ? early : [])])].sort((a, b) => a - b);
+    }
+    if (tally.cut.length) { row.reasons.push('cut-at-strip'); row.cutPages = tally.cut.length; }
+    if (junkQ.get(url)) { row.reasons.push('junk-text'); row.junk = junkQ.get(url); }
+    if ((rec.questions || []).length && !row.shown) { row.reasons.push('read-not-published'); row.readQuestions = rec.questions.length; }
+    else if (rec.geminiDone && !row.shown) row.reasons.push('no-questions');
+    rows.push(row);
+  }
+
+  // Low yield: under 60 % of the median of copies of the same (source, paper) that did read, or under a per-paper floor
+  // (a UPSC GS paper has 20 questions, an optional paper 8 with sub-parts, Essay 8 topics of which 2 are written).
+  const FLOOR = p => /^GS/i.test(p) ? 8 : /essay/i.test(p) ? 1 : 3;
+  const grp = new Map();
+  for (const r of rows) if (r.shown) { const k = r.source + '∥' + r.paper; (grp.get(k) || grp.set(k, []).get(k)).push(r.shown); }
+  for (const r of rows) {
+    const med = median(grp.get(r.source + '∥' + r.paper) || []);
+    r.groupMedian = med;
+    if (r.shown && r.shown < Math.max(FLOOR(r.paper), Math.floor(med * 0.6))) r.reasons.push('low-yield');
+  }
+
+  const bad = rows.filter(r => r.reasons.length);
+  const count = k => bad.filter(r => r.reasons.includes(k)).length;
+  const order = Object.keys(GAP_REASONS);
+  const out = {
+    note: 'No timestamp on purpose: an unchanged audit must leave the file unchanged, or every OCR run would commit and redeploy (git log dates it). Copies whose question list depends on OCR and is incomplete. Written by `node ocr-pipeline.mjs gaps`; reasons and the fix each wants are in docs/OCR-GAPS.md. A copy can have several reasons.',
+    reasons: GAP_REASONS,
+    counts: { ocrCopies: rows.length, incomplete: bad.length, noQuestions: bad.filter(r => !r.shown).length, ...Object.fromEntries(order.map(k => [k, count(k)])) },
+    copies: bad.sort((a, b) => a.shown - b.shown || order.indexOf(a.reasons[0]) - order.indexOf(b.reasons[0]) || a.url.localeCompare(b.url))
+  };
+  const outPath = path.resolve(ROOT, getArg('out') || 'ocr-gaps.json');
+  // one copy per line: the nightly commit's diff then shows exactly which copies changed
+  const { copies, ...head } = out;
+  fs.writeFileSync(outPath, JSON.stringify(head, null, 2).replace(/\n}$/, ',\n  "copies": [\n') + copies.map(c => '    ' + JSON.stringify(c)).join(',\n') + '\n  ]\n}\n');
+  console.log(`${rows.length} copies depend on OCR · ${bad.length} incomplete (${out.counts.noQuestions} with no question at all)\n`);
+  for (const k of order) console.log(`  ${String(count(k)).padStart(5)}  ${k.padEnd(20)} ${GAP_REASONS[k].slice(0, 90)}`);
+  console.log(`\nwrote ${path.relative(ROOT, outPath)} · queue a class for re-reading: node ocr-pipeline.mjs redo --gaps <reason>`);
+  process.exit(0);
+}
+
 if (cmd === 'redo') {
   // Queue booklets to be OCR'd again on the next `gemini` run, even though their
   // rows are already committed. plan re-includes them, freepass forces them to
@@ -2165,6 +2316,7 @@ if (cmd === 'redo') {
   //   --below N [--source X] [--paper GS4] [--min-pages P]   queue matching booklets
   //   --paper GS4       queue every booklet of a paper (with or without --below)
   //   --urls "u1,u2"   |   --list FILE          queue specific urls
+  //   --gaps R1,R2      every copy ocr-gaps.json lists with one of those reasons (see `gaps`)
   //   --want N          annotate the target count (shown in emit's sweep log)
   //   --clear          empty the queue          --dry   show, write nothing
   const doc = readRedo();
@@ -2186,6 +2338,11 @@ if (cmd === 'redo') {
     if (paper) booklets = booklets.filter(b => new RegExp(paper, 'i').test(b.subject || ''));
     if (minP) booklets = booklets.filter(b => b.pages == null || b.pages >= minP);
     picked = booklets.map(b => b.url);
+  }
+  if (getArg('gaps')) {                                            // --gaps question-paper-page[,batch-lost…]: copies ocr-gaps.json lists for a reason
+    const want = new Set(getArg('gaps').split(','));
+    const g = JSON.parse(fs.readFileSync(path.join(ROOT, 'ocr-gaps.json'), 'utf8'));
+    picked = picked.concat(g.copies.filter(c => c.reasons.some(r => want.has(r))).map(c => c.url));
   }
   const listFile = getArg('list');
   if (listFile) picked = picked.concat(fs.readFileSync(listFile, 'utf8').split('\n').map(s => s.trim()).filter(Boolean));
@@ -2222,6 +2379,7 @@ console.error(`usage: node ocr-pipeline.mjs <command> [options]
   emit                          write data/ocr-questions.csv
   audit-paper                   check GS1-4/Essay classification
   yield [--floor N --frac F]    per-booklet question count + low-yield outliers → .ocr/yield.json
-  redo  --below N [--paper GS4] queue low-yield booklets for a re-OCR (or --source X / --urls / --list / --clear)
+  gaps  [--out FILE]            every OCR-dependent copy whose read is incomplete, and why → ocr-gaps.json (docs/OCR-GAPS.md)
+  redo  --below N [--paper GS4] queue low-yield booklets for a re-OCR (or --source X / --urls / --list / --gaps R / --clear)
   status                        progress + remaining work`);
 process.exit(1);
