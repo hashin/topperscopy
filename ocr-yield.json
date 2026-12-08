@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T12:45:46.389Z",
+  "generated": "2026-12-08T20:36:25.307Z",
   "floor": 8,
   "frac": 0.6,
   "booklets": [
@@ -14288,6 +14288,20 @@
       "low": true
     },
     {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2012,%20GS%20Crash%20Course.pdf",
+      "topper": "Aakriti",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "Other",
+      "count": 7,
+      "optional": false,
+      "pages": 22,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 22,
+      "salvaged": 0,
+      "groupMedian": 10,
+      "low": true
+    },
+    {
       "url": "https://drive.google.com/file/d/1rCIW1zRA6bv2eZT0FkvFq-gv7pv654gC/view",
       "topper": "Divyanshu Singal",
       "coaching": "UnlockIAS",
@@ -14313,20 +14327,6 @@
       "geminiPages": 29,
       "salvaged": 0,
       "groupMedian": 5,
-      "low": true
-    },
-    {
-      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2012,%20GS%20Crash%20Course.pdf",
-      "topper": "Aakriti",
-      "coaching": "Shubhra Ranjan (PSIR)",
-      "subject": "Other",
-      "count": 7,
-      "optional": false,
-      "pages": 22,
-      "model": "gemini-3.1-flash-lite",
-      "geminiPages": 22,
-      "salvaged": 0,
-      "groupMedian": 10,
       "low": true
     },
     {
@@ -17074,6 +17074,20 @@
       "low": true
     },
     {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2011,%20GS%20Crash%20Course.pdf",
+      "topper": "Aakriti",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "Other",
+      "count": 8,
+      "optional": false,
+      "pages": 22,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 22,
+      "salvaged": 0,
+      "groupMedian": 10,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1iMaYjOvNQFN95W4le_20vJn2fE2LSOWr/view",
       "topper": "T Rahul Kumar Reddy",
       "coaching": "UnlockIAS",
@@ -17141,20 +17155,6 @@
       "geminiPages": 32,
       "salvaged": 0,
       "groupMedian": 5,
-      "low": false
-    },
-    {
-      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2011,%20GS%20Crash%20Course.pdf",
-      "topper": "Aakriti",
-      "coaching": "Shubhra Ranjan (PSIR)",
-      "subject": "Other",
-      "count": 8,
-      "optional": false,
-      "pages": 22,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 22,
-      "salvaged": 0,
-      "groupMedian": 10,
       "low": false
     },
     {
@@ -22640,6 +22640,48 @@
       "low": false
     },
     {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2012,%20GS%20Sectional.pdf",
+      "topper": "Aakriti",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 10,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%209,%20GS%20Sectional.pdf",
+      "topper": "Aakriti",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 26,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 26,
+      "salvaged": 1,
+      "groupMedian": 10,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2010,%20GS%20Crash%20Course.pdf",
+      "topper": "Aakriti",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "Other",
+      "count": 9,
+      "optional": false,
+      "pages": 21,
+      "model": "gemini-flash-lite-latest",
+      "geminiPages": 21,
+      "salvaged": 0,
+      "groupMedian": 10,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1YizODtCn_OqGlxNTyErgj70hOvg6xCbF/view",
       "topper": "Bishakha Jain",
       "coaching": "UnlockIAS",
@@ -22665,20 +22707,6 @@
       "geminiPages": 20,
       "salvaged": 0,
       "groupMedian": 11.5,
-      "low": false
-    },
-    {
-      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2012,%20GS%20Sectional.pdf",
-      "topper": "Aakriti",
-      "coaching": "Shubhra Ranjan (PSIR)",
-      "subject": "Other",
-      "count": 9,
-      "optional": false,
-      "pages": 30,
-      "model": "gemini-flash-lite-latest",
-      "geminiPages": 30,
-      "salvaged": 0,
-      "groupMedian": 10,
       "low": false
     },
     {
@@ -22721,20 +22749,6 @@
       "geminiPages": 20,
       "salvaged": 0,
       "groupMedian": 11.5,
-      "low": false
-    },
-    {
-      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%209,%20GS%20Sectional.pdf",
-      "topper": "Aakriti",
-      "coaching": "Shubhra Ranjan (PSIR)",
-      "subject": "Other",
-      "count": 9,
-      "optional": false,
-      "pages": 26,
-      "model": "gemini-3.1-flash-lite",
-      "geminiPages": 26,
-      "salvaged": 1,
-      "groupMedian": 10,
       "low": false
     },
     {
@@ -22819,20 +22833,6 @@
       "geminiPages": 20,
       "salvaged": 0,
       "groupMedian": 11.5,
-      "low": false
-    },
-    {
-      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2010,%20GS%20Crash%20Course.pdf",
-      "topper": "Aakriti",
-      "coaching": "Shubhra Ranjan (PSIR)",
-      "subject": "Other",
-      "count": 9,
-      "optional": false,
-      "pages": 21,
-      "model": "gemini-flash-lite-latest",
-      "geminiPages": 21,
-      "salvaged": 0,
-      "groupMedian": 10,
       "low": false
     },
     {
@@ -59450,20 +59450,6 @@
       "low": false
     },
     {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/8c4ef-389463_1405_utkarsh-ujjwal_rank-68.pdf",
-      "topper": "Utkarsh Ujjwal",
-      "coaching": "VisionIAS",
-      "subject": "GS4",
-      "count": 18,
-      "optional": false,
-      "pages": 52,
-      "model": "gemini-3.1-flash-lite-preview",
-      "geminiPages": 52,
-      "salvaged": 0,
-      "groupMedian": 15,
-      "low": false
-    },
-    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/7ed1f-1082039_2085_shivam-agarwal_rank_541.pdf",
       "topper": "SHIVAM AGARWAL",
       "coaching": "VisionIAS",
@@ -90855,14 +90841,14 @@
       "url": "https://cdn.visionias.in/toppersanswerbooklet/863ea-389463_1405_utkarsh-ujjwal_rank-68.pdf",
       "topper": "Utkarsh Ujjwal",
       "coaching": "VisionIAS",
-      "subject": "GS1",
+      "subject": "GS3",
       "count": 20,
       "optional": false,
       "pages": 52,
       "model": "gemini-flash-lite-latest",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 19,
+      "groupMedian": 20,
       "low": false
     },
     {
@@ -102869,7 +102855,7 @@
       "pages": 466,
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 120,
-      "salvaged": 1,
+      "salvaged": 0,
       "groupMedian": 11.5,
       "low": false
     },
@@ -103163,7 +103149,7 @@
       "pages": 304,
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 120,
-      "salvaged": 1,
+      "salvaged": 0,
       "groupMedian": 11.5,
       "low": false
     },
