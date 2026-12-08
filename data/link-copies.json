@@ -6393,10 +6393,10 @@
       "verified": true
     },
     {
-      "topper": "Rahul Sehkhar",
+      "topper": "Rahul Shekhar (AIR 75)",
       "paper": "GS4",
       "url": "https://cdn.visionias.in/toppersanswerbooklet/8a3fc-1497703_4513_rahul_shekhar_rank_75.pdf",
-      "air": 4513,
+      "air": 75,
       "year": 2025,
       "source": "VisionIAS",
       "by": "visionias.in",
@@ -91353,6 +91353,105 @@
       "by": "vajiramandravi.com",
       "note": "Sure Shot 2024 Test 12",
       "verified": true
+    },
+    {
+      "topper": "Himanshu (AIR 209)",
+      "paper": "Other",
+      "url": "https://forumias.com/blog/wp-content/uploads/2025/04/HIMANSHU-UPSC-2024-Rank-209-MGP-Sample-Copy.pdf",
+      "air": 209,
+      "year": 2024,
+      "source": "ForumIAS",
+      "by": "forumias.com",
+      "note": "MGP sample copy",
+      "verified": true
+    },
+    {
+      "topper": "Rahul Shekhar (AIR 75)",
+      "paper": "Other",
+      "url": "https://drive.google.com/file/d/11kubnXW7u37HFMmp4KpP4IuGlsZoTPaf/view",
+      "air": 75,
+      "year": 2025,
+      "source": "UnlockIAS",
+      "by": "unlockias.in",
+      "verified": true,
+      "note": "Complete answer-copy set (one PDF)"
+    },
+    {
+      "topper": "Hardik Garg",
+      "paper": "Other",
+      "url": "https://drive.google.com/file/d/16VT8DY3Nk34tuHQBt0UgTcxbCutQIY0O/view",
+      "air": 81,
+      "year": 2025,
+      "source": "UnlockIAS",
+      "by": "unlockias.in",
+      "verified": true,
+      "note": "Complete answer-copy set (one PDF)"
+    },
+    {
+      "topper": "Utkarsh Ujjwal",
+      "paper": "GS1",
+      "url": "https://drive.google.com/file/d/11asElQlb-JX3zTqhenwMvLIp3wxaw8QH/view",
+      "air": 68,
+      "year": 2022,
+      "source": "UnlockIAS",
+      "by": "unlockias.in",
+      "verified": true,
+      "note": "VisionIAS Abhyaas Mains test 2217"
+    },
+    {
+      "topper": "Utkarsh Ujjwal",
+      "paper": "GS2",
+      "url": "https://drive.google.com/file/d/1ggelouN6k_ihcBTKZc2UA5upSMX8O8cr/view",
+      "air": 68,
+      "year": 2022,
+      "source": "UnlockIAS",
+      "by": "unlockias.in",
+      "verified": true,
+      "note": "VisionIAS Abhyaas Mains test 2218"
+    },
+    {
+      "topper": "Utkarsh Ujjwal",
+      "paper": "GS3",
+      "url": "https://drive.google.com/file/d/1_C3O372uQsaoM6_5bSIYFmXcGZWxQcpd/view",
+      "air": 68,
+      "year": 2022,
+      "source": "UnlockIAS",
+      "by": "unlockias.in",
+      "verified": true,
+      "note": "VisionIAS Abhyaas Mains test 2219"
+    },
+    {
+      "topper": "Utkarsh Ujjwal",
+      "paper": "GS1",
+      "url": "https://drive.google.com/file/d/117vxSjol1khNqdUr5k_nbhnU6nWozopw/view",
+      "air": 68,
+      "year": 2022,
+      "source": "UnlockIAS",
+      "by": "unlockias.in",
+      "verified": true,
+      "note": "ForumIAS simulation test"
+    },
+    {
+      "topper": "Utkarsh Ujjwal",
+      "paper": "GS2",
+      "url": "https://drive.google.com/file/d/1qh5dxQ5IW7VrRqbcK7a1up2p9lIrmROE/view",
+      "air": 68,
+      "year": 2022,
+      "source": "UnlockIAS",
+      "by": "unlockias.in",
+      "verified": true,
+      "note": "ForumIAS simulation test"
+    },
+    {
+      "topper": "Utkarsh Ujjwal",
+      "paper": "GS3",
+      "url": "https://drive.google.com/file/d/1KkHyuM1jKVQlaQDHy8E9V141o0VuvJ25/view",
+      "air": 68,
+      "year": 2022,
+      "source": "UnlockIAS",
+      "by": "unlockias.in",
+      "verified": true,
+      "note": "ForumIAS simulation test"
     }
   ]
 }

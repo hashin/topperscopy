@@ -1499,6 +1499,20 @@ Nothing new: Drishti (62/62), Insights (30/30), Vajiram (276/276), LotusArise, L
 or with another added one. Same-year AIR clashes unchanged. `node build.js && npm run check` 43/43; 11,149 copies, 1,952 toppers (was 11,032 / 1,926).
 **Not done.** Nothing committed. The new copies are link-only until the nightly OCR reads them.
 
+## 2026-12-08 — The 2026-12-07 hold-outs, decided: +9 copies, one misspelt topper fixed
+**Asked.** Hashin, on the four hold-outs from the 12-07 re-sweep: Himanshu 209/2024 and Rahul Shekhar 75/2025 are different people from ours, Hardik Garg 81/2025 is
+the same person as our 181/2024, and Utkarsh Ujjwal's 7 practice tests should be compared with what we list before adding any.
+**Did.** `data/link-copies.json` +9: `Himanshu (AIR 209)` (ForumIAS MGP), `Rahul Shekhar (AIR 75)` (UnlockIAS full set), Hardik Garg (UnlockIAS full set, his page),
+Utkarsh Ujjwal 6. DECISION-22 tags + `data/toppers.overrides.json` entries for both tagged names.
+**Found.** The AIR check showed 75/2025 already on the site as "Rahul Sehkhar" (one VisionIAS GS4 booklet, file `…rahul_shekhar_rank_75.pdf`, stored with `air: 4513`,
+the booklet number, plus 17 OCR'd rows). Renamed both to `Rahul Shekhar (AIR 75)`, AIR set to 75. That page now has 2 copies; Rahul Shekhar 46/2024 keeps his 15.
+Utkarsh Ujjwal: page counts + page images of all 13 PDFs. ForumIAS simulation GS1–3 (54 pp each) differ from our ForumIAS MGP copy 1 (54 pp) on every page checked.
+VisionIAS Abhyaas GS1–3 are tests 2217–2219, which we don't hold. Abhyaas GS4 is test 2220, the same as our dead VisionIAS link `a2ffd-389463_2220…`, so it was left out.
+**Not fixed (found in passing).** Two VisionIAS entries of Utkarsh Ujjwal, `863ea-389463_1405` (GS1) and `8c4ef-389463_1405` (GS4), map to two new-host URLs that
+serve byte-identical files (52 pages, a GS paper): one copy listed twice, once under the wrong paper.
+**Verified.** All 9 URLs answer 200 with a PDF, none held, none a byte-size match. `node build.js && npm run check` 43/43; 11,158 copies, 1,953 toppers; same-year
+AIR clashes back to the count before this change.
+
 ## 2026-12-08 — OCR gaps: which copies are not fully read, and why (DECISION-48)
 **Asked.** ForumIAS's Anurag Singh Anthropology copy (question paper printed on page 1, handwritten answers after) showed one partial question. Check whether
 such copies are covered, list every copy whose questions are not fully extracted, and record it so later OCR runs and algorithms can target them.
