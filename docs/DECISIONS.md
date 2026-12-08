@@ -1792,6 +1792,13 @@ Ranjan's 2020–24 PSIR copies, Lukmaan's 2023–25 Drive folders, Sleepy Classe
    AIR conflict (13 before, the same 13 after).
 **Rejected.** *Tagging every uncertain name `(AIR n)`* — splits re-attempters into two profiles on a guess. *Downloading every file to hash it* — ~20 GB;
 size plus the publisher's own page is enough to catch re-uploads.
+**Amendment (2026-12-07): a re-upload can change the bytes.** UnlockIAS's year folders re-share other publishers' files under the publisher's own file name
+(`VajiramRavi_<Vajiram's file name incl. its hash>`, `LukmaanIAS_<topper>_Ethics/TEST -N`, `VisionIAS Toppers Answer Booklet <name> (N)`), often re-saved
+("Redacted", "compressed"), so the size differs from the file we hold. Rule 3 adds: a file is also a re-upload when its name carries a held URL's file hash, or the same
+publisher + topper + test number as a held copy, or it is a publisher's numbered booklet set we already list for that topper (even when our links to it are dead). Same-AIR
+check: a new name with the AIR/year of an existing topper is that topper (UnlockIAS's "Jayant", "Yashvi", "Vasant Dabholkar" = our "Jayant Garg", "Yashvi Jain",
+"Dabholkar Vasant Prasad"), so the batch keeps the existing spelling. *Rejected:* adding the live re-uploads of dead VisionIAS booklets as copies — each would show
+twice on the topper's page; reviving a dead link is a separate question for Hashin.
 
 ## DECISION-40 — Optional subjects get their own syllabus topics; every optional copy is OCR'd on its own, Maths included
 *2026-12-01 · active · cites INTENT-1, INTENT-18 · amends DECISION-17's "Optional chip = subject list" Practice shape*

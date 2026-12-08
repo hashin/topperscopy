@@ -190,6 +190,9 @@ with `fetch(url,{redirect:'manual'})` reading that header — **never navigate t
 CSE-2023/24/25 (linked from `blog.lukmaanias.com/toppers-best-copy/`), Sleepy Classes Sociology (`/toppers-upsc-statepcs/`), Vishnu IAS 2025 Anthropology (WP media
 library), Level Up (2). Checked and nothing new: VisionIAS, NextIAS, Vajiram (its bucket was renamed `vajiramandravi.sgp1…`; our `vajiramias.sgp1…` links still work),
 LotusArise, SuccessClap, DIAS, IAS Delhi, IMS4Maths, Insights. De Facto Law's Wix page renders no links even in a browser.
+**2026-12-07 re-sweep:** +117 — UnlockIAS's 2017–25 year folders and per-year pages (most of its files are re-uploads of other publishers' copies, see the DECISION-39
+amendment), ForumIAS posts since 2025-04, SPM IAS Academy (`spmiasacademy.com/upsc-topper-answer-copies/`, new), Vajiram (1). Dead now: APTI PLUS / IAS Gyan, Edukemy, PW OnlyIAS,
+and the IAS Exam Portal S3 bucket (403 for all, our 24 links included).
 All non-upsckata copies start **link-only**; the nightly Gemini OCR (`ocr-gemini.yml`) then reads them. Optional-subject copies are never clustered
 (each is read itself — page anchors are per copy), Mathematics/Statistics are kept (`cleanNotationQuestion()`), and an optional booklet that read NONE
 on every top strip is re-read once as whole pages (DECISION-40). Still unreadable: dead VisionIAS links (all of Psychology).
@@ -253,7 +256,7 @@ whole; there is no per-transcript scraping in this repo. See DECISION-19.
   Not reachable by it: dead VisionIAS links. (Drive *folder* links were split into single PDFs 2026-12-01 — DECISION-43/44.)
 - `ocr-pipeline.mjs audit-paper` (a maintainer-only diagnostic) still reads the deleted `qmeta.json` /
   `qtext.json`; point it at the `data/questions-*.json` shards before its next use.
-- UnlockIAS deep year-archive (~+400 PDFs) not scraped — only featured toppers done.
+- ~~UnlockIAS deep year-archive not scraped~~ — done 2026-12-07 (73 new; the rest were re-uploads).
 - GS SCORE (`iasscore.in/toppers-copy`) is **login-gated** — no public URLs, can't add.
 - theIAShub (`theiashub.com/toppers/upsc/2025`) is **login-gated, confirmed architecturally
   unusable even with an account** — 35 answer copies across 10 of the 38 listed UPSC-2025 toppers

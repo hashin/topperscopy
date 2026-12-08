@@ -1482,3 +1482,19 @@ on Shankar IAS's `iasparliament.in-maa-1.linodeobjects.com` (the host answers 20
 **Did.** `tools/check.mjs` ceiling 175 with the reasoning; DECISION-33 amendment (incl. when to split the file by part instead).
 **Verified.** `node build.js && npm run check` 43/43 (was 42/43); INV-24 still passes, so the index itself is unchanged.
 **Not done.** The 175 KB is measured + ~10%; the next re-sweep may need another look. A split by part is the real answer past ~200 KB.
+
+## 2026-12-07 — Re-sweep: +117 copies (UnlockIAS archive, ForumIAS 2024–25 posts, SPM IAS, one Vajiram)
+**Asked.** "find more copies to add to the website." / "Try again" (Vajiram had been answering 504).
+**Found.** UnlockIAS: 133 pages, 822 distinct links, 668 files in its 2017–25 year folders; 610 candidates not held by URL; 213 alive and not a byte-size match. Of those, 102
+turned out to be re-uploads with different bytes: 72 Vajiram files carrying hashes of URLs we hold, 13 Lukmaan ethics tests we hold by number, 29 VisionIAS / IAS Exam Portal
+booklets (2018, Ashi Sharma, Vibhor Bhardwaj, Animesh Pradhan) we list already. ForumIAS posts since 2025-04: 49 unheld links, 12 dead (404), 1 byte-dup. SPM IAS Academy
+(`spmiasacademy.com/upsc-topper-answer-copies/`, new source): 7 copies. Vajiram toppers page (now 200): 1 new (Shakti Dubey, Sure Shot T-12).
+Nothing new: Drishti (62/62), Insights (30/30), Vajiram (276/276), LotusArise, Level Up (5 byte-dups), Shankar IAS 2025 (empty list). Gone: PW OnlyIAS, APTI PLUS / IAS Gyan
+(all 404), Edukemy (404), and the IAS Exam Portal S3 bucket (403 for every file, including the ones we list).
+**Did.** `data/link-copies.json` +88 (UnlockIAS 73, ForumIAS 7, SPM IAS 7, Vajiram 1), `data/optionals.json` +29 (ForumIAS 2025 optionals 25 with subject from its
+2025 toppers page, UnlockIAS 4). DECISION-39 amendment (re-uploads that change bytes; a new name with an existing AIR/year is that topper).
+**Held out (need Hashin).** Himanshu 209/2024 (ForumIAS; a different Himanshu is 779/2023), Rahul Shekhar 75/2025 and Hardik Garg 81/2025 (UnlockIAS full sets; ours are
+46/2024 and 181/2024), Utkarsh Ujjwal's 7 Abhyaas / Forum Simulation copies (2022; may repeat his VisionIAS/ForumIAS ones), Akarsh Soni's 4 files (prelims notes, not copies).
+**Verified.** Every added URL answered 200 with a PDF; none is held by URL; none shares a byte size with any held copy (sizes for all 6,742 mirrored + 1,543 held Drive files)
+or with another added one. Same-year AIR clashes unchanged. `node build.js && npm run check` 43/43; 11,149 copies, 1,952 toppers (was 11,032 / 1,926).
+**Not done.** Nothing committed. The new copies are link-only until the nightly OCR reads them.
