@@ -2073,3 +2073,21 @@ stay skipped. The same 16 checks against the previous script: 8 fail. On the rea
 **Rejected.** *Biggest files first* — more GB per save, but also more Archive bandwidth per save and the cap was already hit once. *Dropping Drive and VisionIAS from the queue* — they still protect
 those copies if the publisher dies; they are only moved to the back. *A third daily run* — wait and see what two give.
 **Reverse if.** The second run only produces cap/timeout failures: delete its cron line. Estimate, not measured: useful saves a day ~65 → up to ~200, so the ~3,200 R2 files still unsaved take 2–3 weeks instead of 6–8, if the Archive's limits allow it.
+
+## DECISION-48 — Incomplete OCR reads are recorded per copy, with a reason, in a committed `ocr-gaps.json`
+*2026-12-08 · accepted · cites INTENT-21, extends DECISION-40/41/42; supersedes nothing*
+**Decision.** `node ocr-pipeline.mjs gaps` reads the per-booklet records and the raw per-page model text in `.ocr/`, and the published questions.
+It writes `ocr-gaps.json` at the repo root: every OCR-dependent copy that is incomplete, one line each, with reason codes (`GAP_REASONS` in
+`ocr-pipeline.mjs`) and the pages involved. `ocr-gemini.yml` regenerates and commits it after every run; `deploy.yml` does not serve it.
+`redo --gaps <reason>` queues a class. Reasons and the fix each wants: `docs/OCR-GAPS.md`.
+**Why.** Hashin found a question-paper-layout copy (all questions printed on page 1, handwritten answers after) showing one half-question and
+wants every such copy recorded, so that later iterations can try other methods on exactly those copies. `yield` only ranks counts. The raw text
+says *why*, and the why differs: 16,142 pages were marked read without an answer (`batch-lost`), 214 read questions were withheld by `validate`,
+967 copies have a printed question paper the top strip cannot see. Each needs a different fix. The raw text lives only in the `ocr-cache` branch
+tarball and the Actions cache, so the audit has to run where that cache is, which is inside the OCR job.
+**Rejected.** Fixing the pipeline in the same change: Hashin asked for the record first and the algorithms later. A hand-kept list: it goes stale
+after one nightly run. Folding it into `ocr-yield.json`: different consumers, and a count cannot carry page lists.
+**Reverse if.** The pipeline itself stops leaving gaps (pages are never marked read without an answer, question papers are read whole), and the
+file shrinks to the pending reasons only. At that point `yield` alone is enough.
+**Enforced by.** Not checkable in `npm run check` (needs `.ocr/`). Its heuristics (batch grouping, question-paper detection) are described in
+`docs/OCR-GAPS.md` with their known misses.

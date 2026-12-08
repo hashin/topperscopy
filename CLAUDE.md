@@ -160,6 +160,9 @@ generated files are gitignored. 4. Push; `deploy.yml` rebuilds and redeploys in 
 GitHub Pages (`build_type: workflow`). **Moderation:** `moderate.yml` — a collaborator adds `approved` to a
 submission issue → `.github/scripts/apply-submission.mjs` writes to the source files → `node build.js`
 validates → commits only the source diff. `ocr.yml` / `ocr-gemini.yml` do the same for OCR output.
+**OCR gaps:** `ocr-gemini.yml` also commits `ocr-gaps.json` (`node ocr-pipeline.mjs gaps`): every copy whose OCR read is incomplete, with a
+reason code and the pages involved (question-paper layout, batches marked read with no answer, …). Read `docs/OCR-GAPS.md` before changing the OCR
+(DECISION-48); `redo --gaps <reason>` queues a class.
 **Hero image:** `update-hero.yml` — on the 1st/11th/21st (and `workflow_dispatch`) runs `node build.js` → `update-hero.mjs` →
 `npm run check` (DECISION-24 + amendment) to patch the numbers baked into `assets/og.jpg` and quoted in `README.md`/`index.html`'s
 `og:image:alt`, in place, without touching the hand-designed artwork. It re-encodes the image only when the numbers changed
