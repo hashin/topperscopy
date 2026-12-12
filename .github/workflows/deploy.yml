@@ -12,6 +12,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: Send every URL to IndexNow, not just the changed ones
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,8 +37,24 @@ jobs:
         with:
           node-version: 20
 
+      # IndexNow (DECISION-54): note what is live before this deploy replaces it, to send only the difference.
+      - name: Snapshot the live URLs
+        continue-on-error: true
+        run: node tools/indexnow.mjs snapshot "$RUNNER_TEMP/live-urls.txt"
+
       - name: Build (node build.js — zero runtime deps)
         run: node build.js
+
+      - name: List what this build changes
+        continue-on-error: true
+        run: node tools/indexnow.mjs diff "$RUNNER_TEMP/live-urls.txt" "$RUNNER_TEMP/changed-urls.txt"
+
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: changed-urls
+          path: ${{ runner.temp }}/changed-urls.txt
+          retention-days: 1
 
       - name: Stage the servable site
         run: |
@@ -66,3 +87,29 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: changed-urls
+          path: ${{ runner.temp }}
+
+      # A search engine that is down or rate-limiting must not turn a good deploy red; the script logs a warning.
+      - name: Tell IndexNow what changed
+        continue-on-error: true
+        run: |
+          if [ "${{ inputs.indexnow_all }}" = "true" ]; then
+            node tools/indexnow.mjs submit --all
+          else
+            node tools/indexnow.mjs submit "$RUNNER_TEMP/changed-urls.txt"
+          fi
