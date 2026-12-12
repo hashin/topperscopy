@@ -42,9 +42,9 @@ jobs:
     if: ${{ vars.MIRROR_ENABLED == 'true' }}
     steps:
       # `ref: main`: the ledger and manifest the earlier nightly runs committed, not the commit that was main when this run was queued.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with: { ref: main }
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with: { node-version: 20 }
 
       - name: Release
