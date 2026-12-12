@@ -1887,7 +1887,8 @@ ${topperLinks}
   const floor = (n, step) => Math.floor(n / step) * step;
   const qN = fmt(floor(stats.all.questions, 500)), cN = fmt(floor(stats.all.copies, 500));
   const ivN = fmt(floor(interviewCount || 0, 100));
-  html = replaceBlock(html, 'META', `<meta name="description" content="Search ${qN}+ questions inside ${cN}+ UPSC Civil Services Mains topper answer copies — GS1-4, Essay and optional subjects — plus ${ivN}+ interview transcripts to help you prepare for your own Personality Test. Free, open and community-built.">`);
+  // search results cut a description off at about 160 characters, so this one stays under that
+  html = replaceBlock(html, 'META', `<meta name="description" content="Search ${qN}+ questions in ${cN}+ UPSC Mains topper answer copies and ${ivN}+ interview transcripts. GS, Essay and optionals. Free and open.">`);
   html = replaceBlock(html, 'OGDESC', `<meta property="og:description" content="Search ${qN}+ questions inside ${cN}+ UPSC Mains topper answer copies, jump to the exact page, and study ${ivN}+ real interview transcripts. GS, Essay and optional subjects. Free and open.">`);
   html = replaceBlock(html, 'TWDESC', `<meta name="twitter:description" content="Search inside ${cN}+ UPSC Mains topper answer copies and ${ivN}+ interview transcripts. GS, Essay, optionals and Personality Test prep. Free and open.">`);
   fs.writeFileSync(idxPath, html);
