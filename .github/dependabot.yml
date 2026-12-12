@@ -1,0 +1,23 @@
+version: 2
+
+# Weekly PRs that bump the actions the workflows pin (checkout, setup-node, upload-pages-artifact,
+# …) and the two npm deps. Each PR gets the CI workflow, so a bump that breaks the build is red
+# before anyone merges it. The site itself has no runtime deps (build.js is zero-dep).
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      npm:
+        patterns: ["*"]
