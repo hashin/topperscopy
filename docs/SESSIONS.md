@@ -1555,3 +1555,12 @@ questions); run 3 queued nothing. Dry count on the cache: first runs queue ~2,27
 whole pages (~570 requests). `node build.js && npm run check` 43/43.
 **Not done.** No run against the real API. The whole-page prompt is untested on real question papers, so check the first night's `_w` reads.
 Item 4 needs Hashin.
+
+## 2026-12-12 — The OCR step reads every copy of a shared test (DECISION-50)
+**Asked.** "read cluster members too" (the alternative to borrowing a sibling's questions, OCR-GAPS.md item 4).
+**Did** (branch `ocr-members`, off `main` at 2fecd0d). `ocr-pipeline.mjs`: `plan` writes one unit per copy (`test`, `rank` keep the grouping); `gemini` sorts
+rank > 0 units after repairs and Drive folders last; the record carries `test`; `validate` compares reads per test and flags the outlying *reads*, `emit` withholds those
+urls only; `gaps` finds a read sibling by `test`. Docs: DECISION-50, OCR-GAPS item 4, INTENT-21, CLAUDE.md.
+**Verified.** `plan` on the cache: 2,617 clusters → 4,026 units (1,482 with rank > 0: NextIAS 770, VisionIAS 694, Vajiram 18). `validate` on the cache: 0 agree · 1 disagree · 34 single ·
+202 empty (the same single disagreement as before). Mock API with two copies of one test: both read (51 and 53 questions), each record has its own key and `test`.
+**Not done.** No run against the real API. `freepass` will now download ~1,480 more PDFs. `validate` has not seen real agreeing pairs yet; check the first night's flags.
