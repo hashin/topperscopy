@@ -23,6 +23,9 @@ node tools/perf/claim.cjs http://localhost:8772/ slow4g
 
 ## Measurement traps (each one cost a wrong number before it was found)
 
+- **`localhost` never loads `gtag.js`** (DECISION-58), so a local run is ~180 KB and one ~100 ms task lighter than the live site.
+  To include it, resolve `topperscopy.hashin.me` to the local server with Chrome's `--host-resolver-rules`, and in the same rules
+  send `*.google-analytics.com` to `~NOTFOUND` so the run is not counted.
 - **CDP network throttling does not apply to service-worker fetches.** Once the worker controls the page, slow-4G looked ~3×
   faster than reality. `browser.cjs` blocks the worker on cold runs; anything that needs the worker live must throttle at the
   server (`shaped-server.cjs`).

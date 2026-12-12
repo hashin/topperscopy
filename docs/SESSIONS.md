@@ -1657,3 +1657,13 @@ costs and the deploy transition are in DECISION-57.
 **Not done.** Not measured on a phone, on HTTP/2 or on the live site.
 **Seen, not touched.** `data/ix/co.json` is at 51 of its 60 KB bucket budget and grows with the corpus. In `app.js`, if the re-fetched
 head still carries the old stamp, `ixStale()` leaves the bucket's load memoised and the search stays on "Searching…" (present on `main`).
+
+## 2026-12-12 (cont.) — Analytics: tag static pages, stop counting localhost (DECISION-58, INV-29)
+**Asked.** Do GitHub Actions or any backend affect the Analytics numbers? Then "Yes, fix both", and check the effect on performance.
+**Found.** No job adds hits. Static pages had no tag; localhost was not excluded. On the live site the first search of a visit also sends an automatic `page_view` (GA's "browser history events" setting).
+**Did.** DECISION-58. Edited `index.html`, `build.js`, `tools/check.mjs` and the docs.
+**Verified.** 29,699 static pages tagged, 1,459 redirect stubs untagged. Real Chrome, collection hosts blocked: `localhost`/`127.0.0.1` never request `gtag.js`; the live hostname (mapped to a local server) does.
+A/B on four static pages (slow 4G, 4× CPU, median of 5, measured on the older `seo-distribution` build): load and LCP differences go both ways
+(noise); tagged pages fetch +182 KB and add one 95–115 ms task, 3 s after load.
+**Not done / not verified.** Built on `origin/main` (branch `analytics-static-pages`). After rebasing onto DECISION-57, `npm run check` 48/48. Hits reaching GA can only be confirmed in Realtime after a deploy. The
+history-events setting is Hashin's to turn off in GA.

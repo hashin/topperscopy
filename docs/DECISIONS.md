@@ -2249,6 +2249,17 @@ binaries CI uses (seen with 24.3: GS4 in 5 parts, not 4). Harmless, and true bef
 **Reverse if.** A runner-only failure after merge: revert the merge commit (the previous site stays up if the deploy itself fails).
 **Enforced by.** The `deps` job; `build`, `syntax`, `workflows`.
 
+## DECISION-58 — Analytics on every page, from one block, only on the live host (2026-12-12)
+**Context.** Hashin asked whether the Actions jobs or any backend skew the Analytics numbers. They don't (no job runs a page's script), but the ~24,000 static pages had no tag, so a visit from a search
+engine to a topper or question page was never counted, and any local preview or perf run was.
+**Decision.** `index.html` holds the only copy of the tag, between `GA:START`/`GA:END`; `build.js` copies it (comments stripped) into both static templates and adds `gtag('event', 'page_view')`, since
+`send_page_view` is off for the app's sake. `gtag.js` is fetched only when `location.hostname === 'topperscopy.hashin.me'`; elsewhere events queue in `dataLayer` and go nowhere. Redirect stubs under
+`question/` stay untagged. Same load timing as the app (DECISION-27). Guard: INV-29.
+**Cost.** ~0.7 KB raw (~0.4 KB gzip) per static page, ~17 MB more to deploy. A static page now also fetches ~180 KB of `gtag.js` 3 s after load and runs one ~100 ms task (4× CPU throttle).
+**Rejected.** An `assets/ga.js` file (a second request on pages that have none); shorter delay for static pages (two tags to keep in step); `pdf_open` events on static pages (GA's own outbound `click`
+covers them if Enhanced measurement is on).
+**Reverse if.** The domain changes (the guard names it), or the static pages' data cost matters more than counting them.
+
 ## DECISION-57 — The question → copies table is one file per paper; a search reads only the papers it matches in
 *2026-12-12 · active once merged · amends DECISION-33 (supersedes `ix-refs.json`; its 2026-12-05 amendment named this split) · cites INTENT-2, DECISION-55*
 

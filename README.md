@@ -138,8 +138,9 @@ ever describes something the code does not have.
 
 ## Analytics
 
-Google Analytics 4, Measurement ID `G-VTL4V9JQBH` (in `index.html` `<head>` and mirrored as `GA_ID`
-in `assets/app.js`). `send_page_view` is off; the app sends SPA page views on tab change plus custom
+Google Analytics 4, Measurement ID `G-VTL4V9JQBH`. The tag is one block in `index.html` `<head>`; `build.js` copies it onto every
+static page, which sends one `page_view`. It loads only on `topperscopy.hashin.me`, so local runs are not counted (DECISION-58).
+In the app `send_page_view` is off; it sends SPA page views on tab change plus custom
 events: `search`, `filter_change`, `copy_open`, `question_open`, `pdf_open` (outbound, with
 topper/paper/source/page), `optional_subject_view`, `practice_open`, `practice_question`, `theme_change`,
 `tab_view`, `submit_kind`, `submit_issue_open`, `click_outbound`, `app_ready`, `data_loaded`, `shard_loaded`.
