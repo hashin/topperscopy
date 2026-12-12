@@ -1555,3 +1555,17 @@ questions); run 3 queued nothing. Dry count on the cache: first runs queue ~2,27
 whole pages (~570 requests). `node build.js && npm run check` 43/43.
 **Not done.** No run against the real API. The whole-page prompt is untested on real question papers, so check the first night's `_w` reads.
 Item 4 needs Hashin.
+
+## 2026-12-12 — PR automation: `ci.yml`, PR template, Dependabot, advisory check in the deploy
+**Asked.** "See if any PRs. We have any automated checks for PRs, and if not, create everything that is required."
+**Found.** No open PRs. No workflow ran on `pull_request` — `deploy.yml` fires only on push to `main`, and neither it nor the bots (`moderate`, `ocr*`) ran `npm run check`, only `node build.js`. `main` has no
+branch protection or ruleset. The repo's plan rejects ruleset `enforcement: evaluate` (Enterprise only), so a required-check rule can only be created active.
+**Did.** `.github/workflows/ci.yml` (PR, push to `main`, manual): `build` = `node build.js` + `npm run check` (tail in the job summary, log kept on failure); `syntax` = `node --check` on every tracked
+`.js/.mjs/.cjs` + `JSON.parse` on every tracked `.json`; `workflows` = every `.github/**/*.yml` parses. `.github/pull_request_template.md` (the session protocol as a checklist). `.github/dependabot.yml`
+(weekly, grouped: github-actions + npm). `deploy.yml` runs `npm run check` as an **advisory** step — a failure writes a warning annotation and a job summary and the deploy continues (Hashin chose this over no
+gate and a hard gate: a bot data commit can push a shard past its gzip ceiling with nobody watching, and a hard gate would freeze the site until someone raised it; PRs are the gated path). No ADR number taken
+— the rationale is here and in the step's comment.
+**Verified.** On a clean checkout of `origin/main` (2fecd0d): build ok, `npm run check` 43/43, syntax / JSON / YAML steps pass, and the advisory step's shell was run for a pass and a forced failure (warning
+printed, exit 0). The workflows themselves have not run on GitHub until this PR does.
+**Not done.** No ruleset: required checks must exist on GitHub first, and the bots push straight to `main` (`moderate`, `ocr-gemini`, `ocr`, `mirror-pdfs`, `release-r2`, `update-hero`, `wayback`) — an active rule
+could reject them, so test one bot push right after creating it (`gh api repos/hashin/topperscopy/rulesets`, delete to undo). Branch protection / required reviews are left to Hashin.
