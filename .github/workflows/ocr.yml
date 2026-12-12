@@ -50,9 +50,9 @@ jobs:
       matrix:
         shard: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
 
@@ -64,7 +64,7 @@ jobs:
       - run: npm install --omit=dev --silent
 
       - name: Restore OCR cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .ocr
           key: ocr-cache-${{ matrix.shard }}-${{ github.run_id }}
@@ -91,14 +91,14 @@ jobs:
 
       - name: Save OCR cache
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .ocr
           key: ocr-cache-${{ matrix.shard }}-${{ github.run_id }}
 
       - name: Upload shard results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ocr-results-${{ matrix.shard }}
           path: .ocr/ocr/
@@ -110,13 +110,13 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 20 }
       - run: npm install --omit=dev --silent
 
       - name: Collect every shard's results
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: ocr-results-*
           merge-multiple: true
