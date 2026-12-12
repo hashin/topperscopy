@@ -21,8 +21,8 @@ const data = fs.readdirSync(path.join(ROOT, 'data'));
 const stages = {
   'boot (blocks the first 25 cards)': ['index.html', 'assets/style.css', 'assets/app.js', 'assets/fonts/inter-latin.woff2', 'data/copies.json'],
   'idle (fast connections only)': ['data/syllabus.json'],
-  // DECISION-33: plus one data/ix/<two letters>.json per query term
-  'on starting a search': ['data/ix-refs.json'],
+  // DECISION-33: plus one data/ix/<two letters>.json per query term, and the table of each paper it matches in (DECISION-57)
+  'on starting a search': ['data/ix-head.json', ...fs.readdirSync(path.join(ROOT, 'data/ix')).filter(f => f.startsWith('rows_')).sort().map(f => 'data/ix/' + f)],
   // fetched part by part, only those holding the cards on screen; a whole paper for the Questions view or Practice
   'question text, part by part': data.filter(f => /^questions-.*\.json$/.test(f) && !/-deep\.json$/.test(f)).sort().map(f => 'data/' + f),
   'long questions, per part': data.filter(f => /^questions-.*-deep\.json$/.test(f)).sort().map(f => 'data/' + f),

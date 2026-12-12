@@ -24,8 +24,8 @@ text *and* to topper names.
 questions. So `dubey ethics` = Shakti Dubey's copies whose questions mention ethics; `shakti dubey` is a plain name hit.
 
 ### The two-stage read
-1. **Counts and ranking come from the index alone.** `data/ix-refs.json` (fetched once: question number → copies, and
-   which part holds its text) plus **one bucket per term** (`data/ix/<first two letters>.json`: token → gaps between
+1. **Counts and ranking come from the index alone.** `data/ix-head.json` (fetched once: which part holds each
+   question number), `data/ix/rows_<paper>.json` for each paper with a match (question number → copies) and **one bucket per term** (`data/ix/<first two letters>.json`: token → gaps between
    question numbers). Intersecting the postings **per question** (not per copy — that would match a copy with each word
    in a different question) gives every matching question and, via refs, every matching copy.
 2. **Cards need text.** Only for the cards on screen, the app fetches the question parts that hold the matched
@@ -72,7 +72,7 @@ own `data/c/<copyId>.json` (DECISION-55). Shard arrivals within
 | any same-origin GET | stale-while-revalidate |
 | `data/questions-*.json?v=…` (incl. `-deep`) | cache-first; superseded hashes pruned |
 | `data/ix/*.json?v=<build>` | cache-first |
-| `data/ix-refs.json` | SWR; a `cache:'reload'` request goes to the network |
+| `data/ix-head.json` | SWR; a `cache:'reload'` request goes to the network |
 
 On `controllerchange`, `app.js` re-requests the `?v=` files it already loaded **through** the worker so they are cached
 without re-downloading (DECISION-29). **Bump `VERSION` only for shell changes** — it wipes every cache, including shard
@@ -88,7 +88,8 @@ From `tools/check.mjs` (gzip, as GitHub Pages serves it). Ceiling = measurement 
 | `boot` (index.html + CSS + app.js + both fonts + `copies.json`) | 450 KB | 411.3 KB |
 | `app.js` | 30 KB | 29.9 KB |
 | `topics.json` | 13 KB | 10.5 KB |
-| search index (`ix-refs.json`) | 150 KB | 124.7 KB |
+| index head (`ix-head.json`) | 12 KB | 3.8 KB |
+| largest index table (`ix/rows_gs1.json`) | 80 KB | 42.8 KB |
 | largest index bucket (`ix/co.json`) | 60 KB | 38.1 KB |
 | largest `-deep` part | 160 KB | 120.9 KB |
 | shard parts: gs1 / gs2 / gs3 / gs4 / essay / other / optional | 200 / 180 / 150 / 690 / 150 / 150 / 150 KB | largest parts 142 / 116 / 97 / 122 / 40 / 134 / 109 KB |
@@ -140,7 +141,7 @@ request order, not just counts". **A browser measurement isn't trusted until it 
 
 ## When would this design change?
 
-- `ix-refs.json` > ~300 KB gzip, or GA shows searches dominating visits on slow networks → deploy the Cloudflare Worker in
+- The index tables together pass ~300 KB gzip, or GA shows searches dominating visits on slow networks → deploy the Cloudflare Worker in
   `worker/` and measure on the real network first (DECISION-42 "Reverse if").
 - Word-start search costs real users (zero-result searches for parts of words) → add a suffix index (DECISION-33).
 - Corpus grows ~3× → split shards by year or syllabus node (DECISION-17).
