@@ -102,10 +102,10 @@
   var SHARD_DV = {};      // shard -> [content hash of each part's -deep file, '' = none] (DECISION-28)
   var GOT = {};           // 'shard:part' and 'shard:part:deep' -> true once attached
   var PART_P = {};        // 'shard:part' -> promise of that part being indexed; its -deep file attaches only after it
-  var IX = null;          // data/ix-refs.json: { b, ids, rows, parts, keys }, plus copies once used (DECISION-33)
-  var IX_T = {};          // bucket key -> { token: [question numbers] }
+  var IX = null;          // data/ix-head.json: { b, n, parts, keys } (DECISION-33)
+  var IX_T = {};          // bucket key -> { token: [question numbers] }, or 'rows_<paper>' -> { first, ids, rows }
   var IX_ERR = false, IX_RETRIED = false;
-  var IX_REFS = 'data/ix-refs.json';
+  var IX_HEAD = 'data/ix-head.json';
   var SYL = null;         // data/topics.json
   var IV = null;          // data/interview-list.json — every interview's metadata, no transcript text
   var LOADS = {};         // url -> promise; one fetch per file, ever
@@ -198,8 +198,8 @@
 
   /* ---------- the search index (DECISION-33) ---------- */
   function ensureIx() {
-    if (IX || IX_ERR || LOADS[IX_REFS]) return;
-    load(IX_REFS, IX_RETRIED).then(function (d) { IX = d; rerenderSoon(); }, ixFail);
+    if (IX || IX_ERR || LOADS[IX_HEAD]) return;
+    load(IX_HEAD, IX_RETRIED).then(function (d) { IX = d; rerenderSoon(); }, ixFail);
   }
   function ixFail(e) {
     IX_ERR = true; track('data_error', { message: 'index ' + String(e && e.message || e).slice(0, 100) }); rerender();
@@ -207,20 +207,19 @@
   // Question numbers only mean something within one build. A bucket from another build = a deploy landed meanwhile: start over, once.
   function ixStale(why) {
     if (IX_RETRIED) return ixFail(why);
-    IX_RETRIED = true; IX = null; IX_T = {}; delete LOADS[IX_REFS]; ensureIx();
+    IX_RETRIED = true; IX = null; IX_T = {}; delete LOADS[IX_HEAD]; ensureIx();
   }
   function ixKey(t) { return t.slice(0, 2).replace(/[^a-z0-9]/g, function (ch) { return '_' + ch.charCodeAt(0).toString(16); }); }
-  // A term's bucket, or null while it downloads. Refs list the buckets that exist, so an unknown word costs no 404.
-  function ixBucket(key) {
+  // A file of data/ix/ (a bucket, or a paper's table: DECISION-57), or null while it downloads.
+  function ixFile(key) {
     if (IX_T[key]) return IX_T[key];
-    if (IX.keys.indexOf(key) < 0) return IX_T[key] = {};
     var b = IX.b, url = 'data/ix/' + key + '.json?v=' + b;
     if (LOADS[url]) return null;
     load(url).then(function (d) {
       if (!IX || IX.b !== b) return;
       if (d.b !== b) return ixStale(new Error('build ' + d.b + ' vs ' + b));
       for (var tok in d.t) { var n = 0; d.t[tok] = d.t[tok].map(function (gap) { return n += gap; }); }
-      IX_T[key] = d.t; rerenderSoon();
+      IX_T[key] = d.t || d; rerenderSoon();
     }, function (e) { if (IX && IX.b === b) { if (/^HTTP 404/.test(e && e.message)) ixStale(e); else ixFail(e); } });
     return null;
   }
@@ -228,7 +227,6 @@
     if (!COPYBYID) { COPYBYID = {}; COPIES.forEach(function (c) { COPYBYID[cid(c.u)] = c; }); }
     return COPYBYID;
   }
-  function ixCopies() { return IX.copies || (IX.copies = IX.ids.map(function (id) { return copyById()[id]; })); }
   // The parts that hold these question numbers, as [shard, part].
   function partsOfQs(qs) {
     var seen = {}, out = [];
@@ -675,18 +673,25 @@
     ensureIx();
     if (IX_ERR) return { hits: {}, failed: true };
     if (!IX) return { hits: {}, loading: true };
-    var buckets = ts.map(function (t) { return ixBucket(ixKey(t)); });
+    var buckets = ts.map(function (t) { var k = ixKey(t); return IX.keys.indexOf(k) < 0 ? {} : ixFile(k); });   // an unknown word costs no 404
     if (buckets.indexOf(null) >= 0) return { hits: {}, loading: true };
-    var seen = new Uint8Array(IX.rows.length), hits = {}, copies = ixCopies(), all = [];
+    var seen = new Uint8Array(IX.n), hits = {}, all = [], waiting = false, p = 0, byId = copyById();
+    var only = state.paper !== 'all' && shardOf(state.paper);   // a paper chip needs only its own table
     ts.forEach(function (t, k) {
       var b = buckets[k];
       for (var tok in b) if (t.length > 1 ? tok.lastIndexOf(t, 0) === 0 : tok === t) b[tok].forEach(function (n) { if (seen[n] === k) seen[n] = k + 1; });
     });
-    IX.rows.forEach(function (row, n) {
-      if (seen[n] !== ts.length) return;
+    for (var n = 0; n < IX.n; n++) {
+      if (seen[n] !== ts.length) continue;
+      while (IX.parts[p + 1] && n >= IX.parts[p + 1][2]) p++;
+      var name = IX.parts[p][0];
+      if (only && name !== only) continue;
+      var f = ixFile('rows_' + name);
+      if (!f) { waiting = true; continue; }
       all.push(n);
-      row.forEach(function (ci) { var c = copies[ci]; if (c) (hits[c.u] = hits[c.u] || []).push(n); });
-    });
+      f.rows[n - f.first].forEach(function (ci) { var c = byId[f.ids[ci]]; if (c) (hits[c.u] = hits[c.u] || []).push(n); });
+    }
+    if (waiting) return { hits: {}, loading: true };
     if (state.mode !== 'exact') return { hits: hits };
     var parts = partsOfQs(all);
     needParts(parts);

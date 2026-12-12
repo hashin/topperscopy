@@ -45,7 +45,7 @@ threshold (GS: 8; optionals: `min` = 3, with word-start matching). Applies `syll
 ### 6. Write data
 - `writeShards()` — `questions-<paper>[-N].json` and `-deep.json`; `serializeShardPart()`; parts via `partOf()`.
 - `writeCopies()` — `copies.json` (incl. `shardParts`, `shardV`, `shardDV`, `sylN`, `copyV`).
-- `writeSearchIndex()` — `ix-refs.json` and `ix/<xx>.json`. Tokens come from `ixTokens()`, the same tokeniser the app uses.
+- `writeSearchIndex()` — `ix-head.json`, `ix/rows_<paper>.json` and `ix/<xx>.json`. Tokens come from `ixTokens()`, the same tokeniser the app uses.
 - `writeCopyFiles()` — `data/c/<copyId>.json`, one copy's questions each.
 
 ### 7. Interviews (`writeInterviews()`)
@@ -82,7 +82,7 @@ dataset/     10392 copies, 95208 questions, 1926 toppers
 - Sort orders are fixed so slugs and ids don't churn.
 - Shard parts contain no build date (INV-16) and are keyed by content hash, so unchanged parts keep their cache entry.
 - Search-index files carry a build stamp `b` because question numbers shift on every build; a stale refs/bucket mismatch
-  makes the app re-fetch refs once (DECISION-33).
+  makes the app re-fetch the head once (DECISION-33).
 
 ## Extending the build
 

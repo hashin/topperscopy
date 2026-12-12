@@ -831,9 +831,11 @@ function writeCopyFiles(shards) {
 }
 
 // The search index (DECISION-33): a query fetches a few small files instead of every question's text. A question is
-// numbered by its row here; rows run part by part, in each part's own file order, so a number also says which part holds
+// numbered in part order, in each part's own file order, so a number also says which part holds
 // the text. data/ix/<first two letters>.json = { b, t:{ token: [gaps between sorted question numbers] } };
-// data/ix-refs.json = { b, ids:[copyId], rows:[[index into ids, once per answer]], parts:[[paper, part, first row]], keys }.
+// data/ix-head.json = { b, n, parts:[[paper, part, first number]], keys:[bucket] };
+// data/ix/rows_<paper>.json = { b, first, ids:[copyId], rows:[[index into ids, once per answer]] } — row i is question
+// first + i. One table per paper, so a search reads only the papers its matches are in (DECISION-57).
 // `b` stamps a build: numbers only mean something between files with the same stamp. Numbers shift on every build, so
 // the files are one set rather than byte-stable like the shard parts.
 // "e.g." and "i.e." are not words: without this, the "e" of a search for e-governance matched nearly every question.
@@ -850,14 +852,20 @@ function writeSearchIndex(rows, parts) {
     if (!buckets.has(key)) buckets.set(key, {});
     buckets.get(key)[tok] = list.map((n, i) => (i ? n - list[i - 1] : n));
   }
-  const urls = [...new Set(rows.flatMap(q => q[1].map(r => r[0])))].sort(), at = new Map(urls.map((u, i) => [u, i]));
-  const refs = { ids: urls.map(copyId), rows: rows.map(q => q[1].map(r => at.get(r[0])).sort((a, b) => a - b)), parts, keys: [...buckets.keys()] };
-  const b = crypto.createHash('sha1').update(JSON.stringify(refs)).update(JSON.stringify([...buckets])).digest('hex').slice(0, 8);
+  const starts = parts.filter((p, i) => !i || p[0] !== parts[i - 1][0]);   // each paper's first part; a paper's numbers are one run
+  const tables = starts.map(([name, , first], i) => {
+    const slice = rows.slice(first, i + 1 < starts.length ? starts[i + 1][2] : rows.length);
+    const urls = [...new Set(slice.flatMap(q => q[1].map(r => r[0])))].sort(), at = new Map(urls.map((u, j) => [u, j]));
+    return [name, { first, ids: urls.map(copyId), rows: slice.map(q => q[1].map(r => at.get(r[0])).sort((a, z) => a - z)) }];
+  });
+  const head = { n: rows.length, parts, keys: [...buckets.keys()] };
+  const b = crypto.createHash('sha1').update(JSON.stringify([head, tables, [...buckets]])).digest('hex').slice(0, 8);
   const dir = path.join(DATA, 'ix');
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir);
   for (const [key, t] of buckets) fs.writeFileSync(path.join(dir, key + '.json'), JSON.stringify({ b, t }));
-  fs.writeFileSync(path.join(DATA, 'ix-refs.json'), JSON.stringify({ b, ...refs }));
+  for (const [name, t] of tables) fs.writeFileSync(path.join(dir, `rows_${name}.json`), JSON.stringify({ b, ...t }));
+  fs.writeFileSync(path.join(DATA, 'ix-head.json'), JSON.stringify({ b, ...head }));
   console.log(`ix/          ${buckets.size} files · ${postings.size} tokens · ${rows.length} questions · build ${b}`);
 }
 

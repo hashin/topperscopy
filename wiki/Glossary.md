@@ -32,7 +32,8 @@ Terms as this project uses them, alphabetically.
 | **IFS** | Indian Forest Service; its syllabus reuses GS via `same`. |
 | **Internet Archive / Wayback** | Third-party snapshots of every copy; ledger `data/wayback.json`. |
 | **Invariant (INV-n)** | A rule enforced by `tools/check.mjs`. |
-| **`ix-refs.json`** | The index's table of copy ids and question rows, plus the build stamp `b`. |
+| **`ix-head.json`** | The index's part table and bucket names, plus the build stamp `b`. |
+| **`rows_<paper>.json`** | One paper's question → copies table (DECISION-57). |
 | **Kill switch** | Setting `_meta.base` to `""` in `data/pdf-mirror.json`: every copy links to its publisher again. |
 | **Link-only** | A copy known only by its URL — no questions read yet. Starts every non-upsckata copy. |
 | **Manifest** | `data/pdf-mirror.json`, one line per copy URL; never delete a line. |

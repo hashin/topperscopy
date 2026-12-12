@@ -1622,3 +1622,15 @@ With the service worker: 25 files cached, all replaced after a `copyV` change, o
 **Asked.** Shorten it: Bing Webmaster Tools' URL Inspection flagged "Meta Description too long or too short" (244 characters).
 **Did.** `build.js` `META` block and the matching line in `index.html`: now 143 characters, same three counts (questions, copies, transcripts). `og:` and `twitter:` descriptions unchanged.
 **Verified.** `node build.js` ok, `npm run check` 46/46, the built tag measures 143. Not yet re-inspected in Bing (needs a deploy and a recrawl).
+
+## 2026-12-12 — Question → copies table split by paper (DECISION-57)
+**Asked.** Split `data/ix-refs.json` so a search reads only the parts it needs.
+**Found.** `main` (3434aa6) was already red before any change: `BUDGET search index` 176.4 KB against 175. PR 63, which raises it to 200,
+was still open, so this branch starts from `main` and replaces that budget line; merging PR 63 first leaves a small conflict there.
+**Did** (branch `split-search-index`). `ix-head.json` + `ix/rows_<paper>.json`; `app.js` +117 bytes gzip (29.9 of 30 KB); `sw.js` sends a
+forced re-fetch of the old name to the network; `INV-24` and budgets updated; `sizes.mjs`, README, CLAUDE.md, wiki.
+**Verified.** `npm run check` 47/47. Full ranking identical to `main` on 358 queries; same cards and rows on screen; bytes, timings,
+costs and the deploy transition are in DECISION-57.
+**Not done.** Not measured on a phone, on HTTP/2 or on the live site.
+**Seen, not touched.** `data/ix/co.json` is at 51 of its 60 KB bucket budget and grows with the corpus. In `app.js`, if the re-fetched
+head still carries the old stamp, `ixStale()` leaves the bucket's load memoised and the search stays on "Searching…" (present on `main`).

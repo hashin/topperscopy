@@ -68,7 +68,8 @@ every `*.md` (except `dataset/README.md`) and the maintainer scripts. INV-11 fai
 | `data/copies.json` | `{generated, attribution, stats, shardParts, shardV, shardDV, sylN, copyV?, toppers:{"<name>":{air?,year?,verified?,marks?,telegram?,sources?,copies:[[paper,source,url,nQuestions,linkOnly,note?],…]}}}` | The only file the app boots from (≈188 KB gzip). |
 | `data/questions-<paper>[-N].json` | `{paper, ids:[copyId…], questions:[[text,[[idIndex,page],…],[syllabusNodeIds],marks,words,key?],…], fragments:[same]}`. Papers: `gs1 gs2 gs3 gs4 essay other optional`. | Question text; one request per part. |
 | `data/questions-<paper>[-N]-deep.json` | `{paper, tails:[[key,rest],…]}` | The remainder of questions over 500 characters. |
-| `data/ix-refs.json` | `{b, ids:[copyId], rows:[[index into ids, once per answer]], parts:[[paper,part,first row]], keys:[bucket]}` | Search: question number → copies and which part holds its text. |
+| `data/ix-head.json` | `{b, n, parts:[[paper,part,first number]], keys:[bucket]}` | Search: which part holds each question number. |
+| `data/ix/rows_<paper>.json` | `{b, first, ids:[copyId], rows:[[index into ids, once per answer]]}`, row `i` = question `first + i` | Search: question number → copies, one file per paper. |
 | `data/ix/<xx>.json` | `{b, t:{token:[gaps between question numbers]}}`, key = first two letters of the token (non `a-z0-9` as `_hex`) | Search: one bucket per query term. |
 | `data/topics.json` | `{version, papers:{<paper or optional subject>:{name,nodes:[{id,t,g?}]} \| {name,same:[…]}}}` | Topic pickers and tags (no keywords). |
 | `data/c/<copyId>.json` | One copy's questions, full text, `[[text, page, marks, words], …]` | Cards (DECISION-55). |

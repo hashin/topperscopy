@@ -26,7 +26,7 @@ an ADR to `docs/DECISIONS.md` for any non-obvious choice, and `npm run check` mu
 
 ## Do not open these with a file reader — large, generated, gitignored
 
-`data/copies.json`, `data/questions-*.json`, `data/topics.json`, `data/ix-refs.json`, `data/ix/`, `data/c/`, `data/interview-list.json`, `data/iv/`,
+`data/copies.json`, `data/questions-*.json`, `data/topics.json`, `data/ix-head.json`, `data/ix/`, `data/c/`, `data/interview-list.json`, `data/iv/`,
 `toppers*.html`, `topper/`, `question/`, `paper/`, `optional/`, `sitemap*.xml`, `llms.txt`, `robots.txt`,
 `data/pyq/`, `pyq/`, `dataset/` (all written by `build.js`), and the big source files `data/questions.csv` (9 MB), `data/pyq.json` (8.8 MB),
 `data/link-copies.json` (2.4 MB), `data/optionals.json`, `data/interviews.json` (11.5 MB). Inspect them
@@ -85,8 +85,9 @@ fragments) are deduped separately as `fragments` (containment only). 5. **Syllab
   `''`) and `sylN` (questions per syllabus node, for the filter's counts): the app requests `…-N.json?v=<hash>` and the service worker serves that URL cache-first for good. `node tools/perf/sizes.mjs` prints the payload by stage.
 - `data/c/<copyId>.json` — one copy's questions, `[[text, page, marks, words], …]`, full text; what a card reads (DECISION-55, INV-28). `copies.json.copyV` stamps the
   whole set (`?v=`, cache-first in the service worker).
-- `data/ix-refs.json` — `{b, ids:[copyId], rows:[[index into ids, once per answer]], parts:[[paper, part, first row]], keys:[bucket]}`; a row number is a
-  question number, running part by part in each part's file order (questions, then fragments). `data/ix/<key>.json` — `{b, t:{token:[gaps between question numbers]}}`,
+- `data/ix-head.json` — `{b, n, parts:[[paper, part, first number]], keys:[bucket]}`; question numbers run part by part in each part's file order
+  (questions, then fragments). `data/ix/rows_<paper>.json` — `{b, first, ids:[copyId], rows:[[index into ids, once per answer]]}`, row `i` = question
+  `first + i`; a search fetches the papers it matches in (DECISION-57). `data/ix/<key>.json` — `{b, t:{token:[gaps between question numbers]}}`,
   key = the token's first two letters (non `a-z0-9` as `_hex`). `b` stamps a build: numbers only mean something between files with one stamp (DECISION-33, INV-24).
 - `data/topics.json` — `{version, papers:{<paper or optional subject>:{name, nodes:[{id,t,g?}]} | {name, same:[…]}}}`: the syllabus without keywords,
   the only syllabus file the app reads (pickers, tags). Mathematics/Statistics question text is LaTeX in the source and `mathText()`'d at load (DECISION-40).
@@ -124,7 +125,7 @@ Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with �
   Shard arrivals within 150 ms share one re-render, and a plain browse list is not re-rendered at all. Shard requests wait for `copies.json` (it names the parts); a stale or
   404 shard heals the page once or says "Search is unavailable" (DECISION-26). `load(url)` memoises one fetch per URL.
 - **Search (DECISION-33):** `terms()` = lowercase words, punctuation dropped; the same tokens the index was built from. A topper-name hit comes from `COPIES` (always ready). A
-  text hit: `textHits()` fetches `ix-refs.json` and one bucket per term, intersects per question, and maps to copies, with no question text. A term matches at the start of a word
+  text hit: `textHits()` fetches `ix-head.json`, one bucket per term and the matched papers' tables, intersects per question, and maps to copies, with no question text. A term matches at the start of a word
   (`wordAt()`); a lone letter or digit is a whole word. "Exact phrase" also reads the text of its candidates. If a needed file is still loading, `#resultmeta` says "Searching inside N
   copies…" and never prints a zero. "Best match" = name hit ≫ number of matched questions. Paper chips: GS1–4, Essay, Other, **Optionals** (every optional subject).
 - **Cards:** one `copyCard()` for every kind of copy; with a text match it lists only the matched questions (`matchedRows()`: reads the copy's rows, then re-checks with `matches()`),
@@ -137,7 +138,7 @@ Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with �
   Tesseract from CDN only on click), URL sync (`?q=` `?paper=` `?syl=`; one `pushState` on empty→non-empty),
   theme toggle (`localStorage tc-theme`), GA4 `G-VTL4V9JQBH` events.
 - **`sw.js`:** stale-while-revalidate for every same-origin GET, except `data/questions-*.json?v=<hash>` and `data/ix/*.json?v=<build>`, which are
-  cache-first and pruned when the hash changes (DECISION-27; `-deep` files too), and a `cache:'reload'` of `ix-refs.json`, which goes to the network (DECISION-33); shell + `copies.json` precached with
+  cache-first and pruned when the hash changes (DECISION-27; `-deep` files too), and a `cache:'reload'` of `ix-head.json`, which goes to the network (DECISION-33, 57); shell + `copies.json` precached with
   `cache:'no-cache'` — revalidated, so a first visit gets 304s instead of downloading them twice (DECISION-28). On
   `controllerchange` app.js re-requests its loaded `?v=` files through the worker so it keeps the ones fetched before it took
   control — served from the HTTP cache, no bytes (DECISION-29).
