@@ -1617,3 +1617,8 @@ for `data/c/`, removed the dead `low` queue flag and the unused `SEARCH_API` hoo
 **Verified.** `npm run check` 46/46; INV-28 fails on a tampered file. A/B against `main` in Chrome (table in DECISION-55): same results and card rows, mostly ~4–10 s faster.
 With the service worker: 25 files cached, all replaced after a `copyV` change, offline search still renders, no page errors. With `data/c/` missing, cards fall back to the shards.
 **Not done.** Not measured on a real phone or the live site. The Questions view, Practice and Optionals tab were not re-tested by hand (they read the shards, unchanged).
+
+## 2026-12-12 — Home page meta description under 160 characters
+**Asked.** Shorten it: Bing Webmaster Tools' URL Inspection flagged "Meta Description too long or too short" (244 characters).
+**Did.** `build.js` `META` block and the matching line in `index.html`: now 143 characters, same three counts (questions, copies, transcripts). `og:` and `twitter:` descriptions unchanged.
+**Verified.** `node build.js` ok, `npm run check` 46/46, the built tag measures 143. Not yet re-inspected in Bing (needs a deploy and a recrawl).
