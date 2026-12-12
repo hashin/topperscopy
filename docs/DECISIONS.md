@@ -943,7 +943,7 @@ by "Recommended") to be the Personality Test score out of 275, not guessed from 
 - *Fuzzy-match candidate names to `TOPPERS` for a future "see this person's answer copies too" link.*
   Same reason DECISION-18's own "Reject" list gives for not fuzzy-matching names generally — a wrong
   merge is worse than no link, and more than half the records have no name to match on at all.
-- *Per-interview static SEO pages (`interview/<slug>/`), mirroring `topper/`/`question/`.* **[Superseded by DECISION-44, 2026-12-12 — Hashin asked for them.]** Real future
+- *Per-interview static SEO pages (`interview/<slug>/`), mirroring `topper/`/`question/`.* **[Superseded by DECISION-53, 2026-12-12 — Hashin asked for them.]** Real future
   value (interview transcripts are exactly the kind of long-tail content search engines reward), but a
   second static-page generator, sitemap entries and `dataset/` export is more than "add a tab" asked
   for. Left as an open item, not built speculatively.
@@ -2121,7 +2121,27 @@ behind new booklets. That is a few nights of the free tier.
 **Enforced by.** Not in `npm run check` (needs `.ocr/`). Tested against a scripted mock of the API (`GEMINI_API_BASE`) on the Anurag Singh
 Anthropology booklet (SESSIONS 2026-12-08). `ocr-gaps.json` shows the effect after each nightly run.
 
-## DECISION-50 — Hubs link every indexable question; no per-URL `lastmod`; llms.txt follows llmstxt.org (2026-12-12)
+## DECISION-50 — Every copy of a shared test is read, not one representative per test
+
+**Decided.** 2026-12-12, Hashin ("read cluster members too"), after the pros and cons of letting a never-read member borrow its test's questions (OCR-GAPS.md item 4).
+1. `plan` makes **one OCR unit per copy**. `testKey()` still groups copies of a test, but only as the unit's `test` field (and a `rank` within it), for `validate`.
+   A unit's `key` is `<test>#<6 hex of its url>`; `rank` 0 is the copy that used to represent the test (a moved VisionIAS URL first, then the shortest).
+2. `gemini` queues new booklets, then repairs (DECISION-49), then the other copies of a shared test (`rank` > 0), then Drive folders last as before.
+3. `validate` compares the reads of a test that are still on the work list (a published copy has left it, so an old partial read is never judged against
+   a new one). Reads that found nothing are left out. With two reads that disagree both are withheld; with three or more only the ones that match no other
+   (overlap < 0.6) are. `emit` withholds the flagged *reads* (by url), not the whole cluster.
+4. `gaps` points `sameTest` at any read sibling of the test; the `never-read` reason stays, it now just clears itself.
+**Why.** `emit` gives questions only to the copy actually read (page anchors are per copy), so a member behind its representative got none, ever: 1,482 copies
+(770 NextIAS, 694 VisionIAS, 18 Vajiram) at the 2026-12-12 plan, of which 558 had a read sibling. Borrowing the sibling's text would have shown a topper
+questions that may not be on her copy, with no page to open. Reading them costs ~5,000 requests (a few nights of the free tier) and also gives `validate` real
+agreement checks.
+**Rejected.** Borrowing the representative's questions without anchors: a question the topper's copy may not hold, listed under her name. Reading only members whose
+sibling read badly: a member's own read is the evidence.
+**Cost.** About 1,480 more PDF downloads in `freepass`, and ~7–12 Gemini requests per copy, last in the queue. Nothing changes on the site until their reads are published.
+**Reverse if.** Members of one test turn out to be the same file under different URLs: dedupe by sha256 in `plan` rather than go back to one per test.
+**Enforced by.** Not in `npm run check` (needs `.ocr/`). Mock run on two copies of one test (SESSIONS 2026-12-12); `ocr-gaps.json` shows the effect.
+
+## DECISION-52 — Hubs link every indexable question; no per-URL `lastmod`; llms.txt follows llmstxt.org (2026-12-12)
 **Context.** Hashin: the site does not show in ordinary Google results (incognito) but is the top source in Google's AI answers. Audit of the generated site found that
 `paper/` and `optional/` hubs had **no inbound link from any page** (only the sitemap), a paper hub listed 300 questions, so ~7,700 of the 9,502 indexable question
 pages were reachable from nowhere but the sitemap, and topper pages never linked to question pages. Live site is otherwise crawlable (200s, no noindex, correct canonicals).
@@ -2136,9 +2156,9 @@ INV-27 enforces (1)+(2).
 per-interview and per-optional-topic pages (DECISION-19 / not asked).
 **Reverse if.** Search Console shows the hubs' deep pages as "Crawled – not indexed" for thinness (then merge pages, not add more).
 
-## DECISION-51 — Interview pages, optional-topic pages, the "Unknown" bucket is not a topper (2026-12-12)
-*active · supersedes the "per-interview static SEO pages" rejection in DECISION-19 · cites INTENT-9, DECISION-50*
-**Context.** Hashin, after DECISION-50: add the interview pages to the sitemap; build the optional-subject topic pages; link the 15 topper pages that were reachable only from the sitemap.
+## DECISION-53 — Interview pages, optional-topic pages, the "Unknown" bucket is not a topper (2026-12-12)
+*active · supersedes the "per-interview static SEO pages" rejection in DECISION-19 · cites INTENT-9, DECISION-52*
+**Context.** Hashin, after DECISION-52: add the interview pages to the sitemap; build the optional-subject topic pages; link the 15 topper pages that were reachable only from the sitemap.
 **Decision.** (1) `writeInterviewPages()`: `interview/<id>/` per transcript (metadata table + full transcript text — 3,863 pages, ~46 MB, no page under 400 chars so none is thin enough to noindex),
 `interviews/` (years, boards, latest 60), `interviews/<year>/` (10), `interviews/board/<board>/` (22); all in the new `sitemap-interviews.xml`; linked from the footer nav of every static page, `index.html`
 and its `<noscript>`. Titles carry board, year, slot and optional — not the candidate's name (the name is in the body where the transcript gives one). Candidates are still never matched to toppers
@@ -2150,3 +2170,4 @@ Sociology-only toppers' pages. (4) `stats` no longer counts the `Unknown` bucket
 (~5,400 thin pages; the topic page is the useful unit); changing the home headline to "23,690 questions" (the app and the hero image use the 95,208 entries; left alone, wording in llms.txt carries the distinction).
 **Reverse if.** Search Console reports the interview or topic pages as "Crawled – not indexed" in bulk — then merge (one page per board-year) rather than add more. Or if the source channel objects to
 re-publication of transcripts: delete `writeInterviewPages()` and the sitemap line.
+

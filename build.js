@@ -866,7 +866,7 @@ function countBy(docs, get) {
 // transcript as a bare JSON string, fetched only when that transcript is expanded. (It used to be one
 // shard per year, ~640 KB gzip to read a ~1 KB transcript.)
 // interview/<slug>/ — one crawlable page per transcript, interviews/ + interviews/<year>/ + interviews/board/<board>/ hubs
-// (DECISION-51; DECISION-19 had held this back until asked). Returns {pages, hubs} URLs for sitemap-interviews.xml.
+// (DECISION-53; DECISION-19 had held this back until asked). Returns {pages, hubs} URLs for sitemap-interviews.xml.
 const TXT_HTML = t => String(t || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('\n  ');
 function writeInterviewPages(docs) {
   const iDir = path.join(ROOT, 'interview'), hDir = path.join(ROOT, 'interviews');

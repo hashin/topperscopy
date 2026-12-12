@@ -1060,7 +1060,7 @@ if (cmd === 'plan') {
   const redo = redoUrlSet();                       // queued for a re-OCR — keep them in the work list
   const todo = corpus.filter(e => !already.has(norm(e.url)) || redo.has(norm(e.url)));
 
-  const clusters = new Map(); // key -> {key, source, paper, members:[], singleton}
+  const clusters = new Map(); // test key -> {key, source, paper, members:[]}; regrouped into one unit per copy below
   for (const e of todo) {
     const k = testKey(e);
     const ck = k || `SINGLETON:${sha1(norm(e.url)).slice(0, 12)}`;
@@ -1068,15 +1068,20 @@ if (cmd === 'plan') {
     clusters.get(ck).members.push({ url: norm(e.url), topper: e.topper, air: e.air || null, year: e.year || null, paper: e.paper, subject: e.subject || null, note: e.note || '', source: e.source, kind: e.kind });
   }
 
-  const list = [...clusters.values()].sort((a, b) => b.members.length - a.members.length);
-  for (const c of list) {
-    // a member whose PDF still exists (VisionIAS: has a moved URL) must represent the test — the others 403
+  // Every copy is its own OCR unit (DECISION-50). Page anchors are per copy and `emit` gives questions only to the copy
+  // actually read, so a copy that stood behind its test's representative never got any. Copies of one test stay grouped, as
+  // `test`, only so `validate` can compare their reads. Within a test the copies whose PDF still exists (VisionIAS: a moved
+  // URL) sort first; `rank` 0 is the one that used to represent the test, and `gemini` reads the rest after everything else.
+  const list = [];
+  for (const c of [...clusters.values()].sort((a, b) => b.members.length - a.members.length)) {
     c.members.sort((a, b) => !!MOVES[b.url] - !!MOVES[a.url] || decode(a.url).length - decode(b.url).length);
-    c.representative = c.members[0].url;
-    c.driveFolder = list.length && /drive\.google\.com\/(?:drive\/)?(?:u\/\d+\/)?folders\//.test(c.representative);
-    if (c.members.some(m => redo.has(norm(m.url)))) c.redo = true;   // freepass + gemini honour this
+    c.members.forEach((m, rank) => {
+      const url = m.url, driveFolder = /drive\.google\.com\/(?:drive\/)?(?:u\/\d+\/)?folders\//.test(url);
+      list.push({ key: c.real ? `${c.key}#${sha1(url).slice(0, 6)}` : c.key, test: c.real ? c.key : null, rank, real: c.real, source: c.source,
+        paper: m.paper || c.paper, subject: m.subject || c.subject, members: [m], representative: url, driveFolder, ...(redo.has(norm(url)) ? { redo: true } : {}) });
+    });
   }
-  if (redo.size) console.log(`redo queue: ${redo.size} url(s) → ${list.filter(c => c.redo).length} cluster(s) forced back into the OCR work list`);
+  if (redo.size) console.log(`redo queue: ${redo.size} url(s) → ${list.filter(c => c.redo).length} unit(s) forced back into the OCR work list`);
 
   fs.writeFileSync(path.join(CACHE, 'clusters.json'), JSON.stringify(list, null, 2));
 
@@ -1095,8 +1100,7 @@ if (cmd === 'plan') {
   for (const [s, v] of Object.entries(bySource).sort((a, b) => b[1].docs - a[1].docs)) {
     console.log(s.padEnd(26), String(v.docs).padStart(6), String(v.clusters).padStart(7), String(v.realClusters).padStart(9), String(v.singletons).padStart(8), String(v.driveFolders).padStart(10));
   }
-  const reduction = (todo.length / Math.max(1, list.length)).toFixed(1);
-  console.log(`\n→ clustering reduces ${todo.length} docs to ${list.length} OCR units (${reduction}x). Wrote .ocr/clusters.json`);
+  console.log(`\n→ ${list.length} OCR units, one per copy (${list.filter(c => c.test).length} of them copies of a test shared with another, grouped for validate). Wrote .ocr/clusters.json`);
   console.log('  next: node ocr-pipeline.mjs freepass');
   process.exit(0);
 }
@@ -1662,7 +1666,7 @@ if (cmd === 'gemini') {
   for (const c of units) {
     const sha = sha1(c.representative);
     const outPath = path.join(OCRDIR, sha + '.json');
-    let rec = { url: c.representative, key: c.key, source: c.source, paper: c.paper || null, numPages: c.numPages || null, questions: [], residuePages: [], geminiPages: [], engine: "gemini" };
+    let rec = { url: c.representative, key: c.key, test: c.test || null, source: c.source, paper: c.paper || null, numPages: c.numPages || null, questions: [], residuePages: [], geminiPages: [], engine: "gemini" };
     let pages = null;                                              // null → decide from numPages after download
     if (fs.existsSync(outPath)) {
       rec = JSON.parse(fs.readFileSync(outPath, 'utf8'));
@@ -1688,13 +1692,14 @@ if (cmd === 'gemini') {
       else if (rec.engine === 'tesseract') { pages = null; }       // tesseract found everything? still let gemini sweep
     }
     rec.geminiPages = rec.geminiPages || [];
-    jobs.push({ sha, c, rec, outPath, pages, repair: repairing.has(sha) });
+    jobs.push({ sha, c, rec, outPath, pages, repair: repairing.has(sha), member: (c.rank || 0) > 0 });
     if (jobs.length >= unitLimit) break;
   }
-  // re-OCR queue first — a quota-short run still clears it; Drive folders last: one folder is a whole test series (~150 pages,
+  // re-OCR queue first — a quota-short run still clears it; Drive folders last (before them: new, repairs, other copies of a shared test): one folder is a whole test series (~150 pages,
   // ~25 requests), so a run spends its quota on single booklets before them
   const isFolder = j => (resolve(j.c.representative).fetchUrl || '').startsWith(DRIVE_FOLDER);
-  jobs.sort((a, b) => ((b.c.redo ? 1 : 0) - (a.c.redo ? 1 : 0)) || ((isFolder(a) ? 1 : 0) - (isFolder(b) ? 1 : 0)) || ((a.repair ? 1 : 0) - (b.repair ? 1 : 0)));
+  const tier = j => j.repair ? 1 : j.member ? 2 : 0;                  // new booklets, then repairs of finished reads, then the other copies of a shared test
+  jobs.sort((a, b) => ((b.c.redo ? 1 : 0) - (a.c.redo ? 1 : 0)) || ((isFolder(a) ? 1 : 0) - (isFolder(b) ? 1 : 0)) || (tier(a) - tier(b)));
   // the live model free soonest; M is in priority order and sort is stable, so ties go to the earlier one
   const pickModel = () => live().sort((a, b) => Math.max(a.next, Date.now()) - Math.max(b.next, Date.now()))[0] || null;
   const redoCount = jobs.filter(j => j.c.redo).length;
@@ -1904,38 +1909,41 @@ if (cmd === 'gemini') {
 }
 
 if (cmd === 'validate') {
-  // Booklets from the same test should yield the same questions. Compare members of a
-  // cluster where more than one was OCR'd; agreement raises confidence, disagreement flags.
-  const clPath = path.join(CACHE, 'clusters.json');
-  const clusters = JSON.parse(fs.readFileSync(clPath, 'utf8'));
-  const results = new Map();
+  // Copies of the same test should yield the same questions. Compare the reads of a test that are not published yet (the
+  // work list, .ocr/clusters.json: a read leaves it once emit has published it, so an old partial read is never judged
+  // against a new one); agreement raises confidence, a read that matches no other is held back. With two reads that disagree
+  // there is no telling which is wrong, so both are held back; with three or more only the outliers are (DECISION-50: every
+  // copy of a test is read now, so one bad read must not unpublish the others).
+  const clusters = JSON.parse(fs.readFileSync(path.join(CACHE, 'clusters.json'), 'utf8'));
+  const results = new Map(), byTest = new Map();
   for (const f of fs.readdirSync(OCRDIR)) {
     const r = JSON.parse(fs.readFileSync(path.join(OCRDIR, f), 'utf8'));
     if (r.url) results.set(r.url, r);
   }
+  for (const c of clusters) {
+    const test = c.test || (c.real ? c.key : null), r = test && results.get(c.representative);
+    if (r) (byTest.get(test) || byTest.set(test, []).get(test)).push(r);
+  }
   const key = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 60);
   let agree = 0, disagree = 0, single = 0, empty = 0;
   const flags = [];
-  for (const c of clusters) {
-    // A member that read nothing (lost batches, a dead page range) says nothing about what the test asked: compare only
+  for (const [test, all] of byTest) {
+    // A copy that read nothing (lost batches, a dead page range) says nothing about what the test asked: compare only
     // reads that found questions. Counting it as "disagree" held back 214 good questions in 24 copies (DECISION-49).
-    const all = c.members.map(m => results.get(m.url)).filter(Boolean);
     const got = all.filter(g => (g.questions || []).length);
     empty += all.length - got.length;
     if (got.length < 2) { if (got.length === 1) single++; continue; }
-    const sets = got.map(g => new Set((g.questions || []).map(q => key(q.question))));
-    const base = sets[0];
-    const overlap = sets.slice(1).map(s => {
-      const inter = [...s].filter(x => base.has(x)).length;
-      return inter / Math.max(1, Math.min(s.size, base.size));
-    });
-    const worst = Math.min(...overlap);
-    if (worst >= 0.6) agree++;
-    else { disagree++; flags.push({ key: c.key, source: c.source, overlap: +worst.toFixed(2), urls: got.map(g => g.url) }); }
+    const sets = got.map(g => new Set(g.questions.map(q => key(q.question))));
+    const ov = (a, b) => [...sets[a]].filter(x => sets[b].has(x)).length / Math.max(1, Math.min(sets[a].size, sets[b].size));
+    const best = sets.map((_, i) => Math.max(...sets.map((__, j) => j === i ? -1 : ov(i, j))));
+    const out = got.filter((_, i) => best[i] < 0.6);
+    if (!out.length) { agree++; continue; }
+    disagree++;
+    flags.push({ key: test, source: got[0].source, overlap: +Math.min(...best).toFixed(2), urls: out.map(g => g.url) });
   }
   fs.writeFileSync(path.join(CACHE, 'validation.json'), JSON.stringify({ agree, disagree, single, empty, flags }, null, 2));
-  console.log(`clusters cross-checked: ${agree} agree · ${disagree} disagree · ${single} had only one OCR'd member · ${empty} empty read(s) left out of the comparison`);
-  if (disagree) console.log(`review .ocr/validation.json — flagged clusters are NOT published`);
+  console.log(`tests cross-checked: ${agree} agree · ${disagree} disagree · ${single} had only one read · ${empty} empty read(s) left out of the comparison`);
+  if (disagree) console.log(`review .ocr/validation.json — the reads listed there are NOT published`);
   process.exit(0);
 }
 
@@ -2045,9 +2053,9 @@ if (cmd === 'emit') {
   // Page anchors come ONLY from the document actually read — never copied to another topper.
   const clPath = path.join(CACHE, 'clusters.json');
   const clusters = JSON.parse(fs.readFileSync(clPath, 'utf8'));
-  const flagged = new Set();
+  const flagged = new Set();                                         // urls of reads validate held back
   const vPath = path.join(CACHE, 'validation.json');
-  if (fs.existsSync(vPath)) for (const f of JSON.parse(fs.readFileSync(vPath, 'utf8')).flags || []) flagged.add(f.key);
+  if (fs.existsSync(vPath)) for (const f of JSON.parse(fs.readFileSync(vPath, 'utf8')).flags || []) for (const u of f.urls || []) flagged.add(u);
 
   const memberOf = new Map();
   for (const c of clusters) for (const m of c.members) memberOf.set(m.url, { c, m });
@@ -2086,7 +2094,7 @@ if (cmd === 'emit') {
     if (!r.questions || !r.questions.length) continue;
     const hit = memberOf.get(r.url);
     if (!hit) continue;
-    if (flagged.has(hit.c.key)) { skippedFlagged++; continue; }
+    if (flagged.has(r.url)) { skippedFlagged++; continue; }
     take(hit.m, r.questions, !!r.repaired);                      // a repaired read is whole again: its pages' old questions may sit one page off
     units++;
   }
@@ -2365,7 +2373,7 @@ if (cmd === 'gaps') {
   const GRAW = path.join(CACHE, 'graw');
   const recs = new Map(), recByKey = new Map();
   for (const f of fs.readdirSync(OCRDIR)) {
-    try { const r = JSON.parse(fs.readFileSync(path.join(OCRDIR, f), 'utf8')); recs.set(f.replace(/\.json$/, ''), r); if (r.key) recByKey.set(r.key, r); } catch {}
+    try { const r = JSON.parse(fs.readFileSync(path.join(OCRDIR, f), 'utf8')); recs.set(f.replace(/\.json$/, ''), r); const t = r.test || r.key; if (t && ((r.questions || []).length || !recByKey.has(t))) recByKey.set(t, r); } catch {}   // a read with questions is the sibling to point at
   }
   // upsckata / submission copies have typed questions: no OCR involved
   const typed = new Set();
@@ -2494,8 +2502,7 @@ if (cmd === 'redo') {
   if (listFile) picked = picked.concat(fs.readFileSync(listFile, 'utf8').split('\n').map(s => s.trim()).filter(Boolean));
   if (getArg('urls')) picked = picked.concat(getArg('urls').split(',').map(s => s.trim()).filter(Boolean));
 
-  // Collapse each url to its cluster representative — OCR reads one copy per test,
-  // so queuing two toppers of the same paper is one re-read, not two.
+  // A url is its own OCR unit since DECISION-50, so this is the identity for every copy `plan` listed; it only normalises.
   const clP = path.join(CACHE, 'clusters.json');
   const repOf = new Map();
   if (fs.existsSync(clP)) for (const c of JSON.parse(fs.readFileSync(clP, 'utf8'))) for (const m of c.members || []) repOf.set(norm(m.url), norm(c.representative));

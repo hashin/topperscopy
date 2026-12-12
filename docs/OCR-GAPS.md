@@ -28,7 +28,7 @@ To work on it locally: `git fetch origin ocr-cache && git show origin/ocr-cache:
 
 | Reason | Copies | What went wrong | Fix it wants |
 |---|---:|---|---|
-| `never-read` | 1,592 | No OCR record yet. Mostly VisionIAS/NextIAS members of a test cluster. Each copy is read on its own (page anchors are per copy), and 558 of them belong to a test whose other copy is already read (`sameTest`). | Wait for the queue; or copy the question text from `sameTest` without page anchors (needs a decision). |
+| `never-read` | 1,592 | No OCR record yet. Mostly VisionIAS/NextIAS members of a test cluster. Each copy is read on its own (page anchors are per copy), and 558 of them belong to a test whose other copy is already read (`sameTest`). | Wait for the queue. Every copy is read on its own now (DECISION-50), after new booklets and repairs. |
 | `download-failed` | 300 | 403 / dead link / broken PDF. | Read the R2 or Wayback copy instead. |
 | `in-progress` | 428 | Started, not finished. | Nothing; the nightly run continues it. |
 | `pages-skipped` | 177 | Marked done, some pages never read. | Re-read the missing pages. |
@@ -92,4 +92,5 @@ printed question on them. The site showed one half-question. What happened:
 3. **Done, first version.** `question-paper-page` and `cut-at-strip` pages are read once more as whole pages at ≥ 220 dpi with
    `WHOLE_PAGE_PROMPT`. The raw text is `graw/<sha>_w<page>.txt`; `rec.wholeRead` lists them, and `gaps` stops flagging those pages. Detection
    recall is still limited (see above): a question-paper page that the strip read as `NONE` is not found.
-4. **Open, a policy call for Hashin.** May a never-read cluster member borrow its test's question text, without page anchors?
+4. **Decided: read them too (DECISION-50).** A never-read cluster member does not borrow its test's questions; `plan` makes every copy its own OCR unit,
+   so each gets its own questions and page anchors. They queue behind new booklets and repairs, about 5,000 requests for the 558 with a read sibling. `validate` compares the reads of a test and withholds only the outliers.

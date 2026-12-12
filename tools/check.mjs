@@ -299,7 +299,7 @@ check('INV-7', 'INTENT-6', 'Nothing we serve links to a file we do not deploy', 
   return { ok: !broken.length, detail: broken.length ? broken.join(', ') : 'every linked data path is deployed' };
 });
 
-check('INV-27', 'DECISION-50', 'No page lives on the sitemap alone: every question page is on a paper hub, every topper, interview and optional-topic page is linked from some page, and index.html links the hubs', () => {
+check('INV-27', 'DECISION-52', 'No page lives on the sitemap alone: every question page is on a paper hub, every topper, interview and optional-topic page is linked from some page, and index.html links the hubs', () => {
   if (!exists('sitemap-questions.xml')) return { ok: false, detail: 'sitemap-questions.xml missing — run node build.js' };
   const linked = new Set();
   const walk = d => { for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
