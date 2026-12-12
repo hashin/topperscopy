@@ -9,7 +9,9 @@ layered on top.
 |---|---|---|
 | `topper/<slug>/` | topper (≈ 1,926) | all that person's copies; `dedupeSlug()` handles same-name collisions |
 | `question/<slug>/` | distinct GS/Essay question (≈ 18,287 incl. redirects) | answers rank-sorted. A **single-answer** page is `noindex,follow` and not in the sitemap; the ≈ 9,502 multi-answer pages are the SEO surface. 1,177 redirect pages exist for merged wordings. |
-| `paper/<gs1…>/` | paper (6) | hub pages |
+| `paper/<gs1…>/`, `paper/<gs1…>/page-N/` | paper (6), 250 questions a page | hub pages; list every multi-answer question so none is reachable only from the sitemap (INV-27, DECISION-52); every static page's footer links all hubs |
+| `interview/<id>/`, `interviews/`, `interviews/<year>/`, `interviews/board/<board>/` | transcript (3,863), 10 years, 22 boards | full transcript text; `sitemap-interviews.xml` (DECISION-53) |
+| `optional/<subject>/<topic>/` | syllabus topic with ≥ 3 questions (≈ 200) | the topic's questions and the toppers who answered each (DECISION-53) |
 | `optional/<subject>/` | optional subject (14) | hub pages; a "Practise" link → `/?practice=<subject>` |
 | `toppers.html`, `toppers-N.html` | 200 toppers per page (9 pages) | complete, JS-free index; `ItemList` JSON-LD |
 | `index.html` | — | `<noscript>` summary + the top-150 toppers, JSON-LD `@graph` between `<!-- LD -->` markers |
@@ -22,6 +24,7 @@ Deep links the app understands: `?q=…`, `?paper=GS1`, `?syl=<node id>`, `?prac
   distributions), `FAQPage`.
 - **`robots.txt`** explicitly allows general and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot…) and
   points to `sitemap.xml`.
+- **`opensearch.xml`** lets browsers add the site's search box. Sitemaps carry no `lastmod` (DECISION-52).
 - **`sitemap.xml`** is an index of `sitemap-main.xml`, `sitemap-hubs.xml`, `sitemap-toppers.xml`, `sitemap-questions.xml`.
 - **`llms.txt`** — a plain-text brief for AI agents that links the machine-readable data. INV-7 fails if it links to a file
   the deploy doesn't ship.

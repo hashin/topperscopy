@@ -33,7 +33,7 @@ and word counts, Telegram views, and the full transcript text.
    (`dataset/` reserves an `Interview` marks column for a future deliberate linkage.)
 2. **Not credited on the live site** — Hashin explicitly asked that the Interviews source *not* be credited there (unlike
    the original GS/Essay core, which the repo-level README credits). Don't "fix" this.
-3. **Not in the SEO static pages or the `dataset/`.** No `interview/<slug>/` pages, no sitemap entries.
+3. **Not in the `dataset/`.** Since 2026-12-12 (DECISION-53) every transcript has a crawlable page `interview/<id>/` with hubs by year and by board, all in `sitemap-interviews.xml`.
 4. **No full-text transcript search** (it would require prefetching ~3.3 MB of text or a "still loading" qualifier).
 
 Revisit if the owner wants interviews to be as crawlable/searchable as copies — the options are written up in

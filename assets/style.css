@@ -673,6 +673,8 @@ footer.site .wrap { padding: 26px 24px; display: flex; flex-wrap: wrap; gap: 8px
 footer.site a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 footer.site a:hover { color: var(--ink); }
 footer.site .spacer { flex: 1; }
+footer.site .hubs { padding-top: 0; line-height: 2; }
+footer.site .hubs a { margin-right: 12px; white-space: nowrap; }
 
 /* min-height ≈ the real first-paint #results (25 cards + 1 yeargroup header + more button,
    measured live at 1024px) so removing the skeleton once copies.json lands doesn't collapse

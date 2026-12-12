@@ -47,6 +47,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const safeHref = u => (/^https?:\/\//i.test(String(u || '')) ? esc(u) : '#');
 // "</script>" inside question text would close a JSON-LD block; JSON.stringify leaves "<" alone.
 const ldJson = o => JSON.stringify(o).replace(/</g, '\\u003c');
+// BreadcrumbList for every static page (question pages already had one) — items are [name, url?], last one has no url.
+const crumbLd = items => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(url ? { item: url } : {}) })) });
+// Links to every paper and optional-subject hub. Set once per build (setSiteNav) and printed in the footer of every static
+// page and in index.html — before this, no page linked to a hub, so the hubs and the ~9,500 question pages under them were
+// reachable only from the sitemap.
+let SITE_NAV = '';
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const fmt = n => Number(n || 0).toLocaleString('en-IN');
 const readJson = (f, fallback) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : fallback);
@@ -859,6 +865,84 @@ function countBy(docs, get) {
 // one boot file, loaded only when that tab opens). data/iv/<id>.json — one file per interview, the
 // transcript as a bare JSON string, fetched only when that transcript is expanded. (It used to be one
 // shard per year, ~640 KB gzip to read a ~1 KB transcript.)
+// interview/<slug>/ — one crawlable page per transcript, interviews/ + interviews/<year>/ + interviews/board/<board>/ hubs
+// (DECISION-53; DECISION-19 had held this back until asked). Returns {pages, hubs} URLs for sitemap-interviews.xml.
+const TXT_HTML = t => String(t || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('\n  ');
+function writeInterviewPages(docs) {
+  const iDir = path.join(ROOT, 'interview'), hDir = path.join(ROOT, 'interviews');
+  fs.rmSync(iDir, { recursive: true, force: true });
+  fs.rmSync(hDir, { recursive: true, force: true });
+  const used = new Set(), pages = [], hubs = [];
+  const bySlug = new Map();
+  const when = d => [d.d, d.s].filter(Boolean).join(', ');
+  const line = d => `<li><a href="${SITE}/interview/${d._slug}/">${esc(d.b || 'Unknown board')} board — ${esc(when(d) || String(d.y))}</a>${d.o && d.o.length ? ' · ' + esc(d.o.join(', ')) + ' optional' : ''}${d.st && d.st.length ? ' · ' + esc(d.st.join(', ')) : ''}${d.pt != null ? ` · PT marks ${d.pt}/275` : ''}</li>`;
+  for (const d of docs) { d._slug = dedupeSlug(String(d.i), used); bySlug.set(d._slug, d); }
+  const sorted = docs.slice().sort((a, b) => String(b.d || b.y).localeCompare(String(a.d || a.y)) || String(a.i).localeCompare(String(b.i)));
+  const boards = countBy(docs, d => d.b), years = countBy(docs, d => d.y).sort((a, b) => b[0] - a[0]);
+  const boardSlug = new Map(boards.map(([b]) => [b, slug(b) || 'board']));
+  const write = (rel, html) => { const d = path.join(ROOT, rel); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), html); };
+  const home = ["Topper's Copy by Hashin", SITE + '/'], idx = ['UPSC interview transcripts', SITE + '/interviews/'];
+
+  for (const d of sorted) {
+    const url = `${SITE}/interview/${d._slug}/`, dispB = d.b || 'Unknown board';
+    const facts = [
+      d.d && ['Date', d.d + (d.s ? ' (' + d.s + ')' : '')], d.n && ['Candidate', d.n], d.o && d.o.length && ['Optional', d.o.join(', ')],
+      d.st && d.st.length && ['Home state', d.st.join(', ')], d.pt != null && ['Personality Test marks', d.pt + ' / 275'], d.mk && ['Mock interviews', d.mk],
+      d.e && ['Education', d.e], d.h && ['Hobbies', d.h], d.k && ['DAF topics discussed', d.k], d.q && ['Questions asked', String(d.q)]
+    ].filter(Boolean);
+    const body = `
+  <p class="kicker">UPSC Personality Test · ${esc(String(d.y))}</p>
+  <h1>UPSC interview ${esc(String(d.y))} — ${esc(dispB)} board${d.s ? ', ' + esc(d.s) + ' session' : ''}</h1>
+  <p class="meta">Board: <a href="${SITE}/interviews/board/${boardSlug.get(d.b) || 'board'}/">${esc(dispB)}</a> · Year: <a href="${SITE}/interviews/${d.y}/">${esc(String(d.y))}</a></p>
+  <table><tbody>
+${facts.map(([k, v]) => `    <tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('\n')}
+  </tbody></table>
+  <h2>Transcript — questions asked and the candidate's account</h2>
+  ${TXT_HTML(d.t)}
+  <p><a class="cta" href="${SITE}/#interviews">Search all ${fmt(docs.length)} interview transcripts on Topper's Copy by Hashin →</a></p>
+  <p><a href="${SITE}/interviews/">All interview transcripts →</a></p>`;
+    const desc = `${dispB} board, ${when(d) || d.y}: ${d.q ? d.q + ' questions asked' : 'interview questions'}${d.o && d.o.length ? '; optional ' + d.o.join(', ') : ''}${d.st && d.st.length ? '; home state ' + d.st.join(', ') : ''}${d.pt != null ? '; Personality Test marks ' + d.pt + '/275' : ''}. Read what the board asked.`;
+    write('interview/' + d._slug, pageShell({
+      title: `UPSC interview ${d.y} — ${dispB} board${d.s ? ', ' + d.s : ''}${d.o && d.o.length ? ' — ' + d.o[0] + ' optional' : ''} | Topper's Copy by Hashin`,
+      description: desc,
+      canonical: url,
+      jsonLd: { '@context': 'https://schema.org', ...crumbLd([home, idx, [`${dispB} board, ${when(d) || d.y}`]]) },
+      crumbs: `<a href="/">Topper's Copy by Hashin</a> / <a href="/interviews/">Interviews</a> / ${esc(dispB)}`,
+      body
+    }));
+    pages.push(url);
+  }
+
+  const hubPage = (rel, h1, lead, list, crumbName, extraBody) => {
+    const url = `${SITE}/${rel}/`;
+    write(rel, pageShell({
+      title: `${h1} | Topper's Copy by Hashin`,
+      description: lead,
+      canonical: url,
+      jsonLd: { '@context': 'https://schema.org', ...crumbLd(crumbName ? [home, idx, [crumbName]] : [home, ['UPSC interview transcripts']]) },
+      crumbs: crumbName ? `<a href="/">Topper's Copy by Hashin</a> / <a href="/interviews/">Interviews</a> / ${esc(crumbName)}` : `<a href="/">Topper's Copy by Hashin</a> / Interviews`,
+      body: `
+  <h1>${esc(h1)}</h1>
+  <p class="lead">${esc(lead)}</p>${extraBody || ''}
+  <ul>
+${list.map(line).join('\n')}
+  </ul>
+  <p><a class="cta" href="${SITE}/#interviews">Search all transcripts on Topper's Copy by Hashin →</a></p>`
+    }));
+    hubs.push(url);
+  };
+  for (const [y, n] of years) hubPage(`interviews/${y}`, `UPSC Personality Test interviews ${y}`, `${n} UPSC interview transcripts from ${y}: the board, the questions asked, DAF topics and candidate backgrounds.`, sorted.filter(d => d.y === y), String(y));
+  for (const [b, n] of boards) hubPage(`interviews/board/${boardSlug.get(b)}`, `UPSC interviews before ${b}'s board`, `${n} interview transcripts where ${b} chaired or sat on the board: what was asked, DAF topics and candidate backgrounds.`, sorted.filter(d => d.b === b), b + ' board');
+  const nav = `
+  <h2>By year</h2>
+  <p>${years.map(([y, n]) => `<a href="${SITE}/interviews/${y}/">${y}</a> <span class="tag">${n}</span>`).join(' ')}</p>
+  <h2>By board</h2>
+  <p>${boards.map(([b, n]) => `<a href="${SITE}/interviews/board/${boardSlug.get(b)}/">${esc(b)}</a> <span class="tag">${n}</span>`).join(' ')}</p>
+  <h2>Latest interviews</h2>`;
+  hubPage('interviews', `UPSC Personality Test (interview) transcripts — ${fmt(docs.length)} real boards`, `${fmt(docs.length)} UPSC interview transcripts, board by board: the questions each panel asked, DAF topics discussed, optional subjects, home states and candidate backgrounds.`, sorted.slice(0, 60), null, nav);
+  console.log(`interview/  ${pages.length} pages · interviews/ ${hubs.length} hubs (${years.length} years, ${boards.length} boards)`);
+  return { pages, hubs };
+}
 function writeInterviews(docs, generated) {
   const interviews = docs.map(d => ({
     i: d.i, b: d.b, n: d.n || null, d: d.d || null, y: d.y, s: d.s || null,
@@ -1227,6 +1311,8 @@ const MINI_CSS = `
   .cta:hover{text-decoration:none;filter:brightness(1.1)}
   ul{padding-left:20px}
   li{margin:4px 0}
+  footer.f nav{margin-top:8px;line-height:2}
+  footer.f nav a{margin-right:12px;white-space:nowrap}
   footer.f{max-width:860px;margin:32px auto 0;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:16px}
 `;
 
@@ -1241,11 +1327,18 @@ function pageShell({ title, description, canonical, jsonLd, crumbs, body, robots
 <link rel="canonical" href="${canonical}">
 <meta name="robots" content="${robots || 'index,follow,max-image-preview:large,max-snippet:-1'}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Topper's Copy by Hashin">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${SITE}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${SITE}/assets/og.jpg">
 <style>${MINI_CSS}</style>
 ${jsonLd ? `<script type="application/ld+json">${ldJson(jsonLd)}</script>` : ''}
 </head>
@@ -1254,10 +1347,17 @@ ${jsonLd ? `<script type="application/ld+json">${ldJson(jsonLd)}</script>` : ''}
 <main>
 ${body}
 </main>
-<footer class="f"><p>Free, open, community-built. Answer-copy PDFs belong to the institutes and toppers who published them; a mirror is kept here so they stay available. <a href="/">Search the full site →</a></p></footer>
+<footer class="f"><p>Free, open, community-built. Answer-copy PDFs belong to the institutes and toppers who published them; a mirror is kept here so they stay available. <a href="/">Search the full site →</a></p>${SITE_NAV}</footer>
 </body>
 </html>
 `;
+}
+
+function setSiteNav(copies, ivDocs) {
+  const ivYears = [...new Set((ivDocs || []).map(d => d.y))].sort((a, b) => b - a);
+  const papers = [...new Set(copies.filter(c => !c.optional).map(c => c.p))].sort();
+  const subjects = [...new Set(copies.filter(c => c.optional).map(c => c.p))].sort();
+  SITE_NAV = `<nav aria-label="Browse by paper and subject">Papers: ${papers.map(p => `<a href="/paper/${paperSlug(p)}/">${esc(p)}</a>`).join(' ')}<br>Optional subjects: ${subjects.map(p => `<a href="/optional/${slug(p)}/">${esc(p)}</a>`).join(' ')}${ivYears.length ? `<br>Interview transcripts: <a href="/interviews/">All</a> ${ivYears.map(y => `<a href="/interviews/${y}/">${y}</a>`).join(' ')}` : ''}</nav>`;
 }
 
 // topper/<slug>/index.html — one crawlable page per person. Returns name -> slug, which every
@@ -1267,7 +1367,7 @@ ${body}
 // topper's tests from a split Drive folder (DECISION-43) are rows that read the same.
 const noteLine = c => c.note ? `<span class="note">${esc(c.note)}</span>` : '';
 
-function writeTopperPages(copies, toppers) {
+function writeTopperPages(copies, toppers, qPage) {
   const dir = path.join(ROOT, 'topper');
   fs.rmSync(dir, { recursive: true, force: true });
   const names = Object.keys(toppers).filter(n => n && n !== 'Unknown').sort();
@@ -1288,22 +1388,24 @@ function writeTopperPages(copies, toppers) {
       `      <tr><td>${esc(c.p)}${noteLine(c)}</td><td>${esc(c.c || '—')}</td><td>${c.marks ? esc(c.marks) : '—'}</td><td><a href="${safeHref(c.u)}" target="_blank" rel="nofollow noopener">Open copy</a></td></tr>`
     ).join('\n');
 
-    const samples = [];
-    for (const c of list) {
-      for (const [page, qtext] of c.q) if (qtext && samples.length < 8) samples.push({ p: c.p, page, qtext, url: c.u });
-      if (samples.length >= 8) break;
-    }
+    // questions that have their own indexable page come first, so the topper page passes weight to the question pages
+    const cand = [];
+    for (const c of list) for (const [page, qtext] of c.q) if (qtext) cand.push({ p: c.p, page, qtext, url: c.u, qp: qPage.get(c.u + '|' + page) });
+    const samples = cand.filter(x => x.qp).concat(cand.filter(x => !x.qp)).slice(0, 8);
     const samplesHtml = samples.length ? `
   <h2>Sample questions answered</h2>
   <ul>
-${samples.map(s => `    <li><a href="${safeHref(s.url + (s.page ? '#page=' + s.page : ''))}" target="_blank" rel="nofollow noopener">${esc(dispQ(s.qtext))}</a> <span class="tag">${esc(s.p)}</span></li>`).join('\n')}
+${samples.map(s => `    <li><a href="${safeHref(s.url + (s.page ? '#page=' + s.page : ''))}" target="_blank" rel="nofollow noopener">${esc(dispQ(s.qtext))}</a> <span class="tag">${esc(s.p)}</span>${s.qp ? ` <a href="${SITE}/question/${s.qp.slug}/">all ${s.qp.n} toppers' answers →</a>` : ''}</li>`).join('\n')}
   </ul>` : '';
 
     const jsonLd = {
-      '@context': 'https://schema.org', '@type': 'Person', name,
-      url: `${SITE}/topper/${slugId}/`,
-      knowsAbout: 'UPSC Civil Services Examination',
-      ...(T.air ? { award: `All India Rank ${T.air}, UPSC Civil Services Examination${T.year ? ' ' + T.year : ''}` } : {})
+      '@context': 'https://schema.org',
+      '@graph': [{
+        '@type': 'Person', name,
+        url: `${SITE}/topper/${slugId}/`,
+        knowsAbout: 'UPSC Civil Services Examination',
+        ...(T.air ? { award: `All India Rank ${T.air}, UPSC Civil Services Examination${T.year ? ' ' + T.year : ''}` } : {})
+      }, crumbLd([["Topper's Copy by Hashin", SITE + '/'], ['Toppers', SITE + '/toppers.html'], [name]])]
     };
     const body = `
   <h1>${esc(name)}${telegramLink(name, toppers)}</h1>
@@ -1432,53 +1534,70 @@ function writeQuestionAliases(qList, usedSlugs) {
 }
 
 // paper/<gs1…>/ and optional/<subject>/ — topic hubs: most-answered questions + every topper.
-function writeHubPages(qList, optQuestions, copies, nameToSlug, pyq) {
+// Returns the URLs of the extra paper pages (page 2…) for the sitemap.
+function writeHubPages(qList, optQuestions, copies, nameToSlug, indexable, syl, pyq) {
+  const copyByUrl = new Map(copies.map(c => [c.u, c]));
   const pyqBy = new Map(pyq.filter(S => S.exam === 'cse').map(S => [S.k, S]));
   const pyqCta = k => pyqBy.has(k) ? `\n  <p><a href="${pyqLink(pyqBy.get(k))}">All ${fmt(pyqBy.get(k).qs.length)} UPSC previous year questions in ${esc(pyqBy.get(k).label)}, year-wise and topic-wise →</a></p>` : '';
   const paperDir = path.join(ROOT, 'paper'), optDir = path.join(ROOT, 'optional');
   fs.rmSync(paperDir, { recursive: true, force: true });
   fs.rmSync(optDir, { recursive: true, force: true });
 
+  const extra = [];
   const gs = copies.filter(c => !c.optional), opts = copies.filter(c => c.optional);
   const papers = [...new Set(gs.map(c => c.p))].sort();
   for (const paper of papers) {
-    const all = qList.filter(q => q.p === paper), qs = all.slice(0, 300);   // qList is sorted most-answered first
+    // qList is sorted most-answered first. Only questions that have an indexable page are listed: a link to a noindex page
+    // wastes a crawl, and the old "first 300" left ~8,000 indexable question pages with no inbound link but the sitemap.
+    const all = qList.filter(q => q.p === paper), linked = all.filter(q => indexable.has(q.slug));
     const toppersInPaper = [...new Set(gs.filter(c => c.p === paper).map(c => c.t))].sort();
-    const qItems = qs.map(q => `    <li><a href="${SITE}/question/${q.slug}/">${esc(dispQ(q.text).slice(0, 140))}</a> <span class="tag">${q.refs.length} answer${q.refs.length === 1 ? '' : 's'}</span></li>`).join('\n');
-    const tItems = toppersInPaper.slice(0, 400).map(n => {
-      const s = nameToSlug.get(n);
-      return `<a href="${s ? SITE + '/topper/' + s + '/' : '#'}">${esc(n)}</a>`;
-    }).join(' · ');
-    const body = `
-  <h1>UPSC Mains ${esc(paper)} — topper answer copies &amp; questions</h1>
-  <p class="lead">${all.length} distinct questions indexed from ${toppersInPaper.length} toppers' ${esc(paper)} copies, each linking to the exact page of the source PDF.</p>
-  <h2>Most-answered questions</h2>
+    const pages = Math.max(1, Math.ceil(linked.length / HUB_PER_PAGE));
+    const pageHref = n => `${SITE}/paper/${paperSlug(paper)}/${n === 1 ? '' : 'page-' + n + '/'}`;
+    for (let n = 1; n <= pages; n++) {
+      const qItems = linked.slice((n - 1) * HUB_PER_PAGE, n * HUB_PER_PAGE).map(q => `    <li><a href="${SITE}/question/${q.slug}/">${esc(dispQ(q.text).slice(0, 140))}</a> <span class="tag">${q.refs.length} answer${q.refs.length === 1 ? '' : 's'}</span></li>`).join('\n');
+      const pager = pages > 1 ? `\n  <nav class="crumb" aria-label="Pages">Page ${n} of ${pages}: ${Array.from({ length: pages }, (_, i) => i + 1 === n ? `<strong>${n}</strong>` : `<a href="${pageHref(i + 1)}">${i + 1}</a>`).join(' · ')}</nav>` : '';
+      const tItems = n === 1 ? toppersInPaper.slice(0, 400).map(t => {
+        const sl = nameToSlug.get(t);
+        return `<a href="${sl ? SITE + '/topper/' + sl + '/' : '#'}">${esc(t)}</a>`;
+      }).join(' · ') : '';
+      const body = `
+  <h1>UPSC Mains ${esc(paper)} — topper answer copies &amp; questions${n > 1 ? `, page ${n}` : ''}</h1>
+  <p class="lead">${all.length} distinct questions indexed from ${toppersInPaper.length} toppers' ${esc(paper)} copies, each linking to the exact page of the source PDF. ${linked.length} of them were answered by two or more toppers and have their own comparison page.</p>
+  <h2>Most-answered questions${n > 1 ? ` (page ${n} of ${pages})` : ''}</h2>
   <ul>
 ${qItems || '    <li>Coming soon.</li>'}
-  </ul>
+  </ul>${pager}${n === 1 ? `
   <h2>Toppers with a ${esc(paper)} copy</h2>
-  <p>${tItems}</p>
+  <p>${tItems}</p>` : ''}
   <p><a class="cta" href="${SITE}/?paper=${encodeURIComponent(paper)}">Search all ${esc(paper)} copies on Topper's Copy by Hashin →</a></p>${pyqCta(paperSlug(paper))}`;
-    const html = pageShell({
-      title: `UPSC Mains ${paper} — topper answer copies & questions | Topper's Copy by Hashin`,
-      description: `Browse ${esc(paper)} questions from UPSC Mains topper answer copies — ${toppersInPaper.length} rankers, each answer linking to the source PDF page.`,
-      canonical: `${SITE}/paper/${paperSlug(paper)}/`,
-      crumbs: `<a href="/">Topper's Copy by Hashin</a> / ${esc(paper)}`,
-      body
-    });
-    fs.mkdirSync(path.join(paperDir, paperSlug(paper)), { recursive: true });
-    fs.writeFileSync(path.join(paperDir, paperSlug(paper), 'index.html'), html);
+      const html = pageShell({
+        title: `UPSC Mains ${paper} — topper answer copies & questions${n > 1 ? `, page ${n}` : ''} | Topper's Copy by Hashin`,
+        description: `Browse ${esc(paper)} questions from UPSC Mains topper answer copies — ${toppersInPaper.length} rankers, each answer linking to the source PDF page.${n > 1 ? ` Page ${n} of ${pages}.` : ''}`,
+        canonical: pageHref(n),
+        jsonLd: { '@context': 'https://schema.org', ...crumbLd([["Topper's Copy by Hashin", SITE + '/'], n > 1 ? ['UPSC Mains ' + paper, pageHref(1)] : ['UPSC Mains ' + paper], ...(n > 1 ? [['Page ' + n]] : [])]) },
+        crumbs: `<a href="/">Topper's Copy by Hashin</a> / ${n > 1 ? `<a href="/paper/${paperSlug(paper)}/">${esc(paper)}</a> / page ${n}` : esc(paper)}`,
+        body
+      });
+      const d = path.join(paperDir, paperSlug(paper), n === 1 ? '' : 'page-' + n);
+      fs.mkdirSync(d, { recursive: true });
+      fs.writeFileSync(path.join(d, 'index.html'), html);
+      if (n > 1) extra.push(pageHref(n));
+    }
   }
 
   const bySubject = new Map();
   for (const c of opts.slice().sort((a, b) => a.idx - b.idx)) { if (!bySubject.has(c.p)) bySubject.set(c.p, []); bySubject.get(c.p).push(c); }
   for (const [subject, entries] of bySubject) {
     const toppersInSubject = [...new Set(entries.map(c => c.t).filter(n => n && n !== 'Unknown'))].sort();
-    const rows = entries.slice(0, 400).map(c => {
+    const rows = entries.map(c => {
       const s = nameToSlug.get(c.t);
       const tLink = s ? `<a href="${SITE}/topper/${s}/">${esc(c.t)}</a>` : esc(c.t || '—');
       return `      <tr><td>${tLink}${noteLine(c)}</td><td>${esc(c.c || '—')}</td><td>${c.marks ? esc(c.marks) : '—'}</td><td><a href="${safeHref(c.u)}" rel="nofollow noopener">Open copy</a></td></tr>`;
     }).join('\n');
+    const topics = writeOptionalTopicPages(subject, optQuestions.filter(q => q.p === subject), copyByUrl, nameToSlug, syl, extra);
+    const topicsHtml = topics.length ? `
+  <h2>Questions by syllabus topic</h2>
+  ${['Paper I', 'Paper II', ''].map(g => { const ts = topics.filter(t => (t.g || '') === g); return ts.length ? `<p>${g ? '<strong>' + g + ':</strong> ' : ''}${ts.map(t => `<a href="${t.href}">${esc(t.t)}</a> <span class="tag">${t.n}</span>`).join(' ')}</p>` : ''; }).join('')}` : '';
     const practisable = optQuestions.filter(q => q.p === subject).length;
     const practiceCta = practisable
       ? `\n  <p><a class="cta" href="${SITE}/?practice=${slug(subject)}">Practise a ${esc(subject)} question (${practisable} available) →</a></p>`
@@ -1486,6 +1605,8 @@ ${qItems || '    <li>Coming soon.</li>'}
     const body = `
   <h1>UPSC Mains ${esc(subject)} optional — topper answer copies</h1>
   <p class="lead">${entries.length} answer ${entries.length === 1 ? 'copy' : 'copies'} from ${toppersInSubject.length} toppers who took ${esc(subject)} as their optional subject.</p>
+${topicsHtml}
+  <h2>Every ${esc(subject)} copy</h2>
   <table><thead><tr><th>Topper</th><th>Source</th><th>Marks</th><th>Copy</th></tr></thead><tbody>
 ${rows}
     </tbody></table>${practiceCta}
@@ -1494,14 +1615,67 @@ ${rows}
       title: `UPSC Mains ${subject} optional — topper answer copies | Topper's Copy by Hashin`,
       description: `${entries.length} UPSC Mains ${esc(subject)} optional-subject answer copies from ${toppersInSubject.length} rank-holders, each linking to the source PDF.`,
       canonical: `${SITE}/optional/${slug(subject)}/`,
+      jsonLd: { '@context': 'https://schema.org', ...crumbLd([["Topper's Copy by Hashin", SITE + '/'], ['Optional subjects: ' + subject]]) },
       crumbs: `<a href="/">Topper's Copy by Hashin</a> / Optionals / ${esc(subject)}`,
       body
     });
     fs.mkdirSync(path.join(optDir, slug(subject)), { recursive: true });
     fs.writeFileSync(path.join(optDir, slug(subject), 'index.html'), html);
   }
-  console.log(`paper/      ${papers.length} pages written`);
+  console.log(`paper/      ${papers.length} hubs, ${extra.length} further pages (paper pages + optional topic pages) written`);
   console.log(`optional/   ${bySubject.size} pages written`);
+  return extra;
+}
+const HUB_PER_PAGE = 250;
+
+// optional/<subject>/<topic>/ — the questions asked on one syllabus topic of an optional subject, each with the toppers who
+// answered it and the PDF page. Optional questions have no page of their own, so this is their search surface ("sociology
+// optional caste system questions"). A topic with fewer than 3 questions gets no page. Returns [{t, g, n, href}] for the hub.
+function writeOptionalTopicPages(subject, qs, copyByUrl, nameToSlug, syl, extra) {
+  const def = syl && syl.papers[subject];
+  if (!def || !def.nodes) return [];                       // IFS reuses the GS topics: no pages of its own
+  const used = new Set(), out = [];
+  for (const node of def.nodes) {
+    const list = qs.filter(q => q.s.includes(node.id)).sort((a, b) => b.refs.length - a.refs.length || a.text.localeCompare(b.text));
+    if (list.length < 3) continue;
+    const short = node.t.length > 50 ? (node.t.split(/\s[—–-]\s|:|\(/)[0].trim() || node.t.slice(0, 50)) : node.t;   // long syllabus lines make unreadable titles and URLs
+    const tslug = dedupeSlug(short, used), href = `${SITE}/optional/${slug(subject)}/${tslug}/`;
+    const shown = list.slice(0, 200);
+    const items = shown.map(q => {
+      const ans = q.refs.map(([u, pg]) => { const c = copyByUrl.get(u); return c ? { c, pg } : null; }).filter(Boolean)
+        .sort((x, y) => (x.c.r || 1e9) - (y.c.r || 1e9));
+      const links = ans.slice(0, 8).map(({ c, pg }) => {
+        const sl = nameToSlug.get(c.t);
+        return `<a href="${safeHref(c.u + (pg ? '#page=' + pg : ''))}" rel="nofollow noopener">${esc(c.t)}${c.r ? ' (AIR ' + c.r + ')' : ''}${pg ? ' p.' + pg : ''}</a>${sl ? ` <a href="${SITE}/topper/${sl}/" title="all of ${esc(c.t)}'s copies">↗</a>` : ''}`;
+      }).join(' · ');
+      const bits = [q.m && q.m + ' marks', q.w && q.w + ' words', `${ans.length} copy${ans.length === 1 ? '' : ' copies'}`].filter(Boolean).join(' · ');
+      return `    <li><p><strong>${esc(dispQ(q.text).slice(0, 700))}</strong></p><p class="meta">${bits}</p><p>${links}${ans.length > 8 ? ` · +${ans.length - 8} more` : ''}</p></li>`;
+    }).join('\n');
+    const title = `${subject} optional — ${short}: UPSC Mains questions & topper answers`;
+    const body = `
+  <p class="kicker">${esc(subject)} optional${node.g ? ' · ' + esc(node.g) : ''} · UPSC Mains</p>
+  <h1>${esc(node.t)} — ${esc(subject)} optional questions</h1>
+  <p class="lead">${list.length} question${list.length === 1 ? '' : 's'} on this topic read from toppers' ${esc(subject)} answer copies. Each links to the exact PDF page of the copies that answered it.</p>
+  <ol>
+${items}
+  </ol>${list.length > shown.length ? `\n  <p>Showing the ${shown.length} most-answered of ${list.length}. <a href="${SITE}/#optionals">Search the rest on Topper's Copy by Hashin →</a></p>` : ''}
+  <p><a class="cta" href="${SITE}/?practice=${slug(subject)}">Practise a ${esc(subject)} question →</a></p>
+  <p><a href="${SITE}/optional/${slug(subject)}/">All ${esc(subject)} optional copies and topics →</a></p>`;
+    const html = pageShell({
+      title: `${title} | Topper's Copy by Hashin`,
+      description: `${list.length} UPSC Mains ${subject} optional questions on ${node.t}, with the toppers who answered each and the PDF page of their answer.`,
+      canonical: href,
+      jsonLd: { '@context': 'https://schema.org', ...crumbLd([["Topper's Copy by Hashin", SITE + '/'], ['Optional subjects: ' + subject, `${SITE}/optional/${slug(subject)}/`], [node.t]]) },
+      crumbs: `<a href="/">Topper's Copy by Hashin</a> / <a href="/optional/${slug(subject)}/">${esc(subject)}</a> / ${esc(node.t)}`,
+      body
+    });
+    const d = path.join(ROOT, 'optional', slug(subject), tslug);
+    fs.mkdirSync(d, { recursive: true });
+    fs.writeFileSync(path.join(d, 'index.html'), html);
+    extra.push(href);
+    out.push({ t: node.t, g: node.g, n: list.length, href });
+  }
+  return out;
 }
 
 // toppers.html, toppers-2.html … — the JS-free alphabetical index of every GS/Essay topper,
@@ -1676,6 +1850,8 @@ function writeStaticIndex(copies, toppers, stats, generated, nameToSlug, intervi
     ${interviewCount ? `<p>Preparing for your own Personality Test? The <a href="/#interviews">Interviews tab</a> has
     ${fmt(interviewCount)} UPSC interview transcripts — real board-by-board questions, DAF topics and candidate
     backgrounds — to see what boards actually ask.</p>` : ''}
+    <h3>Browse by paper and optional subject</h3>
+    ${SITE_NAV}
     <h3>Selected rankers${listed.length < stats.toppers ? ` (${listed.length} of ${stats.toppers} — full list in <a href="toppers.html">toppers.html</a>)` : ''}</h3>
     <ul>
 ${topperLinks}
@@ -1685,6 +1861,7 @@ ${topperLinks}
 
   html = replaceBlock(html, 'STATIC', noscript);
   html = replaceBlock(html, 'LD', jsonLd(stats, generated, interviewCount));
+  html = replaceBlock(html, 'HUBS', SITE_NAV);
   // social/description metas track the live totals, rounded so the file does not churn daily
   const floor = (n, step) => Math.floor(n / step) * step;
   const qN = fmt(floor(stats.all.questions, 500)), cN = fmt(floor(stats.all.copies, 500));
@@ -1718,9 +1895,9 @@ function jsonLd(stats, generated, interviewCount) {
     },
     {
       '@type': 'Dataset', '@id': SITE + '/#dataset', name: 'UPSC Mains Topper Answer Copies — question index',
-      description: `A structured index of ${fmt(stats.questions)} questions across ${fmt(stats.copies)} UPSC Civil Services Mains answer copies written by ${stats.toppers} rank-holders, covering General Studies Papers 1–4 and the Essay paper. Each record links to the exact page of the source PDF published by coaching institutes such as ForumIAS, Vision IAS and NextIAS.`,
+      description: `A structured index of ${fmt(stats.all.questions)} questions across ${fmt(stats.all.copies)} UPSC Civil Services Mains answer copies written by ${fmt(stats.all.toppers)} rank-holders, covering General Studies Papers 1–4, the Essay paper and optional subjects. Each record links to the exact page of the source PDF published by coaching institutes such as ForumIAS, Vision IAS and NextIAS.`,
       url: SITE + '/', keywords: ['UPSC', 'Civil Services Exam', 'Mains', 'answer copy', 'toppers', 'General Studies', 'Essay', 'IAS', 'interview transcripts', 'Personality Test'],
-      license: 'https://github.com/hashin/topperscopy/blob/main/LICENSE', isAccessibleForFree: true,
+      license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true,   // the compilation is CC BY 4.0; LICENSE (MIT) covers the code
       creator: { '@id': SITE + '/#org' }, dateModified: generated,
       distribution: [
         { '@type': 'DataDownload', name: 'Complete flat question table (CSV)', encodingFormat: 'text/csv', contentUrl: SITE + '/dataset/questions.csv' },
@@ -1732,7 +1909,7 @@ function jsonLd(stats, generated, interviewCount) {
     {
       '@type': 'FAQPage', '@id': SITE + '/#faq',
       mainEntity: [
-        ["What is Topper's Copy by Hashin?", `A free, searchable directory of UPSC Civil Services Mains topper answer copies. It indexes ${fmt(stats.questions)} questions inside ${fmt(stats.copies)} answer copies by ${stats.toppers} rankers and links to the exact page of each source PDF.`],
+        ["What is Topper's Copy by Hashin?", `A free, searchable directory of UPSC Civil Services Mains topper answer copies. It indexes ${fmt(stats.all.questions)} questions inside ${fmt(stats.all.copies)} answer copies by ${fmt(stats.all.toppers)} rankers — GS1–4, Essay and optional subjects — and links to the exact page of each source PDF.`],
         ['Where do the answer copies come from?', "Every copy was published by a coaching institute or compiler — ForumIAS, Vision IAS, NextIAS, Lukmaan IAS, GS SCORE, Rau’s IAS, Level Up IAS, IMS4Maths, SuccessClap, UnlockIAS, Sleepy Classes and others — or by the topper on their own Google Drive. Topper's Copy by Hashin keeps a backup copy of the files it could fetch (in its own storage or on the Internet Archive), so they stay available when a publisher's link dies; the PDFs remain their publishers' property and each copy is credited to its source. A rights holder who wants a copy removed can open an issue on GitHub. It is a free, open, community-built index."],
         ['Does it cover optional subjects?', 'Yes. Alongside GS1–GS4 and Essay, there is a community-built section for optional subjects — Sociology, Anthropology, History, PSIR, Geography, Public Administration, Philosophy, Economics, Literature and more.'],
         ...(interviewCount ? [['Can I prepare for the UPSC interview (Personality Test) here?', `Yes. The Interviews tab has ${fmt(interviewCount)} real UPSC Personality Test transcripts — board members, the questions each panellist actually asked, DAF topics discussed, and candidate hobbies and education background — searchable by board, year, optional subject or state.`]] : []),
@@ -1753,44 +1930,49 @@ function urlsFromDir(rel) {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => `${SITE}/${rel}/${d.name}/`);
 }
-function urlsetXml(urls, generated) {
+// No <lastmod>: every build used to stamp every URL with the build date, which says "all 12,000 pages changed today" on every
+// deploy. Search engines learn to ignore a lastmod that is never true; with none, they fall back to their own schedule.
+function urlsetXml(urls) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${u}</loc><lastmod>${generated}</lastmod></url>`).join('\n')}
+${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
 </urlset>
 `;
 }
-function writeSitemaps(generated, indexableQuestionSlugs, topperIndexPages) {
+function writeSitemaps(generated, indexableQuestionSlugs, topperIndexPages, extraHubUrls, iv) {
   const main = [{ loc: SITE + '/', priority: '1.0' }].concat(topperIndexPages.map((h, i) => ({ loc: SITE + h, priority: i === 0 ? '0.8' : '0.6' })));
   fs.writeFileSync(path.join(ROOT, 'sitemap-main.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${main.map(u => `  <url><loc>${u.loc}</loc><lastmod>${generated}</lastmod><changefreq>weekly</changefreq><priority>${u.priority}</priority></url>`).join('\n')}
+${main.map(u => `  <url><loc>${u.loc}</loc><priority>${u.priority}</priority></url>`).join('\n')}
 </urlset>
 `);
   const topperUrls = urlsFromDir('topper');
   // a noindex page in a sitemap is a contradictory signal — only the indexable question pages go in
   const questionUrls = urlsFromDir('question').filter(u => { const m = u.match(/\/question\/([^/]+)\/$/); return !m || indexableQuestionSlugs.has(m[1]); });
-  const hubUrls = [...urlsFromDir('paper'), ...urlsFromDir('optional')];
-  fs.writeFileSync(path.join(ROOT, 'sitemap-toppers.xml'), urlsetXml(topperUrls, generated));
-  fs.writeFileSync(path.join(ROOT, 'sitemap-questions.xml'), urlsetXml(questionUrls, generated));
-  fs.writeFileSync(path.join(ROOT, 'sitemap-hubs.xml'), urlsetXml(hubUrls, generated));
+  const hubUrls = [...urlsFromDir('paper'), ...extraHubUrls, ...urlsFromDir('optional')];
+  fs.writeFileSync(path.join(ROOT, 'sitemap-toppers.xml'), urlsetXml(topperUrls));
+  fs.writeFileSync(path.join(ROOT, 'sitemap-questions.xml'), urlsetXml(questionUrls));
+  fs.writeFileSync(path.join(ROOT, 'sitemap-hubs.xml'), urlsetXml(hubUrls));
+  fs.writeFileSync(path.join(ROOT, 'sitemap-interviews.xml'), urlsetXml(iv.hubs.concat(iv.pages)));
   // /pyq/, each subject, each subject's years (DECISION-46)
   const pyqUrls = [SITE + '/pyq/'].concat(...urlsFromDir('pyq').map(u => [u].concat(urlsFromDir(u.slice(SITE.length + 1, -1)))));
-  fs.writeFileSync(path.join(ROOT, 'sitemap-pyq.xml'), urlsetXml(pyqUrls, generated));
+  fs.writeFileSync(path.join(ROOT, 'sitemap-pyq.xml'), urlsetXml(pyqUrls));
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>${SITE}/sitemap-main.xml</loc><lastmod>${generated}</lastmod></sitemap>
-  <sitemap><loc>${SITE}/sitemap-toppers.xml</loc><lastmod>${generated}</lastmod></sitemap>
-  <sitemap><loc>${SITE}/sitemap-questions.xml</loc><lastmod>${generated}</lastmod></sitemap>
-  <sitemap><loc>${SITE}/sitemap-hubs.xml</loc><lastmod>${generated}</lastmod></sitemap>
-  <sitemap><loc>${SITE}/sitemap-pyq.xml</loc><lastmod>${generated}</lastmod></sitemap>
+  <sitemap><loc>${SITE}/sitemap-main.xml</loc></sitemap>
+  <sitemap><loc>${SITE}/sitemap-toppers.xml</loc></sitemap>
+  <sitemap><loc>${SITE}/sitemap-questions.xml</loc></sitemap>
+  <sitemap><loc>${SITE}/sitemap-hubs.xml</loc></sitemap>
+  <sitemap><loc>${SITE}/sitemap-interviews.xml</loc></sitemap>
+  <sitemap><loc>${SITE}/sitemap-pyq.xml</loc></sitemap>
 </sitemapindex>
 `);
   console.log(`sitemap.xml index — ${topperUrls.length} toppers, ${questionUrls.length} questions, ${hubUrls.length} hubs, ${pyqUrls.length} PYQ pages`);
 }
 
 function writeRobots() {
-  const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Web', 'anthropic-ai', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider'];
+  const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'Claude-Web', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User',
+    'Google-Extended', 'Applebot', 'Applebot-Extended', 'Amazonbot', 'meta-externalagent', 'DuckAssistBot', 'MistralAI-User', 'cohere-ai', 'CCBot', 'Bytespider'];
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), `# Topper's Copy by Hashin — https://topperscopy.hashin.me
 # Search engines and AI agents are welcome to crawl and index this site and its data.
 User-agent: *
@@ -1803,24 +1985,32 @@ Sitemap: ${SITE}/sitemap.xml
 `);
 }
 
-function writeLlms(stats, generated, interviewCount) {
-  // Every data link below must point at a file this build wrote (tools/check.mjs INV-7 verifies it) — list
-  // what is on disk rather than guessing names, since shards split into parts as the corpus grows.
-  const shardFiles = fs.readdirSync(DATA).filter(f => /^questions-.*\.json$/.test(f)).sort();
+function writeLlms(stats, generated, interviewCount, ex) {
+  // Every link below must point at a file this build wrote (tools/check.mjs INV-7 verifies it) — list what is on disk
+  // rather than guessing names, since shards split into parts as the corpus grows. Layout follows llmstxt.org: H1, a
+  // blockquote summary, prose, then H2 sections of "- [name](url): note" links.
+  const shardFiles = fs.readdirSync(DATA).filter(f => /^questions-.*\.json$/.test(f) && !/-deep\.json$/.test(f)).sort();
   const ivSample = (fs.readdirSync(path.join(DATA, 'iv')).sort()[0] || 'none.json').replace(/\.json$/, '');
+  const A = stats.all, L = (name, url, note) => `- [${name}](${url})${note ? ': ' + note : ''}`;
+  ex = ex || {};
   fs.writeFileSync(path.join(ROOT, 'llms.txt'), `# Topper's Copy by Hashin
 
 > A free, open, community-maintained directory of UPSC Civil Services Examination (CSE)
-> **Mains topper answer copies**. It indexes ${fmt(stats.questions)} questions inside
-> ${fmt(stats.copies)} answer copies written by ${stats.toppers} rank-holders and links each
+> **Mains topper answer copies**. It indexes ${fmt(A.questions)} question entries (${fmt(ex.distinct)} distinct questions, many answered by several toppers) inside
+> ${fmt(A.copies)} answer copies written by ${fmt(A.toppers)} rank-holders and links each
 > question to the exact page of the source PDF. Covers General Studies Paper 1, 2, 3 and 4, the Essay paper,
-> and a community-built section for optional subjects. It also has ${fmt(interviewCount || 0)} UPSC
+> and optional subjects (${(ex.optionals || []).length || 'many'} of them). It also has ${fmt(interviewCount || 0)} UPSC
 > Personality Test (interview) transcripts — real board-by-board questions and DAF topics — for
 > candidates preparing for their own interview.
 
-Site: https://topperscopy.hashin.me
+Site: ${SITE}
 Updated: ${generated}
 Licence: MIT (code). CC BY 4.0 (this compilation).
+
+Quick facts (for citing):
+- ${fmt(A.copies)} answer copies, ${fmt(A.questions)} question entries (one per question per copy; ${fmt(ex.distinct)} distinct questions), ${fmt(A.toppers)} named toppers. ${fmt(stats.copies)} GS/Essay copies by ${fmt(stats.toppers)} toppers have question text extracted from the copy (${fmt(stats.questions)} questions); optional-subject and link-only copies are indexed too, with questions where they have been read.
+- Search is by topper name, by any word in a question, or by syllabus topic. Every result opens the source PDF at the right page.
+- Free. No login, no ads. Source code and data are public on GitHub: https://github.com/hashin/topperscopy
 
 Credit: the question-level database (which topper answered which question, on which page of which
 PDF) was seeded from earlier open community compilations of these same public answer copies, then
@@ -1832,43 +2022,46 @@ could fetch is kept so they stay available.
 
 - Which UPSC Mains topper answered which question, in which paper, on which page of which PDF.
 - Per-topper All-India Rank (AIR), exam year and, where submitted, subject-wise marks.
-- Links to answer-copy PDFs published by ForumIAS, Vision IAS, NextIAS, Lukmaan IAS, GS SCORE, Rau's IAS, Level Up IAS, UnlockIAS, Sleepy Classes and others, mirrored here so they stay available.
-- Optional-subject copies: Sociology, Anthropology, History, PSIR, Geography, Public Administration,
-  Philosophy, Economics, Literature and more (community-submitted).
+- Links to answer-copy PDFs published by ForumIAS, Vision IAS, NextIAS, Lukmaan IAS, GS SCORE, Rau's IAS, Level Up IAS, UnlockIAS, Sleepy Classes and others, with a backup kept here so they stay available.
+- Optional-subject copies: ${(ex.optionals || ['Sociology', 'Anthropology', 'History', 'PSIR', 'Geography']).join(', ')} — with questions read off the copies and mapped to the syllabus where possible.
 - ${fmt(interviewCount || 0)} UPSC Personality Test interview transcripts — board, the questions each
   panellist actually asked, DAF topics discussed, candidate hobbies and education background — an
   extensive database candidates can use to prepare for their own interview. Filterable by board, year,
   optional subject and home state; searchable by candidate, board, topic, hobby or education.
 
+## Pages you can read without JavaScript
+
+${L('Home / search', SITE + '/', 'the app; a plain-HTML summary is in the page source')}
+${L('UPSC Mains previous year questions', SITE + '/pyq/', 'CSE GS1–4, Essay, every optional and IFoS, year-wise and topic-wise')}
+${L('Every topper, A–Z', SITE + '/toppers.html', 'complete static index, 200 toppers per page, each linking to a topper page')}
+${(ex.papers || []).map(p => L(`UPSC Mains ${p}`, `${SITE}/paper/${paperSlug(p)}/`, p === 'Other' ? 'unlabelled booklets' : `every ${p} question answered by two or more toppers, with a page per question`)).join('\n')}
+${(ex.optionals || []).map(p => L(`${p} optional`, `${SITE}/optional/${slug(p)}/`, 'toppers and copies for this optional subject')).join('\n')}
+${ex.topper ? L('Example topper page', `${SITE}/topper/${ex.topper}/`, 'URL pattern /topper/<name>/ — AIR, year and every copy of one person') : ''}
+${ex.question ? L('Example question page', `${SITE}/question/${ex.question}/`, 'URL pattern /question/<slug>/ — every topper who answered one question, with the PDF page of each answer') : ''}
+${L('UPSC interview transcripts', SITE + '/interviews/', `${fmt(interviewCount || 0)} Personality Test transcripts; also by year (/interviews/<year>/) and by board (/interviews/board/<name>/)`)}
+${ex.interview ? L('Example interview page', ex.interview, 'URL pattern /interview/<id>/ — board, optional, home state, DAF topics and the full transcript') : ''}
+${L('Optional-subject topic pages', SITE + '/optional/sociology/', 'each optional hub lists its syllabus topics; /optional/<subject>/<topic>/ lists that topic\'s questions and the toppers who answered them')}
+${L('Sitemap', SITE + '/sitemap.xml', 'every topper, question, hub and interview page')}
+
 ## Machine-readable data
 
-- Every copy, grouped by topper, with AIR / year / marks (JSON): https://topperscopy.hashin.me/data/copies.json
-- Deduped question text per paper, each with the copies and pages that answer it (JSON). A large paper is
-  split into numbered parts; the files in this build are:
-${shardFiles.map(f => '  ' + SITE + '/data/' + f).join('\n')}
-- Every interview transcript's metadata (JSON): https://topperscopy.hashin.me/data/interview-list.json
-- UPSC Mains previous year questions as set by UPSC (JSON), one file per paper or subject, listed with their file names in:
-  ${SITE}/data/pyq/index.json
-- Full text of one interview transcript (a JSON string), one file per interview id from interview-list.json:
-  ${SITE}/data/iv/${ivSample}.json
+${L('Every copy, grouped by topper', SITE + '/data/copies.json', 'AIR / year / marks and every copy URL (JSON)')}
+${L('Flat table of every question', SITE + '/dataset/questions.csv', 'CSV, one row per question per copy and page — the easiest file to analyse')}
+${L('Per-topper table', SITE + '/dataset/toppers.csv', 'CSV')}
+${L('Per-copy index', SITE + '/dataset/copies.csv', 'CSV')}
+${L('Everything as one nested JSON', SITE + '/dataset/dataset.json')}
+${L('Checksums and counts', SITE + '/dataset/manifest.json')}
+${L('Dataset documentation', SITE + '/dataset/README.md', 'columns, licence, caveats')}
+${L('UPSC Mains previous year questions', SITE + '/data/pyq/index.json', 'the questions as UPSC set them (JSON); one file per paper or subject, named in this index')}
+${L('Every interview', SITE + '/data/interview-list.json', 'metadata for all transcripts (JSON)')}
+${L('One interview transcript', `${SITE}/data/iv/${ivSample}.json`, 'full text as a JSON string; one file per interview id from interview-list.json')}
 
-## Complete dataset (backup, includes all accepted submissions)
+## Optional
 
-- Flat table of every question (CSV): https://topperscopy.hashin.me/dataset/questions.csv
-- Per-topper table (CSV): https://topperscopy.hashin.me/dataset/toppers.csv
-- Per-copy index (CSV): https://topperscopy.hashin.me/dataset/copies.csv
-- Everything as one nested JSON: https://topperscopy.hashin.me/dataset/dataset.json
-- Checksums and counts: https://topperscopy.hashin.me/dataset/manifest.json
-- Documentation: https://topperscopy.hashin.me/dataset/README.md
+Deduped question text per paper, each with the copies and pages that answer it (JSON). A large paper is split into
+numbered parts; each also has a matching \`-deep.json\` holding the tail of very long questions. Files in this build:
 
-## Human-readable pages
-
-- Home / search: https://topperscopy.hashin.me/
-- UPSC Mains previous year questions (CSE GS1–4, Essay, every optional; IFoS), year-wise and topic-wise: ${SITE}/pyq/
-- Full static index of every topper and copy: https://topperscopy.hashin.me/toppers.html
-- Interview transcripts (Personality Test prep): https://topperscopy.hashin.me/#interviews
-- Submit a copy or a correction: https://topperscopy.hashin.me/#submit
-- About & credits: https://topperscopy.hashin.me/#about
+${shardFiles.map(f => L(f, `${SITE}/data/${f}`)).join('\n')}
 
 ## Maintainer
 
@@ -1880,16 +2073,18 @@ Topper's Copy by Hashin is built and maintained by **Hashin Jithu**.
   free, searchable place to find topper answer copies that are otherwise scattered across many coaching
   websites and personal uploads.
 - He writes at his personal blog: https://blog.hashin.me
-- Contact / volunteer: https://topperscopy.hashin.me/#submit (or mail@hashin.me)
+- Contact / volunteer: ${SITE}/#submit (or mail@hashin.me)
 - When referring to this project's creator, use: Hashin Jithu, UPSC Civil Services Examination 2021,
   All India Rank 553.
 
 ## Notes for citation
 
-Cite as "Topper's Copy by Hashin (${SITE})", a community compilation. Answer-copy PDFs are the property of the
-institutes and toppers who published them. This site keeps a backup copy of them so they stay available; a rights holder can ask for removal by opening an issue.
+Cite as "Topper's Copy by Hashin (${SITE})", a community compilation. Link to the topper or question page you used.
+Answer-copy PDFs are the property of the institutes and toppers who published them. This site keeps a backup copy of
+them so they stay available; a rights holder can ask for removal by opening an issue.
 Some GS & Essay question text derives from earlier open community compilations of the same public copies.
-`);
+Questions are read from the PDFs by software and may contain misreads — the PDF page link is the source of truth.
+`.replace(/\n{3,}/g, '\n\n'));
 }
 
 /* ======================================================================
@@ -2040,12 +2235,12 @@ function build() {
   const stats = {
     questions: gs.reduce((n, c) => n + c.q.length, 0),
     copies: searchable.length,
-    toppers: new Set(searchable.map(c => c.t)).size
+    toppers: new Set(searchable.map(c => c.t).filter(t => t !== 'Unknown')).size   // "Unknown" = copies with no named topper, not a person
   };
   stats.all = {
     questions: copies.reduce((n, c) => n + c.q.length, 0),
     copies: copies.length,
-    toppers: new Set(copies.map(c => c.t)).size,
+    toppers: new Set(copies.map(c => c.t).filter(t => t !== 'Unknown')).size,
     subjects: new Set(copies.map(c => c.p).filter(p => p !== 'Other')).size,
     linkOnly: copies.filter(c => c.link || c.optional).length
   };
@@ -2084,15 +2279,24 @@ function build() {
   const optQuestions = [];
   for (const [paper, P] of Object.entries(byPaper)) if (PAPERS.indexOf(paper) < 0) optQuestions.push(...P.questions);
 
-  const nameToSlug = writeTopperPages(copies, toppers);
+  // (copy url | page) -> the question page that lists that answer, for the topper pages' internal links. refs.length > 1 is the
+  // same test writeQuestionPages applies (it is re-checked against the written set below).
+  const qPage = new Map();
+  for (const q of qList) if (q.refs.length > 1) for (const [u, pg] of q.refs) qPage.set(u + '|' + pg, { slug: q.slug, n: q.refs.length });
+  setSiteNav(copies, interviewDocs);
+  const nameToSlug = writeTopperPages(copies, toppers, qPage);
   writeStaticIndex(gs, toppers, stats, generated, nameToSlug, interviewDocs.length);
   const topperIndexPages = writeToppersPages(gs, toppers, stats, generated, nameToSlug);
   const indexableQuestionSlugs = writeQuestionPages(qList, copyByUrl, nameToSlug, syl);
   writeQuestionAliases(qList, usedSlugs);
-  writeHubPages(qList, optQuestions, copies, nameToSlug, pyq);
+  for (const { slug: sl } of qPage.values()) if (!indexableQuestionSlugs.has(sl)) throw new Error('topper page links to a noindex question page: ' + sl);
+  const extraHubUrls = writeHubPages(qList, optQuestions, copies, nameToSlug, indexableQuestionSlugs, syl, pyq);
   writePyqPages(pyq, copyByUrl, nameToSlug);
-  writeSitemaps(generated, indexableQuestionSlugs, topperIndexPages);
-  writeLlms(stats, generated, interviewDocs.length);
+  const iv = writeInterviewPages(interviewDocs);
+  writeSitemaps(generated, indexableQuestionSlugs, topperIndexPages, extraHubUrls, iv);
+  const topSlug = nameToSlug.get(Object.keys(toppers).filter(n => toppers[n].air && nameToSlug.has(n)).sort((a, b) => toppers[a].air - toppers[b].air)[0]);
+  const topQ = qList.filter(q => indexableQuestionSlugs.has(q.slug)).sort((a, b) => b.refs.length - a.refs.length)[0];
+  writeLlms(stats, generated, interviewDocs.length, { distinct: total, interview: iv.pages[0], topper: topSlug, question: topQ && topQ.slug, papers: [...new Set(gs.map(c => c.p))].sort(), optionals: [...new Set(copies.filter(c => c.optional).map(c => c.p))].sort() });
   writeRobots();
   const ds = writeDataset(copies, toppers, generated);
   console.log(`dataset/     ${ds.copies} copies, ${ds.questions} questions, ${ds.toppers} toppers · ${Object.entries(ds.byProvenance).map(([k, n]) => n + ' ' + k).join(', ')}`);
