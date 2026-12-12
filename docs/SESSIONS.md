@@ -1657,3 +1657,7 @@ costs and the deploy transition are in DECISION-57.
 **Not done.** Not measured on a phone, on HTTP/2 or on the live site.
 **Seen, not touched.** `data/ix/co.json` is at 51 of its 60 KB bucket budget and grows with the corpus. In `app.js`, if the re-fetched
 head still carries the old stamp, `ixStale()` leaves the bucket's load memoised and the search stays on "Searching…" (present on `main`).
+
+## 2026-12-12 — Wiki budget list still named the old search index budget
+**Did** (branch `wiki-search-budgets`). `wiki/Quality-Gates.md`: `search index 150 KB` → `index head` 12 and `index rows` 80 (missed in PR 66); added the
+`copy file`, `pyq.js` and `PYQ subject` budgets the list left out. Docs only.

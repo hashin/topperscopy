@@ -53,8 +53,9 @@ Each check cites the `INTENT-n` / `DECISION-n` it protects, so a future session 
 ## Gzip budgets
 
 Source of truth: the `BUDGETS` table at the top of `tools/check.mjs`. Values and rationale: [Search & performance](Search-and-Performance.md).
-Boot 450 KB · `app.js` 30 KB · topics 13 KB · search index 150 KB · index bucket 60 KB · deep part 160 KB · shard parts
-(gs1 200, gs2 180, gs3 150, gs4 690, essay/other/optional 150) · interview list 220 KB · interview transcript 60 KB.
+Boot 450 KB · `app.js` 30 KB · topics 13 KB · index head 12 KB · index rows 80 KB · index bucket 60 KB · copy file 60 KB · deep part 160 KB
+· shard parts (gs1 200, gs2 180, gs3 150, gs4 690, essay/other/optional 150) · `pyq.js` 8 KB · PYQ subject 110 KB · interview list 220 KB
+· interview transcript 60 KB.
 
 Shard ceilings for gs3/essay/other/optional equal `SHARD_PART_TARGET_KB` (150): past it `build.js` splits the file, so those ceilings are early-warning
 thresholds, not the point where a download becomes a problem.
