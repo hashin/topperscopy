@@ -359,4 +359,5 @@ Wants: the PYQs themselves (not just the ones toppers happened to answer) browsa
 > not abstracted properly … so that on a later iteration, I can work through different algorithms … taken care in future runs of OCRs, GitHub Actions."
 
 Wants: a durable, current list of under-read copies, and the reason for each (question-paper layout in particular), to drive later OCR methods. Done as DECISION-48;
-the fixes themselves are later work (`docs/OCR-GAPS.md`, "Suggested order").
+the fixes followed the same day ("start on the pipeline fixes in OCR-GAPS.md"): DECISION-49. Item 4 (cluster members borrowing a
+sibling's questions) waits for Hashin.

@@ -83,12 +83,13 @@ printed question on them. The site showed one half-question. What happened:
 - **Low yield** compares with copies of the same source and paper. A source whose copies are all poor gets a low median, and
   then only the floor catches it.
 
-## Suggested order for the next iteration
+## What the nightly run now does about it (DECISION-49)
 
-1. **No API cost**: stop `validate` from vetoing clusters over an empty read (`read-not-published`); clean `junk-text`.
-2. **Code fix, then re-read**: never mark a page read when its batch got no usable answer (`reply-unparsed`, `batch-lost`,
-   `short-reply`). After that a plain `redo --gaps batch-lost,reply-unparsed,short-reply,pages-skipped` recovers ~19,000 pages.
-3. **New method**: whole-page, higher-DPI reads of `qpPages` only, with a prompt that asks for *every* numbered question
-   and sub-part on the page (`question-paper-page`, `cut-at-strip`). A per-booklet `strip` is needed: today `--strip` is
-   per run, and `wholePage` is set only for optionals that read nothing.
-4. **Policy**: whether a never-read cluster member may borrow its test's question text without page anchors.
+1. **Done, no API cost.** `validate` ignores empty reads (`read-not-published` → 0 after the next run), and `emit` cleans `junk-text`.
+2. **Done, re-reads queued automatically.** A page is marked read only when it has its own answer. A mismatched reply is split and asked again.
+   Each finished booklet's lost / short / unparsed requests are re-read once (`rec.repaired`), and pages still unread get two more tries.
+   No `redo` is needed. Rows carry `repaired` (the date) once a booklet has been through it.
+3. **Done, first version.** `question-paper-page` and `cut-at-strip` pages are read once more as whole pages at ≥ 220 dpi with
+   `WHOLE_PAGE_PROMPT`. The raw text is `graw/<sha>_w<page>.txt`; `rec.wholeRead` lists them, and `gaps` stops flagging those pages. Detection
+   recall is still limited (see above): a question-paper page that the strip read as `NONE` is not found.
+4. **Open, a policy call for Hashin.** May a never-read cluster member borrow its test's question text, without page anchors?

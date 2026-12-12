@@ -2091,3 +2091,32 @@ after one nightly run. Folding it into `ocr-yield.json`: different consumers, an
 file shrinks to the pending reasons only. At that point `yield` alone is enough.
 **Enforced by.** Not checkable in `npm run check` (needs `.ocr/`). Its heuristics (batch grouping, question-paper detection) are described in
 `docs/OCR-GAPS.md` with their known misses.
+
+## DECISION-49 — The OCR step repairs its own incomplete reads: failed requests are split and never marked read, damaged batches and question-paper pages are read again
+*2026-12-08 · accepted · cites INTENT-21, acts on DECISION-48; amends DECISION-40 (whole-page reads are no longer optional-only)*
+**Decision.** Four changes in `ocr-pipeline.mjs`, all inside the nightly job, with no new workflow step:
+1. *A page is marked read only when it has its own answer.* A reply is parsed leniently (`replyStrings()`: every complete string literal, so a
+   reply cut off mid-array keeps its first answers). A reply that does not give exactly one answer per image is split in half and asked again,
+   down to single pages. A single page's plain-text reply is its answer. An empty one, or an HTTP error, leaves the page unread.
+2. *Finished reads are repaired once, from the raw text.* When `gemini` loads a finished record, `readDamage()` (shared with `gaps`) finds the
+   6-page requests that came back lost, short or unparsable. Those whole requests are re-read once (`rec.repaired`), and their new answers
+   replace the old read of those pages (`rec.rereading`). A short reply's page numbers may be one off, so the whole request is re-read, not
+   only the blank page. Then pages printed as a question paper, or cut at the strip, are read once more as whole pages: sharper (≥ 220 dpi),
+   3 to a request, with `WHOLE_PAGE_PROMPT`. Their raw text is kept as `graw/<sha>_w<page>.txt` and they are listed in `rec.wholeRead`. A
+   whole-page question replaces a strip question on that page that it extends. Pages still unread get up to two more tries (`rec.resumes`).
+   Repairs queue after new booklets and before Drive folders. A repair decision is saved at once, because it deletes the raw pages it re-reads.
+3. *`validate` ignores empty reads.* A copy that read nothing is no evidence against one that did. On the 2026-12-08 cache, flagged clusters fell from 34 to 1.
+4. *`emit` cleans model debris* (`cleanDebris()`). A stored raw reply is split back into its entries, each placed on its own page. Stray
+   `<<CUT>>` markers and `[ SECTION A ]` banners are removed. This runs on committed optional questions too. In the current data, 40 broken entries
+   become 70 clean questions. An optional copy whose record was repaired has its questions replaced, not merged, because the old ones may sit one page off.
+**Why.** DECISION-48's record showed the losses were the pipeline's own doing: 16,142 pages were marked read with no answer, 214 good questions
+were withheld, and 967 copies had question papers that the top strip cannot see. Re-reading failed requests by hand (`redo --gaps`) would have
+wiped and re-read whole booklets, about 5× the requests. It also needs `.ocr/redo.json`, which lives only in the Actions cache.
+**Rejected.** Dropping to fewer pages per request for everything: it costs every booklet to save the ~10 % that fail. Re-reading only the blank
+page of a short reply: its neighbours' anchors may be wrong. Running the whole-page pass on every booklet: about 30× the image tokens, for pages
+whose strip already reads fine. Letting a never-read cluster member borrow its test's questions (OCR-GAPS.md item 4): a policy call, left to Hashin.
+**Cost.** The first runs queue ~2,270 booklets / 27.7k pages of failed requests (~4,600 requests) and ~860 booklets / 1,710 whole pages (~570 requests),
+behind new booklets. That is a few nights of the free tier.
+**Reverse if.** The whole-page pass makes worse questions than the strip on a sample: drop step 2's second half and keep the rest.
+**Enforced by.** Not in `npm run check` (needs `.ocr/`). Tested against a scripted mock of the API (`GEMINI_API_BASE`) on the Anurag Singh
+Anthropology booklet (SESSIONS 2026-12-08). `ocr-gaps.json` shows the effect after each nightly run.

@@ -1537,3 +1537,21 @@ was listed twice, as GS1 and as GS4. Both new-host files have the same sha256 (`
 standard VisionIAS GS3 note, and set its 20 OCR rows to GS3. Dropped `8c4ef` and its 18 OCR rows (a subset of the same questions).
 **Left alone.** `data/pdf-mirror.json` keeps its records of both new-host URLs. `plan` never deletes an entry, so the dropped one's R2 object (~14 MB) stays, unused.
 **Verified.** `node build.js && npm run check` 43/43. 11,157 copies (−1). Utkarsh Ujjwal has 20 copies, the kept booklet shows as GS3 with 20 questions.
+
+## 2026-12-08 — OCR pipeline repairs its own gaps (DECISION-49)
+**Asked.** "start on the pipeline fixes in OCR-GAPS.md" (items 1–3 of its suggested order; item 4 is a policy call).
+**Did** (branch `ocr-repair`, off `main` at d79bb15). `ocr-pipeline.mjs`: `replyStrings()` lenient reply parse; `gemini` splits a request whose reply
+does not give one answer per image (halves, down to single pages) and never marks an unanswered page read; on load, a finished record is repaired once:
+its lost/short/unparsed 6-page requests are re-read (new answers replace the old read of those pages), then question-paper and cut pages are read
+whole (`WHOLE_PAGE_PROMPT`, ≥ 220 dpi, `graw/<sha>_w<p>.txt`), and unread pages get two retries. `<<CUT>>` stitches only onto the next page.
+`readDamage()`/`rawPageKind()` moved out of `gaps` and shared. `validate` ignores empty reads. `emit` runs `cleanDebris()`. `GEMINI_API_BASE`
+env overrides the endpoint (for a mock).
+**Verified.** `gaps` output unchanged by the refactor (counts differ from the committed file only through data merged since). `validate` on the
+2026-12-08 cache: 34 flagged clusters → 1 (a real disagreement, one question each). `cleanDebris` on today's published data: 40 broken entries →
+70 clean questions, page anchors spread over the reply's pages; a GS4 "what do these quotations mean" question with an empty `" , "` is left
+alone (an earlier, looser match cut it). Mock API, Anurag Singh Anthropology booklet: run 1 repaired requests 1–6 and 25–30 (a truncated
+6-page reply split 3+3, a short 3-page reply split 2+1, an empty single page left unread); run 2 retried that page and read page 1 whole (3
+questions); run 3 queued nothing. Dry count on the cache: first runs queue ~2,270 booklets / 27.7k pages (~4,600 requests) + ~860 / 1,710
+whole pages (~570 requests). `node build.js && npm run check` 43/43.
+**Not done.** No run against the real API. The whole-page prompt is untested on real question papers, so check the first night's `_w` reads.
+Item 4 needs Hashin.
