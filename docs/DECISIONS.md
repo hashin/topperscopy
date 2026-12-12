@@ -2120,3 +2120,23 @@ behind new booklets. That is a few nights of the free tier.
 **Reverse if.** The whole-page pass makes worse questions than the strip on a sample: drop step 2's second half and keep the rest.
 **Enforced by.** Not in `npm run check` (needs `.ocr/`). Tested against a scripted mock of the API (`GEMINI_API_BASE`) on the Anurag Singh
 Anthropology booklet (SESSIONS 2026-12-08). `ocr-gaps.json` shows the effect after each nightly run.
+
+## DECISION-50 — Every copy of a shared test is read, not one representative per test
+
+**Decided.** 2026-12-12, Hashin ("read cluster members too"), after the pros and cons of letting a never-read member borrow its test's questions (OCR-GAPS.md item 4).
+1. `plan` makes **one OCR unit per copy**. `testKey()` still groups copies of a test, but only as the unit's `test` field (and a `rank` within it), for `validate`.
+   A unit's `key` is `<test>#<6 hex of its url>`; `rank` 0 is the copy that used to represent the test (a moved VisionIAS URL first, then the shortest).
+2. `gemini` queues new booklets, then repairs (DECISION-49), then the other copies of a shared test (`rank` > 0), then Drive folders last as before.
+3. `validate` compares the reads of a test that are still on the work list (a published copy has left it, so an old partial read is never judged against
+   a new one). Reads that found nothing are left out. With two reads that disagree both are withheld; with three or more only the ones that match no other
+   (overlap < 0.6) are. `emit` withholds the flagged *reads* (by url), not the whole cluster.
+4. `gaps` points `sameTest` at any read sibling of the test; the `never-read` reason stays, it now just clears itself.
+**Why.** `emit` gives questions only to the copy actually read (page anchors are per copy), so a member behind its representative got none, ever: 1,482 copies
+(770 NextIAS, 694 VisionIAS, 18 Vajiram) at the 2026-12-12 plan, of which 558 had a read sibling. Borrowing the sibling's text would have shown a topper
+questions that may not be on her copy, with no page to open. Reading them costs ~5,000 requests (a few nights of the free tier) and also gives `validate` real
+agreement checks.
+**Rejected.** Borrowing the representative's questions without anchors: a question the topper's copy may not hold, listed under her name. Reading only members whose
+sibling read badly: a member's own read is the evidence.
+**Cost.** About 1,480 more PDF downloads in `freepass`, and ~7–12 Gemini requests per copy, last in the queue. Nothing changes on the site until their reads are published.
+**Reverse if.** Members of one test turn out to be the same file under different URLs: dedupe by sha256 in `plan` rather than go back to one per test.
+**Enforced by.** Not in `npm run check` (needs `.ocr/`). Mock run on two copies of one test (SESSIONS 2026-12-12); `ocr-gaps.json` shows the effect.
