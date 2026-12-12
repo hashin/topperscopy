@@ -93,7 +93,7 @@ node ocr-pipeline.mjs freepass --limit 20       # free heuristic
 GEMINI_API_KEY=… node ocr-pipeline.mjs gemini --requests 50   # key from your own account; never commit it
 node ocr-pipeline.mjs status
 ```
-`setup-ocr-vm.sh` bootstraps a fresh Ubuntu box (apt packages, Node 20) for long runs under `tmux`.
+`setup-ocr-vm.sh` bootstraps a fresh Ubuntu box (apt packages, Node 26) for long runs under `tmux`.
 **Never paste an API key into chat or commit it**; repo secrets are set by the owner with `gh secret set NAME`.
 
 ### Where the numbers stand

@@ -1622,3 +1622,19 @@ With the service worker: 25 files cached, all replaced after a `copyV` change, o
 **Asked.** Shorten it: Bing Webmaster Tools' URL Inspection flagged "Meta Description too long or too short" (244 characters).
 **Did.** `build.js` `META` block and the matching line in `index.html`: now 143 characters, same three counts (questions, copies, transcripts). `og:` and `twitter:` descriptions unchanged.
 **Verified.** `node build.js` ok, `npm run check` 46/46, the built tag measures 143. Not yet re-inspected in Bing (needs a deploy and a recrawl).
+
+## 2026-12-12 — Node 20 → 26, with the dependency and action upgrades (DECISION-56)
+**Asked.** Test Dependabot PRs 60 and 61; then "upgrade everything to the latest Node … complete the work, testing etc. so that we can deploy
+it without breaking the system".
+**Did** (branch `node-26`). Node 26 in all ten workflows and `setup-ocr-vm.sh`; applied PR 60 and PR 61; added the `deps` CI job and
+`tools/deps-smoke.mjs`; updated four wiki lines that named Node 20.
+**Verified.** `node build.js` byte-identical on Node 20 and 26; `npm run check` 46/46; old-vs-new comparison in DECISION-56. The smoke script
+passes on both real stacks and fails on `pdfjs-dist` 6 + Node 20. All workflow YAML parses.
+**Not tested.** Nothing ran on a GitHub runner or against a real service: the actions `upload-pages-artifact` v5, `deploy-pages` v5,
+`download-artifact` v8, `upload-artifact` v7 and `cache` v6; Linux builds of `sharp` and `pdfjs-dist` (the `deps` job does this on the PR);
+real R2, Internet Archive and Gemini credentials; `setup-ocr-vm.sh` (needs an Ubuntu box). `upload-pages-artifact` v4+ omits dot-files, so
+`/.claude/launch.json` and `/.nojekyll` will stop being served; neither is needed.
+**Mistake to remember.** `tools/mirror-pdfs.mjs` has its manifest path fixed (`MIRROR_MANIFEST` is read by `wayback-save.mjs` only). A first mock
+run therefore worked from the real manifest and its `check` probed real publisher links for a few minutes (8-byte reads, written only to a
+scratch copy). The harness now refuses any non-local `fetch`.
+**After merge.** Watch the deploy; dispatch "R2 monthly check" (read-only, real R2 keys); read the next "OCR — Gemini vision pass" log.

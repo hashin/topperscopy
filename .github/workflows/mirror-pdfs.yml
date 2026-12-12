@@ -42,9 +42,9 @@ jobs:
     timeout-minutes: 350
     if: ${{ vars.MIRROR_ENABLED == 'true' }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: 20 }
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
 
       - name: Signing self-test
         run: node tools/mirror-pdfs.mjs selftest
