@@ -1638,3 +1638,9 @@ real R2, Internet Archive and Gemini credentials; `setup-ocr-vm.sh` (needs an Ub
 run therefore worked from the real manifest and its `check` probed real publisher links for a few minutes (8-byte reads, written only to a
 scratch copy). The harness now refuses any non-local `fetch`.
 **After merge.** Watch the deploy; dispatch "R2 monthly check" (read-only, real R2 keys); read the next "OCR — Gemini vision pass" log.
+
+## 2026-12-12 — PR 63's `build` red: `BUDGET search index`, ceiling 175 → 200 KB
+**Found.** CI builds the branch merged with `main`; `main` alone is 45/46 (175.8 KB against 175) on Node 20 and on Node 26, so the Node
+upgrade is not the cause. The OCR commit 3434aa6 added 338 copies and 4,598 answers (+5.1 KB).
+**Did.** `tools/check.mjs` ceiling 200 with the reason; DECISION-33 amendment.
+**Not done.** The split by paper part. It is due when the index reaches 200 KB, and OCR is still adding to it.

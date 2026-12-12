@@ -1668,6 +1668,10 @@ identical rows* saves ~3 KB of 98 (31,039 rows have 7,053 distinct values, but t
 it sits at 29.95 of its 30 KB. So the ceiling was raised, which is what `check.mjs` asks for when the corpus outgrows one. Cost to a visitor: ~9 KB more on the first search (once, then cached).
 **Revisit if** the file passes ~200 KB: then split the rows by paper part (the client already fetches parts separately), so a query reads only the parts it needs.
 
+**Amendment (2026-12-12) — the `search index` budget goes 175 → 200 KB.** One OCR batch (commit 3434aa6: +338 copies, +4,598 answers, now
+129,157 answers over 34,463 questions and 8,760 copies) took the file from 170.7 to 175.8 KB and turned `main` red. Growth again, so the ceiling
+moves to the split point above and no further: at 200 KB, split the rows by paper part. Cost to a visitor: ~5 KB more on the first search.
+
 ## DECISION-34 — A unanimous `rank_N` in a file name fills a missing AIR; the rest are dumped for a human
 *2026-11-10, GitHub issue #2 ("Missing AIRs for certain toppers … create a dump of missing data points and get it rectified via a script").*
 
