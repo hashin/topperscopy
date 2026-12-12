@@ -102,7 +102,7 @@
   var SHARD_DV = {};      // shard -> [content hash of each part's -deep file, '' = none] (DECISION-28)
   var GOT = {};           // 'shard:part' and 'shard:part:deep' -> true once attached
   var PART_P = {};        // 'shard:part' -> promise of that part being indexed; its -deep file attaches only after it
-  var IX = null;          // data/ix-refs.json: { b, ids, rows, parts, keys }, plus copies / byCopy once used (DECISION-33)
+  var IX = null;          // data/ix-refs.json: { b, ids, rows, parts, keys }, plus copies once used (DECISION-33)
   var IX_T = {};          // bucket key -> { token: [question numbers] }
   var IX_ERR = false, IX_RETRIED = false;
   var IX_REFS = 'data/ix-refs.json';
@@ -123,9 +123,9 @@
       .then(function () { location.reload(); });
   }
 
-  function load(url, fresh, low) {
+  function load(url, fresh) {
     if (!LOADS[url]) {
-      var opts = {}; if (HEALED || fresh) opts.cache = 'reload'; if (low) opts.priority = 'low';
+      var opts = {}; if (HEALED || fresh) opts.cache = 'reload';
       LOADS[url] = fetch(url, opts).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + url); return r.json(); })
         .catch(function (e) { delete LOADS[url]; throw e; });
     }
@@ -137,14 +137,14 @@
     var n = SHARD_PARTS[name] || 1, v = (deep ? SHARD_DV : SHARD_V)[name] || [];
     return 'data/questions-' + name + (n > 1 ? '-' + (i + 1) : '') + (deep ? '-deep' : '') + '.json' + (v[i] ? '?v=' + v[i] : '');
   }
-  function ensurePart(name, i, low) {
+  function ensurePart(name, i) {
     var k = name + ':' + i;
     if (PART_P[k] || SHARD_ERR[name]) return;
-    return PART_P[k] = load(partUrl(name, i), false, low).then(function (d) {
+    return PART_P[k] = load(partUrl(name, i)).then(function (d) {
       if (!d.ids) return staleShard(name, 'format');
       var sh = SHARDS[name] || (SHARDS[name] = { questions: [], fragments: [], byCopy: {}, cut: {} });
       if (indexShard(d, name, sh) < (d.questions.length + d.fragments.length) / 2) return staleShard(name, 'refs');
-      GOT[k] = true; onShardLoaded(name, low);
+      GOT[k] = true; onShardLoaded(name);
     }, function (e) {
       var msg = String(e && e.message || e);
       SHARD_ERR[name] = true; track('data_error', { message: 'shard ' + name + ' ' + msg.slice(0, 100) }); rerender();
@@ -189,21 +189,11 @@
     pump();
   }
   function pump() {
-    while (QUEUE.length && ACTIVE < (QUEUE[0].low ? 2 : 4)) {
-      var j = QUEUE.shift(), p = j.deep ? ensureDeep(j.name, j.i) : ensurePart(j.name, j.i, j.low);   // a -deep job overtaken by its part's: the next render asks again
+    while (QUEUE.length && ACTIVE < 4) {
+      var j = QUEUE.shift(), p = j.deep ? ensureDeep(j.name, j.i) : ensurePart(j.name, j.i);   // a -deep job overtaken by its part's: the next render asks again
       if (p) { ACTIVE++; p.then(done, done); }
     }
     function done() { ACTIVE--; pump(); }
-  }
-  // Someone who searched once searches again: after their first result, the rest of the text trickles in behind anything
-  // they ask for, so the next search has no text to wait for. Someone who only browses never pays for it.
-  var TRICKLED = false;
-  function trickle() {
-    var c = navigator.connection || {};
-    if (TRICKLED || c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType || '')) return;
-    TRICKLED = true;
-    BY_SIZE.forEach(function (n) { eachPart(n, function (i) { if (!PART_P[n + ':' + i]) QUEUE.push({ name: n, i: i, low: true }); }); });
-    pump();
   }
 
   /* ---------- the search index (DECISION-33) ---------- */
@@ -249,15 +239,6 @@
     return out;
   }
   function gotAll(parts) { return parts.every(function (p) { return GOT[p[0] + ':' + p[1]]; }); }
-  // a copy's own question numbers
-  function copyQs(c) {
-    if (!IX.byCopy) {
-      IX.byCopy = {};
-      var copies = ixCopies();
-      IX.rows.forEach(function (row, n) { row.forEach(function (ci) { var x = copies[ci]; if (x) (IX.byCopy[x.u] = IX.byCopy[x.u] || []).push(n); }); });
-    }
-    return IX.byCopy[c.u] || [];
-  }
   function ensureSyllabus() {
     if (SYL || LOADS['data/topics.json']) return;
     load('data/topics.json').then(function (s) { SYL = s; fillSyllabus(); fillPracticeSyl(); }, function () {});
@@ -309,38 +290,39 @@
     if (paper === 'Optional' || isOptional(paper)) return ['optional'];
     return [paper.toLowerCase()];
   }
-  // a copy's question rows, or null while the parts holding them (the index says which) download
+  // a copy's question rows, or null while they download: from its paper when that is here, else from its own small file
   function copyRows(c) {
     var name = shardOf(c.p), rows = (SHARDS[name] || { byCopy: {} }).byCopy[c.u] || [];
     if (loaded(name)) { if (rows.some(isCut)) need([name]); return rows; }
-    ensureIx();
-    if (IX_ERR) { need([name]); return null; }
-    if (!IX) return null;
-    var parts = partsOfQs(copyQs(c));
-    needParts(parts, true);
-    if (!gotAll(parts)) return null;
-    if (rows.some(isCut)) needParts(parts);
-    return rows;
+    return copyFile(c, name);
   }
   function isCut(r) { return r.q.cut; }
-  // a copy's rows matching the query; qs = its question numbers from the index
+  // data/c/<id>.json: one copy's questions, full text (~2 KB) — a card no longer waits for the ~100 KB parts they sit in.
+  // If it fails (a deploy renamed the set under an old copies.json), the card falls back to its whole paper.
+  var CROWS = {};
+  function copyFile(c, name) {
+    var id = cid(c.u), url = 'data/c/' + id + '.json?v=' + DB.copyV;
+    if (CROWS[id]) return CROWS[id];
+    if (CROWS[id] === false || !DB.copyV) { need([name]); return null; }
+    if (!LOADS[url]) load(url).then(function (d) {
+      CROWS[id] = d.map(function (r) { return { q: { txt: r[0], lc: r[0].toLowerCase(), m: r[2], w: r[3] }, page: r[1] }; });
+      rerenderSoon();
+    }, function () { CROWS[id] = false; rerenderSoon(); });
+    return null;
+  }
+  // a copy's rows matching the query (qs.ts = the terms its name does not cover); a word only in the cut-off end of a
+  // long question waits for that paper's -deep file
   function matchedRows(c, qs) {
-    if (!IX) return null;
-    var parts = partsOfQs(qs);
-    needParts(parts, true);
-    if (!gotAll(parts)) return null;
-    var all = SHARDS[shardOf(c.p)].byCopy[c.u] || [];
-    var rows = all.filter(function (r) { return matches(r.q.lc, qs.ts, state.mode); });
-    // -deep only for what is on screen: a cut question, or a word only in the end of a long one
-    if (rows.length < qs.length || rows.some(isCut)) needParts(parts);
-    return rows.length || !deepWaiting(parts) ? rows : null;
+    var rows = copyRows(c), name = shardOf(c.p);
+    if (!rows) return null;
+    rows = rows.filter(function (r) { return matches(r.q.lc, qs.ts, state.mode); });
+    return rows.length < qs.length && loaded(name) && !ready(name) ? null : rows;
   }
   var PRACTICE_WANTED = false, practiceIntent = null, ANY_PICK = '';   // Practice "Any": the one paper picked while none is here
-  function onShardLoaded(name, low) {
+  function onShardLoaded(name) {
     if (loaded(name)) track('shard_loaded', { shard: name });
     if (name === 'optional' && practiceIntent && loaded(name)) { openPracticeFor(practiceIntent); practiceIntent = null; }
-    // a trickled part changes nothing on screen unless something there waits for it
-    if (!low || PRACTICE_WANTED || state.view !== 'browse' || state.qview === 'questions' || $('#results .q.loading')) rerenderSoon();
+    rerenderSoon();
   }
   // Shards arriving within 150 ms share one render: from the service-worker cache all 7 land within a second, and each
   // used to re-run the search and rebuild the cards (~260 ms on a mid-range phone, PERF-AUDIT-2026-10-04 G4).
@@ -793,7 +775,6 @@
     }
     appendCards(list, 0, state.shown, box, open, null);
     if (list.length > state.shown) box.appendChild(moreButton(list, box));
-    if (totalQ && !res.loading && !$('.q.loading', box)) trickle();
   }
   function openIds(box) { var o = {}; $$('.copy[open]', box).forEach(function (n) { o[n.getAttribute('data-i')] = 1; }); return o; }
   function emptyBox(big, small) { return el('div', { class: 'empty' }, [el('div', { class: 'big' }, [big]), el('div', {}, [small])]); }

@@ -366,3 +366,6 @@ Wants: the PYQs themselves (not just the ones toppers happened to answer) browsa
 Wants: a durable, current list of under-read copies, and the reason for each (question-paper layout in particular), to drive later OCR methods. Done as DECISION-48;
 the fixes followed the same day ("start on the pipeline fixes in OCR-GAPS.md"): DECISION-49. Item 4 (cluster members borrowing a
 sibling's questions): Hashin chose "read cluster members too" — DECISION-50.
+
+- **A search-only backend (2026-12-01).** Hashin asked whether "a server backed model is better for us" and to prototype it, checking first whether it is
+  necessary. It is not: per-copy question files, static, gave nearly all the gain (DECISION-55).

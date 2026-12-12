@@ -46,7 +46,7 @@ threshold (GS: 8; optionals: `min` = 3, with word-start matching). Applies `syll
 - `writeShards()` — `questions-<paper>[-N].json` and `-deep.json`; `serializeShardPart()`; parts via `partOf()`.
 - `writeCopies()` — `copies.json` (incl. `shardParts`, `shardV`, `shardDV`, `sylN`, `copyV`).
 - `writeSearchIndex()` — `ix-refs.json` and `ix/<xx>.json`. Tokens come from `ixTokens()`, the same tokeniser the app uses.
-- `writeCopyFiles()` — `data/c/<copyId>.json` *(branch `search-server-prototype` only)*.
+- `writeCopyFiles()` — `data/c/<copyId>.json`, one copy's questions each.
 
 ### 7. Interviews (`writeInterviews()`)
 Maps `interviews.json` straight through into `interview-list.json` and one `iv/<id>.json` per transcript. Facet counts

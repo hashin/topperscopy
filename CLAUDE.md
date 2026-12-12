@@ -26,7 +26,7 @@ an ADR to `docs/DECISIONS.md` for any non-obvious choice, and `npm run check` mu
 
 ## Do not open these with a file reader — large, generated, gitignored
 
-`data/copies.json`, `data/questions-*.json`, `data/topics.json`, `data/ix-refs.json`, `data/ix/`, `data/interview-list.json`, `data/iv/`,
+`data/copies.json`, `data/questions-*.json`, `data/topics.json`, `data/ix-refs.json`, `data/ix/`, `data/c/`, `data/interview-list.json`, `data/iv/`,
 `toppers*.html`, `topper/`, `question/`, `paper/`, `optional/`, `sitemap*.xml`, `llms.txt`, `robots.txt`,
 `data/pyq/`, `pyq/`, `dataset/` (all written by `build.js`), and the big source files `data/questions.csv` (9 MB), `data/pyq.json` (8.8 MB),
 `data/link-copies.json` (2.4 MB), `data/optionals.json`, `data/interviews.json` (11.5 MB). Inspect them
@@ -83,6 +83,8 @@ fragments) are deduped separately as `fragments` (containment only). 5. **Syllab
   position, and a part carries no date, so one changed question changes one part (DECISION-27). `copies.json` carries
   `shardParts` (N per paper), `shardV` (a content hash per part), `shardDV` (per part, the `-deep` file's hash or
   `''`) and `sylN` (questions per syllabus node, for the filter's counts): the app requests `…-N.json?v=<hash>` and the service worker serves that URL cache-first for good. `node tools/perf/sizes.mjs` prints the payload by stage.
+- `data/c/<copyId>.json` — one copy's questions, `[[text, page, marks, words], …]`, full text; what a card reads (DECISION-55, INV-28). `copies.json.copyV` stamps the
+  whole set (`?v=`, cache-first in the service worker).
 - `data/ix-refs.json` — `{b, ids:[copyId], rows:[[index into ids, once per answer]], parts:[[paper, part, first row]], keys:[bucket]}`; a row number is a
   question number, running part by part in each part's file order (questions, then fragments). `data/ix/<key>.json` — `{b, t:{token:[gaps between question numbers]}}`,
   key = the token's first two letters (non `a-z0-9` as `_hex`). `b` stamps a build: numbers only mean something between files with one stamp (DECISION-33, INV-24).
@@ -117,16 +119,16 @@ Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with �
 
 - **Boot:** `load('data/copies.json')` → `COPIES` (flat, each with its topper `T` attached), `COPYBYURL`, facets,
   first 25 cards. Question text is not prefetched (only `topics.json` on idle): browsing costs no text. Parts join their paper's shard one by one. Every download goes
-  through one queue (`need()` = whole papers, smallest first; `needParts()` = the parts on screen, ahead of everything), 4 at a time, `-deep` files after parts. After the first search with a text
-  match, `trickle()` queues the remaining parts at low priority, 2 at a time, not on Save-Data/2G/3G (DECISION-33).
+  through one queue (`need()` = whole papers, smallest first; `needParts()` = the parts on screen, ahead of everything), 4 at a time, `-deep` files after parts. A card reads its copy's own
+  `data/c/` file unless its whole paper is already loaded (DECISION-55); nothing trickles in after a search.
   Shard arrivals within 150 ms share one re-render, and a plain browse list is not re-rendered at all. Shard requests wait for `copies.json` (it names the parts); a stale or
   404 shard heals the page once or says "Search is unavailable" (DECISION-26). `load(url)` memoises one fetch per URL.
 - **Search (DECISION-33):** `terms()` = lowercase words, punctuation dropped; the same tokens the index was built from. A topper-name hit comes from `COPIES` (always ready). A
   text hit: `textHits()` fetches `ix-refs.json` and one bucket per term, intersects per question, and maps to copies, with no question text. A term matches at the start of a word
   (`wordAt()`); a lone letter or digit is a whole word. "Exact phrase" also reads the text of its candidates. If a needed file is still loading, `#resultmeta` says "Searching inside N
   copies…" and never prints a zero. "Best match" = name hit ≫ number of matched questions. Paper chips: GS1–4, Essay, Other, **Optionals** (every optional subject).
-- **Cards:** one `copyCard()` for every kind of copy; with a text match it lists only the matched questions (`matchedRows()`: fetches the parts holding them, then re-checks with `matches()`),
-  otherwise every question from the copy's parts (`copyRows()`, `byCopy` reverse map). `-deep` loads only for a cut row on screen. Every change rebuilds the first
+- **Cards:** one `copyCard()` for every kind of copy; with a text match it lists only the matched questions (`matchedRows()`: reads the copy's rows, then re-checks with `matches()`),
+  otherwise every question of the copy (`copyRows()`). Every change rebuilds the first
   `state.shown` cards and re-opens the ones that were open; "Show more" appends before its own button.
 - **Questions view** (`#qview`) and the **syllabus filter** (`#syl`, from `data/topics.json`, GS papers then every optional subject) read whole papers via `need()`. **Practice**
   `<dialog>` (random question, prefers ≥3 answers; "Any" = a paper already here, else one at random; Optional → Subject → Topic; `localStorage tc-practice` = `{seen:{<paper> | opt:<subject>[:<topic>]:[fnv(text)]},

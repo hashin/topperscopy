@@ -1593,3 +1593,13 @@ check; gating deploys on it was left alone (it would change how a moderator appr
 **Verified.** `npm run check` 41/41; BFS from the home page over the generated HTML reaches all 9,502 question pages and all 1,926 topper pages (0 orphans), 0 dead links; JSON-LD parses on every new page type.
 **Not done / not verified.** Nothing committed or pushed; the `wiki` branch still carries the other session's prototype. Deploy size grows ~46 MB (interviews) — `_site` size on the next real deploy not measured. Whether the engines index the new pages is only knowable from Search Console / Bing after deploy.
 
+
+## 2026-12-12 — Per-copy question files finished on current `main` (DECISION-55, INV-28)
+**Asked.** "Tell me what is left" of the uncommitted work, and finish what can be finished.
+**Found.** The SEO and wiki work was already merged; only the 2026-12-01 search prototype (branch `search-server-prototype`, never committed) was left. Its draft ADR was
+numbered 42, which `main` has since used.
+**Did** (branch `per-copy-files`). Ported `build.js`/`app.js` changes onto `main`; added its pre-merge items — `copy file` budget, `INV-28`, `sw.js` cache-first and pruning
+for `data/c/`, removed the dead `low` queue flag and the unused `SEARCH_API` hook (the Worker code is left out; it stays in the maintainer's main checkout, uncommitted).
+**Verified.** `npm run check` 46/46; INV-28 fails on a tampered file. A/B against `main` in Chrome (table in DECISION-55): same results and card rows, mostly ~4–10 s faster.
+With the service worker: 25 files cached, all replaced after a `copyV` change, offline search still renders, no page errors. With `data/c/` missing, cards fall back to the shards.
+**Not done.** Not measured on a real phone or the live site. The Questions view, Practice and Optionals tab were not re-tested by hand (they read the shards, unchanged).

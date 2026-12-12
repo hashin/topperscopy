@@ -71,7 +71,7 @@ every `*.md` (except `dataset/README.md`) and the maintainer scripts. INV-11 fai
 | `data/ix-refs.json` | `{b, ids:[copyId], rows:[[index into ids, once per answer]], parts:[[paper,part,first row]], keys:[bucket]}` | Search: question number → copies and which part holds its text. |
 | `data/ix/<xx>.json` | `{b, t:{token:[gaps between question numbers]}}`, key = first two letters of the token (non `a-z0-9` as `_hex`) | Search: one bucket per query term. |
 | `data/topics.json` | `{version, papers:{<paper or optional subject>:{name,nodes:[{id,t,g?}]} \| {name,same:[…]}}}` | Topic pickers and tags (no keywords). |
-| `data/c/<copyId>.json` | *(branch `search-server-prototype` only)* one copy's questions, full text | Cards (DECISION-42, proposed). |
+| `data/c/<copyId>.json` | One copy's questions, full text, `[[text, page, marks, words], …]` | Cards (DECISION-55). |
 | `data/interview-list.json` | `{generated,total,boards,years,optionals,states,interviews:[{i,b,n,d,y,s,o,st,k,h,e,mk,marks,q,w,v,u}]}` | Interviews tab boot file. |
 | `data/iv/<id>.json` | a bare JSON string — the transcript | One fetch per opened interview. |
 | `topper/<slug>/`, `question/<slug>/`, `paper/<gs1…>/`, `optional/<subject>/` | static HTML | crawlers, no-JS users, deep links |

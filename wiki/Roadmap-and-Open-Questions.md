@@ -5,12 +5,6 @@ Nothing here is a promise. It is the honest list of what is unfinished, undecide
 
 ## Waiting on a decision
 
-### DECISION-42 — per-copy question files (proposed)
-Question: would a backend make search faster? A Cloudflare Worker search server was prototyped (`worker/`, branch `search-server-prototype`), and
-GA4 traffic was consulted. Conclusion recorded 2026-12-01: **a server is not needed**; instead a card could read its own copy's questions from a
-small per-copy file (`data/c/`). Not merged. Merging means: finish the build step, add the checks, measure on throttled Chrome against the
-current build, then decide. Until then DECISION-33 stands.
-
 ### Same-name different-person collisions
 `nameKey()` canonicalises spelling only, so two different people with one name would silently merge. These were **deliberately held out** of the
 2026-12-01 sweep until the owner says "same person" or "different":

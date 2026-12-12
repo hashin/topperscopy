@@ -10,6 +10,8 @@
    Search index (DECISION-33): data/ix/<key>.json?v=<build> follows the same cache-first rule. data/ix-refs.json, which names
    the build, is stale-while-revalidate like the rest: old refs and old buckets still agree with each other. When a bucket
    from a newer build shows up, the app asks for the refs with cache:'reload', and that one must reach the network.
+   Per-copy questions (DECISION-55): data/c/<id>.json?v=<set hash> is cache-first. The hash names the whole set, so when a
+   new one is fetched every file of an older set is dropped — most would never be asked for by the same name again.
    UPSC PYQs (DECISION-46): data/pyq/<subject>.json?v=<hash> is cache-first too — the hash comes from data/pyq/index.json,
    which is stale-while-revalidate like the rest. assets/pyq.js is not precached: most visitors never load it.
    Bump VERSION on any shell change to force a full refresh. */
@@ -51,7 +53,7 @@ self.addEventListener('fetch', function (e) {
     }).catch(function () { return caches.match(url.pathname); }));
     return;
   }
-  if (/\/data\/(questions-[a-z0-9-]+|ix\/[a-z0-9_]+|pyq\/[a-z0-9-]+)\.json$/.test(url.pathname) && /^\?v=[0-9a-f]+$/.test(url.search)) {
+  if (/\/data\/(questions-[a-z0-9-]+|ix\/[a-z0-9_]+|c\/[a-z0-9]+|pyq\/[a-z0-9-]+)\.json$/.test(url.pathname) && /^\?v=[0-9a-f]+$/.test(url.search)) {
     e.respondWith(caches.open(VERSION).then(function (c) {
       return c.match(e.request).then(function (hit) {
         if (hit) return hit;
@@ -59,7 +61,11 @@ self.addEventListener('fetch', function (e) {
           if (res && res.ok) {
             c.put(e.request, res.clone());
             c.keys().then(function (ks) {
-              ks.forEach(function (k) { var u = new URL(k.url); if (u.pathname === url.pathname && u.search !== url.search) c.delete(k); });
+              var set = url.pathname.indexOf('/data/c/') >= 0;   // one hash for all of data/c/
+              ks.forEach(function (k) {
+                var u = new URL(k.url), same = set ? u.pathname.indexOf('/data/c/') >= 0 : u.pathname === url.pathname;
+                if (same && u.search !== url.search) c.delete(k);
+              });
             });
           }
           return res;

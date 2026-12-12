@@ -127,17 +127,10 @@ CLAUDE.md      project map for AI sessions (kept accurate; read by every new ses
 2. **Idle.** `topics.json` (syllabus titles, ~10 KB) is fetched when idle. No question text is prefetched.
 3. **User searches `federalism`.** App fetches `ix-refs.json` (~125 KB gz, once) and `ix/fe.json` (one bucket per term).
    Intersecting postings gives every matching question number → every copy and a ranking, without any question text.
-4. **Cards need rows.** For the cards on screen, the app fetches the question parts that hold those questions
-   (`questions-gs2-1.json?v=<hash>`), re-checks the text with `matches()`, and fills in rows. Long rows pull their
-   `-deep` file.
-5. **Next search.** After the first text search the remaining parts trickle in at low priority (not on Save-Data/2G/3G),
-   so the next query rarely waits on text.
+4. **Cards need rows.** Each card on screen fetches its own copy's file, `data/c/<copyId>.json?v=<hash>` (~2 KB),
+   re-checks the text with `matches()`, and fills in rows (DECISION-55).
+5. **Next search.** Nothing trickles in afterwards: the next query's cards need only their own small files.
 6. **Return visit.** The service worker serves cached shell and data; unchanged parts never hit the network again.
-
-> **On the `search-server-prototype` branch** (DECISION-42, proposed, not merged) cards read a tiny
-> per-copy file `data/c/<copyId>.json` instead of fetching shard parts, and the trickle is removed. Measured, this
-> takes a cold slow-4G complete search from 6.6–13.4 s to 4.6–4.8 s. A Cloudflare Worker search API was also built and
-> would add ≤ ~0.5 s of gain, so it is parked in `worker/`. See [Roadmap & open questions](Roadmap-and-Open-Questions.md).
 
 ## Technology choices at a glance
 
