@@ -2171,6 +2171,24 @@ Sociology-only toppers' pages. (4) `stats` no longer counts the `Unknown` bucket
 **Reverse if.** Search Console reports the interview or topic pages as "Crawled – not indexed" in bulk — then merge (one page per board-year) rather than add more. Or if the source channel objects to
 re-publication of transcripts: delete `writeInterviewPages()` and the sitemap line.
 
+## DECISION-54 — Changed URLs are sent to IndexNow after each deploy (2026-12-12)
+*active · cites INTENT-23, DECISION-52*
+
+**Context.** ~19,000 pages, and Hashin wants them found. IndexNow lets a site tell Bing, Yandex, Seznam and Naver which URLs
+changed. Google does not take part.
+
+**Decision.**
+1. The key is a public file at the site root, `<32 hex>.txt`. It is not a secret: anyone holding it can only tell search
+   engines to re-crawl this site's own URLs.
+2. `deploy.yml` snapshots the live sitemap URLs, builds, and sends only the URLs added or removed (`tools/indexnow.mjs`), from
+   a separate job after the deploy. A first or repair push of everything is manual: `gh workflow run deploy.yml -f indexnow_all=true`.
+3. The difference is taken from the built sitemaps, not the deployed site, which can serve the old ones from cache for minutes.
+4. A failure only warns. No snapshot means nothing is sent.
+
+**Rejected.** Sending every URL on every deploy (OCR passes deploy several times a day). A committed list of past URLs (the live
+sitemaps already are that list).
+
+**Limits.** A page whose text changes under the same URL is not re-sent. URLs in a failed batch are not retried.
 
 ## DECISION-55 — A card reads its own copy's questions from a small file; no search server
 *2026-12-12 · active once merged · amends DECISION-33 (supersedes its trickle and "fetch the parts holding the open cards' questions") · cites INTENT-2, INTENT-8, DECISION-1*

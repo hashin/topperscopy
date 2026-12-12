@@ -306,6 +306,10 @@ Hashin, after the SEO audit: "Add the interview pages to the sitemap. … the op
 the right counts, and do not lose the site's presence in Google's AI answers. Built as DECISION-53 (guard: INV-27).
 
 
+## INTENT-23 — New and removed pages are announced to search engines (2026-12-12)
+Hashin, after the SEO release: "set up IndexNow". Free and static like the rest; a search engine's outage must never break a
+deploy. DECISION-54.
+
 ## Open questions Hashin has not settled
 
 Record them here rather than guessing. Move them into an `INTENT-n` once he decides.

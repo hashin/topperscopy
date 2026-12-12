@@ -1593,6 +1593,16 @@ check; gating deploys on it was left alone (it would change how a moderator appr
 **Verified.** `npm run check` 41/41; BFS from the home page over the generated HTML reaches all 9,502 question pages and all 1,926 topper pages (0 orphans), 0 dead links; JSON-LD parses on every new page type.
 **Not done / not verified.** Nothing committed or pushed; the `wiki` branch still carries the other session's prototype. Deploy size grows ~46 MB (interviews) — `_site` size on the next real deploy not measured. Whether the engines index the new pages is only knowable from Search Console / Bing after deploy.
 
+## 2026-12-12 (cont.) — IndexNow (DECISION-54)
+
+**Did.** Key file at the root, `tools/indexnow.mjs` (snapshot / diff / submit), and in `deploy.yml` a snapshot step, a diff step
+and an `indexnow` job after the deploy, with an `indexnow_all` dispatch input.
+
+**Verified.** 9 cases against a mock site and endpoint (diff, batching by 10,000, dry run, 429, wrong live key, no snapshot).
+Against production, read-only: 19,271 live URLs, 0 changed by a build of `main`; the deploy rsync stages the key file.
+
+**Not verified.** No request has reached api.indexnow.org, and the workflow has not run on GitHub. After the merge, run it once
+with `indexnow_all=true` and read the `indexnow` job's log for a 200 or 202.
 
 ## 2026-12-12 — Per-copy question files finished on current `main` (DECISION-55, INV-28)
 **Asked.** "Tell me what is left" of the uncommitted work, and finish what can be finished.
