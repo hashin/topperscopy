@@ -37,6 +37,11 @@ const SITE = 'https://topperscopy.hashin.me';
 const PAPERS = ['GS1', 'GS2', 'GS3', 'GS4', 'Essay', 'Other'];   // everything else is an optional subject
 const ATTRIBUTION = 'Community compilation of public UPSC Mains answer copies. PDFs belong to their publishers and are mirrored here so they stay available. Some older GS/Essay text derives from earlier open community compilations.';
 
+// The Analytics tag, taken from index.html so there is one copy of it (DECISION-58). index.html's app sends its own page
+// views (send_page_view: false); a static page has no app, so it sends one here.
+const GA = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/<!-- GA:START -->([\s\S]*?)<!-- GA:END -->/)[1]
+  .replace(/\/\*[\s\S]*?\*\/\s*/g, '').trim() + "\n<script>gtag('event', 'page_view');</script>";
+
 /* ======================================================================
  * 1. Helpers
  * ====================================================================== */
@@ -1370,6 +1375,7 @@ function pageShell({ title, description, canonical, jsonLd, crumbs, body, robots
 <meta name="twitter:image" content="${SITE}/assets/og.jpg">
 <style>${MINI_CSS}</style>
 ${jsonLd ? `<script type="application/ld+json">${ldJson(jsonLd)}</script>` : ''}
+${GA}
 </head>
 <body>
 <header><nav class="crumb">${crumbs}</nav></header>
@@ -1818,6 +1824,7 @@ ${num > 1 ? `<link rel="prev" href="${SITE}${href(num - 1)}">\n` : ''}${num < to
 <script type="application/ld+json">
 ${ldJson(itemList)}
 </script>
+${GA}
 </head>
 <body>
 <header>

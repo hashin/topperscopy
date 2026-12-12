@@ -355,6 +355,15 @@ check('INV-9', 'DECISION-3', 'No blocking third-party script in <head>', () => {
   const lazyGa = /addEventListener\('load'[\s\S]*googletagmanager\.com\/gtag\/js/.test(head);
   return { ok: !bad.length && lazyGa, detail: bad.length ? 'blocking: ' + bad[0][1] : !lazyGa ? 'gtag.js is no longer loaded after the load event' : `${ext.length} external head script(s); gtag.js loads after load + idle` };
 });
+check('INV-29', 'DECISION-58', 'Static pages carry the Analytics tag and send a page view; only the live host loads gtag.js', () => {
+  // one page per template: pageShell() (hubs, toppers, questions, interviews) and the toppers.html index
+  const guard = "if (location.hostname === 'topperscopy.hashin.me') addEventListener('load'";
+  const bad = ['index.html', 'toppers.html', 'paper/gs1/index.html', 'interviews/index.html'].filter(f => {
+    const s = read(f);
+    return !s.includes(guard) || (f !== 'index.html' && !s.includes("gtag('event', 'page_view')"));
+  });
+  return { ok: !bad.length, detail: bad.length ? 'tag or live-host guard missing: ' + bad.join(', ') : 'both templates tagged; localhost loads nothing' };
+});
 check('INV-10', 'DECISION-4', 'Every generated path is gitignored and untracked', () => {
   const ig = read('.gitignore');
   const notIgnored = GENERATED.filter(g => !ig.split('\n').includes(g));
