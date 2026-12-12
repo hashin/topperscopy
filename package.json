@@ -12,7 +12,7 @@
     "update-hero": "node update-hero.mjs"
   },
   "dependencies": {
-    "pdfjs-dist": "^4.10.38",
-    "sharp": "^0.35.4"
+    "pdfjs-dist": "^6.5.438",
+    "sharp": "^0.35.6"
   }
 }
