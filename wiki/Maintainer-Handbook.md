@@ -7,7 +7,7 @@ first; it defines the protocol this page assumes.
 
 ```bash
 git clone https://github.com/hashin/topperscopy && cd topperscopy
-node --version            # Node 20+ (CI uses 20)
+node --version            # CI uses 26; the OCR libraries need 22.13+
 node build.js             # ~3 s, zero dependencies — generates everything
 npm run check             # ~2 s — every invariant + gzip budget; must print "N/N passing"
 python3 -m http.server 8766 --bind 127.0.0.1 --directory .    # preview at http://127.0.0.1:8766/

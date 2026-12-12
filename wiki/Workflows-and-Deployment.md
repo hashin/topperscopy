@@ -7,7 +7,7 @@ Hosting is **GitHub Pages**, built by Actions (Settings → Pages → Source: *G
 
 `.github/workflows/deploy.yml` ("Build & deploy"), on every push to `main` (and manually):
 
-1. checkout, Node 20;
+1. checkout, Node 26;
 2. `node build.js` — generates every data file, static page, sitemap and `dataset/`;
 3. `rsync` the **servable subset** into `_site/`, excluding `.git`, `.github`, `node_modules`, `.ocr`, every `*.md` (except
    `dataset/README.md`), `package*.json`, `build.js`, `extract.js`, `ocr-pipeline.mjs`, `setup-ocr-vm.sh`, `ocr-yield.json`, `tools/`,

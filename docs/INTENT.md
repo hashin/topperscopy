@@ -310,6 +310,10 @@ the right counts, and do not lose the site's presence in Google's AI answers. Bu
 Hashin, after the SEO release: "set up IndexNow". Free and static like the rest; a search engine's outage must never break a
 deploy. DECISION-54.
 
+## INTENT-24 — Run on the latest Node, proven before it ships (2026-12-12)
+Hashin: "upgrade everything to the latest Node and see how much the migration can take", tested so that it can be deployed without
+breaking the system. It may wait for running jobs. DECISION-56.
+
 ## Open questions Hashin has not settled
 
 Record them here rather than guessing. Move them into an `INTENT-n` once he decides.

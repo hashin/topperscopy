@@ -137,7 +137,7 @@ CLAUDE.md      project map for AI sessions (kept accurate; read by every new ses
 | Concern | Choice | Why (decision) |
 |---|---|---|
 | Hosting | GitHub Pages, custom domain `topperscopy.hashin.me` (CNAME at Spaceship) | free, static; Netlify ruled out (INTENT-11) |
-| Build | Node 20+, no dependencies | readable by the owner (DECISION-2, INTENT-8) |
+| Build | Node 26 in CI, no dependencies | readable by the owner (DECISION-2, INTENT-8) |
 | Front end | Vanilla ES5-ish JS, one file | the critical path is the product (DECISION-2) |
 | Search | Static inverted index, word-start match | cold search stays fast as corpus grows (DECISION-33) |
 | OCR | Gemini flash-lite free tier, nightly | $0, resumable (DECISION-21) |
