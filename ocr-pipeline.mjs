@@ -18,11 +18,12 @@
  *       reads costs $0 and is written straight to data/ocr-questions.csv.
  *       Marks the rest in .ocr/clusters.json as needing a vision call.
  *
- *   node ocr-pipeline.mjs gemini [--requests N] [--source X] [--limit N]
+ *   node ocr-pipeline.mjs gemini --models a,b,… [--fallback c,d] [--minutes N] [--source X] [--limit N]
  *       PRIMARY vision OCR. Renders the top strip of every page of every
- *       not-yet-searchable booklet and asks gemini-3.5-flash-lite for the
- *       printed English question. Free tier → $0. Page-by-page resumable, stops
- *       clean on HTTP 429. Runs unattended via .github/workflows/ocr-gemini.yml
+ *       not-yet-searchable booklet and asks the listed models (MODEL_LIMITS:
+ *       Gemini Flash/Flash-Lite, Gemma 4) for the printed English question.
+ *       Free tier → $0. Page-by-page resumable; drops a model on its daily 429,
+ *       stops when all are spent or --minutes runs out. Runs unattended via .github/workflows/ocr-gemini.yml
  *       (nightly, gated on the OCR_GEMINI_ENABLED repo variable).
  *       Tesseract (`ocr`) is kept as an offline fallback but yields little on
  *       this bilingual + watermarked + handwriting-over-print corpus.
@@ -34,7 +35,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { spawnSync } from 'node:child_process';
+import { spawnSync, spawn } from 'node:child_process';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import extractMod from './assets/extract.js';
@@ -220,11 +222,12 @@ async function getPdf(url, opts = {}) {
       buf = new Uint8Array(fs.readFileSync(pdfPath));
     } else {
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 45000);
+      let t = setTimeout(() => ctrl.abort(), 45000);
       const r = await fetch(url, { signal: ctrl.signal, redirect: 'follow' });
       clearTimeout(t);
       if (!r.ok) { meta.error = `HTTP ${r.status}`; fs.writeFileSync(metaPath, JSON.stringify(meta)); return meta; }
-      buf = new Uint8Array(await r.arrayBuffer());
+      t = setTimeout(() => ctrl.abort(), 240000);                    // the headers' 45 s ended above; a body that stalls had no limit at all
+      try { buf = new Uint8Array(await r.arrayBuffer()); } finally { clearTimeout(t); }
     }
     meta.sizeKB = Math.round(buf.length / 1024);
     if (meta.sizeKB < 4) { meta.error = 'not-a-pdf'; fs.writeFileSync(metaPath, JSON.stringify(meta)); return meta; }
@@ -316,7 +319,7 @@ function sh(cmd, argv, opts = {}) {
 }
 
 /** Render one page (or its top strip) to PNG. Returns the file path, or null. */
-function renderPage(pdfPath, pageNo, heightPts, outPrefix, dpi = RENDER_DPI, frac = STRIP_FRACTION) {
+function renderArgv(pdfPath, pageNo, heightPts, outPrefix, dpi, frac) {
   const full = pageNo <= FULL_PAGE_UNTIL || frac >= 0.99;
   const argv = ['-png', '-r', String(dpi), '-f', String(pageNo), '-l', String(pageNo), '-aa', 'yes', '-aaVector', 'yes'];
   if (!full && heightPts) {
@@ -324,12 +327,36 @@ function renderPage(pdfPath, pageNo, heightPts, outPrefix, dpi = RENDER_DPI, fra
     argv.push('-x', '0', '-y', '0', '-W', '20000', '-H', String(hPx));
   }
   argv.push(pdfPath, outPrefix);
-  const r = sh('pdftoppm', argv);
-  if (r.status !== 0) return null;
-  // pdftoppm appends -N (zero padded to the page-count width); find whatever it wrote
+  return argv;
+}
+// pdftoppm appends -N (zero padded to the page-count width); find whatever it wrote
+function renderedFile(outPrefix) {
   const dir = path.dirname(outPrefix), base = path.basename(outPrefix);
   const hit = fs.readdirSync(dir).find(f => f.startsWith(base + '-') && f.endsWith('.png'));
   return hit ? path.join(dir, hit) : null;
+}
+function renderPage(pdfPath, pageNo, heightPts, outPrefix, dpi = RENDER_DPI, frac = STRIP_FRACTION) {
+  const r = sh('pdftoppm', renderArgv(pdfPath, pageNo, heightPts, outPrefix, dpi, frac));
+  return r.status !== 0 ? null : renderedFile(outPrefix);
+}
+/** Same, without freezing the process. The main OCR pass used the synchronous one above, and the 2026-12-02 run lost 233 of
+ *  its 300 minutes to it: while pdftoppm ran, none of the 12 workers could send, read or time a request. At most RENDER_PAR
+ *  run at once (the runner has 4 cores), and the rest queue here. */
+const RENDER_PAR = Math.max(1, Math.min(4, (os.availableParallelism ? os.availableParallelism() : os.cpus().length)));
+let renderBusy = 0; const renderQ = [];
+const renderSlot = () => renderBusy < RENDER_PAR ? (renderBusy++, Promise.resolve()) : new Promise(r => renderQ.push(r));
+const renderFree = () => { const n = renderQ.shift(); if (n) n(); else renderBusy--; };
+async function renderPageAsync(pdfPath, pageNo, heightPts, outPrefix, dpi = RENDER_DPI, frac = STRIP_FRACTION) {
+  await renderSlot();
+  try {
+    const code = await new Promise(res => {
+      const c = spawn('pdftoppm', renderArgv(pdfPath, pageNo, heightPts, outPrefix, dpi, frac), { stdio: 'ignore' });
+      const t = setTimeout(() => c.kill('SIGKILL'), 120000);          // a page that never renders must not hold a slot
+      c.on('error', () => { clearTimeout(t); res(-1); });
+      c.on('close', k => { clearTimeout(t); res(k); });
+    });
+    return code === 0 ? renderedFile(outPrefix) : null;
+  } finally { renderFree(); }
 }
 
 /** Tesseract → plain text for one image. */
@@ -830,8 +857,99 @@ function questionConfidence(q) {
 
 // a booklet's cached Gemini pages: wipe them before a re-read; allNone = it was read and no page had a printed question
 const rawPages = sha => { try { return fs.readdirSync(path.join(CACHE, 'graw')).filter(f => f.startsWith(sha + '_p')); } catch { return []; } };
-const wipeRaw = sha => { for (const f of rawPages(sha)) try { fs.unlinkSync(path.join(CACHE, 'graw', f)); } catch {} };
+const wipeRaw = sha => { try { for (const f of fs.readdirSync(path.join(CACHE, 'graw'))) if (f.startsWith(sha + '_')) fs.unlinkSync(path.join(CACHE, 'graw', f)); } catch {} };   // _p strip reads and _w whole-page reads
 const allNone = sha => { const f = rawPages(sha); return f.length > 0 && f.every(x => /^\s*none\s*$/i.test(fs.readFileSync(path.join(CACHE, 'graw', x), 'utf8'))); };
+
+// A model reply → one string per image. A reply that is not a clean JSON array is read leniently: every complete string
+// literal in it, in order (flattening nested arrays), so a reply cut off mid-array still gives its first answers. Returns
+// [] when nothing is recoverable. Plain text with no string literal is not an array at all and gives [].
+function replyStrings(out) {
+  const s = String(out || '');
+  const mm = s.match(/\[[\s\S]*\]/);
+  if (mm) { try { const a = JSON.parse(mm[0]); if (Array.isArray(a)) return a.flat(3).map(x => typeof x === 'string' ? x : x == null ? '' : JSON.stringify(x)); } catch {} }
+  const at = s.indexOf('[');
+  if (at < 0) return [];
+  const got = [];
+  for (const m of s.slice(at).matchAll(/"((?:[^"\\]|\\.)*)"/g)) { try { got.push(JSON.parse('"' + m[1] + '"')); } catch { got.push(m[1]); } }
+  return got.filter(x => x !== 'json');
+}
+
+// Model debris in a stored question: a whole unparsed reply ('[ "NONE", "Q.18) …", "NONE",') or a reply's tail
+// ('… lie?", "NONE"]'), a <<CUT>> marker that ended up mid-text, a "[ SECTION A ]" banner. Returns the cleaned
+// question(s): a reply fragment is split back into its entries (NONE dropped) and each is cleaned again; an entry
+// k places after the start of a reply belongs to the k-th page after the one the reply was stored on.
+// A reply fragment is told by its brackets or a quoted NONE — not by '", "' alone, which is also what a dropped Hindi
+// quotation leaves in a GS4 "what do these quotations mean" question.
+const REPLY_FRAGMENT = /^\s*\[\s*(?:"|json\b|\[)|"\s*NONE\s*"|"\s*\]\s*$/i;
+const DEBRIS = new RegExp(REPLY_FRAGMENT.source + '|<{1,3}\\s*CUT\\s*>{1,3}|^\\s*\\[\\s*SECTION\\s+[A-Z]\\s*\\]', 'i');
+function cleanDebris(questions, paper) {
+  const essay = /essay/i.test(paper || ''), gs4 = /gs.?4|ethic/i.test(paper || '');
+  const out = [];
+  for (const q of questions || []) {
+    const t = String(q.question || '');
+    if (!DEBRIS.test(t)) { out.push(q); continue; }
+    const startsReply = /^\s*\[/.test(t) && !/^\s*\[\s*SECTION/i.test(t);
+    const pieces = REPLY_FRAGMENT.test(t)
+      ? (startsReply ? replyStrings(t + '"]') : replyStrings('["' + t.replace(/^\s*"/, '') + (/"\s*\]?\s*,?\s*$/.test(t) ? '' : '"') + ']'))
+      : [t];
+    pieces.forEach((piece, k) => {
+      const raw = String(piece).replace(/\s*<{1,3}\s*CUT\s*>{1,3}\s*/gi, ' ').replace(/^\s*\[\s*SECTION\s+[A-Z]\s*\]\s*/i, '').trim();
+      if (!raw || /^none$/i.test(raw)) return;
+      const page = q.page && startsReply ? q.page + k : q.page;
+      for (const n of questionsFromOcr(raw, page, { paper, engine: 'gemini' })) out.push({ ...q, ...n, salvaged: q.salvaged || n.salvaged });
+    });
+  }
+  const seen = new Set();
+  return out.filter(q => { const k = String(q.question).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 64); if (!k || seen.has(k)) return false; seen.add(k); return true; });
+}
+
+/* How each page of a read booklet came back, from its raw reply in .ocr/graw — shared by `gaps` (to report) and `gemini`
+ * (to re-read what went wrong). "qs" = separate questions on the page (the prompt joins a question-paper page's with " || ").
+ * A question number: "Q.3", "Q3)", or "3." at the start of a line or after a sentence. Not "3)" mid-text — that is a point
+ * in a handwritten answer the model transcribed by mistake. */
+const QMARK = /(?:^|[\n.?!"”|]\s*)(?:Q\.?\s*\d{1,2}\s*[.):-]?|\d{1,2}\s*\.)\s+(?=[A-Z(“"'])/g;
+function rawPageKind(sha, p) {
+  let t; try { t = fs.readFileSync(path.join(CACHE, 'graw', `${sha}_p${p}.txt`), 'utf8').trim(); } catch { return null; }
+  if (!t) return { kind: 'blank' };
+  if (/^none$/i.test(t)) return { kind: 'none' };
+  if (/^[\[{]/.test(t)) return { kind: 'unparsed' };
+  const qs = Math.max(t.split(/\s*\|\|\s*/).filter(s => s && !/^none$/i.test(s)).length, (t.match(QMARK) || []).length);
+  const subs = (t.match(/(?:^|\s)\(?[a-e]\s*[.)]\s+(?=[A-Z“"'])/g) || []).length;    // "(a) …", "b. …" sub-parts
+  const head = /answer the following|short notes|attempt any|question paper|time allowed|maximum marks|section\s*[-–:]?\s*a\b|\b\d+\s*[x×*]\s*\d+\s*=\s*\d+/i.test(t);
+  return { kind: 'text', qs, subs, head, cut: /<{1,3}\s*CUT\s*>{1,3}\s*$/i.test(t) };
+}
+// What went wrong in a booklet's read. lost = pages of a 6-page request that got no answer at all; short = the empty
+// pages of a request answered for fewer pages than it sent; unparsed = a reply that was not an array, stored whole on
+// the request's first page; qp = pages printed as a question paper (several questions on one page) that a top-strip
+// read cannot see whole; cut = a question that ran off the strip. `batches` = the 6-page requests (by their first page)
+// with any of lost/short/unparsed: those are re-read whole, because the page numbers of a short reply may be one off.
+function readDamage(rec, sha) {
+  const read = [...new Set(rec.geminiPages || [])].sort((a, b) => a - b), pagesTotal = rec.numPages || 0;
+  const d = { lost: [], short: [], unparsed: [], qp: [], cut: [], text: [], batches: [] };
+  const kinds = new Map(read.map(p => [p, rawPageKind(sha, p)]));
+  for (const [p, r] of kinds) {
+    if (!r) continue;
+    if (r.kind === 'unparsed') d.unparsed.push(p);
+    else if (r.kind === 'text') { d.text.push(p); if (r.qs >= 3) d.qp.push(p); if (r.cut) d.cut.push(p); }
+  }
+  // A request carries 6 pages, read in order from page 1. An empty reply for a page is either a lost batch (no page of
+  // its 6 got an answer: an empty or unparsable reply, or an HTTP error, still marked read) or a short reply (the model
+  // returned fewer entries than images — almost always the 6th is missing).
+  for (let b = 1; b <= (read[read.length - 1] || 0); b += 6) {
+    const ch = read.filter(p => p >= b && p < b + 6).map(p => [p, (kinds.get(p) || {}).kind]);
+    const blanks = ch.filter(([, k]) => k === 'blank').map(([p]) => p);
+    if (ch.some(([, k]) => k === 'unparsed')) d.batches.push(b);
+    if (!blanks.length) continue;
+    if (ch.every(([, k]) => k === 'blank' || k === 'unparsed' || !k)) d.lost.push(...blanks); else d.short.push(...blanks);
+    if (!d.batches.includes(b)) d.batches.push(b);
+  }
+  // Question-paper layout, second form: the strip of an early page shows the paper's header or one question with its
+  // (a)…(e) sub-parts, and almost no later page has a printed question — the rest of the paper is lower on that page.
+  const later = d.text.filter(p => p > 3).length;
+  const early = read.filter(p => p <= 3 && kinds.get(p) && (kinds.get(p).kind === 'unparsed' || (kinds.get(p).kind === 'text' && (kinds.get(p).subs >= 2 || kinds.get(p).head))));
+  if (early.length && later <= 1 && pagesTotal > 4) d.qp = [...new Set([...d.qp, ...early])].sort((a, b) => a - b);
+  return d;
+}
 
 function unitsNeedingOcr(clusters) {
   return clusters.filter(c => (c.redo || (c.freepassDone && !c.freepassHit)) && !c.error && !c.needsManual);
@@ -849,6 +967,87 @@ const GEMINI_PROMPT = [
   'If the image has no printed question (pure handwriting, a cover page, an instructions or marks page, evaluation indicators, or only a header/logo), use exactly: NONE',
   'Output ONLY a raw JSON array of strings — one entry per image, in order. No markdown, no code fence, no commentary.'
 ].join(' ');
+
+/* For the second, whole-page read of a page the strip read showed to be a printed question paper (several questions on
+ * one page) or a question cut at the strip's edge (DECISION-49). Same output contract as GEMINI_PROMPT. */
+const WHOLE_PAGE_PROMPT = [
+  'Each image is a WHOLE page from a UPSC Mains answer booklet. It may be a printed question paper with several questions on it, or an answer page with a printed question at the top.',
+  'Transcribe EVERY printed/typed exam question on the page, completely, in English only (no Hindi/Devanagari). Ignore all handwriting.',
+  'Keep each question\'s own number, every sub-part "(a) …", "(b) …" inside that question\'s string, and its marks / word limit.',
+  'Join separate numbered questions with " || ". Instructions, headers and marks tables are not questions.',
+  'If the page has no printed question, use exactly: NONE',
+  'Output ONLY a raw JSON array of strings — one entry per image, in order. No markdown, no code fence, no commentary.'
+].join(' ');
+
+/* Free-tier limits of every model that reads images, per project per model, as AI Studio → Rate limits showed them for
+ * this project on 2026-12-01: rpm = requests/min, tpm = input tokens/min, rpd = requests/day (resets midnight Pacific).
+ * Each model is paced by both its rpm and its tpm, so Gemma (16K tokens/min) gets ~2 six-page requests a minute.
+ * Not listed on purpose: `gemini-flash-lite-latest` and the retired `gemini-3.1-flash-lite-preview` answer but draw on
+ * the 3.5 / 3.1 Flash-Lite quota (seen in our own run logs), so they add nothing; `gemini-2.5-flash` now routes to
+ * 3.5 Flash-Lite; `gemini-2.5-flash-lite` is 404 for this key. `think` = the thinking level asked of a thinking model,
+ * kept low because reading printed text needs no reasoning and thinking tokens slow every request. */
+const MODEL_LIMITS = {
+  'gemini-4-hydrogen':      { rpm: 5,  tpm: 250e3, rpd: 20,    think: 'low' },
+  'gemini-3.8-flash':       { rpm: 5,  tpm: 250e3, rpd: 20,    think: 'low' },
+  'gemini-3.6-flash':       { rpm: 5,  tpm: 250e3, rpd: 20,    think: 'low' },
+  'gemini-3-flash-preview': { rpm: 5,  tpm: 250e3, rpd: 20,    think: 'low' },
+  'gemini-3.5-flash-lite':  { rpm: 15, tpm: 250e3, rpd: 500 },
+  'gemini-3.1-flash-lite':  { rpm: 15, tpm: 250e3, rpd: 500 },
+  'gemma-4-31b-it':         { rpm: 30, tpm: 16e3,  rpd: 14400 },
+  'gemma-4-26b-a4b-it':     { rpm: 30, tpm: 16e3,  rpd: 14400 },
+};
+const PAID_LIMITS = { rpm: 1000, tpm: 1e9, rpd: 1e6 };
+
+// One pacer per model. reserve() books the model's next free slot and says how long to wait for it; the spacing is
+// whichever is tighter, its rpm or its tpm at the tokens a request has been costing (first guess: 7,000).
+function modelPacer(name, paid = false) {
+  const L = paid ? PAID_LIMITS : (MODEL_LIMITS[name] || { rpm: 15, tpm: 250e3, rpd: 500 });
+  return { name, L, think: paid ? null : (MODEL_LIMITS[name] || {}).think || null, used: 0, dead: false, next: 0, tok: 7000,
+    dayStart: 0, revive: 0, ms: [], waitMs: 0, fails: {} };
+}
+// The free per-day counters reset at midnight US-Pacific. A run can span that moment (GitHub starts scheduled runs hours
+// late, 2026-12-01), so a model dropped for its day is taken back once the Pacific date has turned. Twice a year the day
+// is 23 or 25 hours and this lands an hour off; too early only earns another per-day 429, which sets a correct time.
+function nextPacificMidnight(now = Date.now()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hourCycle: 'h23',
+    hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(new Date(now)).map(x => [x.type, x.value]));
+  return now - ((+p.hour * 60 + +p.minute) * 60 + +p.second) * 1000 - now % 1000 + 86400000 + 120000;  // +2 min margin
+}
+const slotCost = m => 1.05 * Math.max(60000 / m.L.rpm, 60000 * m.tok / m.L.tpm);
+function reserveSlot(m) {
+  const now = Date.now(), at = Math.max(now, m.next);
+  m.next = at + slotCost(m);
+  return at - now;
+}
+// A 503 ("high demand") was refused before it was read, so it should cost no rate-limit room: hand the slot back. Gemma 26B and
+// 31B each ran ~7.5 attempts a minute in the 2026-12-03 run, which is exactly their 16k tokens/min at ~2k tokens a request, while
+// 55% of those attempts were 503s that Google probably never counted. If it does count them, the next answer is a per-minute 429,
+// which already waits and retries — the refund then costs nothing but that one retry.
+function refundSlot(m) { m.next = Math.max(Date.now(), m.next - slotCost(m)); }
+
+// One request. Returns { arr, usage } on success, else { status, perDay, wait, msg }. A model that rejects the thinking
+// setting has it dropped and is asked again, once. A request that has not answered in 4 minutes throws (TimeoutError):
+// an overloaded free-tier model can hold a request silently, and without a limit Node waits 5 minutes per attempt.
+async function askModel(m, parts, KEY, timeoutMs = 240000) {
+  const gen = { temperature: 0, maxOutputTokens: m.think ? 16384 : 8192 };
+  if (m.think) gen.thinkingConfig = { thinkingLevel: m.think };
+  const res = await fetch(`${process.env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com'}/v1beta/models/${m.name}:generateContent?key=${KEY}`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }], generationConfig: gen }),
+    signal: AbortSignal.timeout(timeoutMs)
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    if (res.status === 400 && m.think && /think/i.test(body)) { m.think = null; return askModel(m, parts, KEY); }
+    return { status: res.status, perDay: res.status === 429 && /PerDay|per day/i.test(body),
+      wait: Math.min(70, (+(body.match(/"retryDelay":\s*"(\d+(?:\.\d+)?)s"/) || [])[1] || 20) + 2), msg: body.slice(0, 160) };
+  }
+  const j = await res.json().catch(() => ({}));
+  const usage = j.usageMetadata || {};
+  if (usage.promptTokenCount) m.tok = Math.round(0.7 * m.tok + 0.3 * usage.promptTokenCount);
+  // thinking models may return thought parts first: read only the answer
+  const out = (j?.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').replace(/```(?:json)?/gi, '').trim();
+  return { arr: replyStrings(out), out, usage };
+}
 
 /* ================= commands ================= */
 const cmd = process.argv[2];
@@ -1072,137 +1271,197 @@ if (cmd === 'probe') {
 }
 
 if (cmd === 'bench') {
-  // Run a matrix of (model × render-DPI) variants over the SAME sample of
-  // booklets and measure each against the production baseline
-  // (gemini-3.5-flash-lite @ 150 DPI): question recall, reworded vs lost vs
-  // extra, tokens/request, and the projected backlog cost. Tells us exactly
-  // what a cheaper model or a lower resolution costs in accuracy.
-  //   node ocr-pipeline.mjs bench --models gemini-3.5-flash-lite,gemini-3.1-flash-lite --dpis 150,110,90 --limit 5
+  // Run several models (× render DPIs) over the SAME booklets, with the same prompt, strips and pacing as `gemini`.
+  //   --truth N   N booklets from data/questions.csv, whose questions were typed with page numbers: scores each model
+  //               against them — recall (typed questions found), fidelity (word overlap of what it found), extra
+  //               (questions it gave that are not typed there: a real catch upsckata skipped, or garble).
+  //   otherwise   N link-only booklets from the OCR queue, scored against the first model listed.
+  //   node ocr-pipeline.mjs bench --models gemini-3.5-flash-lite,gemma-4-31b-it --truth 4 --pages 18
+  // Mind the quota: a booklet costs ceil(pages / 6) requests per model, and the strong models have 20 a day.
   const KEY = process.env.GEMINI_API_KEY;
   if (!KEY) { console.error('set GEMINI_API_KEY'); process.exit(1); }
   const models = (getArg('models') || 'gemini-3.5-flash-lite').split(',').map(s => s.trim()).filter(Boolean);
-  const dpis = (getArg('dpis') || '150,110,90').split(',').map(s => +s.trim()).filter(Boolean);
-  const limit = getArg('limit') ? +getArg('limit') : 5;
-  const pageCap = getArg('pages') ? +getArg('pages') : 30;
+  const dpis = (getArg('dpis') || '150').split(',').map(s => +s.trim()).filter(Boolean);
+  const truthN = getArg('truth') ? +getArg('truth') : 0;
+  const limit = truthN || (getArg('limit') ? +getArg('limit') : 5);
+  const pageCap = getArg('pages') ? +getArg('pages') : 18;
   const only = getArg('source');
-  const PRICE = {
-    'gemini-3.5-flash-lite': { in: 0.30, out: 2.50 }, 'gemini-3.1-flash-lite': { in: 0.25, out: 1.50 },
-    'gemini-flash-lite-latest': { in: 0.30, out: 2.50 }, 'gemini-3.5-flash': { in: 0.75, out: 3.75 },
-  };
-  const clusters = JSON.parse(fs.readFileSync(path.join(CACHE, 'clusters.json'), 'utf8'));
-  const backlogUnits = clusters.filter(c => c.freepassDone ? (!c.freepassHit && !c.error) : true).length || 3600;
-  const REQ_PER_UNIT = 5.3;
-  let units = unitsNeedingOcr(clusters);
-  if (!units.length) units = clusters.slice();      // freepass hasn't marked residue (e.g. a fresh local plan) → use any
-  if (only) units = units.filter(c => c.source === only);
-  units = units.filter(c => resolve(c.representative).fetchUrl);   // skip Drive-folder reps (no direct file)
-  units = units.slice(0, limit);
-  KEEP_PDFS = true;
 
-  const call = async (model, parts) => {
-    for (let a = 0; a < 8; a++) {
-      let r;
-      try {
-        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${KEY}`,
-          { method: 'POST', headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0, maxOutputTokens: 8192 } }) });
-      } catch (e) { await new Promise(x => setTimeout(x, 4000)); continue; }
-      if (r.status === 429) { const b = await r.text(); if (/PerDay/i.test(b)) return { err: 'daily-quota' }; await new Promise(x => setTimeout(x, 32000)); continue; }
-      if (r.status >= 500) { await new Promise(x => setTimeout(x, 5000 + a * 5000)); continue; }   // 503 "high demand" — retry
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok) return { err: `HTTP ${r.status} ${(j.error?.message || '').slice(0, 80)}` };
-      let out = (j?.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/```(?:json)?/gi, '').trim();
-      const mm = out.match(/\[[\s\S]*\]/);
-      let arr = []; if (mm) { try { arr = JSON.parse(mm[0]); } catch {} }
-      return { arr, usage: j.usageMetadata || {} };
-    }
-    return { err: 'unavailable-after-retries' };
-  };
-  // token-set signature so a reworded transcription still matches its baseline
+  // token-set signature so a reworded transcription still matches
   const sig = t => new Set(String(t).toLowerCase().match(/[a-z]{4,}/g) || []);
   const jac = (a, b) => { if (!a.size || !b.size) return 0; let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n); };
-  const variants = [];
-  for (const m of models) for (const d of dpis) variants.push({ m, d, key: `${m}@${d}`, q: [], inTok: 0, outTok: 0, reqs: 0, imgBytes: 0, err: null });
-  const baseKey = variants[0].key;
+  const best = (q, list) => list.reduce((m, o) => Math.max(m, o.page === q.page ? jac(q.s, o.s) / 0.6 : jac(q.s, o.s) / 0.72), 0);
+  const matched = (q, list) => best(q, list) >= 1;
 
+  let units;
+  if (truthN) {
+    // a full CSV read: question text may hold quoted commas and newlines
+    const rows = [], t = fs.readFileSync(path.join(DATA, 'questions.csv'), 'utf8');
+    let row = [], f = '', q = false;
+    for (let i = 0; i < t.length; i++) {
+      const ch = t[i];
+      if (q) { if (ch === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(f); f = ''; }
+      else if (ch === '\n') { row.push(f.replace(/\r$/, '')); rows.push(row); row = []; f = ''; }
+      else f += ch;
+    }
+    const by = new Map();
+    for (const r of rows.slice(1)) {
+      const [, , subject, page, question, , url] = r;
+      if (!url || !question || !+page || +page > pageCap) continue;
+      const u = norm(url);
+      if (!by.has(u)) by.set(u, { representative: u, paper: subject || '', truth: [] });
+      by.get(u).truth.push({ page: +page, text: question, s: sig(question) });
+    }
+    const pool = [...by.values()].filter(c => c.truth.length >= 3 && c.paper && (resolve(c.representative).fetchUrl || '').startsWith('http')
+      && !/visionias/.test(c.representative) && (!only || c.representative.includes(only)))   // VisionIAS: mostly dead links
+      .sort((a, b) => sha1(a.representative).localeCompare(sha1(b.representative)));
+    // spread across papers: one GS1, one GS2, … in turn
+    const papers = [...new Set(pool.map(c => c.paper))].sort();
+    units = [];
+    for (let k = 0; units.length < limit && k < pool.length; k++)
+      for (const p of papers) { const c = pool.filter(x => x.paper === p)[k]; if (c && units.length < limit) units.push({ ...c, key: `${p}:${sha1(c.representative).slice(0, 6)}` }); }
+  } else {
+    const clusters = JSON.parse(fs.readFileSync(path.join(CACHE, 'clusters.json'), 'utf8'));
+    units = unitsNeedingOcr(clusters);
+    if (!units.length) units = clusters.slice();      // freepass hasn't marked residue (e.g. a fresh local plan) → use any
+    if (only) units = units.filter(c => c.source === only);
+    units = units.filter(c => (resolve(c.representative).fetchUrl || '').startsWith('http')).slice(0, limit);
+  }
+  KEEP_PDFS = true;
+
+  const variants = [];
+  for (const m of models) for (const d of dpis)
+    variants.push({ m, d, key: dpis.length > 1 ? `${m}@${d}` : m, P: modelPacer(m), q: [], inTok: 0, outTok: 0, thinkTok: 0, reqs: 0, ms: 0, err: null });
+
+  const ask = async (v, parts) => {
+    let last = '', silent = 0;
+    for (let a = 0; a < 6; a++) {
+      const wait = reserveSlot(v.P);
+      if (wait) await new Promise(x => setTimeout(x, wait));
+      const t0 = Date.now();
+      let r;
+      try { r = await askModel(v.P, parts, KEY); } catch (e) {
+        last = `${e.name}: ${e.message} ${e.cause?.code || ''} after ${((Date.now() - t0) / 1000).toFixed(0)}s`;
+        if (++silent >= 2) break;                                     // two silent 4-minute waits: give up on this batch
+        await new Promise(x => setTimeout(x, 4000)); continue;
+      }
+      if (r.status) last = `HTTP ${r.status} ${r.msg.replace(/\s+/g, ' ').slice(0, 140)}`;
+      if (r.status === 429 && r.perDay) return { err: 'daily quota used up' };
+      if (r.status === 429) { v.P.next = Date.now() + r.wait * 1000; continue; }
+      if (r.status >= 500) { await new Promise(x => setTimeout(x, 5000 + a * 5000)); continue; }   // 503 "high demand" — retry
+      if (r.status) return { err: last };
+      return { ...r, ms: Date.now() - t0 };
+    }
+    return { err: `unavailable after retries — last: ${last}` };
+  };
+
+  // Render every batch once, then let each model work through them on its own: a model that is slow or silent holds
+  // up only itself, and every model reads exactly the same images.
+  const truthOf = new Map(), batches = [];
   for (const c of units) {
     const { fetchUrl } = resolve(c.representative);
-    if (!fetchUrl) continue;
     const meta = await getPdf(fetchUrl, { needFile: true });
     const pdfPath = path.join(PDFDIR, sha1(fetchUrl) + '.pdf');
-    if (meta.error || !fs.existsSync(pdfPath)) { console.log(`skip ${c.source}: ${meta.error || 'no pdf'}`); continue; }
+    if (meta.error || !fs.existsSync(pdfPath)) { console.log(`skip ${c.key || c.source}: ${meta.error || 'no pdf'}`); continue; }
     const H = meta.pageHeightPts || 842;
     const nPages = Math.min(meta.numPages || 0, pageCap);
-    console.log(`■ ${c.source} · ${(c.key || c.representative.slice(-46))} · ${nPages}p`);
+    const frac = getArg('strip') ? +getArg('strip') : STRIP_BY_PAPER(c.paper);
+    const unit = c.key || fetchUrl;
+    if (c.truth) truthOf.set(unit, c.truth.filter(t => t.page <= nPages));
+    console.log(`■ ${unit} · ${nPages}p${c.truth ? ` · ${truthOf.get(unit).length} typed questions` : ''}`);
     for (let i = 1; i <= nPages; i += 6) {
       const slice = []; for (let p = i; p < i + 6 && p <= nPages; p++) slice.push(p);
       for (const dpi of dpis) {
         const rendered = [];
-        for (const p of slice) { try { const img = renderPage(pdfPath, p, H, path.join(PAGEDIR, `b_${dpi}_${sha1(fetchUrl)}_p${p}`), dpi); if (img) rendered.push({ p, img, bytes: fs.statSync(img).size }); } catch {} }
+        for (const p of slice) { try { const img = renderPage(pdfPath, p, H, path.join(PAGEDIR, `b_${dpi}_${sha1(fetchUrl)}_p${p}`), dpi, frac); if (img) rendered.push({ p, img }); } catch {} }
         if (!rendered.length) continue;
         const parts = [{ text: GEMINI_PROMPT }, ...rendered.map(r => ({ inline_data: { mime_type: 'image/png', data: fs.readFileSync(r.img).toString('base64') } }))];
-        for (const v of variants.filter(v => v.d === dpi)) {
-          if (v.err) continue;
-          const res = await call(v.m, parts);
-          v.reqs++; v.imgBytes += rendered.reduce((a, r) => a + r.bytes, 0);
-          if (res.err) { v.err = res.err; console.log(`   ${v.key}: ${res.err}`); continue; }
-          v.inTok += res.usage.promptTokenCount || 0;
-          v.outTok += res.usage.candidatesTokenCount || 0;
-          rendered.forEach((r, idx) => {
-            for (const qq of questionsFromOcr(String(res.arr[idx] || ''), r.p, { paper: c.paper, engine: 'gemini' }))
-              v.q.push({ page: r.p, text: qq.question, unit: c.key || fetchUrl, s: sig(qq.question) });
-          });
-          await new Promise(x => setTimeout(x, 1200));
-        }
+        batches.push({ unit, paper: c.paper, dpi, pages: rendered.map(r => r.p), parts });
         for (const r of rendered) { try { fs.unlinkSync(r.img); } catch {} }
       }
     }
     try { fs.unlinkSync(pdfPath); } catch {}
   }
+  console.log(`${batches.length} batches per model — running ${variants.length} models side by side\n`);
+  await Promise.all(variants.map(async v => {
+    let fails = 0;
+    for (const [bi, b] of batches.filter(b => b.dpi === v.d).entries()) {
+      const res = await ask(v, b.parts);
+      v.reqs++;
+      if (res.err) {
+        v.failed = (v.failed || 0) + 1;
+        console.log(`   ${v.key} batch ${bi + 1}: ${res.err}`);
+        // a refusal or a spent daily quota ends it; two silent batches in a row too (it would only burn time)
+        if (!/unavailable|TimeoutError|aborted/.test(res.err) || ++fails >= 2) { v.err = res.err; return; }
+        continue;
+      }
+      fails = 0;
+      v.ms += res.ms;
+      v.inTok += res.usage.promptTokenCount || 0;
+      v.outTok += res.usage.candidatesTokenCount || 0;
+      v.thinkTok += res.usage.thoughtsTokenCount || 0;
+      const arr = res.arr.length ? res.arr : [res.out];
+      let n = 0;
+      b.pages.forEach((p, idx) => {
+        for (const qq of questionsFromOcr(String(arr[idx] || '').replace(/\s*<{1,3}\s*CUT\s*>{1,3}\s*$/i, ''), p, { paper: b.paper, engine: 'gemini' })) {
+          v.q.push({ page: p, text: qq.question, unit: b.unit, s: sig(qq.question) }); n++;
+        }
+      });
+      console.log(`   ${v.key.padEnd(24)} batch ${bi + 1} · ${(res.ms / 1000).toFixed(0)}s · ${res.usage.promptTokenCount || '?'} tok in · ${n} q`);
+    }
+  }));
+  // the per-request numbers below count answered requests only
+  for (const v of variants) v.reqs -= v.failed || 0;
 
-  const matched = (q, list) => list.some(o => o.page === q.page && jac(q.s, o.s) >= 0.6) || list.some(o => jac(q.s, o.s) >= 0.72);
-  const ok = variants.filter(v => !v.err && v.q.length);
   const pad = (s, n) => String(s).padEnd(n);
-  // baseline: the requested one if it ran, else the model that found the most questions
-  let base = ok.find(v => v.key === baseKey) || ok.slice().sort((a, b) => b.q.length - a.q.length)[0];
+  const pct = x => (x * 100).toFixed(0) + '%';
+  const ok = variants.filter(v => v.reqs > 0);                    // one that stopped part-way is scored on what it read
+  const unitsSeen = [...new Set(variants.flatMap(v => v.q.map(q => q.unit)).concat([...truthOf.keys()]))];
+  const qOf = (v, u) => v.q.filter(q => q.unit === u);
+  // reference per booklet: the typed questions, else the first model that ran
+  const base = ok[0];
+  const refOf = u => truthOf.get(u) || (base ? qOf(base, u) : []);
+  const refName = truthN ? 'typed questions (data/questions.csv)' : base ? base.key : 'none';
+  console.log(`\n════════ BENCH · ${unitsSeen.length} booklets · ${pageCap} pages max · reference = ${refName} ════════\n`);
+  for (const v of variants) if (v.err || v.failed) console.log(`  ${pad(v.key, 24)} ${v.err ? `STOPPED after ${v.reqs} answered requests` : `${v.failed} batch(es) unanswered`}: ${v.err || "see log above"}`);
+  if (!ok.length) { console.log('no model ran — rerun when quota is available'); process.exit(1); }
 
-  console.log(`\n════════ BENCH: ${units.length} booklets · baseline = ${base ? base.key : 'NONE — all failed'} ════════\n`);
-  for (const v of variants) if (v.err) console.log(`  ${pad(v.key, 26)} — FAILED: ${v.err}`);
-  if (!base) { console.log('no model returned questions — rerun when quota is available'); process.exit(1); }
-
-  // consensus: a question confirmed by another model is very unlikely to be garble
   const others = k => ok.filter(v => v.key !== k);
-  const consensusRate = v => v.q.length ? v.q.filter(q => others(v.key).some(o => matched(q, o.q))).length / v.q.length : 0;
-
-  console.log(pad('variant', 26), pad('Q', 5), pad('recall', 8), pad('lost', 6), pad('extra', 7), pad('consensus', 10), pad('tok/req', 9), 'backlog $ sync/batch');
+  console.log(pad('model', 24), pad('Q', 5), pad('recall', 8), pad('fidelity', 9), pad('lost', 6), pad('extra', 7), pad('agree', 7), pad('s/req', 7), pad('in tok', 8), 'think tok');
   const report = [];
   for (const v of ok) {
-    const tokPerReq = v.reqs ? Math.round(v.inTok / v.reqs) : 0;
-    const p = PRICE[v.m] || PRICE['gemini-3.5-flash-lite'];
-    const reqs = Math.round(backlogUnits * REQ_PER_UNIT);
-    const outPerReq = v.reqs ? v.outTok / v.reqs : 200;
-    const sync = (reqs * tokPerReq / 1e6) * p.in + (reqs * outPerReq / 1e6) * p.out;
-    let lost = 0, extra = 0; const lostEx = [], extraEx = [];
-    for (const bq of base.q) if (!matched(bq, v.q)) { lost++; if (lostEx.length < 20) lostEx.push(bq); }
-    for (const vq of v.q) if (!matched(vq, base.q)) { extra++; if (extraEx.length < 20) extraEx.push(vq); }
-    const recall = base.q.length ? (base.q.length - lost) / base.q.length : 1;
-    const cons = consensusRate(v);
-    console.log(pad(v.key + (v.key === base.key ? ' *' : ''), 26), pad(v.q.length, 5), pad(v.key === base.key ? '—' : (recall * 100).toFixed(0) + '%', 8),
-      pad(v.key === base.key ? '—' : lost, 6), pad(v.key === base.key ? '—' : extra, 7), pad((cons * 100).toFixed(0) + '%', 10), pad(tokPerReq, 9), `$${sync.toFixed(0)} / $${(sync / 2).toFixed(0)}`);
-    report.push({ v, sync, recall, lost, extra, lostEx, extraEx, cons });
+    let refN = 0, found = 0, fid = 0, extra = 0; const lostEx = [], extraEx = [];
+    for (const u of unitsSeen) {
+      const ref = refOf(u), mine = qOf(v, u);
+      if (!truthN && v === base) continue;
+      for (const r of ref) {
+        refN++;
+        const hit = mine.filter(o => matched(r, [o])).sort((a, b) => jac(r.s, b.s) - jac(r.s, a.s))[0];
+        if (hit) { found++; fid += jac(r.s, hit.s); } else if (lostEx.length < 15) lostEx.push(r);
+      }
+      for (const q of mine) if (!matched(q, ref)) { extra++; if (extraEx.length < 15) extraEx.push(q); }
+    }
+    const agree = v.q.length ? v.q.filter(q => others(v.key).some(o => matched(q, qOf(o, q.unit)))).length / v.q.length : 0;
+    const self = !truthN && v === base;
+    report.push({ v, lostEx, extraEx, recall: refN ? found / refN : 0 });
+    console.log(pad(v.key + (self ? ' *' : ''), 24), pad(v.q.length, 5), pad(self ? '—' : pct(refN ? found / refN : 0), 8), pad(self ? '—' : found ? (fid / found).toFixed(2) : '-', 9),
+      pad(self ? '—' : refN - found, 6), pad(self ? '—' : extra, 7), pad(pct(agree), 7), pad((v.ms / v.reqs / 1000).toFixed(1), 7), pad(Math.round(v.inTok / v.reqs), 8), Math.round(v.thinkTok / v.reqs));
   }
+  console.log(`\nrecall = share of the reference questions it found · fidelity = word overlap with them (1.00 = same words) · extra = questions it gave`);
+  console.log(`that the reference lacks · agree = share of its questions another model also gave (low = inventing or garbling) · per request.`);
 
-  const b0 = report.find(r => r.v.key === base.key);
   for (const r of report) {
-    if (r.v.key === base.key) continue;
-    console.log(`\n── ${r.v.key} vs ${base.key} ──  recall ${(r.recall * 100).toFixed(0)}% · consensus ${(r.cons * 100).toFixed(0)}% · $${r.sync.toFixed(0)} vs $${b0.sync.toFixed(0)}`);
-    if (r.lostEx.length) { console.log(`  LOST (${base.key} had these, ${r.v.m} missed):`); r.lostEx.forEach(q => console.log(`    p${q.page}  ${q.text.slice(0, 130)}`)); }
-    if (r.extraEx.length) { console.log(`  EXTRA (${r.v.m} produced, ${base.key} didn't — real catch or garble):`); r.extraEx.forEach(q => console.log(`    p${q.page}  ${q.text.slice(0, 130)}`)); }
+    if (!truthN && r.v === base) continue;
+    if (r.lostEx.length) { console.log(`\n── ${r.v.key} missed:`); r.lostEx.forEach(q => console.log(`    p${q.page}  ${q.text.slice(0, 120)}`)); }
+    if (r.extraEx.length) { console.log(`── ${r.v.key} extra:`); r.extraEx.forEach(q => console.log(`    p${q.page}  ${q.text.slice(0, 120)}`)); }
   }
 
   // full dumps for eyeballing
   const dump = path.join(CACHE, `bench-${Date.now()}.txt`);
-  let txt = `BENCH ${new Date().toISOString()} · ${units.length} booklets\n`;
+  let txt = `BENCH ${new Date().toISOString()} · ${unitsSeen.length} booklets · reference ${refName}\n`;
+  for (const [u, tr] of truthOf) txt += `\n── typed: ${u}\n` + tr.map(q => `  p${q.page}  ${q.text}`).join('\n') + '\n';
   for (const v of ok) {
     txt += `\n\n════ ${v.key} · ${v.q.length} questions · ${v.reqs} reqs ════\n`;
     for (const q of v.q.slice().sort((a, b) => String(a.unit).localeCompare(String(b.unit)) || a.page - b.page))
@@ -1210,7 +1469,6 @@ if (cmd === 'bench') {
   }
   fs.writeFileSync(dump, txt);
   console.log(`\nfull per-model question lists → ${dump}`);
-  console.log(`verdict: pick a model with recall ≥ 95% vs baseline AND consensus ≥ 90% (low consensus = it's inventing/garbling).`);
   process.exit(0);
 }
 
@@ -1334,27 +1592,33 @@ if (cmd === 'gemini') {
   // run clear the whole backlog. Costs real money — see `probe` for an estimate.
   const PAID = args.includes('--paid');
   if (getArg('dpi')) RENDER_DPI = +getArg('dpi');                    // lower = fewer image tokens = cheaper; `bench --dpis` measures the accuracy cost
-  // The free daily quota is per-model (GenerateRequestsPerDayPerProjectPerModel
-  // = 500). --models round-robins each BATCH across the live models — the
-  // *-flash-lite models were bench-verified to transcribe identically, so
-  // per-batch rotation is safe and lets the inter-request gap shrink by N. A
-  // per-day 429 drops that model; the batch is retried on the next live model
-  // with no wasted wait. The run only stops when every model is 429'd, so each
-  // model's full daily quota is drained before the run ends.
+  // The free daily quota is per model per project (MODEL_LIMITS). --models lists them in priority order: each BATCH goes
+  // to the model whose next slot comes soonest, ties to the earlier one, so the scarce strong models read whenever they
+  // have quota and the rest share the remainder. Mixing models within a booklet is safe only for models `bench` showed
+  // to read like the others. A per-day 429 drops that model; the batch is retried on another with no wasted wait.
   const MODELS = (getArg('models') || getArg('model') || 'gemini-3.5-flash-lite').split(',').map(s => s.trim()).filter(Boolean);
-  // cap is a paranoia limit only — set above 500 so the API's own per-day 429
-  // is what actually stops each model (nothing left on the table).
-  const perModelCap = getArg('requests') ? +getArg('requests') : (PAID ? 1e6 : 550);
-  const M = MODELS.map(name => ({ name, used: 0, dead: false }));
-  const live = () => M.filter(m => !m.dead && m.used < perModelCap);
-  // ~12 req/min per model; with N live models the wall-clock gap is N× smaller
-  const baseGap = getArg('gap') ? +getArg('gap') : (PAID ? 250 : 5000);
-  const gapNow = () => Math.max(PAID ? 200 : 900, Math.round(baseGap / Math.max(1, live().length)));
+  // --fallback: models that read worse (Gemma 4 misses small print on dense pages, DECISION-42) but have quota to spare —
+  // used only once every --models model has spent its day, so they never take a batch a better model could read
+  const FALLBACK = (getArg('fallback') || '').split(',').map(s => s.trim()).filter(Boolean);
+  const M = [...MODELS.map(name => modelPacer(name, PAID)), ...FALLBACK.map(name => ({ ...modelPacer(name, PAID), fb: true }))];
+  // cap is a paranoia limit only — 10 % above each model's quota, so the API's own per-day 429 is what stops it
+  const capOf = m => getArg('requests') ? +getArg('requests') : Math.ceil(m.L.rpd * 1.1);
+  const live = () => {
+    for (const m of M) if (m.dead && m.revive && Date.now() >= m.revive) {
+      Object.assign(m, { dead: false, revive: 0, dayStart: m.used, next: 0 });
+      console.log(`  ${m.name}: Pacific day turned · back in use`);
+    }
+    const ok = M.filter(m => !m.dead && m.used - m.dayStart < capOf(m)), main = ok.filter(m => !m.fb);
+    return main.length ? main : ok;
+  };
   const perReq = 6;                                                  // page images per request
-  // Requests are latency-bound (each fetch() to the free-tier endpoint can take
-  // 30-60s+) far more than they're rate-limited (gapNow() is ~1-5s) — running
-  // several jobs concurrently overlaps that latency instead of idling on it.
-  const CONCURRENCY = getArg('concurrency') ? +getArg('concurrency') : Math.min(MODELS.length, 4);
+  // Requests are latency-bound (each fetch() to the free-tier endpoint can take 30-60s+) far more than rate-limited —
+  // running several jobs concurrently overlaps that latency instead of idling on it.
+  const CONCURRENCY = getArg('concurrency') ? +getArg('concurrency') : 8;
+  // Gemma's 14,400/day is never drained in one run, so "every model 429'd" no longer ends it: stop starting requests
+  // after --minutes, early enough for the workflow to save the cache and commit before its job timeout.
+  const deadline = getArg('minutes') ? Date.now() + +getArg('minutes') * 60000 : Infinity;
+  const timeUp = () => Date.now() > deadline;
   const only = getArg('source');
   const unitLimit = getArg('limit') ? +getArg('limit') : Infinity;
   const chunk = getArg('chunk') ? +getArg('chunk') : 0;
@@ -1367,6 +1631,30 @@ if (cmd === 'gemini') {
    * A unit's page list is: the residue from a prior `ocr` (tesseract) pass if
    * one ran, otherwise every page. Progress is recorded page-by-page so a killed
    * run resumes where it stopped and never re-charges a page against the quota. */
+  // A finished read gets a second look (DECISION-49), each kind at most once, so a page that reads badly again is not
+  // re-asked every night: (1) the 6-page requests that came back lost, short or unparsable are read again, and their new
+  // answers replace the old read of those pages; (2) then, pages printed as a question paper or cut at the strip are read
+  // again as whole pages, and pages never read at all (a request that failed every retry) get up to two more tries.
+  const repairs = { batches: 0, whole: 0, resume: 0 }, repairing = new Set();
+  const repairPlan = (rec, sha, c) => {
+    const cap = (resolve(c.representative).fetchUrl || '').startsWith(DRIVE_FOLDER) ? DRIVE_FOLDER_MAX_PAGES : 120;
+    const d = readDamage(rec, sha);
+    if (d.batches.length && !rec.repaired) {
+      const again = d.batches.flatMap(b => [0, 1, 2, 3, 4, 5].map(k => b + k)).filter(p => rec.geminiPages.includes(p));
+      rec.geminiPages = rec.geminiPages.filter(p => !again.includes(p));
+      for (const p of again) try { fs.unlinkSync(path.join(CACHE, 'graw', `${sha}_p${p}.txt`)); } catch {}
+      rec.rereading = again; rec.repaired = { at: new Date().toISOString().slice(0, 10), pages: again.length };
+      repairs.batches++;
+      return 'batches';
+    }
+    // whole-page reads and retries of unread pages go in one job; a page found later to be a question paper joins the list
+    let why = null;
+    const whole = [...new Set([...d.qp, ...d.cut])].filter(p => !(rec.wholePages || []).includes(p));
+    if (whole.length && !rec.wholePage) { rec.wholePages = [...(rec.wholePages || []), ...whole].sort((a, b) => a - b); rec.wholeDone = false; repairs.whole++; why = 'whole'; }
+    const want = Math.min(rec.numPages || 0, cap), have = new Set(rec.geminiPages);
+    if ((rec.resumes || 0) < 2 && Array.from({ length: want }, (_, i) => i + 1).some(p => !have.has(p))) { rec.resumes = (rec.resumes || 0) + 1; repairs.resume++; why = why || 'resume'; }
+    return why;
+  };
   let units = unitsNeedingOcr(clusters);
   if (only) units = units.filter(c => c.source === only);
   units = units.filter((_, i) => i % of === chunk);
@@ -1391,22 +1679,27 @@ if (cmd === 'gemini') {
         rec.geminiPages = []; rec.geminiDone = false; rec.wholePage = true;
         wipeRaw(sha);
       }
+      if (!c.redo && rec.geminiDone && !rec.error && rec.engine === 'gemini' && !(rec.residuePages || []).length) {
+        const why = repairPlan(rec, sha, c);
+        if (why) { rec.geminiDone = false; repairing.add(sha); fs.writeFileSync(outPath, JSON.stringify(rec)); }   // saved now: its raw pages are gone, and this run may not reach it
+      }
       if (rec.geminiDone || rec.error) continue;
       if (rec.engine === 'tesseract' && rec.residuePages && rec.residuePages.length) pages = rec.residuePages.slice();
       else if (rec.engine === 'tesseract') { pages = null; }       // tesseract found everything? still let gemini sweep
     }
     rec.geminiPages = rec.geminiPages || [];
-    jobs.push({ sha, c, rec, outPath, pages });
+    jobs.push({ sha, c, rec, outPath, pages, repair: repairing.has(sha) });
     if (jobs.length >= unitLimit) break;
   }
   // re-OCR queue first — a quota-short run still clears it; Drive folders last: one folder is a whole test series (~150 pages,
   // ~25 requests), so a run spends its quota on single booklets before them
   const isFolder = j => (resolve(j.c.representative).fetchUrl || '').startsWith(DRIVE_FOLDER);
-  jobs.sort((a, b) => ((b.c.redo ? 1 : 0) - (a.c.redo ? 1 : 0)) || ((isFolder(a) ? 1 : 0) - (isFolder(b) ? 1 : 0)));
-  let rr = 0;
-  const pickModel = () => { const l = live(); return l.length ? l[rr++ % l.length] : null; };
+  jobs.sort((a, b) => ((b.c.redo ? 1 : 0) - (a.c.redo ? 1 : 0)) || ((isFolder(a) ? 1 : 0) - (isFolder(b) ? 1 : 0)) || ((a.repair ? 1 : 0) - (b.repair ? 1 : 0)));
+  // the live model free soonest; M is in priority order and sort is stable, so ties go to the earlier one
+  const pickModel = () => live().sort((a, b) => Math.max(a.next, Date.now()) - Math.max(b.next, Date.now()))[0] || null;
   const redoCount = jobs.filter(j => j.c.redo).length;
-  console.log(`gemini [${MODELS.join(', ')}]${PAID ? ' PAID' : ''} · ${jobs.length} units${redoCount ? ` (${redoCount} redo)` : ''} · cap ${perModelCap}/model · concurrency ${CONCURRENCY} · ~${gapNow()}ms gap · ${RENDER_DPI}dpi · shard ${chunk + 1}/${of}`);
+  if (repairs.batches + repairs.whole + repairs.resume) console.log(`repairs queued: ${repairs.batches} booklets re-read their failed requests · ${repairs.whole} read their question-paper / cut pages whole · ${repairs.resume} retry unread pages`);
+  console.log(`gemini [${M.map(m => `${m.fb ? 'then ' : ''}${m.name} ${m.L.rpm}/min ${m.L.rpd}/day`).join(', ')}]${PAID ? ' PAID' : ''} · ${jobs.length} units${redoCount ? ` (${redoCount} redo)` : ''} · concurrency ${CONCURRENCY}${deadline < Infinity ? ` · ${getArg('minutes')} min budget` : ''} · ${RENDER_DPI}dpi · shard ${chunk + 1}/${of}`);
 
   const PROMPT = GEMINI_PROMPT;
 
@@ -1414,20 +1707,29 @@ if (cmd === 'gemini') {
   fs.mkdirSync(GRAW, { recursive: true });
   const totalUsed = () => M.reduce((a, m) => a + m.used, 0);
   let unitsDone = 0, allDead = false;
+  // where the run's time went, printed at the end: the log is the only window into a scheduled run
+  const stage = { download: 0, render: 0 };
+  const busy = new Map();                                            // job → {what, since}: what each worker is waiting on
+  const at = (job, what) => busy.set(job, { what, since: Date.now() });
+  const fail = (m, why) => { m.fails[why] = (m.fails[why] || 0) + 1; };
 
   // Concurrency is across JOBS, not page-batches within one job, so a job's
   // own pages stay strictly in order — the <<CUT>> stitch across a page
   // boundary (below) depends on that.
   let cursor = 0;
-  const nextJob = () => (allDead || !live().length || cursor >= jobs.length) ? null : jobs[cursor++];
+  const nextJob = () => (allDead || timeUp() || !live().length || cursor >= jobs.length) ? null : jobs[cursor++];
 
   async function runJob(job) {
     const { fetchUrl } = resolve(job.c.representative);
     if (!fetchUrl) return;
     KEEP_PDFS = true;
+    let t0 = Date.now();
+    at(job, 'downloading ' + fetchUrl);
     const meta = await getPdf(fetchUrl, { needFile: true });
+    stage.download += Date.now() - t0;
     const pdfPath = path.join(PDFDIR, sha1(fetchUrl) + '.pdf');
     if (meta.error || !fs.existsSync(pdfPath)) {
+      console.log(`  download failed (${meta.error || "no-pdf"}) after ${((Date.now() - t0) / 1000).toFixed(0)}s: ${fetchUrl.slice(-60)}`);   // the 2026-12-02 run lost ~47 booklets here without saying why
       fs.writeFileSync(job.outPath, JSON.stringify({ ...job.rec, error: meta.error || 'no-pdf' }));
       return;
     }
@@ -1439,93 +1741,165 @@ if (cmd === 'gemini') {
     const doneSet = new Set(job.rec.geminiPages);
     pages = pages.filter(p => !doneSet.has(p));
     const qKey = t => t.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 64);
-    const seenQ = new Set((job.rec.questions || []).map(q => qKey(q.question)));
-    let cut = '';                                                    // running <<CUT>> tail across pages
-
-    for (let i = 0; i < pages.length && !allDead; i += perReq) {
-      const slice = pages.slice(i, i + perReq);
-      const parts = [{ text: PROMPT }];
-      const rendered = [];
-      for (const p of slice) {
-        const prefix = path.join(PAGEDIR, `g_${job.sha}_p${p}`);
-        let img = null;
-        try { img = renderPage(pdfPath, p, heightPts, prefix, RENDER_DPI, frac); } catch {}
-        if (!img) continue;
-        parts.push({ inline_data: { mime_type: 'image/png', data: fs.readFileSync(img).toString('base64') } });
-        rendered.push({ p, img });
+    let seenQ = new Set((job.rec.questions || []).map(q => qKey(q.question)));
+    const addQ = (text, page, via) => {
+      for (const q of questionsFromOcr(text, page, { paper: job.c.paper, engine: 'gemini' })) {
+        const k = qKey(q.question);
+        if (seenQ.has(k)) continue;                                  // same topic already caught on an earlier page
+        if (via === 'whole') {                                       // the whole page supersedes a strip read cut short on it
+          const n = q.question.toLowerCase().replace(/[^a-z0-9]/g, '');
+          job.rec.questions = job.rec.questions.filter(o => { const on = o.question.toLowerCase().replace(/[^a-z0-9]/g, ''); return !(o.page === page && on.length >= 20 && on.length < n.length && n.startsWith(on.slice(0, 40))); });
+        }
+        seenQ.add(k);
+        job.rec.questions.push({ ...q, page, via, model: jm.name });
       }
+    };
+    let cut = '', cutPage = 0;                                       // a question that ran off the bottom of the page before
+    const flushCut = () => { if (cut) addQ(cut.replace(/\s*<{1,3}\s*CUT\s*>{1,3}\s*$/i, ''), cutPage, 'gemini'); cut = ''; };
+
+    // Strip reads in requests of 6 pages; then, once, whole-page reads of the pages readDamage() found printed as a
+    // question paper or cut at the strip (DECISION-49), 3 to a request and sharper. A request whose reply does not give
+    // exactly one answer per image is split in half and asked again, down to single pages: its pages are marked read only
+    // when they have their own answer (before 2026-12-08 every page of a failed request was marked read, empty).
+    const wholeTodo = job.rec.wholePages && !job.rec.wholeDone ? job.rec.wholePages.filter(p => !(job.rec.wholeRead || []).includes(p)) : [];
+    const queue = [];
+    for (let i = 0; i < pages.length; i += perReq) queue.push({ pages: pages.slice(i, i + perReq) });
+    for (let i = 0; i < wholeTodo.length; i += 3) queue.push({ pages: wholeTodo.slice(i, i + 3), whole: true });
+    let stopped = false, jm = null;                                  // out of time: leave the rest for the next run
+    let unanswered = 0;
+    while (queue.length && !allDead) {
+      if (timeUp()) { stopped = true; break; }
+      const sl = queue.shift(), whole = !!sl.whole;
+      const parts = [{ text: whole ? WHOLE_PAGE_PROMPT : PROMPT }];
+      const rendered = [];
+      t0 = Date.now();
+      const imgs = await Promise.all(sl.pages.map(p =>
+        renderPageAsync(pdfPath, p, heightPts, path.join(PAGEDIR, `g_${job.sha}_${whole ? 'w' : 'p'}${p}`), whole ? Math.max(RENDER_DPI, 220) : RENDER_DPI, whole ? 1 : frac).catch(() => null)));
+      sl.pages.forEach((p, k) => {                                   // in page order: the <<CUT>> stitch depends on it
+        if (!imgs[k]) return;
+        parts.push({ inline_data: { mime_type: 'image/png', data: fs.readFileSync(imgs[k]).toString('base64') } });
+        rendered.push({ p, img: imgs[k] });
+      });
+      stage.render += Date.now() - t0;
       if (!rendered.length) continue;
 
-      let texts = null, jm = null;
-      for (let attempt = 0; attempt < 12 && texts === null && !allDead; attempt++) {
-        jm = pickModel();                                        // fresh model each attempt, round-robin over live
+      let res = null;
+      for (let attempt = 0; attempt < 12 && res === null && !allDead; attempt++) {
+        jm = pickModel();                                            // fresh model each attempt: the live one free soonest
         if (!jm) { allDead = true; break; }
+        const wait = reserveSlot(jm);
+        jm.waitMs += wait;
+        if (wait) await new Promise(r => setTimeout(r, wait));
+        const tq = Date.now();
+        at(job, 'waiting on ' + jm.name + ' for ' + (job.c.key || job.c.representative.slice(-42)));
         try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${jm.name}:generateContent?key=${KEY}`, {
-            method: 'POST', headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0, maxOutputTokens: 8192 } })
-          });
-          if (res.status === 429) {
-            const body = await res.text();
-            const perDay = /PerDay|per day|GenerateRequestsPerDay/i.test(body);
-            if (perDay) { jm.dead = true; console.log(`  ${jm.name}: daily quota drained · ${live().length} model(s) left`); continue; }  // next attempt picks another model, no wait
-            const wait = Math.min(70, (+(body.match(/"retryDelay":\s*"(\d+(?:\.\d+)?)s"/) || [])[1] || 20) + 2);
-            console.log(`  ${jm.name} minute-limited, ${wait}s (${attempt + 1}/12)`);
-            await new Promise(r => setTimeout(r, wait * 1000));
+          const r = await askModel(jm, parts, KEY);
+          if (r.status) fail(jm, r.status === 429 && !r.perDay ? '429/min' : 'HTTP ' + r.status);
+          if (r.status === 429) {
+            if (r.perDay) {                                          // next attempt picks another model, no wait
+              const first = !jm.dead;                                // requests already in flight 429 too: say it once
+              Object.assign(jm, { dead: true, revive: nextPacificMidnight() });
+              if (first) console.log(`  ${jm.name}: daily quota drained until ${new Date(jm.revive).toISOString().slice(11, 16)} UTC · ${live().length} model(s) left`);
+              continue;
+            }
+            console.log(`  ${jm.name} minute-limited, ${r.wait}s (${attempt + 1}/12)`);
+            jm.next = Math.max(jm.next, Date.now() + r.wait * 1000);   // other jobs skip it meanwhile
             continue;
           }
-          if (res.status === 404) { jm.dead = true; console.log(`  ${jm.name}: 404 — dropped`); continue; }
-          if (res.status >= 500) { await new Promise(r => setTimeout(r, 4000 + attempt * 4000)); continue; }
-          if (!res.ok) { console.log(`  ${jm.name} HTTP ${res.status}: ${(await res.text()).slice(0, 140)}`); texts = []; break; }
-          const j = await res.json();
-          let out = (j?.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/```(?:json)?/gi, '').trim();
-          const mm = out.match(/\[[\s\S]*\]/);
-          let parsed = [];
-          if (mm) { try { parsed = JSON.parse(mm[0]); } catch {} }
-          if (!parsed.length && out) parsed = rendered.map((_, k) => k === 0 ? out : '');
-          texts = parsed;
-        } catch (e) { console.log(`  request failed (${attempt + 1}/12): ${e.message}`); await new Promise(r => setTimeout(r, 3000)); }
+          if (r.status === 404) { jm.dead = true; console.log(`  ${jm.name}: 404 — dropped`); continue; }
+          if (r.status === 503) refundSlot(jm);
+          if (r.status >= 500) { await new Promise(x => setTimeout(x, 4000 + attempt * 4000)); continue; }
+          if (r.status) { console.log(`  ${jm.name} HTTP ${r.status}: ${r.msg}`); res = { arr: [], out: '' }; break; }
+          res = r;
+          jm.ms.push(Date.now() - tq);
+        } catch (e) { fail(jm, e.name === 'TimeoutError' ? 'timeout' : 'network'); console.log(`  request failed (${attempt + 1}/12): ${e.message}`); await new Promise(x => setTimeout(x, 3000)); }
       }
       if (allDead) { console.log('  every model 429\'d — daily quota fully drained, stopping'); break; }
-      if (texts === null) { console.log('  batch failed after retries, will retry next run'); continue; }  // pages stay unmarked
+      for (const r of rendered) try { fs.unlinkSync(r.img); } catch {}
+      if (res === null) { console.log('  batch failed after retries, will retry next run'); unanswered += rendered.length; continue; }   // pages stay unmarked
       jm.used++;
       job.rec.geminiModel = jm.name;
 
+      // One answer per image, or the reply can't be matched to its pages
+      let texts = res.arr;
+      if (texts.length !== rendered.length) {
+        if (rendered.length > 1) {                                   // halves go back to the front of the queue, in page order
+          const h = Math.ceil(rendered.length / 2), ps = rendered.map(r => r.p);
+          queue.unshift({ pages: ps.slice(0, h), whole }, { pages: ps.slice(h), whole });
+          fail(jm, `reply ${texts.length}/${rendered.length}`);
+          continue;
+        }
+        // one image: every entry is its own; a plain-text reply is its answer
+        texts = [texts.length ? texts.join(' || ') : (res.out && !/^\s*[\[{]/.test(res.out) ? res.out : '')];
+        if (!texts[0].trim()) { fail(jm, 'empty reply'); unanswered++; continue; }
+      }
+
+      if (job.rec.rereading && !whole) {                             // a repaired batch: its new answers replace the old read of those pages
+        const again = new Set(rendered.map(r => r.p).filter(p => job.rec.rereading.includes(p)));
+        if (again.size) {
+          job.rec.questions = job.rec.questions.filter(q => !again.has(q.page));
+          seenQ = new Set(job.rec.questions.map(q => qKey(q.question)));
+          job.rec.rereading = job.rec.rereading.filter(p => !again.has(p));
+          if (!job.rec.rereading.length) delete job.rec.rereading;
+        }
+      }
       rendered.forEach((r, idx) => {
-        try { fs.unlinkSync(r.img); } catch {}
         const t = String(texts[idx] || '').trim();
-        try { fs.writeFileSync(path.join(GRAW, `${job.sha}_p${r.p}.txt`), t); } catch {}   // raw, marker and all — salvage stitches later
+        try { fs.writeFileSync(path.join(GRAW, `${job.sha}_${whole ? 'w' : 'p'}${r.p}.txt`), t); } catch {}   // raw, marker and all — salvage stitches later
+        if (whole) { (job.rec.wholeRead = job.rec.wholeRead || []).push(r.p); if (t && !/^none$/i.test(t)) addQ(t.replace(/\s*<{1,3}\s*CUT\s*>{1,3}\s*$/i, ''), r.p, 'whole'); return; }
         job.rec.geminiPages.push(r.p);
-        if (!t || /^none$/i.test(t)) { return; }
+        if (cut && r.p !== cutPage + 1) flushCut();                  // a cut question continues only on the very next page
+        if (!t || /^none$/i.test(t)) { flushCut(); return; }
         // stitch a printed question that ran off the previous page's bottom edge
         let text = t, page = r.p;
-        if (cut) { text = cut.replace(/\s*<{1,3}\s*CUT\s*>{1,3}\s*$/i, '') + ' ' + t.replace(/^\s*\(?\s*(?:[a-e]|[ivx]{1,3})\s*\)\s*/i, ''); cut = ''; }
-        if (/<{1,3}\s*CUT\s*>{1,3}\s*$/i.test(text)) { cut = text; return; }               // hold for the next page
-        for (const q of questionsFromOcr(text, page, { paper: job.c.paper, engine: 'gemini' })) {
-          const k = qKey(q.question);
-          if (seenQ.has(k)) continue;                          // same topic already caught on an earlier page
-          seenQ.add(k);
-          job.rec.questions.push({ ...q, page, via: 'gemini', model: jm.name });
-        }
+        if (cut) { text = cut.replace(/\s*<{1,3}\s*CUT\s*>{1,3}\s*$/i, '') + ' ' + t.replace(/^\s*\(?\s*(?:[a-e]|[ivx]{1,3})\s*\)\s*/i, ''); page = cutPage; cut = ''; }
+        if (/<{1,3}\s*CUT\s*>{1,3}\s*$/i.test(text)) { cut = text; cutPage = page; return; }   // hold for the next page
+        addQ(text, page, 'gemini');
       });
       job.rec.engine = 'gemini';
       fs.writeFileSync(job.outPath, JSON.stringify(job.rec));       // checkpoint after every request
-      if (live().length) await new Promise(r => setTimeout(r, gapNow()));
     }
+    flushCut();
+    if (job.rec.wholePages && !job.rec.wholeDone && job.rec.wholePages.every(p => (job.rec.wholeRead || []).includes(p))) job.rec.wholeDone = true;
+    if (unanswered) console.log(`  ${unanswered} page(s) got no answer — left unread for a later run`);
+    busy.delete(job);
     try { fs.unlinkSync(pdfPath); } catch {}
-    if (!pages.length || !allDead) { job.rec.geminiDone = true; unitsDone++; }
+    if ((!pages.length && !wholeTodo.length) || (!allDead && !stopped)) { job.rec.geminiDone = true; unitsDone++; }
     fs.writeFileSync(job.outPath, JSON.stringify(job.rec));
     console.log(`  ${(job.c.key || job.c.representative.slice(-42))} · ${job.rec.questions.length} q · ${totalUsed()} req total`);
   }
 
+  // A request's 4-minute limit is an AbortSignal.timeout, and Node does not keep itself alive for that timer: if everything else
+  // has finished it exits with code 13 (unsettled await) instead of waiting for the abort — run 46695658857 did, after the
+  // time budget, and lost its commit step. A held handle prevents that; the watchdog ends a run whose workers are stuck.
+  const keepAlive = setInterval(() => {}, 30000);
+  const summary = () => {
+    const leftover = M.filter(m => !m.dead && m.used - m.dayStart < m.L.rpd).map(m => `${m.name.replace('gemini-', '')} had ~${m.L.rpd - m.used + m.dayStart} left`);
+    console.log(`\ndone. ${totalUsed()} requests${M.length > 1 ? ' (' + M.map(m => m.name.replace('gemini-', '') + ':' + m.used + (m.dead ? '✓' : '')).join(' ') + ')' : ''} · ${unitsDone} units${timeUp() ? ' · time budget reached' : ''}`);
+    const sec = ms => (ms / 1000).toFixed(0) + 's', min = ms => (ms / 60000).toFixed(0) + ' min';
+    for (const m of M.filter(m => m.ms.length || Object.keys(m.fails).length)) {
+      const t = [...m.ms].sort((a, b) => a - b), q = f => t.length ? sec(t[Math.min(t.length - 1, Math.floor(f * t.length))]) : '-';
+      console.log(`  timing ${m.name}: ${t.length} answered · median ${q(0.5)} · p90 ${q(0.9)} · slot waits ${min(m.waitMs)} (all workers)` +
+        (Object.keys(m.fails).length ? ' · failed ' + Object.entries(m.fails).map(([k, v]) => k + ' ' + v).join(', ') : ''));
+    }
+    console.log(`  timing workers (${CONCURRENCY}): downloading ${min(stage.download)} · rendering ${min(stage.render)} (summed over workers)`);
+    if (leftover.length && cursor < jobs.length) console.log(`NOTE: stopped with work and quota left — ${leftover.join(', ')}. The next run picks it up.`);
+  };
+  const GRACE = (getArg('grace') ? +getArg('grace') : 12) * 60000;                                          // after --minutes, for jobs to finish their last batch
+  const watchdog = setInterval(() => {
+    if (Date.now() < deadline + GRACE) return;
+    console.log(`\nwatchdog: ${busy.size} worker(s) still busy ${GRACE / 60000} min after the time budget — ending the run; their finished pages are saved:`);
+    for (const [, w] of busy) console.log(`  ${((Date.now() - w.since) / 60000).toFixed(0)} min: ${w.what}`);
+    summary(); process.exit(0);
+  }, 15000);
+
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
     let job;
-    while ((job = nextJob())) await runJob(job);
+    while ((job = nextJob())) { try { await runJob(job); } finally { busy.delete(job); } }   // early returns (failed download) used to leave a stale entry
   }));
 
-  const leftover = M.filter(m => !m.dead).map(m => `${m.name.replace('gemini-', '')} had ${perModelCap - m.used}+ left`);
-  console.log(`\ndone. ${totalUsed()} requests${M.length > 1 ? ' (' + M.map(m => m.name.replace('gemini-', '') + ':' + m.used + (m.dead ? '✓' : '')).join(' ') + ')' : ''} · ${unitsDone} units`);
-  if (leftover.length && jobs.length) console.log(`NOTE: stopped with quota unspent — ${leftover.join(', ')}. A catch-up run today will drain it.`);
+  clearInterval(keepAlive); clearInterval(watchdog);
+  summary();
   process.exit(0);
 }
 
@@ -1540,10 +1914,14 @@ if (cmd === 'validate') {
     if (r.url) results.set(r.url, r);
   }
   const key = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 60);
-  let agree = 0, disagree = 0, single = 0;
+  let agree = 0, disagree = 0, single = 0, empty = 0;
   const flags = [];
   for (const c of clusters) {
-    const got = c.members.map(m => results.get(m.url)).filter(Boolean);
+    // A member that read nothing (lost batches, a dead page range) says nothing about what the test asked: compare only
+    // reads that found questions. Counting it as "disagree" held back 214 good questions in 24 copies (DECISION-49).
+    const all = c.members.map(m => results.get(m.url)).filter(Boolean);
+    const got = all.filter(g => (g.questions || []).length);
+    empty += all.length - got.length;
     if (got.length < 2) { if (got.length === 1) single++; continue; }
     const sets = got.map(g => new Set((g.questions || []).map(q => key(q.question))));
     const base = sets[0];
@@ -1555,8 +1933,8 @@ if (cmd === 'validate') {
     if (worst >= 0.6) agree++;
     else { disagree++; flags.push({ key: c.key, source: c.source, overlap: +worst.toFixed(2), urls: got.map(g => g.url) }); }
   }
-  fs.writeFileSync(path.join(CACHE, 'validation.json'), JSON.stringify({ agree, disagree, single, flags }, null, 2));
-  console.log(`clusters cross-checked: ${agree} agree · ${disagree} disagree · ${single} had only one OCR'd member`);
+  fs.writeFileSync(path.join(CACHE, 'validation.json'), JSON.stringify({ agree, disagree, single, empty, flags }, null, 2));
+  console.log(`clusters cross-checked: ${agree} agree · ${disagree} disagree · ${single} had only one OCR'd member · ${empty} empty read(s) left out of the comparison`);
   if (disagree) console.log(`review .ocr/validation.json — flagged clusters are NOT published`);
   process.exit(0);
 }
@@ -1682,12 +2060,16 @@ if (cmd === 'emit') {
 
   // Mathematics / Statistics were skipped here until 2026-12-01 ("pure notation"); they are kept now —
   // cleanNotationQuestion() reads them and build.js renders the LaTeX — so Practice covers every optional.
-  const take = (m, questions) => {
+  let debris = 0;
+  const clean = (questions, paper) => { const n = cleanDebris(questions, paper); if (n.length !== questions.length || n.some((q, i) => q !== questions[i])) debris++; return n; };
+  const take = (m, questions, replace) => {
+    questions = clean(questions, m.kind === 'opt' ? m.subject : m.paper);
     if (m.kind === 'opt') {
       const base = norm(m.url);
       if (!opByBase.has(base)) { optOrphans++; }   // not in optionals.json — fall through to CSV
       else {
         const arr = optQ.get(base) || [];
+        if (replace) arr.replace = true;
         for (const q of questions) arr.push({ page: q.page || null, question: q.question, marks: q.marks || '', words: q.words || '', salvaged: !!q.salvaged });
         optQ.set(base, arr);
         optUnits++;
@@ -1705,7 +2087,7 @@ if (cmd === 'emit') {
     const hit = memberOf.get(r.url);
     if (!hit) continue;
     if (flagged.has(hit.c.key)) { skippedFlagged++; continue; }
-    take(hit.m, r.questions);
+    take(hit.m, r.questions, !!r.repaired);                      // a repaired read is whole again: its pages' old questions may sit one page off
     units++;
   }
   for (const c of clusters) {
@@ -1726,7 +2108,7 @@ if (cmd === 'emit') {
   for (const [base, list] of optQ) {
     const entry = opByBase.get(base);
     if (!entry) continue;
-    const prior = (!args.includes('--force') && Array.isArray(entry.questions)) ? entry.questions : [];
+    const prior = (!args.includes('--force') && !list.replace && Array.isArray(entry.questions)) ? cleanDebris(entry.questions, entry.subject) : [];
     const seen = new Set();
     entry.questions = prior.concat(list)
       .sort((a, b) => (a.page || 0) - (b.page || 0))
@@ -1779,6 +2161,7 @@ if (cmd === 'emit') {
   fs.writeFileSync(path.join(DATA, 'optionals.json'), JSON.stringify(opDoc, null, 2) + '\n');
   fs.writeFileSync(csvPath, HEADER + finalRows.join('\n') + (finalRows.length ? '\n' : ''));
   console.log(`wrote data/ocr-questions.csv · ${finalRows.length} rows (${rows.length} fresh from ${units} units, ${skippedFlagged} held back` + (salvagedRows ? `, ${salvagedRows} salvaged` : '') + `)`);
+  if (debris) console.log(`cleaned model debris (a raw reply, NONE, <<CUT>>) out of ${debris} copies' questions`);
   console.log(`optionals.json · folded questions into ${optMerged} entries from ${optUnits} OCR'd units` + (optOrphans ? ` (${optOrphans} not in optionals.json → CSV)` : ''));
 
   // Sweep the redo queue: an entry is honoured once its unit has actually been
@@ -1913,6 +2296,24 @@ function yieldByBooklet() {
   }
   return [...by.values()];
 }
+// `gaps` reason codes, most fundamental first. Each says what went wrong and what would fix it (docs/OCR-GAPS.md).
+const GAP_REASONS = {
+  'never-read':          'No OCR record: not reached yet, or the link was never fetchable. Fix: check the link, then let the nightly run take it.',
+  'drive-folder':        'A Google Drive folder link with no record: its files must be listed first (DECISION-41).',
+  'download-failed':     'The PDF could not be fetched (dead link, 403, broken PDF). Fix: a live link or the R2/Wayback copy.',
+  'in-progress':         'Read has started but not finished; the nightly run continues it. Not a defect yet.',
+  'pages-skipped':       'Marked done but some pages were never read. Fix: re-read the missing pages.',
+  'page-cap':            'Longer than the page cap (120, or 400 for a Drive folder); later pages unread.',
+  'reply-unparsed':      'The model reply for a 6-page batch was not a JSON array: the whole reply landed on its first page and the other pages were saved empty. The nightly run re-reads those requests once (DECISION-49).',
+  'batch-lost':          'Whole 6-page batches saved as read with no answer for any page (empty reply, unparsable reply or HTTP error). Those pages were never read. The nightly run re-reads them once (DECISION-49).',
+  'short-reply':         'The model returned fewer answers than page images (usually the 6th is missing): one page unread, and the page numbers of that batch may be one off. The nightly run re-reads the whole request once (DECISION-49).',
+  'question-paper-page': 'Printed question-paper layout: several questions printed together on a page (often page 1) and handwritten answers with no printed question after. The top-strip read sees only the first few. The nightly run reads those pages once more whole (DECISION-49); still flagged = not yet.',
+  'cut-at-strip':        'A question ran off the bottom of the top strip (<<CUT>>). The nightly run reads those pages once more whole (DECISION-49).',
+  'junk-text':           'A stored question carries model debris ("NONE", a JSON bracket, <<CUT>>). Fix: clean or re-read.',
+  'read-not-published':  'OCR found questions but the site shows none. Usually `validate` withheld the whole test cluster because another copy of it read 0 questions (an empty read "disagrees"). Since DECISION-49 validate ignores empty reads, so this should not recur.',
+  'no-questions':        'Read to the end and nothing came out. Fix: whole-page read, then a different model.',
+  'low-yield':           'Fewer questions than copies of the same source and paper usually give (under 60% of their median, or under a per-paper floor).'
+};
 const median = xs => { if (!xs.length) return 0; const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 if (cmd === 'yield') {
@@ -1956,6 +2357,103 @@ if (cmd === 'yield') {
   process.exit(0);
 }
 
+if (cmd === 'gaps') {
+  // Every copy whose questions depend on OCR, and why its read is incomplete — so a later pass (another model,
+  // whole-page reads, a question-paper reader) can target exactly those. `yield` only ranks counts; this reads the
+  // raw per-page model text (.ocr/graw) to say WHAT went wrong. Writes ocr-gaps.json at the repo root (committed).
+  //   --out FILE   (default ocr-gaps.json)        reason codes and the fix each wants: GAP_REASONS below / docs/OCR-GAPS.md
+  const GRAW = path.join(CACHE, 'graw');
+  const recs = new Map(), recByKey = new Map();
+  for (const f of fs.readdirSync(OCRDIR)) {
+    try { const r = JSON.parse(fs.readFileSync(path.join(OCRDIR, f), 'utf8')); recs.set(f.replace(/\.json$/, ''), r); if (r.key) recByKey.set(r.key, r); } catch {}
+  }
+  // upsckata / submission copies have typed questions: no OCR involved
+  const typed = new Set();
+  for (const f of ['questions.csv', 'submissions.csv']) {
+    const p = path.join(DATA, f); if (!fs.existsSync(p)) continue;
+    for (const m of fs.readFileSync(p, 'utf8').matchAll(/https?:\/\/[^\s,"]+/g)) typed.add(norm(m[0]));
+  }
+  const shown = new Map(), junkQ = new Map();                      // url -> questions the site shows / of them, junk text
+  const JUNK = /^\s*\[|"NONE"|^\s*NONE\b|<<\s*CUT/i;
+  const see = (url, q) => { const u = norm(url); shown.set(u, (shown.get(u) || 0) + 1); if (JUNK.test(q || '')) junkQ.set(u, (junkQ.get(u) || 0) + 1); };
+  for (const l of fs.readFileSync(path.join(DATA, 'ocr-questions.csv'), 'utf8').trim().split('\n').slice(1)) { const f = splitCsvLine(l); see(f[6], f[4]); }
+  const opt = JSON.parse(fs.readFileSync(path.join(DATA, 'optionals.json'), 'utf8')).entries;
+  for (const e of opt) for (const q of e.questions || []) see(e.url, q.question);
+
+
+  const corpus = loadCorpus().filter(e => !typed.has(norm(e.url)));
+  const rows = [];
+  for (const e of corpus) {
+    const url = norm(e.url);
+    const isOpt = e.kind === 'opt';
+    const paper = isOpt ? e.subject || 'Optional' : e.paper || '?';
+    const rec = recs.get(sha1(url));
+    const row = { url, topper: e.topper || '', source: e.source || '', paper, optional: isOpt, shown: shown.get(url) || 0, reasons: [] };
+    if (!rec && row.shown) { rows.push(row); continue; }             // read before the cache began (or by the free text-layer pass): only yield can judge it
+    if (!rec) {
+      // emit gives questions only to the copy actually read (page anchors are per copy), so a member of a test
+      // cluster stays question-less until it is read itself; `sameTest` names a read copy of the same test paper.
+      row.reasons.push(/drive\.google\.com\/drive\/folders/.test(url) ? 'drive-folder' : 'never-read');
+      const k = !isOpt && testKey(e), sib = k && recByKey.get(k);
+      if (sib && (sib.questions || []).length) row.sameTest = sib.url;
+      rows.push(row); continue;
+    }
+    if (rec.error) { row.reasons.push('download-failed'); row.error = rec.error; rows.push(row); continue; }
+    const sha = sha1(norm(rec.url));
+    const pagesTotal = rec.numPages || 0, read = [...new Set(rec.geminiPages || [])].sort((a, b) => a - b);
+    row.pages = pagesTotal; row.read = read.length;
+    if (rec.wholePage) row.wholePage = true;
+    if (rec.redoHistory) row.redone = rec.redoHistory.length;
+    if (!rec.geminiDone) row.reasons.push('in-progress');
+    else if (pagesTotal && read.length < Math.min(pagesTotal, url.startsWith(DRIVE_FOLDER) ? DRIVE_FOLDER_MAX_PAGES : 120)) row.reasons.push('pages-skipped');
+    if (rec.geminiDone && pagesTotal > (url.startsWith(DRIVE_FOLDER) ? DRIVE_FOLDER_MAX_PAGES : 120)) row.reasons.push('page-cap');
+
+    // what went wrong in the strip read (readDamage); a page read again as a whole page (DECISION-49) is no longer cut
+    // or a question paper seen only in part
+    const d = readDamage(rec, sha), wholeRead = new Set(rec.wholeRead || []);
+    if (d.unparsed.length) { row.reasons.push('reply-unparsed'); row.unparsedPages = d.unparsed; }
+    if (d.lost.length) { row.reasons.push('batch-lost'); row.lostPages = d.lost; }
+    if (d.short.length) { row.reasons.push('short-reply'); row.shortPages = d.short; }
+    const qp = d.qp.filter(p => !wholeRead.has(p)), cutLeft = d.cut.filter(p => !wholeRead.has(p));
+    if (!rec.wholePage && qp.length) { row.reasons.push('question-paper-page'); row.qpPages = qp; }
+    if (cutLeft.length) { row.reasons.push('cut-at-strip'); row.cutPages = cutLeft.length; }
+    if (rec.repaired) row.repaired = rec.repaired.at;
+    if (junkQ.get(url)) { row.reasons.push('junk-text'); row.junk = junkQ.get(url); }
+    if ((rec.questions || []).length && !row.shown) { row.reasons.push('read-not-published'); row.readQuestions = rec.questions.length; }
+    else if (rec.geminiDone && !row.shown) row.reasons.push('no-questions');
+    rows.push(row);
+  }
+
+  // Low yield: under 60 % of the median of copies of the same (source, paper) that did read, or under a per-paper floor
+  // (a UPSC GS paper has 20 questions, an optional paper 8 with sub-parts, Essay 8 topics of which 2 are written).
+  const FLOOR = p => /^GS/i.test(p) ? 8 : /essay/i.test(p) ? 1 : 3;
+  const grp = new Map();
+  for (const r of rows) if (r.shown) { const k = r.source + '∥' + r.paper; (grp.get(k) || grp.set(k, []).get(k)).push(r.shown); }
+  for (const r of rows) {
+    const med = median(grp.get(r.source + '∥' + r.paper) || []);
+    r.groupMedian = med;
+    if (r.shown && r.shown < Math.max(FLOOR(r.paper), Math.floor(med * 0.6))) r.reasons.push('low-yield');
+  }
+
+  const bad = rows.filter(r => r.reasons.length);
+  const count = k => bad.filter(r => r.reasons.includes(k)).length;
+  const order = Object.keys(GAP_REASONS);
+  const out = {
+    note: 'No timestamp on purpose: an unchanged audit must leave the file unchanged, or every OCR run would commit and redeploy (git log dates it). Copies whose question list depends on OCR and is incomplete. Written by `node ocr-pipeline.mjs gaps`; reasons and the fix each wants are in docs/OCR-GAPS.md. A copy can have several reasons.',
+    reasons: GAP_REASONS,
+    counts: { ocrCopies: rows.length, incomplete: bad.length, noQuestions: bad.filter(r => !r.shown).length, ...Object.fromEntries(order.map(k => [k, count(k)])) },
+    copies: bad.sort((a, b) => a.shown - b.shown || order.indexOf(a.reasons[0]) - order.indexOf(b.reasons[0]) || a.url.localeCompare(b.url))
+  };
+  const outPath = path.resolve(ROOT, getArg('out') || 'ocr-gaps.json');
+  // one copy per line: the nightly commit's diff then shows exactly which copies changed
+  const { copies, ...head } = out;
+  fs.writeFileSync(outPath, JSON.stringify(head, null, 2).replace(/\n}$/, ',\n  "copies": [\n') + copies.map(c => '    ' + JSON.stringify(c)).join(',\n') + '\n  ]\n}\n');
+  console.log(`${rows.length} copies depend on OCR · ${bad.length} incomplete (${out.counts.noQuestions} with no question at all)\n`);
+  for (const k of order) console.log(`  ${String(count(k)).padStart(5)}  ${k.padEnd(20)} ${GAP_REASONS[k].slice(0, 90)}`);
+  console.log(`\nwrote ${path.relative(ROOT, outPath)} · queue a class for re-reading: node ocr-pipeline.mjs redo --gaps <reason>`);
+  process.exit(0);
+}
+
 if (cmd === 'redo') {
   // Queue booklets to be OCR'd again on the next `gemini` run, even though their
   // rows are already committed. plan re-includes them, freepass forces them to
@@ -1964,6 +2462,7 @@ if (cmd === 'redo') {
   //   --below N [--source X] [--paper GS4] [--min-pages P]   queue matching booklets
   //   --paper GS4       queue every booklet of a paper (with or without --below)
   //   --urls "u1,u2"   |   --list FILE          queue specific urls
+  //   --gaps R1,R2      every copy ocr-gaps.json lists with one of those reasons (see `gaps`)
   //   --want N          annotate the target count (shown in emit's sweep log)
   //   --clear          empty the queue          --dry   show, write nothing
   const doc = readRedo();
@@ -1985,6 +2484,11 @@ if (cmd === 'redo') {
     if (paper) booklets = booklets.filter(b => new RegExp(paper, 'i').test(b.subject || ''));
     if (minP) booklets = booklets.filter(b => b.pages == null || b.pages >= minP);
     picked = booklets.map(b => b.url);
+  }
+  if (getArg('gaps')) {                                            // --gaps question-paper-page[,batch-lost…]: copies ocr-gaps.json lists for a reason
+    const want = new Set(getArg('gaps').split(','));
+    const g = JSON.parse(fs.readFileSync(path.join(ROOT, 'ocr-gaps.json'), 'utf8'));
+    picked = picked.concat(g.copies.filter(c => c.reasons.some(r => want.has(r))).map(c => c.url));
   }
   const listFile = getArg('list');
   if (listFile) picked = picked.concat(fs.readFileSync(listFile, 'utf8').split('\n').map(s => s.trim()).filter(Boolean));
@@ -2011,8 +2515,9 @@ console.error(`usage: node ocr-pipeline.mjs <command> [options]
 
   plan                          cluster the corpus by test paper           (free, offline)
   freepass [--all]              download reps, harvest existing text layers (free)
-  gemini [--requests N]         PRIMARY vision OCR — every page, needs GEMINI_API_KEY (free tier)
-         [--source X --limit N --chunk N --of M --model M --dpi N --strip 0..1]
+  gemini --models a,b,…         PRIMARY vision OCR — every page, needs GEMINI_API_KEY (free tier); also repairs finished reads (DECISION-49)
+         [--fallback a,b --minutes N --concurrency N --requests N --source X --limit N --chunk N --of M --dpi N --strip 0..1]
+  bench --models a,b,… [--truth N | --limit N] [--pages N]   compare models on the same booklets
   ocr [--chunk N --of M]        optional tesseract pass on the printed strip (free, low yield here)
   reclean [--gemini] [--verbose] re-run the extraction filter over cached OCR text, no network
   salvage [--dry --verbose]     re-derive questions from cached Gemini text (no API calls) — runs nightly
@@ -2020,6 +2525,7 @@ console.error(`usage: node ocr-pipeline.mjs <command> [options]
   emit                          write data/ocr-questions.csv
   audit-paper                   check GS1-4/Essay classification
   yield [--floor N --frac F]    per-booklet question count + low-yield outliers → .ocr/yield.json
-  redo  --below N [--paper GS4] queue low-yield booklets for a re-OCR (or --source X / --urls / --list / --clear)
+  gaps  [--out FILE]            every OCR-dependent copy whose read is incomplete, and why → ocr-gaps.json (docs/OCR-GAPS.md)
+  redo  --below N [--paper GS4] queue low-yield booklets for a re-OCR (or --source X / --urls / --list / --gaps R / --clear)
   status                        progress + remaining work`);
 process.exit(1);

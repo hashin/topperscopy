@@ -45,11 +45,11 @@ jobs:
             --exclude='*.md' --exclude='package.json' --exclude='package-lock.json' \
             --exclude='/build.js' --exclude='/extract.js' --exclude='/ocr-pipeline.mjs' \
             --exclude='/setup-ocr-vm.sh' --exclude='.gitignore' --exclude='.gitattributes' \
-            --exclude='/ocr-yield.json' --exclude='/tools' \
+            --exclude='/ocr-yield.json' --exclude='/ocr-gaps.json' --exclude='/tools' \
             --exclude='data/link-copies.json' --exclude='data/ocr-questions.csv' --exclude='data/optionals.json' \
             --exclude='data/telegram.json' --exclude='data/questions.exclude.json' --exclude='data/visionias-urls.json' --exclude='data/pdf-mirror.json' --exclude='data/wayback.json' \
             --exclude='data/submissions.csv' --exclude='data/toppers.overrides.json' \
-            --exclude='data/questions.csv' --exclude='data/interviews.json' --exclude='data/syllabus-optionals.json' \
+            --exclude='data/questions.csv' --exclude='data/interviews.json' --exclude='data/syllabus-optionals.json' --exclude='data/pyq.json' \
             ./ _site/
           echo "staged $(du -sh _site | cut -f1)"
 

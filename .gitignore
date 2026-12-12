@@ -30,3 +30,6 @@ _site/
 /optional/
 /dataset/
 /data/topics.json
+/data/pyq/
+/pyq/
+/sitemap-pyq.xml

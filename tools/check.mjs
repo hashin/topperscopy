@@ -53,17 +53,25 @@ const BUDGETS = {
   // DECISION-33 replaced 'prefetch total' (every part, on idle) and 'search total' (every part + -deep, per cold search): no visitor
   // pays either any more. What a search waits for before it can count and rank every copy is the refs file + a bucket per term.
   // 120 KB and 37 KB measured 2026-11-05. Refs grow with answers; a bucket with the words sharing its first two letters.
-  'search index': { ceiling: 150, files: ['data/ix-refs.json'], why: 'question -> copies table, fetched once when someone starts to search (DECISION-33)' },
+  // Raised 150 -> 175 KB 2026-12-05: the corpus grew, nothing regressed. 120 KB on 2026-11-05 (~92k answers) -> 159.3 KB (116,745 answers over 31,039 questions
+  // and 7,895 copies, after the 2026-12-01 re-sweep's +1,280 copies and the nightly OCR). 57 KB of it is the copy-id table (48-bit hashes, incompressible);
+  // the rest is question -> copies. Delta-coding the rows measured -5 KB and deduplicating them 0, and both need client code with app.js at 29.95 of 30 KB.
+  // Paid once, by a visitor's first search, on top of a bucket of ~5-47 KB (DECISION-33 amendment).
+  'search index': { ceiling: 175, files: ['data/ix-refs.json'], why: 'question -> copies table, fetched once when someone starts to search (DECISION-33)' },
   'index bucket': { ceiling: 60, files: [], ixBucket: true, why: 'largest data/ix/<two letters>.json — one per query term' },
   // A -deep file is fetched on its own (two papers at a time), so the ceiling is per file, like the part budgets.
   'deep part': { ceiling: 160, files: [], deepPart: true, why: 'largest single questions-*-deep.json (GS4 case studies)' },
+  // DECISION-46, measured 2026-12-02: pyq.js 5.4 KB; largest subject file ~93 KB (Civil Engineering — long numericals). Neither is
+  // part of boot: pyq.js loads when the PYQs tab or Practice's "UPSC papers" is first used, then one subject file at a time.
+  'pyq.js': { ceiling: 8, files: ['assets/pyq.js'], why: 'the PYQs tab + Practice from UPSC papers, fetched on first use only (DECISION-46)' },
+  'pyq subject': { ceiling: 110, files: [], pyqFile: true, why: 'largest data/pyq/<subject>.json — the one file a PYQ view or practice question waits on' },
   'interview list': { ceiling: 220, files: ['data/interview-list.json'], why: 'lazy-loaded only when the Interviews tab opens — never part of boot (INTENT-2)' }
 };
 // Every path build.js writes. Must be gitignored and never tracked (DECISION-4).
 const GENERATED = ['/data/copies.json', '/data/questions-*.json', '/data/topics.json', '/data/interview-list.json', '/data/iv/', '/data/ix/', '/data/ix-refs.json',
   '/toppers.html', '/toppers-*.html', '/sitemap.xml',
   '/sitemap-main.xml', '/sitemap-toppers.xml', '/sitemap-questions.xml', '/sitemap-hubs.xml', '/sitemap-interviews.xml', '/llms.txt', '/robots.txt',
-  '/topper/', '/question/', '/paper/', '/optional/', '/interview/', '/interviews/', '/dataset/'];
+  '/topper/', '/question/', '/paper/', '/optional/', '/interview/', '/interviews/', '/dataset/', '/data/pyq/', '/pyq/', '/sitemap-pyq.xml'];
 const SHARDS = ['gs1', 'gs2', 'gs3', 'gs4', 'essay', 'other', 'optional'];
 // Largest single data/iv/<id>.json transcript. Opening a card downloads exactly one of these, so the
 // ceiling is on the biggest one (a normal transcript is ~1 KB gzip; the longest are a few tens of KB).
@@ -194,6 +202,25 @@ check('INV-25', 'DECISION-40', 'Every optional subject with questions has a syll
   const cover = Object.entries(by).map(([p, b]) => `${p} ${Math.round(100 * b[1] / b[0])}%`).join(', ');
   return { ok: !noSyl.length && !unknown && !low.length, detail: noSyl.length ? 'no syllabus in data/syllabus-optionals.json for: ' + noSyl.join(', ') : unknown ? `${unknown} topic ids not in topics.json` : low.length ? 'under 75 % with a topic (add keywords): ' + low.join(', ') : cover };
 });
+check('INV-26', 'DECISION-46', 'Every PYQ subject file named in data/pyq/index.json exists with that hash, every question has a year and text, every paper link is UPSC\'s own, every answer resolves to a copy, and each subject has a static page per year', () => {
+  if (!exists('data/pyq/index.json')) return { ok: false, detail: 'data/pyq/index.json missing' };
+  const ids = new Set(copies.map(c => cid(c.u))), bad = [];
+  let n = 0, answered = 0, pages = 0;
+  for (const [k, , , , count, , , ans, v] of JSON.parse(read('data/pyq/index.json')).s) {
+    const f = 'data/pyq/' + k + '.json';
+    if (!exists(f)) { bad.push(f + ' missing'); continue; }
+    const body = read(f), d = JSON.parse(body);
+    if (crypto.createHash('sha1').update(body).digest('hex').slice(0, 8) !== v) bad.push(k + ' hash');
+    if (d.q.length !== count) bad.push(k + ' count');
+    if (d.papers.some(p => !/^https:\/\/(www\.)?upsc\.gov\.in\//.test(p[2]))) bad.push(k + ' paper link not upsc.gov.in');
+    if (d.ids.some(id => !ids.has(id))) bad.push(k + ' answer to an unknown copy');
+    const years = new Set();
+    for (const q of d.q) { n++; years.add(q[0]); if (!(q[0] >= 2000 && String(q[3]).trim())) bad.push(k + ' row without year/text'); if (q[10].length) answered++; }
+    if (d.q.filter(q => q[10].length).length !== ans) bad.push(k + ' answered count');
+    for (const y of years) if (exists(`pyq/${k}/${y}/index.html`)) pages++; else bad.push(`pyq/${k}/${y}/ missing`);
+  }
+  return { ok: !bad.length && n > 0, detail: bad.length ? bad.slice(0, 6).join(', ') : `${n} questions, ${answered} with topper answers, ${pages} year pages` };
+});
 check('INV-18', 'DECISION-28', 'Merging questions never loses an answer: shard refs = question rows counted per copy in copies.json', () => {
   let rows = 0, refs = 0;
   for (const name in DB.toppers) for (const r of DB.toppers[name].copies) rows += r[3];
@@ -272,7 +299,7 @@ check('INV-7', 'INTENT-6', 'Nothing we serve links to a file we do not deploy', 
   return { ok: !broken.length, detail: broken.length ? broken.join(', ') : 'every linked data path is deployed' };
 });
 
-check('INV-26', 'DECISION-43', 'No page lives on the sitemap alone: every question page is on a paper hub, every topper, interview and optional-topic page is linked from some page, and index.html links the hubs', () => {
+check('INV-27', 'DECISION-50', 'No page lives on the sitemap alone: every question page is on a paper hub, every topper, interview and optional-topic page is linked from some page, and index.html links the hubs', () => {
   if (!exists('sitemap-questions.xml')) return { ok: false, detail: 'sitemap-questions.xml missing — run node build.js' };
   const linked = new Set();
   const walk = d => { for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
@@ -387,6 +414,11 @@ for (const [name, b] of Object.entries(BUDGETS)) {
       const sizes = SHARDS.flatMap(shardFiles).map(deepFile).filter(Boolean).map(f => [f, gzKb(f)]);
       const max = sizes.reduce((m, x) => (x[1] > m[1] ? x : m), ['none', 0]);
       return { ok: max[1] <= b.ceiling, detail: `${sizes.length} files, largest ${max[0]} at ${max[1].toFixed(1)} KB` + (b.why ? ' — ' + b.why : '') };
+    }
+    if (b.pyqFile) {
+      const sizes = fs.readdirSync(path.join(ROOT, 'data/pyq')).map(f => [f, gzKb('data/pyq/' + f)]);
+      const max = sizes.reduce((m, x) => (x[1] > m[1] ? x : m), ['none', 0]);
+      return { ok: max[1] <= b.ceiling, detail: `${sizes.length} files, largest ${max[0]} at ${max[1].toFixed(1)} KB — ${b.why}` };
     }
     if (b.ixBucket) {
       const sizes = fs.readdirSync(path.join(ROOT, 'data/ix')).map(f => [f, gzKb('data/ix/' + f)]);

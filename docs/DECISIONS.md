@@ -1661,6 +1661,13 @@ until tapped, since those are the queries with no gain.
 part. `BUDGET search index`, `BUDGET index bucket`, `BUDGET app.js` (raised to 29 KB). Browser behaviour (no text on browse, recovery from a stale stamp, offline, simulated deploy)
 was verified in real Chrome with throwaway scripts, not by `check.mjs`.
 
+**Amendment (2026-12-05) — the `search index` budget goes 150 → 175 KB.** `BUDGET search index` was red on `main` at 159.3 KB (it was 120 KB on 2026-11-05). The cause is growth, not
+a regression: 116,745 answers over 31,039 questions and 7,895 copies after the 2026-12-01 re-sweep (+1,280 copies) and the nightly OCR. Measured on that build: copy-id table 57 KB gzip (48-bit
+hashes, incompressible, and must equal `cid()`, INV-14), question → copies rows 98 KB, the rest 4 KB. *Delta-coding each row* saves ~5 KB (→ ~155 KB: still over); *deduplicating
+identical rows* saves ~3 KB of 98 (31,039 rows have 7,053 distinct values, but the pointer per question costs as much as the row it replaces). Either would also change what `app.js` reads while
+it sits at 29.95 of its 30 KB. So the ceiling was raised, which is what `check.mjs` asks for when the corpus outgrows one. Cost to a visitor: ~9 KB more on the first search (once, then cached).
+**Revisit if** the file passes ~200 KB: then split the rows by paper part (the client already fetches parts separately), so a query reads only the parts it needs.
+
 ## DECISION-34 — A unanimous `rank_N` in a file name fills a missing AIR; the rest are dumped for a human
 *2026-11-10, GitHub issue #2 ("Missing AIRs for certain toppers … create a dump of missing data points and get it rectified via a script").*
 
@@ -1785,6 +1792,13 @@ Ranjan's 2020–24 PSIR copies, Lukmaan's 2023–25 Drive folders, Sleepy Classe
    AIR conflict (13 before, the same 13 after).
 **Rejected.** *Tagging every uncertain name `(AIR n)`* — splits re-attempters into two profiles on a guess. *Downloading every file to hash it* — ~20 GB;
 size plus the publisher's own page is enough to catch re-uploads.
+**Amendment (2026-12-07): a re-upload can change the bytes.** UnlockIAS's year folders re-share other publishers' files under the publisher's own file name
+(`VajiramRavi_<Vajiram's file name incl. its hash>`, `LukmaanIAS_<topper>_Ethics/TEST -N`, `VisionIAS Toppers Answer Booklet <name> (N)`), often re-saved
+("Redacted", "compressed"), so the size differs from the file we hold. Rule 3 adds: a file is also a re-upload when its name carries a held URL's file hash, or the same
+publisher + topper + test number as a held copy, or it is a publisher's numbered booklet set we already list for that topper (even when our links to it are dead). Same-AIR
+check: a new name with the AIR/year of an existing topper is that topper (UnlockIAS's "Jayant", "Yashvi", "Vasant Dabholkar" = our "Jayant Garg", "Yashvi Jain",
+"Dabholkar Vasant Prasad"), so the batch keeps the existing spelling. *Rejected:* adding the live re-uploads of dead VisionIAS booklets as copies — each would show
+twice on the topper's page; reviving a dead link is a separate question for Hashin.
 
 ## DECISION-40 — Optional subjects get their own syllabus topics; every optional copy is OCR'd on its own, Maths included
 *2026-12-01 · active · cites INTENT-1, INTENT-18 · amends DECISION-17's "Optional chip = subject list" Practice shape*
@@ -1849,7 +1863,265 @@ the `optionals-practice-ocr-syllabus` branch's `ocr-pipeline.mjs`.
 not the page (Drive has no page anchor for a folder); harmless.
 **Cost.** Measured folders average ~130 pages, so ~41,000 pages ≈ 6,900 Gemini requests on the free tier — weeks of nightly quota, queued behind single booklets.
 
-## DECISION-43 — Hubs link every indexable question; no per-URL `lastmod`; llms.txt follows llmstxt.org (2026-12-12)
+## DECISION-42 — The nightly OCR uses every free model that reads as well as Flash-Lite, with Gemma 4 as overflow
+*2026-12-01. Changes `ocr-pipeline.mjs gemini` / `bench` and `ocr-gemini.yml`; supersedes the flash-lite-only rotation (2026-09-19 addendum to DECISION-21's
+concurrency fix) and its 550-request cap. (DECISION-40 is taken on the `optionals-practice-ocr-syllabus` branch.)*
+**Context.** The OCR queue is growing again (DECISION-39's +1,280 copies; DECISION-41's Lukmaan folders alone ~6,900 requests). AI Studio → Rate limits for the
+project (read 2026-12-01) showed the old four-name rotation was really **two** quotas: `gemini-flash-lite-latest` and the retired `gemini-3.1-flash-lite-preview`
+(shut down 2026-05-25, still answering) draw on the 3.5 and 3.1 Flash-Lite counters — 40+ October run logs agree (each pair summed to ~500/day; best day 961).
+The same page lists every free model: 3.x Flash-Lite 15/min · 250K tokens/min · 500/day; Gemini 4 Hydrogen, 3.8 / 3.6 / 3 Flash 5/min · 20/day;
+**Gemma 4 26B and 31B 30/min · 16K tokens/min · 14,400/day**; the rest are zero, audio, embedding or yes/no-only (Decision 1).
+**Evidence — `bench --truth 5 --pages 18`.** Five upsckata booklets (Essay, GS1–4), 15 six-page batches per model, scored against the 32 questions upsckata typed
+for those pages. Three of the 32 are upsckata noise (a line of handwritten answer, an answer outline, a sub-part list) that no model returns, so 29 is the
+ceiling; a GS4 case study read as separate A/B parts counts as a miss plus extras. Recall below is on the batches each model answered.
+
+| model | answered | recall | s/request | input tokens | note |
+|---|---|---|---|---|---|
+| `gemini-3.1-flash-lite` | 15/15 | 91 % (29/32 — every real one) | 13 | 6,797 | best |
+| `gemini-3.5-flash-lite` | 15/15 | 84 % (27/32) | 6 | 6,797 | gap is A/B splitting, not misses |
+| `gemini-3-flash-preview` | 15/15 | 84 % | 7 | 6,797 | same reads as 3.5 |
+| `gemini-4-hydrogen` | 7/15 | 67 % (6/9) | 14 | 6,836 | 20/day spent (part of it by a stalled first run) |
+| `gemini-3.6-flash` | 9/15 | 80 % (12/15) | 105 | 6,783 | 20/day spent; slow |
+| `gemini-3.8-flash` | 0/15 | — | — | — | 503 "high demand" on every request |
+| `gemma-4-26b-a4b-it` | 15/15 | 78 % (25/32) | 73 | 1,820 | missed GS4 sub-parts on pp. 7–13 |
+| `gemma-4-31b-it` | 10/15 | 81 % (17/21) | 68 | 1,820 | 5 batches lost to 503s |
+
+Gemma downsizes each page to ~300 tokens (Gemini: ~1,130), and on the dense whole-page GS4 strips it returned nothing where 3.1 Flash-Lite read
+"Gandhi…", "Kant's categorical imperative…", "Emotional intelligence…". Everywhere else it read the same questions, worded the same (fidelity 0.86–0.89 for all).
+**Decision.**
+1. `MODEL_LIMITS` in `ocr-pipeline.mjs` holds each model's free limits; every model is paced by its own requests/min **and** input tokens/min (at the tokens
+   its requests have actually cost), replacing the single global gap. Each batch goes to the main model free soonest, ties to the earlier name.
+2. `OCR_MODELS` (strongest first): 3.1 Flash-Lite, 3.5 Flash-Lite, 3 Flash Preview, Hydrogen, 3.6 Flash. Left out: 3.8 Flash (503s), the two aliases (no quota of their own).
+3. `OCR_FALLBACK`: Gemma 4 26B, then 31B — used **only after every main model has spent its day**, so Gemma never reads a batch a better model could;
+   it still finds ~86 % of the real questions, against 0 % for a booklet left in the queue.
+4. Gemma's quota outlasts any run, so "every model 429'd" no longer ends one: `--minutes 300` stops new requests in time to commit inside the 350-minute
+   job timeout (a run was already killed by it once, 2026-09-18). Booklets not finished are left un-done and resumed next run. `--concurrency 12`.
+5. Every request has a 4-minute limit (`AbortSignal.timeout`): an overloaded model can hold a request silently, and Node waits 5 minutes per attempt otherwise.
+6. `bench --truth N` scores models against `questions.csv`'s typed questions; models run side by side, each at its own pace.
+**Not verified.** A real nightly run: Gemma throughput is an estimate — ~70 s a request and 12 workers ≈ 10 requests/min once Flash-Lite is spent, so roughly
+1,000 + ~60 + ~7,000 requests a day against ~1,000 before. Whether Gemma's thinking can be switched off (it spent ~2,300 thinking tokens a request). Optional
+subjects and Drive folders were not in the bench sample.
+**Revisit when** a Flash-Lite successor appears, 3.8 Flash stops returning 503, or the nightly yield report shows Gemma-read GS4 booklets running low — each
+question records its `model`, so those can be re-queued for Flash-Lite with `redo`.
+**Amendment (2026-12-01, first real run).** Run 46597017862 (the 01:00 UTC cron, started by GitHub at 07:16) began before the 08:00 UTC Pacific
+reset with every Gemini quota already spent, and a model dropped for its day stayed dropped for the whole run: ~1,060 Gemini requests went unused for 4 h.
+Gemma carried it (26B 853, 31B 314, Gemini 21) at ~4 requests/min, not the ~10 estimated above; 25 timeouts, 31 network errors, 15 batches left for the next
+run. Its GS4 yield matched Gemini's (102 booklets, 13.9 questions against a median of 15.0; Gemini 14.1 / 14.8); its 18 handwritten Lukmaan Essay booklets read poorly.
+Two changes: (1) a per-day 429 drops a model **until the next Pacific midnight** (`nextPacificMidnight()`, +2 min), after which it is used again with a fresh
+cap; (2) the run ends with `timing` lines per model (answered, median / p90 latency, slot waits, failures by kind) and the workers' download and render time,
+since `pdftoppm` is synchronous and stalls every worker. Concurrency is unchanged until a run's timing lines say what limits Gemma.
+**Amendment 2 (2026-12-01, second run).** Run 46695658857 (16:40 cron, first with a full day of Gemini quota) used all of it as designed: the three 20/day models were
+spent by 17:18, both Flash-Lites by 18:26 (~1,060 requests in 98 min), Gemma read the rest, 1,535 requests in all. It then **failed with exit code 13** (unsettled top-level await)
+at the end of the time budget, printed no summary, and the commit step was skipped: a request's 4-minute limit is `AbortSignal.timeout`, an unref'd timer, so when the other
+workers had finished and one request was still hung, Node exited instead of waiting for the abort. Reproduced on a mock (a request answered only by its abort signal: old code
+exits 13). Fixes: a ref'd `setInterval` keeps the process alive while workers run; a **watchdog** ends the run 12 min after `--minutes` (`--grace` for tests), logging what each
+stuck worker was waiting on; the commit step now runs `if: !cancelled()`, so a failed Gemini pass still commits what is in `.ocr`. The 1,535 requests' pages were saved to
+the cache; the next run's emit commits them.
+
+**Amendment 3 (2026-12-02, first run on the merged code).** Run 46820277935 (05:52–11:07 UTC) ended on its own with a bot commit (+349 booklets, all Lukmaan IAS; it
+included run 2's saved pages) and a deploy: the reset revival fired at 08:02:02, the watchdog fired once, 1,414 requests. The timing lines then showed why it was slow:
+**233 of its 300 minutes were `pdftoppm`**, run with `spawnSync`, which froze all 12 workers (no request sent, read or timed while a page rendered), so Flash-Lite ran at
+~5 requests/min against its 15 and every latency read ~10× too long. Gemma's other limit is Google's: 970 HTTP 503 against 399 answers (median 75–84 s), which
+more concurrency cannot fix. Quality is unchanged by the model: 27.0 / 27.9 questions per 100 pages for Gemma 26B / 31B against 26.6–28.2 for the Flash-Lites.
+Also found: the watchdog listed 55 "busy" workers, 47 of them stale (a job whose download failed returned before its `busy.delete`); ~47 Lukmaan Drive files failed to
+download without a log line; and `getPdf` cleared its 45 s timer once the headers arrived, so a stalled body had no limit. Fixes: `renderPageAsync` (spawn, at most
+`RENDER_PAR` = min(4, cores) at once, a 120 s kill) renders a request's pages in parallel and in page order (the <<CUT>> stitch needs the order); the busy entry is
+dropped in a `finally`; a 240 s timer covers the body; a failed download logs `download failed (<why>) after Ns: <url>`. The `timing workers` line now reads "summed over workers".
+
+**Amendment 4 (2026-12-04, run 46982580457, the first with async rendering).** Gemma-only (all Gemini quota was spent), it made 1,996 requests (26B 1,416, 31B 580),
+243 units, +352 booklets, rendering down to 70 summed minutes. It was then limited by Gemma's 503s (2,540 failed attempts against 1,996 answers) and by our own pacer:
+each Gemma model ran ~7.5 attempts/min, which is its 16k tokens/min at ~2k tokens a request (`slotCost`), with the 503s paying for slots like answers did. A 503 is now
+refunded (`refundSlot`) — the room it reserved goes back, because a request refused as overloaded was probably never counted. **Unverified against Google:** if it does
+count them, the next answer is a per-minute 429, which already waits and retries; the `429/min` figure in the `timing` line is the signal to read (a few is fine; a run of them
+means revert). Rejected for now: raising `--concurrency` (the 503s would just fail faster) and a longer 503 back-off.
+
+## DECISION-43 — An optional copy that is a Google Drive folder is split into one entry per PDF
+*2026-12-01 · active · cites DECISION-17, DECISION-22, DECISION-40 · narrows where DECISION-41 applies (its folder reader stays for every folder not split)*
+**Context.** 67 optional copies (64 Lukmaan IAS Public Administration and Sociology, after DECISION-39's re-sweep added 8) were Drive *folder* links. A folder
+is one row on the site but holds a topper's whole test series. DECISION-41 lets the OCR read a folder as one joined booklet, but a joined booklet is still one card
+with no test named, its `#page=N` anchors open the folder rather than the page, and one folder is ~130 pages of Gemini quota in a single unit. Drive lists a
+public folder to anyone at `drive.google.com/embeddedfolderview?id=<id>` (plain HTML: file id, name and type per item; no login, no key).
+**Decision.** `tools/drive-folders.mjs` (dry by default, `--write`) replaces each optional folder entry with one entry per PDF in it:
+`https://drive.google.com/file/d/<id>/view`, the folder entry's topper/subject/air/year/marks/source/by/verified unchanged, `note` = the test ("Test 11",
+"Mock Test 4", "Test 4 · 2018 series"), `folder` = the folder's URL (build.js ignores it; a re-run lists the folder again and appends only new PDFs). Each URL is
+one copy (DECISION-17); the topper is the folder's, so no name is matched to anyone (DECISION-22). Result: 67 folders → **299 entries** (290 Public
+Administration, 9 Sociology). A folder's `questions` are never copied to its files (their pages would be the join's); there were none yet.
+Hashin chose, on the dry run:
+1. **The same booklet uploaded twice is skipped.** No two files were byte-identical, but pages rendered side by side found 3 re-uploads (Nupur Goel Tests 4
+   and 5, Priyanka Goel Test 2): identical pages, different bytes. They are in the tool's `SKIP`, with the reason.
+2. **A test sat twice is labelled by its sitting**, read off the cover (`NOTE`): another year's series or another date — Nupur Goel, Anushka Jain, Satvik
+   Sharma, and Swati Arya (2024 mocks, 2025-26 tests, and four booklets on another institute's answer sheet, "other series"). Files named only after the
+   topper get their test number from the cover. Anything else that repeats is numbered "(1)", "(2)".
+3. **An empty folder is removed.** Rohit Singhal, Jayant Puri and Avnish Tripathi's folders list fine but hold nothing for a logged-out visitor.
+A sub-folder is listed too, unless it is a copy of its own in either source file: one Lukmaan PA folder contains an "ETHICS" folder that is a separate GS4 copy
+in `link-copies.json`, and without that rule its two files were filed as Soham Shailendra's Public Administration tests.
+**Rejected.** *Leave optional folders to DECISION-41's joined read* — works, but one card per series with no test named and no page anchors. *One entry per
+folder pointing at its first PDF* — hides every other test. *Byte hash alone for duplicates* — missed all three re-uploads. *The Drive API* — needs a key.
+**Not done.** The 246 folder copies in `link-copies.json` (Lukmaan GS4/Essay/Other) are untouched; DECISION-41 reads them. The tool is written for `optionals.json`'s
+shape; splitting those is a separate choice (GS copies are question-searchable, so it touches more of the site).
+**Reverse if.** Drive stops serving `embeddedfolderview` without login (the split entries stand; new files need adding by hand), or Lukmaan replaces files in place
+(a removed file id 404s and the nightly `mirror-pdfs.yml` check reports it like any dead link).
+
+## DECISION-44 — A GS/Essay copy that is a Google Drive folder is split into one entry per PDF, its paper read per file
+*2026-12-01 · active · extends DECISION-43 to `link-copies.json` · cites DECISION-17, DECISION-22 · leaves DECISION-41's folder reader with no folder to read (kept for any added later)*
+**Context.** DECISION-43 split the optional folders and left the 246 Lukmaan GS/Essay folder copies in `link-copies.json` (GS4 152, Essay 59, Other 34, GS2 1) to
+DECISION-41's joined read. Listing them (`embeddedfolderview`, 693 PDFs, 9.0 GB hashed) showed a folder's paper is not its files' paper, and a folder is not always its topper's:
+- Riddhima Shrivastava's "Ethics" folder holds four essay tests; Nelli Harika's Essay folder has an ETHICS sub-folder; the "Other" folders ("Gs Test Copies") are 1 each of
+  GS1–4 by test, and only the cover says which ("GS TEST 12" is printed "TEST XII (MOCK TEST IV) · PAPER I"). A joined read files them all under one paper.
+- Riddhima Shrivastava's link opens Chandrima Attri's folder (5 files byte-identical to hers, her name on the covers); Pratyush Pandey's GS folder holds one Navneet Mann booklet.
+- Lukmaan linked 11 toppers' folders twice, a year apart (one per year's post): the same booklets re-uploaded, which a joined read would OCR and show twice.
+**Decision.** `tools/drive-folders.mjs --file data/link-copies.json` (dry by default) replaces each folder entry with one entry per PDF, as DECISION-43 does, plus:
+1. **Paper per file**: a file whose name (sub-folder included) says Essay / Ethics / case study / Polity / GS 2 takes that paper; otherwise the folder's. `COVER` (file id →
+   [paper, label]) holds 137 covers read by eye (rendered with `pdftoppm`), mostly the "Other" folders. Result: GS4 464, Essay 145, GS2 22, GS3 12, GS1 9, Other 2 (a Paper II & III
+   booklet, and one with no cover).
+2. **Duplicates across folders**: byte hash across every folder (`--hash`), and same page count + identical renders for re-uploads with other bytes (27, in `SKIP`). A folder entry
+   whose every PDF is already a copy is removed (11). The first-listed folder's copy stays.
+3. **Labels** from the file name ("Test N", "Mock Test N", "Ethics SURE Day N", "Case Study Day N", Lukmaan's spellings "tets -3", "Ethics T3", "lkm 1", "( E4)"), else the cover;
+   one test number sat in two series is labelled by the series printed on the cover ("Test 3 · 2024 series"). Numbering "(1)/(2)" counts per paper.
+4. **Wrong topper**, only where the cover name agrees with our record (DECISION-22): `WRONG` removes Riddhima Shrivastava's Lukmaan folder entry (its files are Chandrima Attri's,
+   already copies); `MOVE` files the Navneet Mann booklet under Navneet Mann (AIR 33, 2019 = our record) and the "Aayush Gupta" AIR 98/2020 folder's two booklets under
+   **Ayush Gupta** — the covers say AYUSH, and they are other answer books than AIR 74 Aayush Gupta's for the same tests (marked 116.5 vs 106).
+5. Not answer copies are skipped (a printed test schedule; Manuj Jindal's typed essay-strategy note). Empty folders are removed as in DECISION-43 (6; Neeharika Tomar leaves the site).
+Hashin approved the dry run as proposed (2026-12-01). Result: 246 folders → **654 entries**; site 10,624 → 11,032 copies, toppers 1,927 (−Neeharika Tomar, +Ayush Gupta).
+`ocr-questions.csv` held no row for any folder URL (the folder reader had merged hours earlier and no OCR run had followed), so nothing was orphaned.
+**Rejected.** *Keep the joined read for GS* — wrong paper for mixed folders, re-uploads read twice, one card per series. *Paper from the folder only* — the "Other" folders are mostly
+GS4/GS2. *Merge the two Gupta folders by name* — two people (DECISION-22).
+**Reverse if.** As DECISION-43. A cover read wrong is a one-line `COVER` fix and a re-run of `--write` does not re-add skipped files (they are pinned in `SKIP`).
+
+
+## DECISION-46 — UPSC's own Mains questions are a separate, lazily-loaded question bank; the topper-copy shards stay byte-identical
+*2026-12-02 · active · cites INTENT-2, INTENT-20 · extends DECISION-17's Practice, adds a source file; supersedes nothing*
+**Asked.** Hashin, with `upsckata.com/pyq-mains/gs1`: "Take all previous year questions from this and add it to our website. Also include these questions in the
+practice a question option." Then, after a design was shown: also IFoS, static SEO pages, "optimise for load times and don't affect the overall performance".
+**What the source is.** upsckata transcribes UPSC's question papers into `/data/mains-pyq/<subject>.json` — 44 subjects, 24,607 questions 2016–2026: CSE GS1–4 (956 with
+Essay), 26 CSE optionals, 14 IFoS optionals; each row has year, paper, question number and sub-part, marks, words, page, a two-level syllabus tag, and the paper's `upsc.gov.in` PDF.
+**Decision.**
+1. **Source file.** `data/pyq.json` (8.8 MB, tracked, not deployed) is a whole-file refresh by `tools/pyq-fetch.mjs`, like `interviews.json`; their syllabus tree is dropped.
+   Credit stays where DECISION-20 puts it: `README.md`, not the live site; every question links to UPSC's own PDF (`#page=N`).
+2. **A separate bank, not extra rows in the shards.** The PYQs are `data/pyq/<subject>.json` (+ `index.json`, one row per subject with the file's content hash → `?v=`),
+   fetched only when the PYQs tab or Practice's "UPSC papers" source is used, one subject at a time (GS1 11.8 KB gzip … Civil Engineering 91 KB; nothing else at boot).
+   The existing `questions-*.json`, `ix/`, `ix-refs.json`, `copies.json` and `topics.json` are **byte-identical** to a build of `main` (compared file by file, 2026-12-02), so no returning visitor's
+   cached shard is invalidated and boot grows only by the tab button, a dialog toggle and ~0.4 KB of `app.js` (+0.74 KB gzip of 433 KB).
+3. **App code is lazy.** `assets/pyq.js` (5.6 KB gzip, injected on first use, not precached) holds the PYQs tab and the Practice source; `app.js` keeps a ~0.4 KB hook (`withPyq`, `setPSrc`). Its CSS lives
+   in the script, so `style.css` (boot) is unchanged. `sw.js` serves `data/pyq/*.json?v=` cache-first like the shards; `VERSION` is not bumped (the old shell reads the new data fine).
+4. **Topics are upsckata's own two levels** (syllabus section → topic), ~100 % coverage. Our keyword mapping left about half of the GS PYQs untagged (GS1 only 46 % tagged; it was tuned on coaching-test wording). Essay has no tag, so it takes our Essay themes.
+5. **Which topper answered a PYQ** (`matchPyq()`): a deduped topper question of the same paper counts when it passes the near-duplicate rule (DECISION-28) **plus** `pyqSame()`
+   (a PYQ is clean text, so a word only each side has is a different question — "Anger…" ≠ "Hatred…"; at most max(2, a third) extra words) and shares ≥ 50 % of all tokens (≥ 80 % for a formula,
+   where `nearWords()` drops everything a formula is made of); a copy question that reads like two PYQs counts for the closer one. Result: 330 of 24,607 PYQs (GS1 29, GS2 12, GS3 18, GS4 35, Essay 9,
+   Sociology 88, Mathematics 27, …); optionals without OCR'd copies and all IFoS get none. About 12 % of GS PYQs match because most of our copies are test-series answers, not real exam copies.
+   A hand-read of the ~335 first-pass pairs found false matches (different formula, one-word swap, a longer question on the same theme) — each fixed by the rules above; a few true ones are now missed ("ten" vs "10" plus a spelling), on purpose.
+6. **Static pages** (`/pyq/`, `/pyq/<subject>/`, `/pyq/<subject>/<year>/` — 515 pages, own `sitemap-pyq.xml`): a year page is the whole paper in printed order with marks, words, topic, the official PDF and, where matched, the
+   topper answers (`/question/<slug>/` for GS/Essay, topper pages for optionals); a subject page is year links + every question by section/topic with the text cut at ~160 characters (Civil Engineering in full was 400 KB).
+   Matched topper questions get "A UPSC previous year question: UPSC CSE Mains 2021, Q1b" on their `/question/` page; the paper and optional hubs link to `/pyq/`. LaTeX is rendered with `mathText()` (DECISION-40).
+7. **Practice.** A source toggle: *From topper copies* (unchanged, default) | *UPSC papers (PYQ)*: GS1–4 / Essay / Optional / IFoS, Subject, Year, Topic; uniform random with the same seen-list (`pyq:<subject>[:year][:topic]`); no
+   "prefer answered" bias — a PYQ session should cover the paper. The choice is remembered (`tc-practice.src`). The PYQs tab's own filters (subject, year, topic, "with topper answers", text) end in a Practise button.
+**Rejected.**
+- *Fold PYQs into the existing shards and search index* — changes every shard's hash (a re-download for every returning visitor) and adds ~25,000 questions to a search that today reads 130 KB of refs; PYQ text would also turn up as fake "answers" in Browse.
+- *Tag matched topper questions with their PYQ year in the shard rows* — same cost as above for a label; the static pages and the PYQ list already show the link.
+- *All PYQs in one file* — 5.7 MB raw, ~1.5 MB gzip, for a visitor who wants GS1.
+- *Our keyword syllabus for PYQ topics* — half the GS PYQs untagged. *Client-side KaTeX* — a CDN dependency; the Unicode text is what the site already does for optionals.
+- *Static pages per question* — 24,607 near-empty pages; the year page is the unit UPSC itself uses and what people search ("UPSC Mains 2023 GS1 question paper").
+**Reverse if.** A student reports a PYQ shown with the wrong topper answers (tighten `pyqSame()`/`pyqClose()` first), upsckata's transcription proves unreliable (diff `pyq.json` against UPSC's PDFs for a sample), or `/pyq/`
+pages hurt crawl budget for the main pages (drop optional/IFoS year pages from the sitemap, keep them linked).
+**Enforced by.** INV-26 (every subject file exists with its index hash and row count, every row has a year and text, every paper link is `upsc.gov.in`, every answer resolves to a copy, a static page exists for every year);
+BUDGETs `pyq.js` (8 KB) and `pyq subject` (110 KB, the largest single file); INV-4/INV-17/INV-24 and the unchanged shard hashes prove the existing data did not move; `app.js` stays within 30 KB (30.0 measured).
+**Not covered.** Whether upsckata's typing matches UPSC's printed paper beyond a hand-read sample; figures and tables in questions (the paper link is the fallback); matched answers for IFoS and for optionals with no OCR'd copies.
+
+## DECISION-45 — A missing AIR/year is also read from a searchable copy's link entry and from VisionIAS's old file names
+*2026-12-02 · active · GitHub issue #2 · extends DECISION-34 (its tier comes first, unchanged) · cites DECISION-31, DECISION-32*
+**Context.** After DECISION-34, 226 of 1,927 toppers had no AIR and 462 no year, Tina Dabi (AIR 1, 2015) among them. Two causes, both in `build.js`, neither missing data:
+1. When the nightly OCR reads a `link-copies.json` copy, its PDF becomes searchable and `buildCopies()` skipped the link entry, and that entry's `air`/`year`
+   with it. The OCR rows carry neither. Tina Dabi's 10 entries all say `air: 1`, but all 13 of her copies came from the searchable set. As the OCR reads more copies,
+   the number of toppers losing an AIR keeps growing.
+2. `fromFilename()` read the URL after `loadSources()` rewrote it. VisionIAS's new names are hashes (DECISION-31) and an R2 key is ours (DECISION-32), so the
+   `…_rank_73.pdf` hint DECISION-34 relies on was gone for every moved copy.
+**Decision.** `loadSources()` returns `was` (served URL → recorded URLs). A searchable copy reads AIR/year from its recorded names when the served one has none, and
+keeps a rank hint `ro` that counts both. A skipped link entry for the same topper leaves its AIR/year on the copy as `sa`/`sy`; an AIR outside 1..1100 or a year outside
+2013..2030 is ignored, because a few VisionIAS entries carry the file number (4513) as the AIR. `buildToppers()` fills a *blank* AIR in order: the served-name hint
+(DECISION-34), the hint including recorded names, then the stated AIR. Each tier applies only when all of the person's copies agree. The year is filled the same way from `sy`.
+A copy's own AIR/year (question pages, `dataset/`) take `sa`/`sy` after the people are resolved.
+**Result** (diffed against the main build, every topper): AIR missing 226 → **59** (+167), year missing 462 → **67** (+395), **0** existing AIRs or years changed, 0 copy lists changed.
+Spot-checked: Tina Dabi 1/2015, Anudeep Durishetty 1/2017, Gaurav Agrawal 1/2013, Artika Shukla 4/2015, Nidhi Gupta 3/2014.
+**Rejected.** *Stated AIR before the rank hint* — changed 2 AIRs that DECISION-34 had filled: Nirmal Kumar 82 → 92, and Rahul Sehkhar 75 → 4513, a file number. *Recorded-name hints
+in the first tier* — Bhanu Pratap Singh (372 and 619) and Bharti Meena (483 and 669; one VisionIAS student id, so probably two attempts) would have lost their AIR to the
+disagreement. *Set the copy's `r` from the entry directly* — it would join "first copy wins" and could replace an AIR the person already had.
+**Left.** 59 without an AIR: 9 whose sources disagree (Ravi Kumar 84/337, Vivek Yadav 272/361/487, Rajnish Patel, …, probably two people under one name: DECISION-22),
+the rest are in no data we hold: `node tools/missing-air.mjs dump`. Many are first names only ("Aakriti", 21 copies), a separate name-quality problem.
+**Reverse if.** A "Report a problem" shows a wrong AIR from a link entry: fix the entry, or add an override for the person.
+
+## DECISION-47 — The Internet Archive queue is ordered by what a save frees from R2; "already captured today" counts as saved; the bandwidth cap ends a run without blame; the job runs twice a day
+*2026-12-05. Amends DECISION-36 (queue order, two answers, schedule); supersedes nothing. Motivation is DECISION-37: R2 only shrinks as fast as the Archive saves files.*
+
+**Found.** R2 stopped falling after the first full release (75.56 → 54.48 GB on 2026-11-30) and went up to 65.75 GB when the 2026-12-01 re-sweep added 1,221 copies (13.94 GB). Release was
+healthy (83–153 files, 1.1–1.7 GB a night) but `release` only touches files whose ledger entry is `ok`, and the ledger gained ~110 saves a night. Of the 62.91 GB in R2 then: 14.7 GB
+VisionIAS (kept for good), 2.7 GB saved and about to go, 19.8 GB tried and failed on the Archive, 25.7 GB never tried. The queue was round-robin over hosts, so slots went to files that free
+nothing: of 5,162 queued URLs, 1,444 were Google Drive links (`skip`; the Archive stores Drive's viewer page, not the file) and 1,136 VisionIAS. Failures were wasted too: ~22 a night were
+"already captured 1 times today" (the Archive *has* a capture — usually our attempt that timed out and went through), and on 2026-11-30 the account's "daily bandwidth limit" answer was recorded
+against 285 URLs, each then barred for 7 days.
+
+**Chose.** (1) `wayback-save.mjs` builds the queue in tiers: 0 = manifest `ok` and not VisionIAS (a save lets `release` delete it), 1 = anything else fetchable, 2 = VisionIAS, `skip`, `gone`,
+`dead` (still tried, but only after 0 and 1 are empty, so DECISION-36's "every copy" still holds in the end). Round-robin over hosts inside a tier. (2) "already captured N times today" is handled
+like "the same snapshot had been made": `ok`, `already:true`. (3) The daily-bandwidth answer stops the run and writes nothing for that URL, so the next run retries it at once. (4) `wayback.yml`
+also runs at 16:15 UTC (the `wayback` concurrency group serialises it with manual runs; the ledger has one writer at a time). `release-r2.yml` is unchanged: it already picks up whatever the ledger holds.
+**Safe because** release never trusts the ledger: it finds a 200 capture in the CDX index whose SHA-1 equals the R2 object's and checks it plays back (DECISION-37). A wrong `ok` costs a skipped
+release, not a lost file.
+
+**Verified** against a mock Save Page Now server (11 URLs in 3 tiers; 16 checks): attempts run tier 0 → 1 → 2 with hosts rotated; `--limit 3` touches only releasable files; "already captured" → ok;
+a 403 still fails; the cap stops the run after 4 attempts, leaves the ledger without the capped URL, and the next run retries it; a missing manifest still runs; saved and recently-failed URLs
+stay skipped. The same 16 checks against the previous script: 8 fail. On the real ledger and manifest the queue is now 2,714 releasable first, 0 in the middle, 2,448 that free nothing last.
+**Not verified.** No real run yet: whether a second daily run gets a fresh share of the Archive's limits, or hits "daily bandwidth limit" sooner, is for the first two days' logs to say.
+**Rejected.** *Biggest files first* — more GB per save, but also more Archive bandwidth per save and the cap was already hit once. *Dropping Drive and VisionIAS from the queue* — they still protect
+those copies if the publisher dies; they are only moved to the back. *A third daily run* — wait and see what two give.
+**Reverse if.** The second run only produces cap/timeout failures: delete its cron line. Estimate, not measured: useful saves a day ~65 → up to ~200, so the ~3,200 R2 files still unsaved take 2–3 weeks instead of 6–8, if the Archive's limits allow it.
+
+## DECISION-48 — Incomplete OCR reads are recorded per copy, with a reason, in a committed `ocr-gaps.json`
+*2026-12-08 · accepted · cites INTENT-21, extends DECISION-40/41/42; supersedes nothing*
+**Decision.** `node ocr-pipeline.mjs gaps` reads the per-booklet records and the raw per-page model text in `.ocr/`, and the published questions.
+It writes `ocr-gaps.json` at the repo root: every OCR-dependent copy that is incomplete, one line each, with reason codes (`GAP_REASONS` in
+`ocr-pipeline.mjs`) and the pages involved. `ocr-gemini.yml` regenerates and commits it after every run; `deploy.yml` does not serve it.
+`redo --gaps <reason>` queues a class. Reasons and the fix each wants: `docs/OCR-GAPS.md`.
+**Why.** Hashin found a question-paper-layout copy (all questions printed on page 1, handwritten answers after) showing one half-question and
+wants every such copy recorded, so that later iterations can try other methods on exactly those copies. `yield` only ranks counts. The raw text
+says *why*, and the why differs: 16,142 pages were marked read without an answer (`batch-lost`), 214 read questions were withheld by `validate`,
+967 copies have a printed question paper the top strip cannot see. Each needs a different fix. The raw text lives only in the `ocr-cache` branch
+tarball and the Actions cache, so the audit has to run where that cache is, which is inside the OCR job.
+**Rejected.** Fixing the pipeline in the same change: Hashin asked for the record first and the algorithms later. A hand-kept list: it goes stale
+after one nightly run. Folding it into `ocr-yield.json`: different consumers, and a count cannot carry page lists.
+**Reverse if.** The pipeline itself stops leaving gaps (pages are never marked read without an answer, question papers are read whole), and the
+file shrinks to the pending reasons only. At that point `yield` alone is enough.
+**Enforced by.** Not checkable in `npm run check` (needs `.ocr/`). Its heuristics (batch grouping, question-paper detection) are described in
+`docs/OCR-GAPS.md` with their known misses.
+
+## DECISION-49 — The OCR step repairs its own incomplete reads: failed requests are split and never marked read, damaged batches and question-paper pages are read again
+*2026-12-08 · accepted · cites INTENT-21, acts on DECISION-48; amends DECISION-40 (whole-page reads are no longer optional-only)*
+**Decision.** Four changes in `ocr-pipeline.mjs`, all inside the nightly job, with no new workflow step:
+1. *A page is marked read only when it has its own answer.* A reply is parsed leniently (`replyStrings()`: every complete string literal, so a
+   reply cut off mid-array keeps its first answers). A reply that does not give exactly one answer per image is split in half and asked again,
+   down to single pages. A single page's plain-text reply is its answer. An empty one, or an HTTP error, leaves the page unread.
+2. *Finished reads are repaired once, from the raw text.* When `gemini` loads a finished record, `readDamage()` (shared with `gaps`) finds the
+   6-page requests that came back lost, short or unparsable. Those whole requests are re-read once (`rec.repaired`), and their new answers
+   replace the old read of those pages (`rec.rereading`). A short reply's page numbers may be one off, so the whole request is re-read, not
+   only the blank page. Then pages printed as a question paper, or cut at the strip, are read once more as whole pages: sharper (≥ 220 dpi),
+   3 to a request, with `WHOLE_PAGE_PROMPT`. Their raw text is kept as `graw/<sha>_w<page>.txt` and they are listed in `rec.wholeRead`. A
+   whole-page question replaces a strip question on that page that it extends. Pages still unread get up to two more tries (`rec.resumes`).
+   Repairs queue after new booklets and before Drive folders. A repair decision is saved at once, because it deletes the raw pages it re-reads.
+3. *`validate` ignores empty reads.* A copy that read nothing is no evidence against one that did. On the 2026-12-08 cache, flagged clusters fell from 34 to 1.
+4. *`emit` cleans model debris* (`cleanDebris()`). A stored raw reply is split back into its entries, each placed on its own page. Stray
+   `<<CUT>>` markers and `[ SECTION A ]` banners are removed. This runs on committed optional questions too. In the current data, 40 broken entries
+   become 70 clean questions. An optional copy whose record was repaired has its questions replaced, not merged, because the old ones may sit one page off.
+**Why.** DECISION-48's record showed the losses were the pipeline's own doing: 16,142 pages were marked read with no answer, 214 good questions
+were withheld, and 967 copies had question papers that the top strip cannot see. Re-reading failed requests by hand (`redo --gaps`) would have
+wiped and re-read whole booklets, about 5× the requests. It also needs `.ocr/redo.json`, which lives only in the Actions cache.
+**Rejected.** Dropping to fewer pages per request for everything: it costs every booklet to save the ~10 % that fail. Re-reading only the blank
+page of a short reply: its neighbours' anchors may be wrong. Running the whole-page pass on every booklet: about 30× the image tokens, for pages
+whose strip already reads fine. Letting a never-read cluster member borrow its test's questions (OCR-GAPS.md item 4): a policy call, left to Hashin.
+**Cost.** The first runs queue ~2,270 booklets / 27.7k pages of failed requests (~4,600 requests) and ~860 booklets / 1,710 whole pages (~570 requests),
+behind new booklets. That is a few nights of the free tier.
+**Reverse if.** The whole-page pass makes worse questions than the strip on a sample: drop step 2's second half and keep the rest.
+**Enforced by.** Not in `npm run check` (needs `.ocr/`). Tested against a scripted mock of the API (`GEMINI_API_BASE`) on the Anurag Singh
+Anthropology booklet (SESSIONS 2026-12-08). `ocr-gaps.json` shows the effect after each nightly run.
+
+## DECISION-50 — Hubs link every indexable question; no per-URL `lastmod`; llms.txt follows llmstxt.org (2026-12-12)
 **Context.** Hashin: the site does not show in ordinary Google results (incognito) but is the top source in Google's AI answers. Audit of the generated site found that
 `paper/` and `optional/` hubs had **no inbound link from any page** (only the sitemap), a paper hub listed 300 questions, so ~7,700 of the 9,502 indexable question
 pages were reachable from nowhere but the sitemap, and topper pages never linked to question pages. Live site is otherwise crawlable (200s, no noindex, correct canonicals).
@@ -1859,21 +2131,21 @@ carry no `<lastmod>`/`changefreq` (every build stamped every URL with today). (5
 whole-index counts, as the home meta already did. (6) `BreadcrumbList` on topper, paper and optional pages; og:site_name/locale/image size and twitter:title on every static page.
 (7) `llms.txt`: whole-index counts, `[name](url): note` links, every hub and one example topper/question URL, deep shards folded into one sentence; every earlier fact and URL kept.
 (8) `robots.txt` names the current AI crawlers (Claude-SearchBot, Claude-User, Perplexity-User, Applebot, Amazonbot, meta-externalagent, DuckAssistBot…); `opensearch.xml`.
-INV-26 enforces (1)+(2).
+INV-27 enforces (1)+(2).
 **Rejected.** Keeping `lastmod` = build date (a never-true signal); blocking `/data/ix`, `/data/iv` in robots (would also stop JS-rendering crawlers and the AI agents llms.txt points at);
 per-interview and per-optional-topic pages (DECISION-19 / not asked).
 **Reverse if.** Search Console shows the hubs' deep pages as "Crawled – not indexed" for thinness (then merge pages, not add more).
 
-## DECISION-44 — Interview pages, optional-topic pages, the "Unknown" bucket is not a topper (2026-12-12)
-*active · supersedes the "per-interview static SEO pages" rejection in DECISION-19 · cites INTENT-9, DECISION-43*
-**Context.** Hashin, after DECISION-43: add the interview pages to the sitemap; build the optional-subject topic pages; link the 15 topper pages that were reachable only from the sitemap.
+## DECISION-51 — Interview pages, optional-topic pages, the "Unknown" bucket is not a topper (2026-12-12)
+*active · supersedes the "per-interview static SEO pages" rejection in DECISION-19 · cites INTENT-9, DECISION-50*
+**Context.** Hashin, after DECISION-50: add the interview pages to the sitemap; build the optional-subject topic pages; link the 15 topper pages that were reachable only from the sitemap.
 **Decision.** (1) `writeInterviewPages()`: `interview/<id>/` per transcript (metadata table + full transcript text — 3,863 pages, ~46 MB, no page under 400 chars so none is thin enough to noindex),
 `interviews/` (years, boards, latest 60), `interviews/<year>/` (10), `interviews/board/<board>/` (22); all in the new `sitemap-interviews.xml`; linked from the footer nav of every static page, `index.html`
 and its `<noscript>`. Titles carry board, year, slot and optional — not the candidate's name (the name is in the body where the transcript gives one). Candidates are still never matched to toppers
 (DECISION-19 point 4). The Interviews tab and `data/iv/` are unchanged. (2) `optional/<subject>/<topic>/` for each syllabus topic with ≥ 3 questions (≈ 200 pages): the questions with marks/words, and the
 toppers who answered each with the PDF page; listed on the subject hub; in `sitemap-hubs.xml`. IFS (reuses GS topics) gets none. (3) The optional subject hub lists every copy — the 400-row cap hid 15
 Sociology-only toppers' pages. (4) `stats` no longer counts the `Unknown` bucket (55 copies with no named topper) as a topper: 1,927 → 1,926 everywhere, matching `toppers.csv` and the topper pages.
-(5) `llms.txt` says "95,208 question entries (23,690 distinct questions)" — the 95,208 is one row per question per copy. INV-26 now covers all of it.
+(5) `llms.txt` says "95,208 question entries (23,690 distinct questions)" — the 95,208 is one row per question per copy. INV-27 now covers all of it.
 **Rejected.** Candidate names in interview titles (privacy, and the long-tail query is the board, not the person); noindex for interview pages (none are thin); one page per question for optionals
 (~5,400 thin pages; the topic page is the useful unit); changing the home headline to "23,690 questions" (the app and the hero image use the 95,208 entries; left alone, wording in llms.txt carries the distinction).
 **Reverse if.** Search Console reports the interview or topic pages as "Crawled – not indexed" in bulk — then merge (one page per board-year) rather than add more. Or if the source channel objects to

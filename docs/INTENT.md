@@ -291,9 +291,19 @@ Three wants: every optional subject practisable; the OCR reaching every optional
 optional question tied to its syllabus topic, so a student picks a topic, sees its questions, and compares the toppers who answered each. Done as
 DECISION-40. Not reachable yet: Psychology (all four copies are dead VisionIAS links) and the Public Administration copies that are Drive folders (64 after the re-sweep).
 
-## INTENT-19 — Interview pages, optional topic pages and no sitemap-only pages (2026-12-12)
+## INTENT-19 — Use every free Gemini model that can do the OCR, benchmarked first
+*2026-12-01 · Hashin, in chat*
+
+> "check the gemini to see if any better Models are available for the daily OCR runs … give me a detailed list of all available options that I can use
+> in free tier." Then: "Yes, benchmark them" and "also i have added some copies now, so volume will pick up. integrate all models accordingly".
+
+Two wants: more free capacity for the nightly OCR, because the queue is growing again (DECISION-39's +1,280 copies, DECISION-41's Lukmaan folders
+at ~6,900 requests), and no drop in reading quality to get it — a model joins the nightly set only after `bench` scores it against typed questions.
+Done as DECISION-42. Still free: no paid tier, no billing on the project.
+
+## INTENT-22 — Interview pages, optional topic pages and no sitemap-only pages (2026-12-12)
 Hashin, after the SEO audit: "Add the interview pages to the sitemap. … the optional subjected topic pages, use it. Also fix … add the 15 optional topper pages." Also: check llms.txt carries
-the right counts, and do not lose the site's presence in Google's AI answers. Built as DECISION-44 (guard: INV-26).
+the right counts, and do not lose the site's presence in Google's AI answers. Built as DECISION-51 (guard: INV-27).
 
 
 ## Open questions Hashin has not settled
@@ -337,3 +347,22 @@ Record them here rather than guessing. Move them into an `INTENT-n` once he deci
   500/day-per-model bucket — a real multiplier on top of DECISION-21's concurrency fix. Hashin asked
   to hold off until the concurrency fix's real-world effect on a single key is known (2026-09-18).
   If he gets extra keys, `ocr-pipeline.mjs gemini` needs to accept a pool of keys, not just one.
+
+## INTENT-20 — Every UPSC Mains previous-year question, on the site and in Practice
+*2026-12-02 · Hashin, in chat*
+
+> "Take all previous year questions from this [upsckata.com/pyq-mains/gs1] and add it to our website. Also include these questions in the practice a question option." Then: "Yes, build it. Also, add IFos questions,
+> create static seo pages as well, also optimise for load times and don't affect the overall performance of the website."
+
+Wants: the PYQs themselves (not just the ones toppers happened to answer) browsable and practisable; IFoS included; static pages people can find by search; no cost to a visitor who never opens them. Done as DECISION-46.
+
+## INTENT-21 — Know exactly which copies OCR has not read fully, so later passes can fix them
+*2026-12-08 · Hashin, in chat*
+
+> "In papers like the one linked, they have given one page full of questions printed and other as handwriting notes … See if they are covered in the OCR …
+> I want it to be clearly recorded with the OCR on which all papers are not properly done. And I want a list of papers for which the entire questions are
+> not abstracted properly … so that on a later iteration, I can work through different algorithms … taken care in future runs of OCRs, GitHub Actions."
+
+Wants: a durable, current list of under-read copies, and the reason for each (question-paper layout in particular), to drive later OCR methods. Done as DECISION-48;
+the fixes followed the same day ("start on the pipeline fixes in OCR-GAPS.md"): DECISION-49. Item 4 (cluster members borrowing a
+sibling's questions) waits for Hashin.

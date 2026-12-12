@@ -1,9 +1,10 @@
 name: Archive copies on the Internet Archive
 
-# Each night: ask the Wayback Machine to snapshot every copy's PDF that is not saved yet (tools/wayback-save.mjs),
+# Twice a day (04:15 and 16:15 UTC): ask the Wayback Machine to snapshot every copy's PDF that is not saved yet (tools/wayback-save.mjs),
 # and commit the ledger data/wayback.json. Resumable: a run stops starting new URLs after 120 minutes and the next
-# night carries on; a failure is retried only after 7 days. Once everything is saved a run takes seconds.
-# The first pass is ~9,000 URLs, so expect about a week of nights; dispatch it by hand to speed that up.
+# run carries on; a failure is retried only after 7 days. Once everything is saved a run takes seconds.
+# The queue puts files that release-r2.yml can delete from R2 first (DECISION-47); the Archive saves only ~100 files per run, so the order matters.
+# The second daily run doubles that. The Archive's account-level bandwidth cap ends a run early without recording failures.
 # The ledger is not deployed (deploy.yml excludes it) and no workflow is triggered by committing it.
 #
 # One-time setup — repository secrets IA_ACCESS and IA_SECRET (archive.org > account > S3-like API keys:
@@ -12,6 +13,7 @@ name: Archive copies on the Internet Archive
 on:
   schedule:
     - cron: "15 4 * * *"
+    - cron: "15 16 * * *"
   workflow_dispatch:
     inputs:
       limit:

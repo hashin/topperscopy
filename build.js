@@ -265,19 +265,26 @@ function loadSources() {
   const mirror = readJson(path.join(DATA, 'pdf-mirror.json'), {});
   const mbase = process.env.MIRROR === 'off' ? '' : String((mirror._meta || {}).base || '').replace(/\/$/, '');
   const mfiles = mirror.files || {};
+  const to = (b, n) => {
+    const f = mbase && mfiles[n];
+    if (f && f.status === 'ok' && f.key && f.origin === 'down') return mbase + '/' + f.key;           // the publisher's link by default; R2 only while it is dead
+    // A copy whose R2 object was released because the Internet Archive provably holds the identical file (DECISION-37) falls back to that snapshot instead.
+    if (f && f.status === 'archived' && /^\d{14}$/.test(f.wb || '') && f.origin === 'down') return 'https://web.archive.org/web/' + f.wb + 'id_/' + n;
+    return n;
+  };
+  // The URL a copy is served at may not be the one we recorded: VisionIAS's new names are hashes and an R2 key is ours, so the
+  // file name that says "rank_73" (fromFilename) is only in the old URL. `was` keeps it, served URL -> recorded URLs (DECISION-45).
+  const was = new Map();
   const mv = u => {
     const i = (u || '').indexOf('#'), b = i < 0 ? u : u.slice(0, i), tail = i < 0 ? '' : u.slice(i);
-    const n = moves[b] && b !== '_note' ? moves[b] : b;
-    const f = mbase && mfiles[n];
-    if (f && f.status === 'ok' && f.key && f.origin === 'down') return mbase + '/' + f.key + tail;           // the publisher's link by default; R2 only while it is dead
-    // A copy whose R2 object was released because the Internet Archive provably holds the identical file (DECISION-37) falls back to that snapshot instead.
-    if (f && f.status === 'archived' && /^\d{14}$/.test(f.wb || '') && f.origin === 'down') return 'https://web.archive.org/web/' + f.wb + 'id_/' + n + tail;
-    return n + tail;
+    const out = to(b, moves[b] && b !== '_note' ? moves[b] : b);
+    if (out !== b) { const w = was.get(out) || was.set(out, new Set()).get(out); w.add(b); }
+    return out + tail;
   };
   rows.forEach(r => { r.url = mv(r.url); });
   optionals.forEach(o => { o.url = mv(o.url); });
   links.forEach(e => { e.url = mv(e.url); });
-  return { rows, optionals, links };
+  return { rows, optionals, links, was };
 }
 
 /* ======================================================================
@@ -333,7 +340,7 @@ function canonicaliseNames({ rows, optionals, links }) {
 // In memory a copy is { t, c, p, u, y, r, q:[[page, text, marks, words]], prov, link, optional, note, marks }.
 // A PDF lives in exactly ONE copy, and its URL (without the #page fragment) IS the copy's key —
 // everywhere: copies.json, the question shards, the dataset. No id to mint, drift or collide.
-function buildCopies({ rows, optionals, links }) {
+function buildCopies({ rows, optionals, links, was = new Map() }) {
   const groups = new Map();
   for (const r of rows) {
     if (!r.url) continue;
@@ -352,10 +359,12 @@ function buildCopies({ rows, optionals, links }) {
     }).filter(([, q, m, w]) => !isAnswerFragment(q, m, w, paper))
       .sort((a, b) => a[0] - b[0]);
     const { air, rank, year } = fromFilename(base);
+    const old = [...(was.get(base) || [])].map(fromFilename);
+    const first = k => (old.find(h => h[k]) || {})[k] || null;
     copies.push({
       t: rs.map(r => r.topper).find(Boolean) || 'Unknown',
       c: rs.map(r => r.coaching).find(Boolean) || '',
-      p: paper, u: base, y: year, r: air, rk: rank,
+      p: paper, u: base, y: year || first('year'), r: air || first('air'), rk: rank, ro: rank || first('rank'),
       q: qs, prov: provs.length > 1 ? 'mixed' : provs[0], link: false, optional: false, note: ''
     });
   }
@@ -366,10 +375,20 @@ function buildCopies({ rows, optionals, links }) {
   const optUrls = new Set(optionals.map(o => (o.url || '').split('#')[0]).filter(Boolean));
   const IFOS_RX = /UPSC[_ -]?IF(?:o?S)[_ -]?20\d\d|\bIFoS\b|indian forest service/i;
   const conflicts = [];
+  const searchable = new Map(copies.map(c => [c.u, c]));
   for (const e of links) {
     if (!e.url || !e.topper || !e.paper) continue;
     const base = e.url.split('#')[0];
-    if (groups.has(base)) continue;
+    // Already searchable (the nightly OCR read it): the entry adds no copy, but its AIR/year describe this very PDF, and the
+    // OCR rows carry none. Kept as `sa`/`sy`, a fallback only — they never replace an AIR the person already has (DECISION-45).
+    const s = searchable.get(base);
+    if (s) {
+      if (s.t === e.topper) {
+        if (e.air >= 1 && e.air <= 1100) s.sa = e.air;          // a few VisionIAS entries carry the file number (4513) as the AIR
+        if (e.year >= 2013 && e.year <= 2030) s.sy = e.year;
+      }
+      continue;
+    }
     if (optUrls.has(base)) { conflicts.push(['also in optionals.json', e.paper, base]); continue; }
     if (IFOS_RX.test(base) && /^(?:GS[1-4]|Essay)$/i.test(e.paper)) { conflicts.push(['IFoS paper mis-filed as CSE ' + e.paper + ' — belongs in optionals.json as "Forest Service (IFS)"', e.paper, base]); continue; }
     copies.push({ t: e.topper, c: e.source || '', p: e.paper, u: base, y: e.year || null, r: e.air || null, q: [], prov: 'link', link: true, optional: false, note: e.note || '' });
@@ -418,18 +437,29 @@ const SOURCE_ALIAS = {
 function buildToppers(copies, canon) {
   const toppers = {};
   const T = name => toppers[name] || (toppers[name] = { air: null, year: null, verified: false, marks: {}, sources: [], copies: [] });
-  const hints = {};   // name -> Set of "rank_N" file-name hints (see fromFilename)
+  // name -> Set: "rank_N" file-name hints (see fromFilename) in the served URL (rk) and in the served or recorded one (ro); sa/sy (see buildCopies)
+  const hints = {}, oldHints = {}, statedAir = {}, statedYear = {};
+  const add = (m, k, v) => { if (v) (m[k] || (m[k] = new Set())).add(v); };
   for (const c of copies) {
     const t = T(c.t);
     t.copies.push(c);
-    if (c.rk) (hints[c.t] || (hints[c.t] = new Set())).add(c.rk);
+    add(hints, c.t, c.rk); add(oldHints, c.t, c.ro); add(statedAir, c.t, c.sa); add(statedYear, c.t, c.sy);
     if (c.r && !t.air) t.air = c.r;
     if (c.y && !t.year) t.year = c.y;
     if (c.marks && t.marks[c.p] == null) t.marks[c.p] = c.marks;
   }
-  // No copy states an AIR: take the rank_N file-name hint, but only when all of the person's copies give the same number —
-  // two different people sharing a name give two numbers, and then we show none rather than the wrong one.
-  for (const [name, set] of Object.entries(hints)) if (!toppers[name].air && set.size === 1) toppers[name].air = [...set][0];
+  // No copy states an AIR: take, in order, the rank_N hint in the served file names (DECISION-34), the same counting the recorded names
+  // (VisionIAS's old ones), then the AIR stated by a searchable copy's link entry (DECISION-45) — each only when all of the person's copies give
+  // the same number. Two different people sharing a name give two numbers, and then we show none rather than the wrong one. The order keeps
+  // every AIR that DECISION-34 already filled: a later tier only fills a blank.
+  const only = s => (s && s.size === 1 ? [...s][0] : null);
+  for (const [name, t] of Object.entries(toppers)) {
+    if (!t.air) t.air = only(hints[name]) || only(oldHints[name]) || only(statedAir[name]);
+    if (!t.year) t.year = only(statedYear[name]);
+  }
+  // The copy's own AIR/year (question pages, dataset/) also take the entry's: it describes that PDF. Set after the person's are resolved,
+  // so a stated value never outranks an AIR another copy gave first.
+  for (const c of copies) { if (!c.r && c.sa) c.r = c.sa; if (!c.y && c.sy) c.y = c.sy; }
   const ov = readJson(path.join(DATA, 'toppers.overrides.json'), {});
   for (const [name, patch] of Object.entries(ov)) {
     if (name.startsWith('_')) continue;
@@ -836,7 +866,7 @@ function countBy(docs, get) {
 // transcript as a bare JSON string, fetched only when that transcript is expanded. (It used to be one
 // shard per year, ~640 KB gzip to read a ~1 KB transcript.)
 // interview/<slug>/ — one crawlable page per transcript, interviews/ + interviews/<year>/ + interviews/board/<board>/ hubs
-// (DECISION-44; DECISION-19 had held this back until asked). Returns {pages, hubs} URLs for sitemap-interviews.xml.
+// (DECISION-51; DECISION-19 had held this back until asked). Returns {pages, hubs} URLs for sitemap-interviews.xml.
 const TXT_HTML = t => String(t || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('\n  ');
 function writeInterviewPages(docs) {
   const iDir = path.join(ROOT, 'interview'), hDir = path.join(ROOT, 'interviews');
@@ -943,6 +973,299 @@ function writeInterviews(docs, generated) {
 }
 
 /* ======================================================================
+ * 7c. UPSC Mains previous-year questions (DECISION-46)
+ * ====================================================================== */
+
+// data/pyq.json (tools/pyq-fetch.mjs) holds every question UPSC set in CSE Mains (GS1–4, Essay, 26 optionals) and IFoS
+// Mains (14 optionals) since 2016, typed from the official papers. They are a question bank of their own, kept apart
+// from the topper-copy shards so those keep their bytes (and every returning visitor's cache): data/pyq/<subject>.json,
+// fetched only when someone opens the PYQs tab or picks "UPSC papers" in Practice, and static pages under /pyq/.
+// Where a topper's copy answers a PYQ (same rule as merging two OCR spellings, DECISION-28), the PYQ carries those copies.
+const PYQ_OURS = { 'cse-gs1': 'GS1', 'cse-gs2': 'GS2', 'cse-gs3': 'GS3', 'cse-gs4': 'GS4', 'cse-essay': 'Essay',
+  'cse-psir': 'PSIR', 'cse-pubad': 'Public Administration', 'cse-medical': 'Medical Science' };
+const PYQ_EXAM = { cse: 'CSE', ifos: 'IFoS' };
+const ROMAN = ['', 'I', 'II', 'III', 'IV'];
+// LaTeX only where there is some: a bare "$" is money ("US$ 5 billion"), not maths
+const isTex = t => /\\[a-zA-Z]|\$[^\s$][^$\n]{0,120}\$/.test(t);
+function loadPyq() {
+  const src = readJson(path.join(DATA, 'pyq.json'), { subjects: [] });
+  return src.subjects.map(s => {
+    const cse = s.exam === 'cse';
+    const name = cse ? (PYQ_OURS[s.key] || s.name) : s.name;
+    const stemAt = new Map();
+    const stems = [];
+    const qs = s.questions.map(x => {
+      const t = String(x.t).replace(/\r/g, '').trim();
+      let st = -1;
+      if (x.st && s.stems[x.st]) {
+        const txt = String(s.stems[x.st]).trim();
+        if (!stemAt.has(txt)) { stemAt.set(txt, stems.length); stems.push(isTex(txt) ? mathText(txt) : txt); }
+        st = stemAt.get(txt);
+      }
+      return { y: x.y, n: x.n || 1, no: String(x.q || '') + (x.p || ''), sec: x.s || '', t: isTex(t) ? mathText(t) : t, tex: isTex(t),
+        m: x.m || '', w: x.w || '', pg: x.pg || 0, tp: x.tp || '', sy: x.sy || '', st, match: [] };
+    }).filter(x => x.t && x.y);
+    // paper order as printed: year (newest first), Paper I before II, question number, sub-part
+    qs.sort((a, b) => b.y - a.y || a.n - b.n || (parseInt(a.no, 10) || 0) - (parseInt(b.no, 10) || 0) || a.no.localeCompare(b.no));
+    return {
+      key: s.key, exam: s.exam, name, ours: cse ? name : null,
+      k: cse ? slug(name) : 'ifos-' + slug(s.name),
+      label: cse ? name : 'IFoS ' + s.name,
+      group: !cse ? 'ifos' : PAPERS.indexOf(name) >= 0 ? 'gs' : 'opt',
+      papers: (s.papers || []).filter(p => /^https?:\/\//.test(p.url || '')).map(p => [p.y, p.n || 1, p.url]),
+      years: [...new Set(qs.map(q => q.y))].sort((a, b) => b - a),
+      stems, qs
+    };
+  });
+}
+
+// A PYQ is answered by a topper copy when one of that paper's deduped questions reads as the same question. Two ways in:
+// the near-duplicate rule (DECISION-28: ≥ 60 % of words, numbers never typos) made stricter by pyqSame(), or the copy's
+// text holds the PYQ whole and is not much longer (a list of essay topics holds every topic but answers one). Either way
+// the two must also share half their tokens (pyqClose). A copy's question that reads like two PYQs counts for the closer.
+// pyqSame: a PYQ is clean text, so a word only the PYQ has AND a word only the copy has (beyond a one-letter OCR slip) is a
+// different question — "Anger is a harmful emotion" is not a coaching test's "Hatred is…"; a copy that adds a third again
+// of its own words is a longer question that shares a theme.
+const oneEdit = (a, b) => {
+  if (Math.abs(a.length - b.length) > 1 || /\d/.test(a) || /\d/.test(b)) return false;
+  let i = 0, j = 0, e = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++e > 1) return false;
+    if (a.length >= b.length) i++;
+    if (b.length >= a.length) j++;
+  }
+  return e + (a.length - i) + (b.length - j) <= 1;
+};
+function pyqSame(W, O) {
+  if (!nearSame(W, O)) return false;
+  const inO = new Set(O), inW = new Set(W), extra = O.filter(w => !inW.has(w));
+  let own = 0;
+  for (const w of W) if (!inO.has(w)) { const i = extra.findIndex(o => oneEdit(w, o)); if (i >= 0) extra.splice(i, 1); else own++; }
+  return !(own && extra.length) && extra.length <= Math.max(2, W.length / 3);
+}
+// Every token, short ones and numbers included (NFKD turns x⁴ into x4): nearWords() drops what a formula is made of, so
+// "Solve the differential equation …" would match any other differential equation. A copy's "(10 marks, 150 words)" is not part of it.
+const pyqTokens = t => new Set(dispQ(t).replace(/[([]\s*(?:answer in\s*)?\d+\s*(?:m|marks?|words?)\b[^)\]]*[)\]]/gi, ' ')
+  .toLowerCase().normalize('NFKD').match(/[\p{L}\p{N}]+/gu) || []);
+const jaccard = (A, B) => { let n = 0; for (const t of A) if (B.has(t)) n++; return n / (A.size + B.size - n); };
+function matchPyq(subjects, byPaper) {
+  const report = [];
+  for (const S of subjects) {
+    const P = S.ours && byPaper[S.ours];
+    if (!P || !P.questions.length) continue;
+    const ours = P.questions.map(q => ({ q, w: nearWords(q.text), n: norm(q.text), t: null, best: 0 }));
+    const byWord = new Map();
+    ours.forEach((o, i) => o.w.forEach(w => { if (!byWord.has(w)) byWord.set(w, []); byWord.get(w).push(i); }));
+    const pairs = [];
+    for (const x of S.qs) {
+      const W = nearWords(x.t), N = norm(x.t), T = pyqTokens(x.t);
+      const shared = new Map();
+      for (const w of W) for (const i of byWord.get(w) || []) shared.set(i, (shared.get(i) || 0) + 1);
+      for (const [i, c] of shared) {
+        if (c < W.length * 0.3) continue;
+        const o = ours[i];
+        const holds = N.length >= 30 && o.n.length <= N.length * 1.5 + 30 && o.n.indexOf(N) >= 0;
+        if (!holds && !pyqSame(W, o.w)) continue;
+        // a formula is mostly short tokens every formula shares (x, y, sin, dx), so a question with one has to agree more
+        const j = jaccard(T, o.t || (o.t = pyqTokens(o.q.text)));
+        if (j < (x.tex ? 0.8 : 0.5)) continue;
+        pairs.push([x, o, j]);
+        o.best = Math.max(o.best, j);
+      }
+    }
+    for (const [x, o, j] of pairs) if (j === o.best) { x.match.push(o.q); (o.q.pyq || (o.q.pyq = [])).push({ S, x }); }
+    for (const x of S.qs) x.match.sort((a, b) => b.refs.length - a.refs.length);
+    report.push(`${S.k} ${S.qs.filter(x => x.match.length).length}/${S.qs.length}`);
+  }
+  console.log(`pyq match    answered by a topper copy: ${report.join(' · ')}`);
+}
+
+// Topics: the syllabus section and topic UPSC's syllabus puts each question in, typed alongside it (two levels, ~100 %
+// coverage — our keyword mapping tagged only half of the GS PYQs, it was tuned on coaching-test wordings). The Essay has
+// none, so it takes our Essay themes.
+function pyqTopics(S, syl) {
+  const list = [], at = new Map();
+  let mapped = 0;
+  for (const x of S.qs) {
+    let g = x.tp, t = x.sy || x.tp;
+    if (!g && S.ours && syl) { const id = mapSyllabus(x.t, S.ours, syl)[0]; t = id ? (syl.label[id] || '').split(' · ').pop() : ''; }
+    x.sl = [g, t].filter((v, i, a) => v && a.indexOf(v) === i);
+    x.s = -1;
+    if (!t) continue;
+    const key = g + '|' + t;
+    if (!at.has(key)) { at.set(key, list.length); list.push([g || '', t]); }
+    x.s = at.get(key);
+    mapped++;
+  }
+  S.topics = list;
+  return mapped;
+}
+
+// data/pyq/<k>.json = { k, label, exam, papers:[[year, paper no, pdf]], topics:[[section, topic]], stems:[text], ids:[copyId],
+//   q:[[year, paper no, "3a", text, marks, words, topic index or -1, page, stem index or -1, section letter, [[id index, page]]]] }
+// data/pyq/index.json = { s:[[k, label, exam, group, questions, newest, oldest, answered, hash]] } — hash = ?v= of the file
+function writePyqData(subjects, copyByUrl) {
+  const dir = path.join(DATA, 'pyq');
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const index = [];
+  let bytes = 0;
+  for (const S of subjects) {
+    const urls = [];
+    const at = new Map();
+    const refsOf = x => {
+      const seen = new Set(), out = [];
+      for (const q of x.match) for (const [u, page] of q.refs) {
+        if (seen.has(u) || !copyByUrl.has(u)) continue;
+        seen.add(u);
+        if (!at.has(u)) { at.set(u, urls.length); urls.push(u); }
+        out.push([at.get(u), page]);
+      }
+      return out;
+    };
+    const rows = S.qs.map(x => [x.y, x.n, x.no, x.t, x.m, x.w, x.s, x.pg, x.st, x.sec, refsOf(x)]);
+    S.answered = rows.filter(r => r[10].length).length;
+    const body = JSON.stringify({ k: S.k, label: S.label, exam: S.exam, papers: S.papers, topics: S.topics, stems: S.stems, ids: urls.map(copyId), q: rows });
+    fs.writeFileSync(path.join(dir, S.k + '.json'), body);
+    bytes += body.length;
+    index.push([S.k, S.label, S.exam, S.group, rows.length, S.years[0], S.years[S.years.length - 1], S.answered,
+      crypto.createHash('sha1').update(body).digest('hex').slice(0, 8)]);
+  }
+  fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify({ s: index }));
+  const n = subjects.reduce((t, S) => t + S.qs.length, 0);
+  console.log(`pyq/         ${subjects.length} subjects · ${fmt(n)} questions · ${(bytes / 1024).toFixed(0)} KB raw`);
+}
+
+const PYQ_CSS = `.pq{list-style:none;padding:0;margin:0}.pq li{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+  .pq .t{white-space:pre-line}.pq .stem{color:var(--muted);font-style:italic;margin:14px 0 2px}
+  .years a{display:inline-block;margin:0 10px 8px 0}`;
+const pyqLink = (S, y) => `${SITE}/pyq/${S.k}/${y ? y + '/' : ''}`;
+const pyqExam = S => `UPSC ${PYQ_EXAM[S.exam]} Mains`;
+const pyqAnchor = x => `p${x.n}-q${x.no}`;
+// who answered this PYQ: the question page that lists them (GS/Essay), else the toppers' own pages
+function pyqAnswered(x, copyByUrl, nameToSlug) {
+  if (!x.match.length) return '';
+  const urls = new Set(x.match.flatMap(q => q.refs.map(r => r[0])));
+  const page = x.match.find(q => q.slug);
+  if (page) return ` · <a href="${SITE}/question/${page.slug}/">${urls.size} topper answer${urls.size === 1 ? '' : 's'} →</a>`;
+  const names = [...new Set([...urls].map(u => copyByUrl.get(u)).filter(Boolean).map(c => c.t))].slice(0, 6);
+  return ' · answered by ' + names.map(n => nameToSlug.get(n) ? `<a href="${SITE}/topper/${nameToSlug.get(n)}/">${esc(n)}</a>` : esc(n)).join(', ');
+}
+// one question: in full on its year's page; on the subject page (listed by topic, withYear) its first ~160 characters,
+// linking to the full text — the whole of Civil Engineering in full was a 400 KB page
+function pyqItem(S, x, copyByUrl, nameToSlug, withYear) {
+  const head = withYear ? `<a href="${pyqLink(S, x.y)}#${pyqAnchor(x)}">${x.y}</a>` : 'Q' + esc(x.no);
+  const rest = [x.m && x.m + ' marks', x.w && x.w + ' words'].concat(withYear ? [] : x.sl).filter(Boolean).map(esc);
+  const flat = x.t.replace(/\s+/g, ' '), cut = flat.length > 180 ? flat.slice(0, flat.lastIndexOf(' ', 160)) + '…' : flat;
+  return `<li${withYear ? '' : ` id="${pyqAnchor(x)}"`}><div class="t">${esc(withYear ? cut : x.t)}</div><p class="meta">${[head].concat(rest).join(' · ')}${pyqAnswered(x, copyByUrl, nameToSlug)}</p></li>`;
+}
+function writePyqPages(subjects, copyByUrl, nameToSlug) {
+  const dir = path.join(ROOT, 'pyq');
+  fs.rmSync(dir, { recursive: true, force: true });
+  const shell = o => pageShell(o).replace('</style>', PYQ_CSS + '</style>');
+  const crumb = (S, y) => `<a href="/">Topper's Copy by Hashin</a> / <a href="/pyq/">PYQs</a>` + (S ? ` / ${y ? `<a href="/pyq/${S.k}/">${esc(S.label)}</a> / ${y}` : esc(S.label)}` : '');
+  const ld = (name, url, items) => ({ '@context': 'https://schema.org', '@type': 'WebPage', name, url,
+    breadcrumb: { '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it[0], ...(it[1] ? { item: it[1] } : {}) })) } });
+  const write = (rel, html) => { fs.mkdirSync(path.join(dir, rel), { recursive: true }); fs.writeFileSync(path.join(dir, rel, 'index.html'), html); };
+  const practise = S => `<p><a class="cta" href="${SITE}/?pyq=${S.k}#pyq">Practise ${esc(S.label)} PYQs on Topper's Copy by Hashin →</a></p>`;
+  let pages = 0;
+
+  for (const S of subjects) {
+    const span = `${S.years[S.years.length - 1]}–${S.years[0]}`;
+    const paperWord = S.group === 'gs' ? (S.name === 'Essay' ? 'Essay paper' : S.name) : S.label + ' optional';
+    // one page per year: the whole paper (both papers of an optional) in printed order
+    S.years.forEach((y, yi) => {
+      const xs = S.qs.filter(x => x.y === y);
+      const papers = [...new Set(xs.map(x => x.n))];
+      let body = '';
+      for (const n of papers) {
+        const pdf = S.papers.find(p => p[0] === y && p[1] === n);
+        if (papers.length > 1 || S.group !== 'gs') body += `\n  <h2>Paper ${ROMAN[n] || n}</h2>`;
+        if (pdf) body += `\n  <p class="meta"><a href="${safeHref(pdf[2])}" rel="nofollow noopener">Official question paper (UPSC PDF) ↗</a></p>`;
+        let sec = null, stem = -2, list = '';
+        for (const x of xs.filter(x => x.n === n)) {
+          if (x.sec && x.sec !== sec) { if (list) body += `\n  <ul class="pq">${list}</ul>`; list = ''; sec = x.sec; body += `\n  <h2>Section ${esc(x.sec)}</h2>`; }
+          if (x.st !== stem) { stem = x.st; if (x.st >= 0) list += `<li class="stem">${esc(S.stems[x.st])}</li>`; }
+          list += '\n    ' + pyqItem(S, x, copyByUrl, nameToSlug, false);
+        }
+        if (list) body += `\n  <ul class="pq">${list}\n  </ul>`;
+      }
+      const prev = S.years[yi + 1], next = S.years[yi - 1];
+      const answered = xs.filter(x => x.match.length).length;
+      const title = `UPSC Mains ${y} ${paperWord} question paper — all ${xs.length} questions`;
+      write(`${S.k}/${y}`, shell({
+        title: `${title} | Topper's Copy by Hashin`,
+        description: `Every question of the ${pyqExam(S)} ${y} ${paperWord} paper${papers.length > 1 ? 's' : ''}, with marks and word limits as printed${answered ? `, and the toppers whose answer copies cover ${answered} of them` : ''}. Links to UPSC's official question paper.`,
+        canonical: pyqLink(S, y),
+        jsonLd: ld(title, pyqLink(S, y), [["Topper's Copy by Hashin", SITE + '/'], ['PYQs', SITE + '/pyq/'], [S.label, pyqLink(S)], [String(y)]]),
+        crumbs: crumb(S, y),
+        body: `
+  <p class="kicker">${pyqExam(S)} ${y} · ${esc(S.label)}</p>
+  <h1>${esc(title)}</h1>
+  <p class="lead">${xs.length} questions${answered ? ` · ${answered} answered in topper copies on this site` : ''}. Text as set by UPSC; check the official paper for figures and tables.</p>${body}
+  <p class="years">${prev ? `<a href="${pyqLink(S, prev)}">← ${prev}</a>` : ''}${next ? `<a href="${pyqLink(S, next)}">${next} →</a>` : ''}<a href="${pyqLink(S)}">All ${esc(S.label)} years and topics</a></p>
+  ${practise(S)}`
+      }));
+      pages++;
+    });
+
+    // the subject: its years, then every question by syllabus section and topic (newest first)
+    const sections = new Map();
+    for (const x of S.qs) {
+      const [g, t] = x.s >= 0 ? S.topics[x.s] : ['', 'Other'];
+      if (!sections.has(g)) sections.set(g, new Map());
+      const T = sections.get(g);
+      if (!T.has(t)) T.set(t, []);
+      T.get(t).push(x);
+    }
+    const size = T => [...T.values()].reduce((n, xs) => n + xs.length, 0);
+    const secs = [...sections].sort((a, b) => !a[0] - !b[0] || size(b[1]) - size(a[1]));
+    const list = xs => `\n  <ul class="pq">${xs.map(x => '\n    ' + pyqItem(S, x, copyByUrl, nameToSlug, true)).join('')}\n  </ul>`;
+    const title = `UPSC Mains ${paperWord} previous year questions (${span})`;
+    write(S.k, shell({
+      title: `${title} — year-wise & topic-wise | Topper's Copy by Hashin`,
+      description: `All ${fmt(S.qs.length)} ${pyqExam(S)} ${paperWord} questions from ${span}, year-wise and topic-wise, with marks, word limits and links to UPSC's official papers${S.answered ? ` — ${S.answered} with topper answer copies` : ''}.`,
+      canonical: pyqLink(S),
+      jsonLd: ld(title, pyqLink(S), [["Topper's Copy by Hashin", SITE + '/'], ['PYQs', SITE + '/pyq/'], [S.label]]),
+      crumbs: crumb(S),
+      body: `
+  <p class="kicker">${pyqExam(S)} · ${esc(S.label)}</p>
+  <h1>${esc(title)}</h1>
+  <p class="lead">${fmt(S.qs.length)} questions from ${S.years.length} years of papers${S.answered ? `; ${S.answered} of them are answered in topper copies on this site` : ''}.</p>
+  <h2>Year-wise</h2>
+  <p class="years">${S.years.map(y => `<a href="${pyqLink(S, y)}">${y}</a>`).join('')}</p>
+  ${practise(S)}
+  <h2>Topic-wise</h2>
+  <p class="years">${secs.map(([g, T]) => `<a href="#s-${slug(g || 'themes')}">${esc(g || 'Themes')} (${size(T)})</a>`).join('')}</p>${secs.map(([g, T]) => `
+  <h2 id="s-${slug(g || 'themes')}">${esc(g || 'Themes')}</h2>${[...T].sort((a, b) => b[1].length - a[1].length).map(([t, xs]) =>
+    (t === g ? '' : `\n  <h3>${esc(t)} (${xs.length})</h3>`) + list(xs)).join('')}`).join('')}`
+    }));
+    pages++;
+  }
+
+  const groups = [['gs', 'CSE Mains — General Studies and Essay'], ['opt', 'CSE Mains — optional subjects'], ['ifos', 'Indian Forest Service (IFoS) Mains — optional subjects']];
+  const total = subjects.reduce((t, S) => t + S.qs.length, 0);
+  write('', shell({
+    title: `UPSC Mains previous year questions — GS, Essay, optionals & IFoS | Topper's Copy by Hashin`,
+    description: `${fmt(total)} UPSC Mains previous year questions (CSE GS1–4, Essay, every optional, and IFoS), year-wise and topic-wise, with the toppers who answered them.`,
+    canonical: `${SITE}/pyq/`,
+    jsonLd: ld('UPSC Mains previous year questions', `${SITE}/pyq/`, [["Topper's Copy by Hashin", SITE + '/'], ['PYQs']]),
+    crumbs: crumb(),
+    body: `
+  <h1>UPSC Mains previous year questions</h1>
+  <p class="lead">${fmt(total)} questions as UPSC set them, year by year and topic by topic, each linked to UPSC's official question paper — and, where a topper's answer copy covers it, to that copy.</p>${groups.map(([g, h]) => `
+  <h2>${h}</h2>
+  <table><thead><tr><th>Paper</th><th>Years</th><th>Questions</th><th>With topper answers</th></tr></thead><tbody>${subjects.filter(S => S.group === g).map(S => `
+    <tr><td><a href="${pyqLink(S)}">${esc(S.label)}</a></td><td>${S.years[S.years.length - 1]}–${S.years[0]}</td><td>${fmt(S.qs.length)}</td><td>${S.answered || '—'}</td></tr>`).join('')}
+  </tbody></table>`).join('')}
+  <p><a class="cta" href="${SITE}/#pyq">Practise PYQs on Topper's Copy by Hashin →</a></p>`
+  }));
+  pages++;
+  console.log(`pyq/        ${pages} pages written`);
+}
+
+/* ======================================================================
  * 8. Static pages
  * ====================================================================== */
 
@@ -979,6 +1302,7 @@ const MINI_CSS = `
   table{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:6px}
   th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
   th{color:var(--muted);font-weight:600}
+  .note{display:block;color:var(--muted);font-size:.82rem}
   .tag{display:inline-block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:2px 8px;margin:0 6px 6px 0}
   .qtext{font-size:1.2rem;line-height:1.5;margin:10px 0 14px;font-weight:500}
   .kicker{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0}
@@ -1039,6 +1363,10 @@ function setSiteNav(copies, ivDocs) {
 // topper/<slug>/index.html — one crawlable page per person. Returns name -> slug, which every
 // other writer uses so links between generated pages agree (two different "Aditya Srivastava"s
 // become aditya-srivastava and aditya-srivastava-2). "Unknown" is not a person and gets no page.
+// A copy's note ("Test 4 · 2018 series", "VisionIAS answer booklet — Essay") under its paper or topper: without it, one
+// topper's tests from a split Drive folder (DECISION-43) are rows that read the same.
+const noteLine = c => c.note ? `<span class="note">${esc(c.note)}</span>` : '';
+
 function writeTopperPages(copies, toppers, qPage) {
   const dir = path.join(ROOT, 'topper');
   fs.rmSync(dir, { recursive: true, force: true });
@@ -1054,10 +1382,10 @@ function writeTopperPages(copies, toppers, qPage) {
     const total = list.length + opts.length;
 
     const rows = list.slice().sort((a, b) => a.p.localeCompare(b.p)).map(c =>
-      `      <tr><td>${esc(c.p)}</td><td>${esc(c.c || '—')}</td><td>${c.link ? '—' : c.q.length}</td><td><a href="${safeHref(c.u)}" target="_blank" rel="nofollow noopener">${c.link ? 'Open copy' : 'source PDF'}</a></td></tr>`
+      `      <tr><td>${esc(c.p)}${noteLine(c)}</td><td>${esc(c.c || '—')}</td><td>${c.link ? '—' : c.q.length}</td><td><a href="${safeHref(c.u)}" target="_blank" rel="nofollow noopener">${c.link ? 'Open copy' : 'source PDF'}</a></td></tr>`
     ).join('\n');
     const optRows = opts.map(c =>
-      `      <tr><td>${esc(c.p)}</td><td>${esc(c.c || '—')}</td><td>${c.marks ? esc(c.marks) : '—'}</td><td><a href="${safeHref(c.u)}" target="_blank" rel="nofollow noopener">Open copy</a></td></tr>`
+      `      <tr><td>${esc(c.p)}${noteLine(c)}</td><td>${esc(c.c || '—')}</td><td>${c.marks ? esc(c.marks) : '—'}</td><td><a href="${safeHref(c.u)}" target="_blank" rel="nofollow noopener">Open copy</a></td></tr>`
     ).join('\n');
 
     // questions that have their own indexable page come first, so the topper page passes weight to the question pages
@@ -1134,6 +1462,8 @@ function writeQuestionPages(qList, copyByUrl, nameToSlug, syl) {
     if (q.yr.length) metaBits.push('seen ' + q.yr.join(', '));
 
     const dq = dispQ(q.text);
+    // the UPSC paper(s) that set this question, when one did (DECISION-46)
+    const asked = (q.pyq || []).map(({ S, x }) => `<a href="${pyqLink(S, x.y)}#${pyqAnchor(x)}">${pyqExam(S)} ${x.y}, Q${esc(x.no)}</a>`).join(' · ');
     // Not schema.org/QAPage — that needs answer TEXT on the page, and every answer here is a link.
     const jsonLd = {
       '@context': 'https://schema.org', '@type': 'WebPage',
@@ -1157,7 +1487,7 @@ function writeQuestionPages(qList, copyByUrl, nameToSlug, syl) {
     const body = `
   <p class="kicker">${esc(q.p)} · UPSC Mains</p>
   <h1 class="qh">${esc(dq)}</h1>
-  <p class="meta">${metaBits.join(' · ')}</p>
+  <p class="meta">${metaBits.join(' · ')}</p>${asked ? `\n  <p class="meta">A UPSC previous year question: ${asked}</p>` : ''}
   ${tags ? `<p>${tags}</p>` : ''}
   <table><thead><tr><th>Topper</th><th>Rank</th><th>Source</th><th>Copy</th></tr></thead><tbody>
 ${rows}
@@ -1170,7 +1500,7 @@ ${rows}
     const html = pageShell({
       robots: isIndexable ? undefined : 'noindex,follow',
       title: `${dq.slice(0, 78)}${dq.length > 78 ? '…' : ''} | Topper's Copy by Hashin`,
-      description: `${dq.slice(0, 140)}${dq.length > 140 ? '…' : ''} — ${answers.length} UPSC Mains topper${answers.length === 1 ? '' : 's'} answered this ${q.p} question, each linking to the source PDF.`,
+      description: `${dq.slice(0, 140)}${dq.length > 140 ? '…' : ''} — ${answers.length} UPSC Mains topper${answers.length === 1 ? '' : 's'} answered this ${q.p} question${q.pyq ? ` (UPSC Mains ${[...new Set(q.pyq.map(p => p.x.y))].join(', ')})` : ''}, each linking to the source PDF.`,
       canonical: `${SITE}/question/${q.slug}/`,
       jsonLd,
       crumbs: `<a href="/">Topper's Copy by Hashin</a> / <a href="/paper/${paperSlug(q.p)}/">${esc(q.p)}</a> / Question`,
@@ -1205,8 +1535,10 @@ function writeQuestionAliases(qList, usedSlugs) {
 
 // paper/<gs1…>/ and optional/<subject>/ — topic hubs: most-answered questions + every topper.
 // Returns the URLs of the extra paper pages (page 2…) for the sitemap.
-function writeHubPages(qList, optQuestions, copies, nameToSlug, indexable, syl) {
+function writeHubPages(qList, optQuestions, copies, nameToSlug, indexable, syl, pyq) {
   const copyByUrl = new Map(copies.map(c => [c.u, c]));
+  const pyqBy = new Map(pyq.filter(S => S.exam === 'cse').map(S => [S.k, S]));
+  const pyqCta = k => pyqBy.has(k) ? `\n  <p><a href="${pyqLink(pyqBy.get(k))}">All ${fmt(pyqBy.get(k).qs.length)} UPSC previous year questions in ${esc(pyqBy.get(k).label)}, year-wise and topic-wise →</a></p>` : '';
   const paperDir = path.join(ROOT, 'paper'), optDir = path.join(ROOT, 'optional');
   fs.rmSync(paperDir, { recursive: true, force: true });
   fs.rmSync(optDir, { recursive: true, force: true });
@@ -1237,7 +1569,7 @@ ${qItems || '    <li>Coming soon.</li>'}
   </ul>${pager}${n === 1 ? `
   <h2>Toppers with a ${esc(paper)} copy</h2>
   <p>${tItems}</p>` : ''}
-  <p><a class="cta" href="${SITE}/?paper=${encodeURIComponent(paper)}">Search all ${esc(paper)} copies on Topper's Copy by Hashin →</a></p>`;
+  <p><a class="cta" href="${SITE}/?paper=${encodeURIComponent(paper)}">Search all ${esc(paper)} copies on Topper's Copy by Hashin →</a></p>${pyqCta(paperSlug(paper))}`;
       const html = pageShell({
         title: `UPSC Mains ${paper} — topper answer copies & questions${n > 1 ? `, page ${n}` : ''} | Topper's Copy by Hashin`,
         description: `Browse ${esc(paper)} questions from UPSC Mains topper answer copies — ${toppersInPaper.length} rankers, each answer linking to the source PDF page.${n > 1 ? ` Page ${n} of ${pages}.` : ''}`,
@@ -1260,7 +1592,7 @@ ${qItems || '    <li>Coming soon.</li>'}
     const rows = entries.map(c => {
       const s = nameToSlug.get(c.t);
       const tLink = s ? `<a href="${SITE}/topper/${s}/">${esc(c.t)}</a>` : esc(c.t || '—');
-      return `      <tr><td>${tLink}</td><td>${esc(c.c || '—')}</td><td>${c.marks ? esc(c.marks) : '—'}</td><td><a href="${safeHref(c.u)}" rel="nofollow noopener">Open copy</a></td></tr>`;
+      return `      <tr><td>${tLink}${noteLine(c)}</td><td>${esc(c.c || '—')}</td><td>${c.marks ? esc(c.marks) : '—'}</td><td><a href="${safeHref(c.u)}" rel="nofollow noopener">Open copy</a></td></tr>`;
     }).join('\n');
     const topics = writeOptionalTopicPages(subject, optQuestions.filter(q => q.p === subject), copyByUrl, nameToSlug, syl, extra);
     const topicsHtml = topics.length ? `
@@ -1278,7 +1610,7 @@ ${topicsHtml}
   <table><thead><tr><th>Topper</th><th>Source</th><th>Marks</th><th>Copy</th></tr></thead><tbody>
 ${rows}
     </tbody></table>${practiceCta}
-  <p><a class="cta" href="${SITE}/#optionals">Browse ${esc(subject)} on Topper's Copy by Hashin →</a></p>`;
+  <p><a class="cta" href="${SITE}/#optionals">Browse ${esc(subject)} on Topper's Copy by Hashin →</a></p>${pyqCta(slug(subject))}`;
     const html = pageShell({
       title: `UPSC Mains ${subject} optional — topper answer copies | Topper's Copy by Hashin`,
       description: `${entries.length} UPSC Mains ${esc(subject)} optional-subject answer copies from ${toppersInSubject.length} rank-holders, each linking to the source PDF.`,
@@ -1514,6 +1846,7 @@ function writeStaticIndex(copies, toppers, stats, generated, nameToSlug, intervi
     <p><strong><a href="toppers.html">Open the full static index of all ${names.length} toppers and every copy &rarr;</a></strong>
     &nbsp;·&nbsp; <a href="data/copies.json">machine-readable data (JSON)</a>
     &nbsp;·&nbsp; <a href="/llms.txt">llms.txt</a></p>
+    <p><a href="/pyq/">UPSC Mains previous year questions</a> — every GS, Essay, optional and IFoS paper since 2016, year-wise and topic-wise.</p>
     ${interviewCount ? `<p>Preparing for your own Personality Test? The <a href="/#interviews">Interviews tab</a> has
     ${fmt(interviewCount)} UPSC interview transcripts — real board-by-board questions, DAF topics and candidate
     backgrounds — to see what boards actually ask.</p>` : ''}
@@ -1621,6 +1954,9 @@ ${main.map(u => `  <url><loc>${u.loc}</loc><priority>${u.priority}</priority></u
   fs.writeFileSync(path.join(ROOT, 'sitemap-questions.xml'), urlsetXml(questionUrls));
   fs.writeFileSync(path.join(ROOT, 'sitemap-hubs.xml'), urlsetXml(hubUrls));
   fs.writeFileSync(path.join(ROOT, 'sitemap-interviews.xml'), urlsetXml(iv.hubs.concat(iv.pages)));
+  // /pyq/, each subject, each subject's years (DECISION-46)
+  const pyqUrls = [SITE + '/pyq/'].concat(...urlsFromDir('pyq').map(u => [u].concat(urlsFromDir(u.slice(SITE.length + 1, -1)))));
+  fs.writeFileSync(path.join(ROOT, 'sitemap-pyq.xml'), urlsetXml(pyqUrls));
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap><loc>${SITE}/sitemap-main.xml</loc></sitemap>
@@ -1628,9 +1964,10 @@ ${main.map(u => `  <url><loc>${u.loc}</loc><priority>${u.priority}</priority></u
   <sitemap><loc>${SITE}/sitemap-questions.xml</loc></sitemap>
   <sitemap><loc>${SITE}/sitemap-hubs.xml</loc></sitemap>
   <sitemap><loc>${SITE}/sitemap-interviews.xml</loc></sitemap>
+  <sitemap><loc>${SITE}/sitemap-pyq.xml</loc></sitemap>
 </sitemapindex>
 `);
-  console.log(`sitemap.xml index — ${topperUrls.length} toppers, ${questionUrls.length} questions, ${hubUrls.length} hubs`);
+  console.log(`sitemap.xml index — ${topperUrls.length} toppers, ${questionUrls.length} questions, ${hubUrls.length} hubs, ${pyqUrls.length} PYQ pages`);
 }
 
 function writeRobots() {
@@ -1695,6 +2032,7 @@ could fetch is kept so they stay available.
 ## Pages you can read without JavaScript
 
 ${L('Home / search', SITE + '/', 'the app; a plain-HTML summary is in the page source')}
+${L('UPSC Mains previous year questions', SITE + '/pyq/', 'CSE GS1–4, Essay, every optional and IFoS, year-wise and topic-wise')}
 ${L('Every topper, A–Z', SITE + '/toppers.html', 'complete static index, 200 toppers per page, each linking to a topper page')}
 ${(ex.papers || []).map(p => L(`UPSC Mains ${p}`, `${SITE}/paper/${paperSlug(p)}/`, p === 'Other' ? 'unlabelled booklets' : `every ${p} question answered by two or more toppers, with a page per question`)).join('\n')}
 ${(ex.optionals || []).map(p => L(`${p} optional`, `${SITE}/optional/${slug(p)}/`, 'toppers and copies for this optional subject')).join('\n')}
@@ -1714,6 +2052,7 @@ ${L('Per-copy index', SITE + '/dataset/copies.csv', 'CSV')}
 ${L('Everything as one nested JSON', SITE + '/dataset/dataset.json')}
 ${L('Checksums and counts', SITE + '/dataset/manifest.json')}
 ${L('Dataset documentation', SITE + '/dataset/README.md', 'columns, licence, caveats')}
+${L('UPSC Mains previous year questions', SITE + '/data/pyq/index.json', 'the questions as UPSC set them (JSON); one file per paper or subject, named in this index')}
 ${L('Every interview', SITE + '/data/interview-list.json', 'metadata for all transcripts (JSON)')}
 ${L('One interview transcript', `${SITE}/data/iv/${ivSample}.json`, 'full text as a JSON string; one file per interview id from interview-list.json')}
 
@@ -1920,6 +2259,12 @@ function build() {
     .map(([p, P]) => `${p} ${Math.round(100 * P.questions.filter(q => q.s.length).length / P.questions.length)}%`);
   if (optCover.length) console.log(`topics       optional questions with a topic: ${optCover.join(' · ')}`);
 
+  const pyq = loadPyq();
+  matchPyq(pyq, byPaper);
+  const pyqMapped = pyq.reduce((n, S) => n + pyqTopics(S, syl), 0);
+  console.log(`pyq topics   ${pyqMapped} of ${pyq.reduce((n, S) => n + S.qs.length, 0)} with a topic`);
+  writePyqData(pyq, copyByUrl);
+
   const shards = writeShards(byPaper, syl, generated);
   writeCopies(copies, toppers, stats, generated, shards);
   const interviewDocs = loadInterviews();
@@ -1927,7 +2272,7 @@ function build() {
 
   // GS/Essay questions get a page each; slugs are assigned in this fixed order so they stay stable
   const qList = [];
-  for (const paper of PAPERS) for (const q of (byPaper[paper] || { questions: [] }).questions) qList.push({ ...q, yr: [...q.yrs].sort() });
+  for (const paper of PAPERS) for (const q of (byPaper[paper] || { questions: [] }).questions) qList.push(Object.assign(q, { yr: [...q.yrs].sort() }));   // the same objects: a PYQ match (7c) then sees its slug
   qList.sort((x, y) => PAPERS.indexOf(x.p) - PAPERS.indexOf(y.p) || x.p.localeCompare(y.p) || y.refs.length - x.refs.length || x.text.localeCompare(y.text));
   const usedSlugs = new Set();
   for (const q of qList) q.slug = dedupeSlug(q.p + '-' + dispQ(q.text).slice(0, 70), usedSlugs);
@@ -1945,7 +2290,8 @@ function build() {
   const indexableQuestionSlugs = writeQuestionPages(qList, copyByUrl, nameToSlug, syl);
   writeQuestionAliases(qList, usedSlugs);
   for (const { slug: sl } of qPage.values()) if (!indexableQuestionSlugs.has(sl)) throw new Error('topper page links to a noindex question page: ' + sl);
-  const extraHubUrls = writeHubPages(qList, optQuestions, copies, nameToSlug, indexableQuestionSlugs, syl);
+  const extraHubUrls = writeHubPages(qList, optQuestions, copies, nameToSlug, indexableQuestionSlugs, syl, pyq);
+  writePyqPages(pyq, copyByUrl, nameToSlug);
   const iv = writeInterviewPages(interviewDocs);
   writeSitemaps(generated, indexableQuestionSlugs, topperIndexPages, extraHubUrls, iv);
   const topSlug = nameToSlug.get(Object.keys(toppers).filter(n => toppers[n].air && nameToSlug.has(n)).sort((a, b) => toppers[a].air - toppers[b].air)[0]);

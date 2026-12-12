@@ -47,7 +47,7 @@ npm run check        # ~2 seconds, plain Node, no browser
 | `INV-17` | Every cut long question has exactly one rest in its `-deep` file, keyed by app.js's own `fnv(paper\|full text)` — its practice id | DECISION-28 |
 | `INV-24` | The search index holds exactly the words of every question (rebuilt from the shard text and compared bucket by bucket), every file carries one build stamp, and each question number's copies match its row in its part | DECISION-33 |
 | `INV-25` | Every optional subject with questions has a syllabus in `syllabus-optionals.json`, every topic id in a shard exists in `topics.json`, and each subject with 40+ questions gives ≥ 75 % of them a topic | DECISION-40 |
-| `INV-26` | No page lives on the sitemap alone: every question page is on a `paper/` hub, every topper, interview and optional-topic page is linked from another page, and `index.html` links every paper and optional hub | DECISION-43, DECISION-44 |
+| `INV-27` | No page lives on the sitemap alone: every question page is on a `paper/` hub, every topper, interview and optional-topic page is linked from another page, and `index.html` links every paper and optional hub | DECISION-50, DECISION-51 |
 | `INV-18` | Merging questions never loses an answer: refs across all shards = question rows counted per copy in `copies.json` | DECISION-28 |
 
 ## Gzip budgets — INTENT-2, speed is the product
@@ -77,3 +77,7 @@ on 2026-09-15 plus ~10 % headroom, so nothing regresses quietly. When the corpus
 - Search semantics (DECISION-33): "All words" = every term starts a word in one question, or in the topper's name; a lone letter or digit
   is a whole word. "Exact phrase" = the terms side by side in order. Case-insensitive, punctuation ignored. Compared with the previous
   build for 22 queries in real Chrome when the index landed; the differences are listed in DECISION-33.
+
+- UPSC PYQs (DECISION-46, INV-26): every `data/pyq/<subject>.json` named in the index exists with that hash and row count; every row has a year and text; every paper link is `upsc.gov.in`;
+  every topper answer resolves to a copy in `copies.json`; each subject has a static page per year. Also proven by comparing against a build of `main`: the shards, `ix/`, `ix-refs.json`, `copies.json`
+  and `topics.json` are byte-identical (2026-12-02) — not a standing check, since it needs a second build.

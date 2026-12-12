@@ -28,7 +28,7 @@ an ADR to `docs/DECISIONS.md` for any non-obvious choice, and `npm run check` mu
 
 `data/copies.json`, `data/questions-*.json`, `data/topics.json`, `data/ix-refs.json`, `data/ix/`, `data/interview-list.json`, `data/iv/`,
 `toppers*.html`, `topper/`, `question/`, `paper/`, `optional/`, `sitemap*.xml`, `llms.txt`, `robots.txt`,
-`dataset/` (all written by `build.js`), and the big source files `data/questions.csv` (9 MB),
+`data/pyq/`, `pyq/`, `dataset/` (all written by `build.js`), and the big source files `data/questions.csv` (9 MB), `data/pyq.json` (8.8 MB),
 `data/link-copies.json` (2.4 MB), `data/optionals.json`, `data/interviews.json` (11.5 MB). Inspect them
 with `node -e` / `head` / `wc`. This file is the source of truth for their shape.
 
@@ -39,8 +39,8 @@ with `node -e` / `head` / `wc`. This file is the source of truth for their shape
 | `data/questions.csv` | mirror of upsckata.com — append-mostly; sanctioned hand-edits are correcting a wrong `subject`, and disambiguating a `topper` name that collides two different real people (see DECISION-22) — never reflow rows, keep CRLF | `topper,coaching,subject,page_number,question,metadata,url` (subject = GS1..GS4/Essay) |
 | `data/submissions.csv` | accepted GS/Essay copies **with** extracted question text | same 7 cols |
 | `data/ocr-questions.csv` | questions read off scanned copies by `ocr-pipeline.mjs` (Gemini) | same 7 cols |
-| `data/link-copies.json` | GS/Essay copies that are **only a link** | `{entries:[{topper,paper,url,air?,year?,source?,note?,verified}]}` |
-| `data/optionals.json` | optional-subject copies, some with OCR'd `questions[]` | `{entries:[{topper,subject,url,air?,year?,marks?,source?,note?,verified,questions?:[{page,question,marks,words}]}]}` |
+| `data/link-copies.json` | GS/Essay copies that are **only a link**; `folder` = the Drive folder a PDF was split out of by `tools/drive-folders.mjs --file data/link-copies.json` (DECISION-44) | `{entries:[{topper,paper,url,air?,year?,source?,note?,verified,folder?}]}` |
+| `data/optionals.json` | optional-subject copies, some with OCR'd `questions[]`; `folder` = the Drive folder a PDF was split out of by `tools/drive-folders.mjs` (DECISION-43) | `{entries:[{topper,subject,url,air?,year?,marks?,source?,note?,verified,folder?,questions?:[{page,question,marks,words}]}]}` |
 | `data/toppers.overrides.json` | maintainer AIR/year/marks corrections | `{"<name>":{air,year,verified,marks:{},sources:[]}}` — `_`-keys ignored |
 | `data/telegram.json` | topper Telegram channels, matched by name tokens | `{entries:{"<informal name>": url}}` |
 | `data/visionias-urls.json` | old `cdn.visionias.in` booklet URL → VisionIAS's new `visionias.in/_public/assets/<sha256>.pdf`; written by `node tools/visionias-urls.mjs --exact <file>` from exact file-name pairs (DECISION-38; `tools/visionias-exact.js` saves them in a logged-in browser), applied by `build.js` at load (DECISION-31); sources keep the old URL | `{"<old>": "<new>"}`, `_note` ignored |
@@ -49,6 +49,7 @@ with `node -e` / `head` / `wc`. This file is the source of truth for their shape
 | `data/syllabus-optionals.json` | hand-authored syllabus per optional subject (key = subject as `optionals.json` spells it), Paper I/II groups `g`; scored with `min` 3 and word-start keyword matching; IFS reuses GS via `same`; not deployed (DECISION-40) | `{version, min, papers:{Sociology:{name, nodes:[{id,g,t,kw:[]}]}, "Forest Service (IFS)":{same:[…]}}}` |
 | `data/syllabus-overrides.json` | pin a question to node(s); key = `qKey()` of the text | `{"<qKey>": ["gs2.federalism"]}` |
 | `data/questions.exclude.json` | denylist for junk rows in the mirror, by URL (incl. `#page=N`) or `qKey()` | `{urls:[…], keys:[…]}` — `_`-prefixed ignored |
+| `data/pyq.json` | every UPSC Mains question 2016–2026 (CSE GS1–4, Essay, 26 optionals; IFoS 14 optionals), typed from UPSC's papers by upsckata.com; `tools/pyq-fetch.mjs` re-downloads it whole; DECISION-46 | `{fetched, source, subjects:[{key,exam,name,papers:[{y,n,url,pages}],stems:{<id>:text},questions:[{id,y,n,q,p?,s?,t,m?,w?,pg?,tp?,sy?,st?}]}]}` — `y`=year, `n`=paper no., `q`/`p`=question no./sub-part, `s`=section, `t`=text (LaTeX for maths), `tp`/`sy`=syllabus section/topic, `st`=stem id |
 | `data/interviews.json` | mirror of upsckata's Personality Test interview transcripts — re-fetch by re-downloading `upsckata.com/data/interviews.json` whole; not credited to upsckata (Hashin, 2026-09-15 — see DECISION-19) | `{meta, docs:[{i,c,u,b,d,y,s,o,st,k,h,e,n,mk,pt,q,w,v,t}]}` — `i`=id, `b`=board, `d`=date, `y`=year, `s`=slot, `o`=optionals, `st`=states, `k`=DAF topics, `h`=hobbies, `e`=education, `n`=candidate name, `mk`=mocks attended, `pt`=personality-test marks/275, `q`/`w`=question/word count, `v`=Telegram views, `t`=full transcript text |
 
 **A PDF URL (without `#page`) is a copy's identity, everywhere.** One copy per URL; the same topper may
@@ -61,7 +62,7 @@ untapped?…") are dropped by `isAnswerFragment()`; anything it misses goes in `
 
 1. **Parse** the CSVs + JSONs above (exclude list applied). 2. **Canonicalise names.** 3. **Copies + toppers
 table** — every copy `{t,c,p,u,y,r,q,prov,link,optional,note}`; optional-subject copies have the subject as
-`p`; AIR/year resolve once per topper (first copy in source order that carries one, then overrides).
+`p`; AIR/year resolve once per topper (first copy in source order that carries one; for a blank, a unanimous `rank_N` file-name hint, old VisionIAS names included, then the AIR a searchable copy's link entry states — DECISION-34/45; then overrides).
 4. **Dedupe questions** per paper — containment merge: bucket by the first 60 normalised chars, longest text
 first, a text that is a substring of a kept text merges into it (refs move over) unless the kept text
 continues with another numbered question. Then `mergeNearDuplicates()` (DECISION-28) merges OCR spellings of one
@@ -89,6 +90,10 @@ fragments) are deduped separately as `fragments` (containment only). 5. **Syllab
   the only syllabus file the app reads (pickers, tags). Mathematics/Statistics question text is LaTeX in the source and `mathText()`'d at load (DECISION-40).
 - `stats` = GS/Essay searchable index (JSON-LD, llms.txt, noscript); `stats.all` = the homepage headline.
 
+7c. **UPSC PYQs** (DECISION-46) — `loadPyq()` reads `data/pyq.json`; `matchPyq()` finds the topper-copy questions that answer each PYQ (strict: `pyqSame()` + token overlap, 330 of 24,607 today);
+`pyqTopics()` takes upsckata's section/topic; `writePyqData()` writes `data/pyq/<subject>.json` (+ `index.json` with each file's `?v=` hash); `writePyqPages()` writes `/pyq/`, `/pyq/<subject>/`, `/pyq/<subject>/<year>/`.
+The topper-copy shards, `ix/`, `copies.json` and `topics.json` do not read any of it. Row shape: see the comment above `writePyqData()`.
+
 7b. **Interviews** — `writeInterviews()` maps `data/interviews.json` straight through (facet counts for
 board/year/optional/state recomputed from the docs, not trusted from the source file's own `meta`) into:
 
@@ -100,12 +105,12 @@ board/year/optional/state recomputed from the docs, not trusted from the source 
 7. **Static pages** — `topper/<slug>/` (one per person; `dedupeSlug()` handles same-name collisions and the
 returned name→slug map is used by every other writer), `question/<slug>/` (one per deduped GS/Essay question,
 answers rank-sorted; a single-answer page is `noindex,follow` and left out of the sitemap — the real SEO
-surface), `paper/<gs1…>/` (250 questions per page, `page-N/`, every indexable question linked — INV-26) and `optional/<subject>/` hubs, `toppers.html` + `toppers-N.html` (JS-free index,
+surface), `paper/<gs1…>/` (250 questions per page, `page-N/`, every indexable question linked — INV-27) and `optional/<subject>/` hubs, `toppers.html` + `toppers-N.html` (JS-free index,
 200 per page), and the `<!-- STATIC -->` / `<!-- LD -->` / `<!-- META -->` marker blocks in the tracked
 `index.html`. 8. **Sitemaps, robots.txt, llms.txt.** 9. **`dataset/`** — CC-BY backup (`questions.csv`,
 `copies.csv`, `toppers.csv`, `dataset.json`, `manifest.json`, `README.md`); `copy_id` there is a row number.
 `manifest.json`/`dataset.json` `counts.byProvenance` (schema 3) splits copies by `upsckata`/`ocr`/`submission`/`link`/`mixed`;
-`submission` today means optional-subject copies (`submissions.csv` is empty). Interviews are not part of `dataset/`. They *are* in the SEO static pages since 2026-12-12 (DECISION-44): `interview/<id>/`, `interviews/`, `interviews/<year>/`, `interviews/board/<board>/`, `sitemap-interviews.xml`.
+`submission` today means optional-subject copies (`submissions.csv` is empty). Interviews are not part of `dataset/`. They *are* in the SEO static pages since 2026-12-12 (DECISION-51): `interview/<id>/`, `interviews/`, `interviews/<year>/`, `interviews/board/<board>/`, `sitemap-interviews.xml`.
 Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with ≥ 3 questions).
 
 ## The app — `index.html` + `assets/app.js` + `assets/style.css` + `sw.js`, vanilla, no build step
@@ -136,6 +141,8 @@ Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with �
   control — served from the HTTP cache, no bytes (DECISION-29).
   Bump `VERSION` on shell changes (it wipes every cache, shard parts included — skip it when the old shell reads the new
   data fine). The one-time `fromV27` tab migration (DECISION-26) was removed 2026-10-04.
+- **PYQs tab / Practice "UPSC papers"** (DECISION-46): `assets/pyq.js`, injected by `withPyq()` in app.js on first use (not boot, not precached; its CSS is inside it). `data/pyq/index.json` → one `data/pyq/<subject>.json?v=<hash>` at a time
+  (cache-first in `sw.js`). Practice has a source toggle (`tc-practice.src`); the tab has subject/year/topic/"with topper answers"/text filters. `?pyq=<subject>#pyq` deep-links (from the `/pyq/` pages).
 - **Interviews tab:** a wholly separate corpus (`data/interview-list.json`), loaded only when that tab
   opens — never prefetched on idle the way copy shards are (DECISION-19). Filters: board, year, optional
   subject, state. Free-text search matches candidate name, board, DAF topics, hobbies and education —
@@ -153,6 +160,10 @@ generated files are gitignored. 4. Push; `deploy.yml` rebuilds and redeploys in 
 GitHub Pages (`build_type: workflow`). **Moderation:** `moderate.yml` — a collaborator adds `approved` to a
 submission issue → `.github/scripts/apply-submission.mjs` writes to the source files → `node build.js`
 validates → commits only the source diff. `ocr.yml` / `ocr-gemini.yml` do the same for OCR output.
+**OCR gaps:** `ocr-gemini.yml` also commits `ocr-gaps.json` (`node ocr-pipeline.mjs gaps`): every copy whose OCR read is incomplete, with a
+reason code and the pages involved (question-paper layout, batches marked read with no answer, …). Read `docs/OCR-GAPS.md` before changing the OCR
+(DECISION-48); `redo --gaps <reason>` queues a class. Since DECISION-49 `gemini` repairs finished reads by itself (failed requests
+re-read once, question-paper/cut pages read whole) and never marks an unanswered page read.
 **Hero image:** `update-hero.yml` — on the 1st/11th/21st (and `workflow_dispatch`) runs `node build.js` → `update-hero.mjs` →
 `npm run check` (DECISION-24 + amendment) to patch the numbers baked into `assets/og.jpg` and quoted in `README.md`/`index.html`'s
 `og:image:alt`, in place, without touching the hand-designed artwork. It re-encodes the image only when the numbers changed
@@ -183,10 +194,13 @@ with `fetch(url,{redirect:'manual'})` reading that header — **never navigate t
 CSE-2023/24/25 (linked from `blog.lukmaanias.com/toppers-best-copy/`), Sleepy Classes Sociology (`/toppers-upsc-statepcs/`), Vishnu IAS 2025 Anthropology (WP media
 library), Level Up (2). Checked and nothing new: VisionIAS, NextIAS, Vajiram (its bucket was renamed `vajiramandravi.sgp1…`; our `vajiramias.sgp1…` links still work),
 LotusArise, SuccessClap, DIAS, IAS Delhi, IMS4Maths, Insights. De Facto Law's Wix page renders no links even in a browser.
+**2026-12-07 re-sweep:** +117 — UnlockIAS's 2017–25 year folders and per-year pages (most of its files are re-uploads of other publishers' copies, see the DECISION-39
+amendment), ForumIAS posts since 2025-04, SPM IAS Academy (`spmiasacademy.com/upsc-topper-answer-copies/`, new), Vajiram (1). Dead now: APTI PLUS / IAS Gyan, Edukemy, PW OnlyIAS,
+and the IAS Exam Portal S3 bucket (403 for all, our 24 links included).
 All non-upsckata copies start **link-only**; the nightly Gemini OCR (`ocr-gemini.yml`) then reads them. Optional-subject copies are never clustered
 (each is read itself — page anchors are per copy), Mathematics/Statistics are kept (`cleanNotationQuestion()`), and an optional booklet that read NONE
-on every top strip is re-read once as whole pages (DECISION-40). Still unreadable: dead VisionIAS links (all of Psychology) and Drive *folders*
-(64 Lukmaan Pub Ad copies after the 2026-12-01 re-sweep — a folder's files must be listed first).
+on every top strip is re-read once as whole pages (DECISION-40). Still unreadable: dead VisionIAS links (all of Psychology).
+Lukmaan's Drive *folders* (64 optional + 246 GS/Essay copies) were split into one copy per PDF on 2026-12-01 (DECISION-43/44), so the OCR reads each file.
 
 ForumIAS's optional-test-series page (`academy.forumias.com/optional-test-series/ToppersCopy.html`)
 added 8 PSIR toppers (2026-09-15) — 9 of its 12 listed toppers had real, publicly-fetchable PDFs
@@ -201,7 +215,9 @@ different people. Needs a human to confirm identity before it's added — see `d
 topper names/ranks but every "download" link goes to `/login?redirect=downloads` with no PDF URL
 recoverable without an account. Same bucket as GS SCORE/theIAShub — skip, don't re-host.
 
-**Drive folders are OCR'd** (DECISION-41): `ocr-pipeline.mjs` joins a folder's own PDFs (`pdfunite`) into one booklet, up to 400 pages, queued after single booklets.
+**Drive folders are split, one copy per PDF** (DECISION-43 optionals, DECISION-44 GS/Essay): `node tools/drive-folders.mjs [--file data/link-copies.json] [--hash --cache <f>] [--write]`
+lists a public folder without login; dry by default; a re-run adds only PDFs Lukmaan uploaded since. No folder link is left in any source file (2026-12-01).
+DECISION-41's joined-folder OCR in `ocr-pipeline.mjs` stays for any folder added by hand later.
 
 **Interviews** (2026-09-15): `data/interviews.json` is a separate, whole-file mirror of
 `upsckata.com/data/interviews.json` — 3,863 UPSC Personality Test transcripts, unrelated to the GS/Essay
@@ -211,7 +227,7 @@ whole; there is no per-transcript scraping in this repo. See DECISION-19.
 
 ## R2 mirror, VisionIAS move, and how to work here (2026-11) — read `docs/MIRROR.md`
 
-- **Workflows:** `mirror-pdfs.yml` (nightly 02:30 UTC: plan → check originals → verify/repair → mirror, VisionIAS first → open/close `link-down` issues for unavailable VisionIAS links (DECISION-35) → commit manifest → deploy) `wayback.yml` (nightly 04:15 UTC: `tools/wayback-save.mjs` asks the Internet Archive to snapshot every copy; ledger `data/wayback.json`, not deployed; secrets `IA_ACCESS`/`IA_SECRET`, variable `WAYBACK_ENABLED`; DECISION-36) and `release-r2.yml` (07:30 UTC; keeps only VisionIAS in R2 and deletes the rest once the Internet Archive provably holds the identical file; dry unless variable `RELEASE_ENABLED=true`; DECISION-37) and `mirror-usage.yml`
+- **Workflows:** `mirror-pdfs.yml` (nightly 02:30 UTC: plan → check originals → verify/repair → mirror, VisionIAS first → open/close `link-down` issues for unavailable VisionIAS links (DECISION-35) → commit manifest → deploy) `wayback.yml` (04:15 and 16:15 UTC, R2-held files first, DECISION-47: `tools/wayback-save.mjs` asks the Internet Archive to snapshot every copy; ledger `data/wayback.json`, not deployed; secrets `IA_ACCESS`/`IA_SECRET`, variable `WAYBACK_ENABLED`; DECISION-36) and `release-r2.yml` (07:30 UTC; keeps only VisionIAS in R2 and deletes the rest once the Internet Archive provably holds the identical file; dry unless variable `RELEASE_ENABLED=true`; DECISION-37) and `mirror-usage.yml`
   (monthly, read-only, fails over the 100 GB cap or on a lost file). Secrets `R2_*`, variable `MIRROR_ENABLED`. Commands: `node tools/mirror-pdfs.mjs status|plan|run|check|verify|usage|selftest`.
 - **VisionIAS** re-hosted its files in 2026-11 at `visionias.in/_public/assets/<sha256>.pdf`; `data/visionias-urls.json` maps our old links (DECISION-31). Only ~1,525 of
   4,027 listed copies have a file; 2,537 of ours stay on the dead host with a notice.
@@ -238,11 +254,13 @@ whole; there is no per-transcript scraping in this repo. See DECISION-19.
   scratch scripts or add them by hand once decided.
 - ~~Questions-only OCR of all link-only copies — user will trigger later~~ — **stale, corrected 2026-12-01.** It runs:
   `ocr-gemini.yml` three times a day on the Gemini free tier (no cost), output merged into `optionals.json` / `ocr-questions.csv`;
-  the queue was drained by late November. Left for it: the unclustered optional members and whole-page retries (DECISION-40).
-  Not reachable by it: dead VisionIAS links, and Drive *folder* links (list the folder's files first).
+  the queue was drained by late November. Models (DECISION-42): `OCR_MODELS` = every free model that read as well as Flash-Lite in
+  `ocr-pipeline.mjs bench --truth`, then `OCR_FALLBACK` = Gemma 4 (14,400/day each, weaker on small print) once those are spent;
+  limits per model in `MODEL_LIMITS`, read off AI Studio → Rate limits (the docs no longer print them). Quotas are per project, not per key. Left for it: the unclustered optional members and whole-page retries (DECISION-40).
+  Not reachable by it: dead VisionIAS links. (Drive *folder* links were split into single PDFs 2026-12-01 — DECISION-43/44.)
 - `ocr-pipeline.mjs audit-paper` (a maintainer-only diagnostic) still reads the deleted `qmeta.json` /
   `qtext.json`; point it at the `data/questions-*.json` shards before its next use.
-- UnlockIAS deep year-archive (~+400 PDFs) not scraped — only featured toppers done.
+- ~~UnlockIAS deep year-archive not scraped~~ — done 2026-12-07 (73 new; the rest were re-uploads).
 - GS SCORE (`iasscore.in/toppers-copy`) is **login-gated** — no public URLs, can't add.
 - theIAShub (`theiashub.com/toppers/upsc/2025`) is **login-gated, confirmed architecturally
   unusable even with an account** — 35 answer copies across 10 of the 38 listed UPSC-2025 toppers

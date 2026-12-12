@@ -481,12 +481,13 @@
     window.addEventListener('hashchange', function () { setView(location.hash.replace('#', '') || 'browse'); });
   }
   function setView(v) {
-    if (['browse', 'optionals', 'interviews', 'submit', 'about'].indexOf(v) < 0) v = 'browse';
+    if (['browse', 'pyq', 'optionals', 'interviews', 'submit', 'about'].indexOf(v) < 0) v = 'browse';
     var changed = state.view !== v;
     state.view = v;
     $$('nav.tabs button').forEach(function (b) { if (b.dataset.view === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     $$('.view').forEach(function (sec) { sec.hidden = sec.id !== 'view-' + v; });
     if (v === 'interviews') ensureInterviewList();
+    if (v === 'pyq') withPyq(function (p) { p.view(); });
     if (v !== 'browse' && TB.unslim) TB.unslim();
     if (location.hash.replace('#', '') !== v) history.replaceState(null, '', '#' + v);
     // A Back navigation that landed while another tab was showing changed the URL but not
@@ -1034,7 +1035,7 @@
     var dlg = $('#practice');
     if (dlg.open) return;
     _parkScroll = window.pageYOffset || 0; _parked = [];
-    ['#opt-body', '#results'].forEach(function (s) { var n = $(s); if (n && !n.hidden && n.offsetParent !== null) { n.hidden = true; _parked.push(n); } });
+    ['#opt-body', '#results', '#pyq-results'].forEach(function (s) { var n = $(s); if (n && !n.hidden && n.offsetParent !== null) { n.hidden = true; _parked.push(n); } });
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
   function unparkList() {
@@ -1049,6 +1050,7 @@
     $('#practice-open').addEventListener('click', function () {
       ensureSyllabus();
       openPracticeDialog();
+      setPSrc(pStore().src || '');
       setTimeout(function () { fillPracticeSyl(); renderPractice(); }, 0);
       track('practice_open', {});
     });
@@ -1069,8 +1071,32 @@
     $('#practice-syl').addEventListener('change', function (e) { state.psyl = e.target.value; state.ptopic = ''; fillPracticeTopic(); track('practice_topic', { paper: state.pp, topic: e.target.value || '(any)' }); });
     // (guarded: a cached index.html from before the topic picker may still be on screen with this script)
     if ($('#practice-topic')) $('#practice-topic').addEventListener('change', function (e) { state.ptopic = e.target.value; track('practice_topic', { paper: state.psyl, topic: e.target.value || '(any)' }); });
-    $('#practice-next').addEventListener('click', nextPracticeQ);
+    $('#practice-next').addEventListener('click', function () { if (!state.psrc) nextPracticeQ(); });
+    $$('#practice-src button').forEach(function (b) { b.addEventListener('click', function () { setPSrc(b.dataset.src); }); });
     $('#practice-open').classList.toggle('nudge', !practicedToday());
+  }
+  // Practice from topper copies ('') or UPSC papers ('pyq', assets/pyq.js, DECISION-46); no #practice-pyq = an old cached index.html
+  function setPSrc(src) {
+    var o = pStore(), pp = $('#practice-pyq');
+    if (pp) {
+      o.src = src; pSave(o);
+      if (state.psrc !== src) $('#practice-body').dataset.has = '';
+      state.psrc = src;
+      $$('#practice-src button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.src === src)); });
+      $('#practice-cp').hidden = !!src; pp.hidden = !src;
+      renderPractice();
+    }
+    return pp && src ? withPyq(function (p) { return p.practiceInit(); }) : Promise.resolve();
+  }
+  var PYQ_JS = null;
+  function withPyq(fn) {
+    if (!PYQ_JS) {
+      self.TC = self.TC || {};
+      self.TC.app = { el: el, track: track, load: load, copyById: copyById, answerRows: answerRows, pStore: pStore, pSave: pSave,
+        pBumpStreak: pBumpStreak, renderPractice: renderPractice, openPracticeDialog: openPracticeDialog, setPSrc: setPSrc };
+      PYQ_JS = inject('assets/pyq.js');
+    }
+    return PYQ_JS.then(function () { return fn(self.TC.pyq); }, function () { PYQ_JS = null; });
   }
   // deep link from an /optional/<subject>/ page or the Optionals tab: practise one subject (and, from the tab, one topic)
   function openPracticeFor(want, from, topic) {
@@ -1079,6 +1105,7 @@
     state.pp = 'Optional'; state.psyl = match || ''; state.ptopic = match && topic || '';
     $$('#practice-papers button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.pp === 'Optional')); });
     openPracticeDialog();
+    setPSrc('');
     setTimeout(function () { fillPracticeSyl(); if (match) nextPracticeQ(); else renderPractice(); }, 0);
     track('practice_open', { from: from || 'optional_page', subject: match || want });
   }
@@ -1134,7 +1161,7 @@
     $('#practice-streak').textContent = s.n ? '🔥 ' + s.n + '-day streak · ' + (s.t || 0) + ' practised' : '';
     var body = $('#practice-body');
     if (PRACTICE_WANTED) { body.innerHTML = '<p class="hint">Loading questions…</p>'; return; }
-    if (!body.dataset.has) body.innerHTML = '<p class="hint">Pick a paper (GS, Essay or Optional) and, if you like, a topic — then hit the button for a random Mains question and the toppers who answered it.</p>';
+    if (!body.dataset.has && !state.psrc) body.innerHTML = '<p class="hint">Pick a paper (GS, Essay or Optional) and, if you like, a topic — then hit the button for a random Mains question and the toppers who answered it.</p>';
   }
   function nextPracticeQ() {
     var pp = state.pp || '', psyl = state.psyl || '', isOpt = pp === 'Optional', pt = isOpt && psyl && state.ptopic;
@@ -1425,11 +1452,11 @@
   var analyseLoaded = null;     // promise for lazily loading assets/analyse.js
   // extract.js + analyse.js (and pdf.js / Tesseract from a CDN behind them) load only when a
   // submitter clicks — a student browsing copies never pays for them.
+  function inject(src) {
+    return new Promise(function (resolve, reject) { var s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = reject; document.head.appendChild(s); });
+  }
   function loadAnalyser() {
     if (analyseLoaded) return analyseLoaded;
-    function inject(src) {
-      return new Promise(function (resolve, reject) { var s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = reject; document.head.appendChild(s); });
-    }
     analyseLoaded = (self.TC && self.TC.extract ? Promise.resolve() : inject('assets/extract.js')).then(function () { return inject('assets/analyse.js'); });
     return analyseLoaded;
   }
