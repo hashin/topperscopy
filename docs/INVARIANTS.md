@@ -47,6 +47,7 @@ npm run check        # ~2 seconds, plain Node, no browser
 | `INV-17` | Every cut long question has exactly one rest in its `-deep` file, keyed by app.js's own `fnv(paper\|full text)` — its practice id | DECISION-28 |
 | `INV-24` | The search index holds exactly the words of every question (rebuilt from the shard text and compared bucket by bucket), every file carries one build stamp, and each question number's copies match its row in its part | DECISION-33 |
 | `INV-25` | Every optional subject with questions has a syllabus in `syllabus-optionals.json`, every topic id in a shard exists in `topics.json`, and each subject with 40+ questions gives ≥ 75 % of them a topic | DECISION-40 |
+| `INV-26` | No page lives on the sitemap alone: every question page is on a `paper/` hub, every topper, interview and optional-topic page is linked from another page, and `index.html` links every paper and optional hub | DECISION-43, DECISION-44 |
 | `INV-18` | Merging questions never loses an answer: refs across all shards = question rows counted per copy in `copies.json` | DECISION-28 |
 
 ## Gzip budgets — INTENT-2, speed is the product

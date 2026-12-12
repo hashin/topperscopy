@@ -19,6 +19,9 @@ _site/
 /sitemap-toppers.xml
 /sitemap-questions.xml
 /sitemap-hubs.xml
+/sitemap-interviews.xml
+/interview/
+/interviews/
 /llms.txt
 /robots.txt
 /topper/

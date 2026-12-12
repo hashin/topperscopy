@@ -291,6 +291,11 @@ Three wants: every optional subject practisable; the OCR reaching every optional
 optional question tied to its syllabus topic, so a student picks a topic, sees its questions, and compares the toppers who answered each. Done as
 DECISION-40. Not reachable yet: Psychology (all four copies are dead VisionIAS links) and the Public Administration copies that are Drive folders (64 after the re-sweep).
 
+## INTENT-19 — Interview pages, optional topic pages and no sitemap-only pages (2026-12-12)
+Hashin, after the SEO audit: "Add the interview pages to the sitemap. … the optional subjected topic pages, use it. Also fix … add the 15 optional topper pages." Also: check llms.txt carries
+the right counts, and do not lose the site's presence in Google's AI answers. Built as DECISION-44 (guard: INV-26).
+
+
 ## Open questions Hashin has not settled
 
 Record them here rather than guessing. Move them into an `INTENT-n` once he decides.

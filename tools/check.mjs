@@ -62,8 +62,8 @@ const BUDGETS = {
 // Every path build.js writes. Must be gitignored and never tracked (DECISION-4).
 const GENERATED = ['/data/copies.json', '/data/questions-*.json', '/data/topics.json', '/data/interview-list.json', '/data/iv/', '/data/ix/', '/data/ix-refs.json',
   '/toppers.html', '/toppers-*.html', '/sitemap.xml',
-  '/sitemap-main.xml', '/sitemap-toppers.xml', '/sitemap-questions.xml', '/sitemap-hubs.xml', '/llms.txt', '/robots.txt',
-  '/topper/', '/question/', '/paper/', '/optional/', '/dataset/'];
+  '/sitemap-main.xml', '/sitemap-toppers.xml', '/sitemap-questions.xml', '/sitemap-hubs.xml', '/sitemap-interviews.xml', '/llms.txt', '/robots.txt',
+  '/topper/', '/question/', '/paper/', '/optional/', '/interview/', '/interviews/', '/dataset/'];
 const SHARDS = ['gs1', 'gs2', 'gs3', 'gs4', 'essay', 'other', 'optional'];
 // Largest single data/iv/<id>.json transcript. Opening a card downloads exactly one of these, so the
 // ceiling is on the biggest one (a normal transcript is ~1 KB gzip; the longest are a few tens of KB).
@@ -270,6 +270,32 @@ check('INV-7', 'INTENT-6', 'Nothing we serve links to a file we do not deploy', 
   if (exists('llms.txt')) for (const m of read('llms.txt').matchAll(/https:\/\/topperscopy\.hashin\.me\/([^\s)]+)/g)) if (dead(m[1]) || excluded(m[1])) broken.push('llms.txt -> ' + m[1]);
   for (const m of read('index.html').matchAll(/(?:href|src|contentUrl)="\/?((?:data|dataset)\/[^"]+)"/g)) if (dead(m[1]) || excluded(m[1])) broken.push('index.html -> ' + m[1]);
   return { ok: !broken.length, detail: broken.length ? broken.join(', ') : 'every linked data path is deployed' };
+});
+
+check('INV-26', 'DECISION-43', 'No page lives on the sitemap alone: every question page is on a paper hub, every topper, interview and optional-topic page is linked from some page, and index.html links the hubs', () => {
+  if (!exists('sitemap-questions.xml')) return { ok: false, detail: 'sitemap-questions.xml missing — run node build.js' };
+  const linked = new Set();
+  const walk = d => { for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
+    if (e.isDirectory()) walk(d + '/' + e.name);
+    else if (e.name === 'index.html') for (const m of read(d + '/' + e.name).matchAll(/href="https:\/\/topperscopy\.hashin\.me(\/question\/[^"]+)"/g)) linked.add(m[1]); } };
+  walk('paper');
+  const loc = f => [...read(f).matchAll(/<loc>https:\/\/topperscopy\.hashin\.me([^<]+)<\/loc>/g)].map(m => m[1]);
+  const orphans = loc('sitemap-questions.xml').filter(u => !linked.has(u));
+  const home = read('index.html');
+  const lost = ['/paper/gs1/', '/paper/essay/'].concat(fs.readdirSync(path.join(ROOT, 'optional')).map(d => '/optional/' + d + '/')).filter(u => !home.includes('href="' + u + '"'));
+  const bad = [];
+  // every generated page (other than the hubs themselves) must be the target of a link from another generated page
+  const all = new Set(), targets = new Set();
+  const walk2 = d => { for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
+    if (e.isDirectory()) walk2(d + '/' + e.name);
+    else if (e.name === 'index.html') { const u = '/' + d + '/'; if (!/^(interviews|paper)\//.test(d) && !/^optional\/[^/]+$/.test(d)) all.add(u); for (const m of read(d + '/' + e.name).matchAll(/href="https:\/\/topperscopy\.hashin\.me(\/[^"#?]+)"/g)) if (m[1] !== u) targets.add(m[1]); } } };
+  for (const d of ['topper', 'interview', 'interviews', 'optional', 'paper']) walk2(d);
+  for (const f of fs.readdirSync(ROOT).filter(f => /^toppers(-\d+)?\.html$/.test(f))) for (const m of read(f).matchAll(/href="(\/topper\/[^"]+)"/g)) targets.add(m[1]);
+  const lonely = [...all].filter(u => !targets.has(u));
+  if (lonely.length) bad.push(lonely.length + ' pages no other page links to (e.g. ' + lonely[0] + ')');
+  if (orphans.length) bad.push(orphans.length + ' question pages not on any paper hub (e.g. ' + orphans[0] + ')');
+  if (lost.length) bad.push('index.html does not link ' + lost.join(', '));
+  return { ok: !bad.length, detail: bad.length ? bad.join('; ') : `${loc('sitemap-questions.xml').length} question pages all reachable from a hub; hubs linked from index.html` };
 });
 
 /* ---- architecture ---- */

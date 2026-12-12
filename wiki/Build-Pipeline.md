@@ -70,7 +70,7 @@ with a single answer is `noindex,follow` and left out of the sitemap — multi-a
 ```
 questions-*.json  essay 715+2 · gs1 x5 6888+17 · gs2 x2 2705+4 · gs3 x2 2323+3 · gs4 x4 3735+635 · optional x3 5403+4 · other 1921+4   (lead + deep)
 ix/          1477 files · 23252 tokens · 24359 questions · build 86350a8a
-copies.json  10392 copies · 1927 toppers · 1611 KB raw
+copies.json  10392 copies · 1926 toppers · 1611 KB raw
 interview-list.json  3863 interviews · 22 boards
 topper/      1926 pages written
 question/    18287 pages written · 9502 indexable, 8785 noindex (single answer)

@@ -1338,3 +1338,31 @@ for vision (were all skipped); `npm run check` 38/38; patch applies cleanly over
 Not released: 2,323 not in the Archive yet, 122 R2 read-back `fetch failed`, 46 captures did not play back, 39 different versions in the Archive, 32 no 200 capture, 1 publisher link not confirmed up. VisionIAS 1,504 / 14.5 GB kept by design.
 **Verified.** `mirror-usage.yml` re-listing: 4,104 objects, 54.48 GB, 0 lost, 0 unrecorded. Four random released files: `%PDF-` from `web.archive.org/web/<wb>id_/…`, 404 on R2.
 **Open.** The scheduled 11-30 release run never started (GitHub skipped it); watch that nightly runs keep coming. The 122 `fetch failed` R2 read-backs were not investigated — retried nightly; if they persist, look at the R2 read timeout.
+
+## 2026-12-12 — SEO and llms.txt refresh; why Google web results lag the AI answers (DECISION-43, INV-26)
+**Asked.** Update SEO and llms.txt, find what else aids distribution. Mid-turn: the site is absent from incognito Google results but tops Google's AI output — keep LLM visibility, audit properly.
+**Found.** Live site crawlable (all 200, no noindex, robots allows all, 12,616 question URLs in the live sitemap). `WebSearch` (US-only, not Google) found no page of the domain — weak evidence, not
+proof of non-indexing. Structural: hubs had zero inbound links; 300-question hub cap; topper → question links absent; llms.txt and JSON-LD quoted GS/Essay-only counts (87,700 / 5,760 / 1,346) while the
+home meta says 95,000+ / 10,000+; Dataset licence pointed at the MIT file; every sitemap URL had `lastmod` = build date.
+**Did.** DECISION-43 items 1–8. Home → hub → page → question is now ≤ 3 clicks for all 9,502 indexable question pages (BFS over the generated HTML: 9,502 reachable, depth 2: 2,178, depth 3: 7,324; before: 0
+from the home page). `npm run check` 41/41; INV-26 fails when a hub page is deleted (mutation tested). Home footer rendered in the browser pane; JSON-LD parses on every page type.
+**Not done / not verified.** Nothing committed or pushed — the branch `wiki` also carries another session's uncommitted work (search-server prototype in `build.js`/`app.js`, `worker/`); my edits sit
+beside it. Google behaviour is not measurable from here: needs Search Console (Pages report, sitemap status, URL Inspection on a topper and a question page). 15 optional-only topper pages are
+still reachable only from the sitemap. Left for Hashin: Search Console + Bing Webmaster verification, IndexNow, interview pages (DECISION-19), optional topic hubs.
+
+## 2026-12-12 — PR automation (`ci.yml`, PR template, Dependabot)
+**Asked.** "See if any PRs. We have any automated checks for PRs, and if not, create everything that is required."
+**Found.** No open PRs. No workflow ran on `pull_request` — `deploy.yml` fires only on push to `main`, so `node build.js && npm run check` was never run before merge (only in `update-hero.yml`, after the fact).
+`main` has no branch protection or rulesets. Baseline on this branch: build ok, `npm run check` 41/41.
+**Did.** Added `.github/workflows/ci.yml` (PR, push to `main`, manual): `build` = `node build.js` + `npm run check` with the tail in the job summary and the log kept on failure; `syntax` = `node --check` over every tracked
+`.js/.mjs/.cjs` (21) and `JSON.parse` over every tracked `.json` (16); `workflows` = every `.github/**/*.yml` parses. Added `.github/pull_request_template.md` (the CLAUDE.md session protocol as a checklist) and
+`.github/dependabot.yml` (weekly, grouped: github-actions + npm). Each CI step was run locally and passes; the workflow itself has not run on GitHub yet.
+**Not done.** Nothing committed or pushed (the branch `wiki` carries other uncommitted work). Making `build`/`syntax`/`workflows` *required* is a repo setting — left for Hashin. `deploy.yml` still builds without running the
+check; gating deploys on it was left alone (it would change how a moderator approval goes live).
+
+## 2026-12-12 (cont.) — Interview pages, optional topic pages, orphan toppers, llms.txt counts (DECISION-44, INV-26)
+**Asked.** Verify llms.txt counts (and say whether correcting could cost AI-answer visibility); explain Bing Webmaster Tools and IndexNow; add interview pages to the sitemap; build optional topic pages; link the 15 orphan optional toppers.
+**Found.** llms.txt matched the data except toppers: 1,927 counted the `Unknown` bucket (real: 1,926 = `toppers.csv`, topper pages); and 95,208 is question *entries* (23,690 distinct). The 15 orphans were all Sociology-only; the Sociology hub showed 400 of 522 rows.
+**Did.** DECISION-44 items 1–5. Interview: 3,863 pages + 33 hubs + `sitemap-interviews.xml` (3,896 URLs). Optional: ~200 topic pages. `copies.json` stats now 1,926 / 1,345 (GS searchable). INV-26 extended (mutation-tested: hiding `interviews/` fails it).
+**Verified.** `npm run check` 41/41; BFS from the home page over the generated HTML reaches all 9,502 question pages and all 1,926 topper pages (0 orphans), 0 dead links; JSON-LD parses on every new page type.
+**Not done / not verified.** Nothing committed or pushed; the `wiki` branch still carries the other session's prototype. Deploy size grows ~46 MB (interviews) — `_site` size on the next real deploy not measured. Whether the engines index the new pages is only knowable from Search Console / Bing after deploy.
