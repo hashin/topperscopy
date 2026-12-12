@@ -1604,7 +1604,7 @@ Full runbook and lessons: `docs/MIRROR.md`.
 ---
 
 ## DECISION-33 — A search reads a small word index, then only the text its cards need
-*2026-11-05 · active · supersedes DECISION-17 (search mechanism, idle prefetch), DECISION-25 point 2 · cites INTENT-2, INTENT-8, INTENT-14, `docs/PERF-AUDIT-2026-10-23.md`*
+*2026-11-05 · active, amended by DECISION-55 (cards read per-copy files; the trickle is gone) · supersedes DECISION-17 (search mechanism, idle prefetch), DECISION-25 point 2 · cites INTENT-2, INTENT-8, INTENT-14, `docs/PERF-AUDIT-2026-10-23.md`*
 
 **Decision.** `build.js` writes `data/ix/<first two letters>.json` (word → the numbers of the questions holding it, as gaps) and
 `data/ix-refs.json` (question number → copies, and which part holds each number). A query fetches the refs once and one bucket per
@@ -2190,3 +2190,38 @@ sitemaps already are that list).
 
 **Limits.** A page whose text changes under the same URL is not re-sent. URLs in a failed batch are not retried.
 
+## DECISION-55 — A card reads its own copy's questions from a small file; no search server
+*2026-12-12 · active once merged · amends DECISION-33 (supersedes its trickle and "fetch the parts holding the open cards' questions") · cites INTENT-2, INTENT-8, DECISION-1*
+
+**Decision.** `build.js` writes `data/c/<copyId>.json` — one copy's questions, full text (no `-deep` split), `[[text, page, marks, words], …]` — and `copies.json.copyV`
+stamps the set. `copyRows()` uses the paper's shard when the whole paper is already loaded, else that file; if the file fails it falls back to the whole paper. Counts and
+ranking still come from the index (DECISION-33). The trickle is removed. `sw.js` serves these files cache-first and drops the whole old set when the stamp changes.
+
+**Why.** Cards waited for ~100 KB parts to show a few rows each. Measured 2026-12-12, this branch against `main`, real Chrome with 4× CPU, a server-shaped link
+(200 KB/s, 150 ms), cold, one run each — time until every open card has its rows / total bytes including 12 s after:
+
+| `?q=` | main | this |
+|---|---:|---:|
+| federalism | 9.0 s / 3,257 KB | 5.1 s / 677 KB |
+| ethics | 8.3 s / 3,719 KB | 5.2 s / 733 KB |
+| india | 14.7 s / 3,776 KB | 5.5 s / 739 KB |
+| climate change | 11.5 s / 3,505 KB | 5.0 s / 692 KB |
+| judicial activism | 8.7 s / 3,269 KB | 5.1 s / 684 KB |
+| anudeep ethics | 5.6 s / 3,393 KB | 4.5 s / 657 KB |
+| "judicial activism" (exact) | 15.7 s / 3,494 KB | 14.8 s / 2,643 KB |
+
+Result line, card order and every card's rows were identical to `main` on those queries, `anudeep` and "cooperative federalism" (exact). Exact phrase barely moves: it has
+to read its candidates' text.
+
+**Rejected.**
+- *A search server* (Cloudflare Worker over the same index). Prototyped on 2026-12-01 and measured at ≤ ~0.5 s better than this, for a second system, a partial reversal of
+  DECISION-1 and an account in the request path. The prototype is not in the repo.
+- *A content hash per copy* instead of one `copyV`. ~8,400 hashes would sit in `copies.json`, which every visitor downloads at boot (INTENT-2). The cost of one stamp: any
+  data change re-fetches ~2 KB per card shown.
+- *Keeping the trickle* — it existed so the next search had no text to wait for; that wait is now ~2 KB per card.
+
+**Costs.** ~8,400 more files (~33 MB) in each deploy. `app.js` is 29.8 of its 30 KB budget.
+
+**Reverse if.** `ix-refs.json` grows past ~300 KB gzip (reconsider the search server), or deploys slow down noticeably.
+
+**Enforced by.** `INV-28` (each file equals its copy's rows in the shards, under the stamp in `copies.json`) and the `copy file` budget.

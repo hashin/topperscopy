@@ -118,7 +118,7 @@ Status as of 2026-12-05. "Active" means still in force as written.
 | 39 | Rules for a bulk re-sweep of coaching sites | active |
 | 40 | Optional subjects get their own syllabus; every optional copy OCR'd on its own, Maths included | active |
 | 41 | OCR reads a Google Drive folder as one booklet | active |
-| 42 | A card reads its own copy's questions from a small file; no search server | **proposed** — prototype on branch `search-server-prototype`, not merged |
+| 55 | A card reads its own copy's questions from a small file; no search server (42–54 are in `docs/DECISIONS.md`) | active |
 
 ## How to write a good decision
 

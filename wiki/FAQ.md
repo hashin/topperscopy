@@ -78,7 +78,7 @@ module syntax reaches `app.js` (INV-8).
 
 **Why isn't there a backend / search API?**
 DECISION-1 (free, static). In December 2026 a search-only Cloudflare Worker was prototyped and measured; per-copy
-static files captured most of the gain without a server, so the Worker was not shipped (DECISION-42, proposed). See
+static files captured most of the gain without a server, so the Worker was not shipped (DECISION-55). See
 [Search & performance](Search-and-Performance.md).
 
 **Why are the generated files not in git?**

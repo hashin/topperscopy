@@ -49,8 +49,8 @@ Word-start only: `water` 1,639 → 1,587 questions (no "groundwater"), `ethics` 
 ## The download queue (`need()` / `needParts()`)
 
 All data downloads go through one queue: whole papers smallest-first (`need()`), and the parts on screen ahead of everything
-(`needParts()`), **4 at a time**; `-deep` files after parts. After the first text search the remaining parts trickle in at
-**low priority, 2 at a time**, never on Save-Data/2G/3G (so the *next* search needn't wait on text). Shard arrivals within
+(`needParts()`), **4 at a time**; `-deep` files after parts. A result card does not use the parts: it reads its copy's
+own `data/c/<copyId>.json` (DECISION-55). Shard arrivals within
 150 ms share one re-render; a plain browse list isn't re-rendered by a shard at all. `load(url)` memoises one fetch per URL.
 
 ## Shard design
@@ -102,7 +102,7 @@ allowed only in the same commit, with a stated reason — the comments in `tools
 
 All on real Chrome, phone slow-4G (1.6 Mbps / 150 ms / 4× CPU), cold unless noted.
 
-| Query | Before DECISION-33 | After DECISION-33 | With per-copy files (DECISION-42, proposed) |
+| Query | Before DECISION-33 | After DECISION-33 | With per-copy files (DECISION-55, measured 2026-12-01) |
 |---|---:|---:|---:|
 | `?q=federalism` complete | 15.1 s / 2,511 KB | 6.2 s / 801 KB | 4.6 s / 613 KB |
 | `?q=ethics` | 15.2 s | 9.2 s | 4.8 s |

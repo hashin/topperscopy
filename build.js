@@ -675,7 +675,7 @@ function writeTopics(syl) {
  * ====================================================================== */
 
 function writeCopies(copies, toppers, stats, generated, shards) {
-  const { shardParts, shardV, shardDV, sylN } = shards;
+  const { shardParts, shardV, shardDV, sylN, copyV } = shards;
   const out = {};
   for (const name of Object.keys(toppers).sort((a, b) => a.localeCompare(b))) {
     const t = toppers[name], o = {};
@@ -704,7 +704,7 @@ function writeCopies(copies, toppers, stats, generated, shards) {
   const parts = {};
   for (const [name, n] of Object.entries(shardParts || {})) if (n > 1) parts[name] = n;
   const file = path.join(DATA, 'copies.json');
-  fs.writeFileSync(file, JSON.stringify({ generated, attribution: ATTRIBUTION, stats, shardParts: parts, shardV, shardDV, sylN, toppers: out }));
+  fs.writeFileSync(file, JSON.stringify({ generated, attribution: ATTRIBUTION, stats, shardParts: parts, shardV, shardDV, sylN, copyV, toppers: out }));
   console.log(`copies.json  ${copies.length} copies · ${Object.keys(out).length} toppers · ${(fs.statSync(file).size / 1024).toFixed(0)} KB raw`);
 }
 
@@ -806,7 +806,28 @@ function writeShards(byPaper, syl, generated) {
   }
   console.log(`questions-*.json  ${report.join(' · ')}   (lead + deep)`);
   writeSearchIndex(ixRows, ixParts);
-  return { shardParts, shardV, shardDV, sylN };
+  const copyV = writeCopyFiles(shards);
+  return { shardParts, shardV, shardDV, sylN, copyV };
+}
+
+// data/c/<copyId>.json = one copy's questions, [[full text, page, marks, words], …] by page. A card shows one copy, so it
+// reads ~2 KB here instead of the ~100 KB parts its questions sit in (DECISION-55). One stamp for
+// the set: any change re-names them all, which costs little because each is fetched only when its card is shown.
+function writeCopyFiles(shards) {
+  const by = new Map();
+  for (const S of Object.values(shards)) for (const q of S.questions.concat(S.fragments))
+    for (const [u, page] of q[1]) (by.get(u) || by.set(u, []).get(u)).push([q[0], page, q[3] || '', q[4] || '']);
+  const dir = path.join(DATA, 'c');
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir);
+  const h = crypto.createHash('sha1');
+  for (const u of [...by.keys()].sort()) {
+    const body = JSON.stringify(by.get(u).sort((a, b) => a[1] - b[1] || byText(a, b)));
+    fs.writeFileSync(path.join(dir, copyId(u) + '.json'), body);
+    h.update(u).update(body);
+  }
+  console.log(`c/           ${by.size} per-copy question files`);
+  return h.digest('hex').slice(0, 8);
 }
 
 // The search index (DECISION-33): a query fetches a few small files instead of every question's text. A question is
