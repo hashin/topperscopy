@@ -1556,6 +1556,33 @@ whole pages (~570 requests). `node build.js && npm run check` 43/43.
 **Not done.** No run against the real API. The whole-page prompt is untested on real question papers, so check the first night's `_w` reads.
 Item 4 needs Hashin.
 
+## 2026-12-12 — The OCR step reads every copy of a shared test (DECISION-50)
+**Asked.** "read cluster members too" (the alternative to borrowing a sibling's questions, OCR-GAPS.md item 4).
+**Did** (branch `ocr-members`, off `main` at 2fecd0d). `ocr-pipeline.mjs`: `plan` writes one unit per copy (`test`, `rank` keep the grouping); `gemini` sorts
+rank > 0 units after repairs and Drive folders last; the record carries `test`; `validate` compares reads per test and flags the outlying *reads*, `emit` withholds those
+urls only; `gaps` finds a read sibling by `test`. Docs: DECISION-50, OCR-GAPS item 4, INTENT-21, CLAUDE.md.
+**Verified.** `plan` on the cache: 2,617 clusters → 4,026 units (1,482 with rank > 0: NextIAS 770, VisionIAS 694, Vajiram 18). `validate` on the cache: 0 agree · 1 disagree · 34 single ·
+202 empty (the same single disagreement as before). Mock API with two copies of one test: both read (51 and 53 questions), each record has its own key and `test`.
+**Not done.** No run against the real API. `freepass` will now download ~1,480 more PDFs. `validate` has not seen real agreeing pairs yet; check the first night's flags.
+
+## 2026-12-12 — SEO and llms.txt refresh; why Google web results lag the AI answers (DECISION-52, INV-27)
+**Asked.** Update SEO and llms.txt, find what else aids distribution. Mid-turn: the site is absent from incognito Google results but tops Google's AI output — keep LLM visibility, audit properly.
+**Found.** Live site crawlable (all 200, no noindex, robots allows all, 12,616 question URLs in the live sitemap). `WebSearch` (US-only, not Google) found no page of the domain — weak evidence, not
+proof of non-indexing. Structural: hubs had zero inbound links; 300-question hub cap; topper → question links absent; llms.txt and JSON-LD quoted GS/Essay-only counts (87,700 / 5,760 / 1,346) while the
+home meta says 95,000+ / 10,000+; Dataset licence pointed at the MIT file; every sitemap URL had `lastmod` = build date.
+**Did.** DECISION-52 items 1–8. Home → hub → page → question is now ≤ 3 clicks for all 9,502 indexable question pages (BFS over the generated HTML: 9,502 reachable, depth 2: 2,178, depth 3: 7,324; before: 0
+from the home page). `npm run check` 41/41; INV-27 fails when a hub page is deleted (mutation tested). Home footer rendered in the browser pane; JSON-LD parses on every page type.
+**Not done / not verified.** Nothing committed or pushed — the branch `wiki` also carries another session's uncommitted work (search-server prototype in `build.js`/`app.js`, `worker/`); my edits sit
+beside it. Google behaviour is not measurable from here: needs Search Console (Pages report, sitemap status, URL Inspection on a topper and a question page). 15 optional-only topper pages are
+still reachable only from the sitemap. Left for Hashin: Search Console + Bing Webmaster verification, IndexNow, interview pages (DECISION-19), optional topic hubs.
+
+## 2026-12-12 (cont.) — Interview pages, optional topic pages, orphan toppers, llms.txt counts (DECISION-53, INV-27)
+**Asked.** Verify llms.txt counts (and say whether correcting could cost AI-answer visibility); explain Bing Webmaster Tools and IndexNow; add interview pages to the sitemap; build optional topic pages; link the 15 orphan optional toppers.
+**Found.** llms.txt matched the data except toppers: 1,927 counted the `Unknown` bucket (real: 1,926 = `toppers.csv`, topper pages); and 95,208 is question *entries* (23,690 distinct). The 15 orphans were all Sociology-only; the Sociology hub showed 400 of 522 rows.
+**Did.** DECISION-53 items 1–5. Interview: 3,863 pages + 33 hubs + `sitemap-interviews.xml` (3,896 URLs). Optional: ~200 topic pages. `copies.json` stats now 1,926 / 1,345 (GS searchable). INV-27 extended (mutation-tested: hiding `interviews/` fails it).
+**Verified.** `npm run check` 41/41; BFS from the home page over the generated HTML reaches all 9,502 question pages and all 1,926 topper pages (0 orphans), 0 dead links; JSON-LD parses on every new page type.
+**Not done / not verified.** Nothing committed or pushed; the `wiki` branch still carries the other session's prototype. Deploy size grows ~46 MB (interviews) — `_site` size on the next real deploy not measured. Whether the engines index the new pages is only knowable from Search Console / Bing after deploy.
+
 ## 2026-12-12 — PR automation: `ci.yml`, PR template, Dependabot, advisory check in the deploy
 **Asked.** "See if any PRs. We have any automated checks for PRs, and if not, create everything that is required."
 **Found.** No open PRs. No workflow ran on `pull_request` — `deploy.yml` fires only on push to `main`, and neither it nor the bots (`moderate`, `ocr*`) ran `npm run check`, only `node build.js`. `main` has no

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>Topper's Copy</ShortName>
+  <Description>Search UPSC Mains topper answer copies by topper name or question words.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="32" height="32" type="image/x-icon">https://topperscopy.hashin.me/favicon.ico</Image>
+  <Url type="text/html" method="get" template="https://topperscopy.hashin.me/?q={searchTerms}"/>
+</OpenSearchDescription>

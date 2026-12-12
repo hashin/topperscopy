@@ -105,13 +105,13 @@ board/year/optional/state recomputed from the docs, not trusted from the source 
 7. **Static pages** — `topper/<slug>/` (one per person; `dedupeSlug()` handles same-name collisions and the
 returned name→slug map is used by every other writer), `question/<slug>/` (one per deduped GS/Essay question,
 answers rank-sorted; a single-answer page is `noindex,follow` and left out of the sitemap — the real SEO
-surface), `paper/<gs1…>/` and `optional/<subject>/` hubs, `toppers.html` + `toppers-N.html` (JS-free index,
+surface), `paper/<gs1…>/` (250 questions per page, `page-N/`, every indexable question linked — INV-27) and `optional/<subject>/` hubs, `toppers.html` + `toppers-N.html` (JS-free index,
 200 per page), and the `<!-- STATIC -->` / `<!-- LD -->` / `<!-- META -->` marker blocks in the tracked
 `index.html`. 8. **Sitemaps, robots.txt, llms.txt.** 9. **`dataset/`** — CC-BY backup (`questions.csv`,
 `copies.csv`, `toppers.csv`, `dataset.json`, `manifest.json`, `README.md`); `copy_id` there is a row number.
 `manifest.json`/`dataset.json` `counts.byProvenance` (schema 3) splits copies by `upsckata`/`ocr`/`submission`/`link`/`mixed`;
-`submission` today means optional-subject copies (`submissions.csv` is empty). Interviews are not part of `dataset/` or the SEO static pages — see 7b above; a future session can add
-either if Hashin asks.
+`submission` today means optional-subject copies (`submissions.csv` is empty). Interviews are not part of `dataset/`. They *are* in the SEO static pages since 2026-12-12 (DECISION-53): `interview/<id>/`, `interviews/`, `interviews/<year>/`, `interviews/board/<board>/`, `sitemap-interviews.xml`.
+Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with ≥ 3 questions).
 
 ## The app — `index.html` + `assets/app.js` + `assets/style.css` + `sw.js`, vanilla, no build step
 
@@ -197,8 +197,7 @@ LotusArise, SuccessClap, DIAS, IAS Delhi, IMS4Maths, Insights. De Facto Law's Wi
 **2026-12-07 re-sweep:** +117 — UnlockIAS's 2017–25 year folders and per-year pages (most of its files are re-uploads of other publishers' copies, see the DECISION-39
 amendment), ForumIAS posts since 2025-04, SPM IAS Academy (`spmiasacademy.com/upsc-topper-answer-copies/`, new), Vajiram (1). Dead now: APTI PLUS / IAS Gyan, Edukemy, PW OnlyIAS,
 and the IAS Exam Portal S3 bucket (403 for all, our 24 links included).
-All non-upsckata copies start **link-only**; the nightly Gemini OCR (`ocr-gemini.yml`) then reads them. Optional-subject copies are never clustered
-(each is read itself — page anchors are per copy), Mathematics/Statistics are kept (`cleanNotationQuestion()`), and an optional booklet that read NONE
+All non-upsckata copies start **link-only**; the nightly Gemini OCR (`ocr-gemini.yml`) then reads them. Every copy is its own OCR unit (DECISION-50; copies of one test are grouped only for `validate`; page anchors are per copy), Mathematics/Statistics are kept (`cleanNotationQuestion()`), and an optional booklet that read NONE
 on every top strip is re-read once as whole pages (DECISION-40). Still unreadable: dead VisionIAS links (all of Psychology).
 Lukmaan's Drive *folders* (64 optional + 246 GS/Essay copies) were split into one copy per PDF on 2026-12-01 (DECISION-43/44), so the OCR reads each file.
 
