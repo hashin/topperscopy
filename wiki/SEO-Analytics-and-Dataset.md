@@ -24,6 +24,7 @@ Deep links the app understands: `?q=…`, `?paper=GS1`, `?syl=<node id>`, `?prac
   distributions), `FAQPage`.
 - **`robots.txt`** explicitly allows general and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot…) and
   points to `sitemap.xml`.
+- **IndexNow:** each deploy tells Bing and other IndexNow engines (not Google) which URLs were added or removed (DECISION-54).
 - **`opensearch.xml`** lets browsers add the site's search box. Sitemaps carry no `lastmod` (DECISION-52).
 - **`sitemap.xml`** is an index of `sitemap-main.xml`, `sitemap-hubs.xml`, `sitemap-toppers.xml`, `sitemap-questions.xml`.
 - **`llms.txt`** — a plain-text brief for AI agents that links the machine-readable data. INV-7 fails if it links to a file
