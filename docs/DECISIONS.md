@@ -1604,7 +1604,7 @@ Full runbook and lessons: `docs/MIRROR.md`.
 ---
 
 ## DECISION-33 — A search reads a small word index, then only the text its cards need
-*2026-11-05 · active, amended by DECISION-55 (cards read per-copy files; the trickle is gone) · supersedes DECISION-17 (search mechanism, idle prefetch), DECISION-25 point 2 · cites INTENT-2, INTENT-8, INTENT-14, `docs/PERF-AUDIT-2026-10-23.md`*
+*2026-11-05 · active, amended by DECISION-55 (cards read per-copy files; the trickle is gone) and DECISION-57 (the table is split by paper) · supersedes DECISION-17 (search mechanism, idle prefetch), DECISION-25 point 2 · cites INTENT-2, INTENT-8, INTENT-14, `docs/PERF-AUDIT-2026-10-23.md`*
 
 **Decision.** `build.js` writes `data/ix/<first two letters>.json` (word → the numbers of the questions holding it, as gaps) and
 `data/ix-refs.json` (question number → copies, and which part holds each number). A query fetches the refs once and one bucket per
@@ -1667,10 +1667,6 @@ hashes, incompressible, and must equal `cid()`, INV-14), question → copies row
 identical rows* saves ~3 KB of 98 (31,039 rows have 7,053 distinct values, but the pointer per question costs as much as the row it replaces). Either would also change what `app.js` reads while
 it sits at 29.95 of its 30 KB. So the ceiling was raised, which is what `check.mjs` asks for when the corpus outgrows one. Cost to a visitor: ~9 KB more on the first search (once, then cached).
 **Revisit if** the file passes ~200 KB: then split the rows by paper part (the client already fetches parts separately), so a query reads only the parts it needs.
-
-**Amendment (2026-12-12) — the `search index` budget goes 175 → 200 KB.** One OCR batch (commit 3434aa6: +338 copies, +4,598 answers, now
-129,157 answers over 34,463 questions and 8,760 copies) took the file from 170.7 to 175.8 KB and turned `main` red. Growth again, so the ceiling
-moves to the split point above and no further: at 200 KB, split the rows by paper part. Cost to a visitor: ~5 KB more on the first search.
 
 ## DECISION-34 — A unanimous `rank_N` in a file name fills a missing AIR; the rest are dumped for a human
 *2026-11-10, GitHub issue #2 ("Missing AIRs for certain toppers … create a dump of missing data points and get it rectified via a script").*
@@ -2252,3 +2248,51 @@ R2, the Internet Archive, Gemini, GitHub and IndexNow: same requests, same page 
 binaries CI uses (seen with 24.3: GS4 in 5 parts, not 4). Harmless, and true before this change.
 **Reverse if.** A runner-only failure after merge: revert the merge commit (the previous site stays up if the deploy itself fails).
 **Enforced by.** The `deps` job; `build`, `syntax`, `workflows`.
+
+## DECISION-57 — The question → copies table is one file per paper; a search reads only the papers it matches in
+*2026-12-12 · active once merged · amends DECISION-33 (supersedes `ix-refs.json`; its 2026-12-05 amendment named this split) · cites INTENT-2, DECISION-55*
+
+**Decision.** `build.js` writes `data/ix-head.json` (`{b, n, parts, keys}`, 3.8 KB gzip) and `data/ix/rows_<paper>.json`
+(`{b, first, ids, rows}`, seven files, each with its own copy-id list; row `i` is question `first + i`). Postings and question
+numbers are unchanged. The app fetches the head, one bucket per term, then the table of each paper that holds a match; with a paper
+chip selected, only that paper's. `sw.js` serves the tables cache-first under the existing `data/ix/` rule. Budgets: head 12 KB,
+each table 80 KB.
+
+**Why.** The single table was 176.4 KB gzip (red against its 175 KB ceiling on `main`) and grows with every OCR batch. Now the
+largest download of the three kinds is a bucket (51 KB); the largest table is gs1 at 43 KB. Measured 2026-12-12 on the same data,
+real Chrome, 4× CPU, a server-shaped link (200 KB/s, 150 ms, HTTP/1.1), cold, median of 3 — time until every open card has its rows
+/ total bytes:
+
+| `?q=` | main | this | tables read |
+|---|---:|---:|---:|
+| federalism | 4.95 s / 683 KB | 5.26 s / 679 KB | 7 |
+| india | 5.48 s / 744 KB | 5.74 s / 740 KB | 7 |
+| climate change | 4.95 s / 696 KB | 5.31 s / 693 KB | 7 |
+| judicial activism | 4.90 s / 688 KB | 5.20 s / 673 KB | 6 |
+| durkheim | 5.02 s / 661 KB | 4.64 s / 534 KB | 2 |
+| anudeep (a name) | 4.10 s / 652 KB | 3.21 s / 478 KB | 0 |
+| federalism, GS2 chip | 4.89 s / 685 KB | 4.38 s / 526 KB | 1 |
+
+**Costs.**
+- A common word still needs every table (174 KB with the head, against 178 before) and takes ~0.25 s longer: the tables can
+  only be asked for once the buckets say which papers match, one more round trip than before.
+- Going from a paper-filtered search to "All" now downloads the other tables (787 ms → 1.9 s for `cyclone` from GS3); before,
+  the whole table was already there.
+- For one deploy, a visitor whose `app.js` is still cached asks for `ix-refs.json`. A search whose files are cached works; one
+  that needs a new file says "Search is unavailable — reload to retry", and the next load has the new app. `sw.js` sends a
+  forced re-fetch of that old name to the network so the old app gets the 404 instead of hanging on "Searching…". No
+  `VERSION` bump: the changed `sw.js` re-installs and re-precaches the shell without wiping the shard parts.
+
+**Rejected.**
+- *Rows split by paper part, copy ids kept in the head* (what the amendment sketched): the head is then 67 KB, read by every
+  search and growing with every copy, and a common word needs 23 small files (182 KB).
+- *Rows split by part, each with its own ids* — 207 KB for a common word: copies repeat across a paper's parts.
+- *Asking for every table alongside the buckets* — would win back the round trip and lose the point: a narrow search would
+  download the whole table again.
+
+**Reverse if.** A table passes 80 KB: split that paper's table by groups of its parts. If most searches are common words on the
+"All" chip, the split saves them nothing.
+
+**Enforced by.** `INV-24` (now reads the head and the tables), budgets `index head` and `index rows`. Full ranking compared with
+`main` in Chrome on 358 queries (all sorts, paper chips, exact phrase, names, unknown words): identical. Deploy transition,
+later-build recovery and offline search checked with the worker live, by throwaway scripts.

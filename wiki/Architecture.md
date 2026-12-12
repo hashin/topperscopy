@@ -19,7 +19,7 @@ flowchart LR
   A & B & C & D & E --> BUILD[[build.js]]
   BUILD --> G1[data/copies.json<br/>boot file]
   BUILD --> G2[data/questions-paper-N.json<br/>+ -deep.json]
-  BUILD --> G3[data/ix-refs.json<br/>data/ix/xx.json<br/>search index]
+  BUILD --> G3[data/ix-head.json<br/>data/ix/xx.json, rows_paper.json<br/>search index]
   BUILD --> G4[data/interview-list.json<br/>data/iv/id.json]
   BUILD --> G5[topper/ question/ paper/ optional/<br/>toppers.html sitemaps llms.txt]
   BUILD --> G6[dataset/ CC-BY backup]
@@ -125,7 +125,7 @@ CLAUDE.md      project map for AI sessions (kept accurate; read by every new ses
 1. **First paint.** Browser fetches `index.html`, CSS, `app.js`, the Inter font, and `data/copies.json`. First 25 cards
    render. Boot budget: 450 KB gzip total (currently ≈411 KB).
 2. **Idle.** `topics.json` (syllabus titles, ~10 KB) is fetched when idle. No question text is prefetched.
-3. **User searches `federalism`.** App fetches `ix-refs.json` (~125 KB gz, once) and `ix/fe.json` (one bucket per term).
+3. **User searches `federalism`.** App fetches `ix-head.json` (~4 KB gz, once), `ix/fe.json` (one bucket per term) and the `ix/rows_<paper>.json` of each paper with a match.
    Intersecting postings gives every matching question number → every copy and a ranking, without any question text.
 4. **Cards need rows.** Each card on screen fetches its own copy's file, `data/c/<copyId>.json?v=<hash>` (~2 KB),
    re-checks the text with `matches()`, and fills in rows (DECISION-55).

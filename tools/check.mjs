@@ -51,15 +51,12 @@ const BUDGETS = {
   // Same reasoning as essay/other: ceiling = SHARD_PART_TARGET_KB, past which build.js splits the file.
   'shard optional': { ceiling: 150, shard: 'optional', why: 'grows with the optional-subject OCR pass' },
   // DECISION-33 replaced 'prefetch total' (every part, on idle) and 'search total' (every part + -deep, per cold search): no visitor
-  // pays either any more. What a search waits for before it can count and rank every copy is the refs file + a bucket per term.
-  // 120 KB and 37 KB measured 2026-11-05. Refs grow with answers; a bucket with the words sharing its first two letters.
-  // Raised 150 -> 175 KB 2026-12-05: the corpus grew, nothing regressed. 120 KB on 2026-11-05 (~92k answers) -> 159.3 KB (116,745 answers over 31,039 questions
-  // and 7,895 copies, after the 2026-12-01 re-sweep's +1,280 copies and the nightly OCR). 57 KB of it is the copy-id table (48-bit hashes, incompressible);
-  // the rest is question -> copies. Delta-coding the rows measured -5 KB and deduplicating them 0, and both need client code with app.js at 29.95 of 30 KB.
-  // Paid once, by a visitor's first search, on top of a bucket of ~5-47 KB (DECISION-33 amendment).
-  // Raised 175 -> 200 KB 2026-12-12: one OCR batch (+338 copies, +4,598 answers) took it 170.7 -> 175.8 KB, nothing regressed.
-  // 200 KB is where the DECISION-33 amendment says to split the rows by paper part instead: do not raise it again.
-  'search index': { ceiling: 200, files: ['data/ix-refs.json'], why: 'question -> copies table, fetched once when someone starts to search (DECISION-33)' },
+  // pays either any more. What a search waits for before it can count and rank every copy is the head, a bucket per term,
+  // and the question -> copies tables of the papers its matches are in.
+  // DECISION-57 (2026-12-12) split the one table (176 KB gzip, growing with every OCR batch) by paper. Measured: head 3.8 KB,
+  // largest table 43 KB (gs1). A table past its ceiling is split further, by parts of its paper; the ceiling is not raised.
+  'index head': { ceiling: 12, files: ['data/ix-head.json'], why: 'part table and bucket names, fetched once when someone starts to search (DECISION-33)' },
+  'index rows': { ceiling: 80, files: [], ixRows: true, why: 'largest data/ix/rows_<paper>.json — one per paper a search matches in' },
   'index bucket': { ceiling: 60, files: [], ixBucket: true, why: 'largest data/ix/<two letters>.json — one per query term' },
   // A -deep file is fetched on its own (two papers at a time), so the ceiling is per file, like the part budgets.
   // data/c/<copy>.json (DECISION-55): what one card waits for. Median ~1.7 KB; the ceiling is for the longest booklet.
@@ -72,7 +69,7 @@ const BUDGETS = {
   'interview list': { ceiling: 220, files: ['data/interview-list.json'], why: 'lazy-loaded only when the Interviews tab opens — never part of boot (INTENT-2)' }
 };
 // Every path build.js writes. Must be gitignored and never tracked (DECISION-4).
-const GENERATED = ['/data/copies.json', '/data/questions-*.json', '/data/topics.json', '/data/interview-list.json', '/data/iv/', '/data/ix/', '/data/ix-refs.json', '/data/c/',
+const GENERATED = ['/data/copies.json', '/data/questions-*.json', '/data/topics.json', '/data/interview-list.json', '/data/iv/', '/data/ix/', '/data/ix-head.json', '/data/c/',
   '/toppers.html', '/toppers-*.html', '/sitemap.xml',
   '/sitemap-main.xml', '/sitemap-toppers.xml', '/sitemap-questions.xml', '/sitemap-hubs.xml', '/sitemap-interviews.xml', '/llms.txt', '/robots.txt',
   '/topper/', '/question/', '/paper/', '/optional/', '/interview/', '/interviews/', '/dataset/', '/data/pyq/', '/pyq/', '/sitemap-pyq.xml'];
@@ -384,36 +381,41 @@ check('INV-13', 'DECISION-19', 'Every interview in interview-list.json has its o
 });
 
 check('INV-24', 'DECISION-33', 'the search index holds exactly the words of every question, and each number points at that question in its part', () => {
-  const refs = JSON.parse(read('data/ix-refs.json'));
+  const head = JSON.parse(read('data/ix-head.json'));
   const toks = t => t.toLowerCase().replace(/(^|[^\p{L}\p{M}\p{N}])\p{L}\.(?=\p{L}\.|\s)/gu, '$1 ').match(/[\p{L}\p{M}\p{N}]+/gu) || [];
-  const want = new Map();   // token -> number of questions, from the shard text itself
-  let n = 0, nextPart = 0;
-  for (const [paper, i, first] of refs.parts) {
+  const want = new Map(), tables = new Map();   // token -> number of questions, from the shard text itself; paper -> its table
+  let n = 0;
+  for (const [paper, i, first] of head.parts) {
     const files = shardFiles(paper), f = files[i];
     if (first !== n) return { ok: false, detail: `${f} starts at ${first}, expected ${n}` };
     const d = JSON.parse(read(f)), deep = deepFile(f);
     const tails = new Map(deep ? JSON.parse(read(deep)).tails : []);
+    if (!tables.has(paper)) {
+      const t = JSON.parse(read(`data/ix/rows_${paper}.json`));
+      if (t.b !== head.b || t.first !== n) return { ok: false, detail: `ix/rows_${paper}.json is build ${t.b} from ${t.first}, head is ${head.b} at ${n}` };
+      tables.set(paper, t);
+    }
+    const t = tables.get(paper);
     for (const row of d.questions.concat(d.fragments)) {
-      const ids = row[1].map(r => d.ids[r[0]]).sort().join(), got = (refs.rows[n] || []).map(ci => refs.ids[ci]).sort().join();
-      if (ids !== got) return { ok: false, detail: `question ${n} in ${f}: refs table disagrees with the part` };
-      for (const t of new Set(toks(row[0] + (row[5] ? tails.get(row[5]) || '' : '')))) want.set(t, (want.get(t) || 0) + 1);
+      const ids = row[1].map(r => d.ids[r[0]]).sort().join(), got = (t.rows[n - t.first] || []).map(ci => t.ids[ci]).sort().join();
+      if (ids !== got) return { ok: false, detail: `question ${n} in ${f}: ix/rows_${paper}.json disagrees with the part` };
+      for (const tok of new Set(toks(row[0] + (row[5] ? tails.get(row[5]) || '' : '')))) want.set(tok, (want.get(tok) || 0) + 1);
       n++;
     }
-    nextPart++;
   }
-  if (n !== refs.rows.length) return { ok: false, detail: `${n} questions in parts, ${refs.rows.length} in the refs table` };
-  if (refs.parts.length !== nextPart) return { ok: false, detail: 'part table mismatch' };
+  const inTables = [...tables.values()].reduce((a, t) => a + t.rows.length, 0);
+  if (n !== head.n || n !== inTables) return { ok: false, detail: `${n} questions in parts, ${inTables} in the tables, ${head.n} in the head` };
   let postings = 0, nToks = 0;
-  for (const key of refs.keys) {
+  for (const key of head.keys) {
     const b = JSON.parse(read(`data/ix/${key}.json`));
-    if (b.b !== refs.b) return { ok: false, detail: `ix/${key}.json is build ${b.b}, refs is ${refs.b}` };
+    if (b.b !== head.b) return { ok: false, detail: `ix/${key}.json is build ${b.b}, head is ${head.b}` };
     for (const [t, gaps] of Object.entries(b.t)) {
       if (want.get(t) !== gaps.length) return { ok: false, detail: `"${t}": ${gaps.length} in the index, ${want.get(t) || 0} in the text` };
       postings += gaps.length; nToks++;
     }
   }
   if (nToks !== want.size) return { ok: false, detail: `${nToks} tokens in the index, ${want.size} in the text` };
-  return { ok: true, detail: `${n} questions, ${nToks} tokens, ${postings} postings, ${refs.keys.length} buckets, build ${refs.b}` };
+  return { ok: true, detail: `${n} questions, ${nToks} tokens, ${postings} postings, ${head.keys.length} buckets, ${tables.size} tables, build ${head.b}` };
 });
 
 /* ---- budgets ---- */
@@ -443,8 +445,8 @@ for (const [name, b] of Object.entries(BUDGETS)) {
       const sizes = fs.readdirSync(path.join(ROOT, 'data/c')).map(f => [f, gzKb('data/c/' + f)]).sort((a, z) => z[1] - a[1]);
       return { ok: sizes[0][1] <= b.ceiling, detail: `${sizes.length} files, largest ${sizes[0][0]} at ${sizes[0][1].toFixed(1)} KB — ${b.why}` };
     }
-    if (b.ixBucket) {
-      const sizes = fs.readdirSync(path.join(ROOT, 'data/ix')).map(f => [f, gzKb('data/ix/' + f)]);
+    if (b.ixBucket || b.ixRows) {
+      const sizes = fs.readdirSync(path.join(ROOT, 'data/ix')).filter(f => f.startsWith('rows_') === !!b.ixRows).map(f => [f, gzKb('data/ix/' + f)]);
       const max = sizes.reduce((m, x) => (x[1] > m[1] ? x : m), ['none', 0]);
       return { ok: max[1] <= b.ceiling, detail: `${sizes.length} files, largest ${max[0]} at ${max[1].toFixed(1)} KB — ${b.why}` };
     }

@@ -7,9 +7,10 @@
    hash comes from copies.json. The URL changes iff the bytes do, so those are cache-first — an unchanged part is never
    fetched again, not even to revalidate (GitHub Pages' ETag changes on every deploy, so revalidating re-downloads it).
    When a part's hash changes, the superseded copy is deleted from the cache.
-   Search index (DECISION-33): data/ix/<key>.json?v=<build> follows the same cache-first rule. data/ix-refs.json, which names
-   the build, is stale-while-revalidate like the rest: old refs and old buckets still agree with each other. When a bucket
-   from a newer build shows up, the app asks for the refs with cache:'reload', and that one must reach the network.
+   Search index (DECISION-33): data/ix/<key>.json?v=<build> — word buckets and, per paper, rows_<paper> (DECISION-57) — follows
+   the same cache-first rule. data/ix-head.json, which names the build, is stale-while-revalidate like the rest: an old head
+   and old files still agree with each other. When a file
+   from a newer build shows up, the app asks for the head with cache:'reload', and that one must reach the network.
    Per-copy questions (DECISION-55): data/c/<id>.json?v=<set hash> is cache-first. The hash names the whole set, so when a
    new one is fetched every file of an older set is dropped — most would never be asked for by the same name again.
    UPSC PYQs (DECISION-46): data/pyq/<subject>.json?v=<hash> is cache-first too — the hash comes from data/pyq/index.json,
@@ -46,7 +47,9 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   if (url.origin !== location.origin) return;              // never touch PDF / GA / CDN requests
   if (url.pathname.indexOf('/gtag/') !== -1) return;
-  if (/\/data\/ix-refs\.json$/.test(url.pathname) && e.request.cache === 'reload') {
+  // ix-refs.json is the head's old name (DECISION-57). An app.js cached from before still asks for it after a deploy; its
+  // forced re-fetch must see the 404 and say "reload", not be handed the cached file and wait for ever.
+  if (/\/data\/ix-(head|refs)\.json$/.test(url.pathname) && e.request.cache === 'reload') {
     e.respondWith(fetch(e.request).then(function (res) {
       if (res && res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(url.pathname, copy); }); }
       return res;
