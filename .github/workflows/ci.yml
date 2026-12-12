@@ -1,0 +1,108 @@
+name: CI
+
+# Runs on every pull request (and on pushes to main, so a red main is visible). Nothing here
+# deploys: deploy.yml is the only place the site is published.
+#
+# `build` is the real gate — it is the exact sequence CLAUDE.md asks of every session:
+#   node build.js && npm run check
+# build.js parses every source file (CSV/JSON) and fails on malformed data; tools/check.mjs
+# then enforces every INV-n invariant and the gzip budgets (~2 s, no browser).
+# `syntax` is a cheap parse of every script, so a typo in a maintainer tool or a workflow
+# helper that CI never runs (OCR, mirror, hero) is still caught before it reaches main.
+# `workflows` parses every workflow file as YAML.
+#
+# To make these block merging: Settings -> Branches/Rulesets -> require "build", "syntax"
+# and "workflows". (Not done from here — repo settings are the maintainer's call.)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same PR makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+
+      - name: Build (node build.js — zero runtime deps)
+        run: node build.js
+
+      - name: Invariants and size budgets (npm run check)
+        run: |
+          set -o pipefail
+          npm run check 2>&1 | tee check.log
+          {
+            echo '### npm run check'
+            echo '```'
+            tail -n 3 check.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the check output if it failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-log
+          path: check.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  syntax:
+    name: syntax
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: node --check every script
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            if ! node --check "$f"; then echo "::error file=$f::syntax error"; fail=1; fi
+          done < <(git ls-files '*.js' '*.mjs' '*.cjs' ':!:node_modules')
+          exit $fail
+      - name: JSON source files parse
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            if ! node -e 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))' "$f" 2>/dev/null; then
+              echo "::error file=$f::invalid JSON"; fail=1
+            fi
+          done < <(git ls-files '*.json' ':!:package-lock.json')
+          exit $fail
+
+  workflows:
+    name: workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Every workflow, issue form and Dependabot config is valid YAML
+        run: |
+          python3 - <<'PY'
+          import glob, sys, yaml
+          bad = 0
+          for f in sorted(glob.glob('.github/**/*.yml', recursive=True)):
+              try:
+                  yaml.safe_load(open(f))
+              except Exception as e:
+                  print(f'::error file={f}::{str(e).splitlines()[0]}'); bad = 1
+          sys.exit(bad)
+          PY

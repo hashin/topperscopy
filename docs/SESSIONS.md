@@ -1576,16 +1576,6 @@ from the home page). `npm run check` 41/41; INV-27 fails when a hub page is dele
 beside it. Google behaviour is not measurable from here: needs Search Console (Pages report, sitemap status, URL Inspection on a topper and a question page). 15 optional-only topper pages are
 still reachable only from the sitemap. Left for Hashin: Search Console + Bing Webmaster verification, IndexNow, interview pages (DECISION-19), optional topic hubs.
 
-## 2026-12-12 — PR automation (`ci.yml`, PR template, Dependabot)
-**Asked.** "See if any PRs. We have any automated checks for PRs, and if not, create everything that is required."
-**Found.** No open PRs. No workflow ran on `pull_request` — `deploy.yml` fires only on push to `main`, so `node build.js && npm run check` was never run before merge (only in `update-hero.yml`, after the fact).
-`main` has no branch protection or rulesets. Baseline on this branch: build ok, `npm run check` 41/41.
-**Did.** Added `.github/workflows/ci.yml` (PR, push to `main`, manual): `build` = `node build.js` + `npm run check` with the tail in the job summary and the log kept on failure; `syntax` = `node --check` over every tracked
-`.js/.mjs/.cjs` (21) and `JSON.parse` over every tracked `.json` (16); `workflows` = every `.github/**/*.yml` parses. Added `.github/pull_request_template.md` (the CLAUDE.md session protocol as a checklist) and
-`.github/dependabot.yml` (weekly, grouped: github-actions + npm). Each CI step was run locally and passes; the workflow itself has not run on GitHub yet.
-**Not done.** Nothing committed or pushed (the branch `wiki` carries other uncommitted work). Making `build`/`syntax`/`workflows` *required* is a repo setting — left for Hashin. `deploy.yml` still builds without running the
-check; gating deploys on it was left alone (it would change how a moderator approval goes live).
-
 ## 2026-12-12 (cont.) — Interview pages, optional topic pages, orphan toppers, llms.txt counts (DECISION-53, INV-27)
 **Asked.** Verify llms.txt counts (and say whether correcting could cost AI-answer visibility); explain Bing Webmaster Tools and IndexNow; add interview pages to the sitemap; build optional topic pages; link the 15 orphan optional toppers.
 **Found.** llms.txt matched the data except toppers: 1,927 counted the `Unknown` bucket (real: 1,926 = `toppers.csv`, topper pages); and 95,208 is question *entries* (23,690 distinct). The 15 orphans were all Sociology-only; the Sociology hub showed 400 of 522 rows.
@@ -1604,3 +1594,16 @@ Against production, read-only: 19,271 live URLs, 0 changed by a build of `main`;
 **Not verified.** No request has reached api.indexnow.org, and the workflow has not run on GitHub. After the merge, run it once
 with `indexnow_all=true` and read the `indexnow` job's log for a 200 or 202.
 
+## 2026-12-12 — PR automation: `ci.yml`, PR template, Dependabot, advisory check in the deploy
+**Asked.** "See if any PRs. We have any automated checks for PRs, and if not, create everything that is required."
+**Found.** No open PRs. No workflow ran on `pull_request` — `deploy.yml` fires only on push to `main`, and neither it nor the bots (`moderate`, `ocr*`) ran `npm run check`, only `node build.js`. `main` has no
+branch protection or ruleset. The repo's plan rejects ruleset `enforcement: evaluate` (Enterprise only), so a required-check rule can only be created active.
+**Did.** `.github/workflows/ci.yml` (PR, push to `main`, manual): `build` = `node build.js` + `npm run check` (tail in the job summary, log kept on failure); `syntax` = `node --check` on every tracked
+`.js/.mjs/.cjs` + `JSON.parse` on every tracked `.json`; `workflows` = every `.github/**/*.yml` parses. `.github/pull_request_template.md` (the session protocol as a checklist). `.github/dependabot.yml`
+(weekly, grouped: github-actions + npm). `deploy.yml` runs `npm run check` as an **advisory** step — a failure writes a warning annotation and a job summary and the deploy continues (Hashin chose this over no
+gate and a hard gate: a bot data commit can push a shard past its gzip ceiling with nobody watching, and a hard gate would freeze the site until someone raised it; PRs are the gated path). No ADR number taken
+— the rationale is here and in the step's comment.
+**Verified.** On a clean checkout of `origin/main` (2fecd0d): build ok, `npm run check` 43/43, syntax / JSON / YAML steps pass, and the advisory step's shell was run for a pass and a forced failure (warning
+printed, exit 0). The workflows themselves have not run on GitHub until this PR does.
+**Not done.** No ruleset: required checks must exist on GitHub first, and the bots push straight to `main` (`moderate`, `ocr-gemini`, `ocr`, `mirror-pdfs`, `release-r2`, `update-hero`, `wayback`) — an active rule
+could reject them, so test one bot push right after creating it (`gh api repos/hashin/topperscopy/rulesets`, delete to undo). Branch protection / required reviews are left to Hashin.
