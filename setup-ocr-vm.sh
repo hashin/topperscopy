@@ -15,9 +15,9 @@ echo "== apt packages =="
 sudo apt-get update -qq
 sudo apt-get install -y -qq git tmux poppler-utils ca-certificates curl
 
-if ! command -v node >/dev/null || [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 20 ]; then
-  echo "== node 20 (nodesource) =="
-  curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash - >/dev/null
+if ! command -v node >/dev/null || [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 26 ]; then
+  echo "== node 26 (nodesource) =="
+  curl -fsSL https://deb.nodesource.com/setup_26.x | sudo -E bash - >/dev/null
   sudo apt-get install -y -qq nodejs
 fi
 node -v

@@ -34,10 +34,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 26
 
       - name: Build (node build.js — zero runtime deps)
         run: node build.js
@@ -55,7 +55,7 @@ jobs:
 
       - name: Keep the check output if it failed
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: check-log
           path: check.log
@@ -67,10 +67,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 26
       - name: node --check every script
         run: |
           fail=0
@@ -88,12 +88,26 @@ jobs:
           done < <(git ls-files '*.json' ':!:package-lock.json')
           exit $fail
 
+  # build.js and check.mjs load no npm library, so without this a bump could break the OCR or the hero image and still pass.
+  deps:
+    name: deps
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm ci --omit=dev
+      - name: Read a PDF and write a JPEG
+        run: node tools/deps-smoke.mjs
+
   workflows:
     name: workflows
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Every workflow, issue form and Dependabot config is valid YAML
         run: |
           python3 - <<'PY'

@@ -1668,6 +1668,10 @@ identical rows* saves ~3 KB of 98 (31,039 rows have 7,053 distinct values, but t
 it sits at 29.95 of its 30 KB. So the ceiling was raised, which is what `check.mjs` asks for when the corpus outgrows one. Cost to a visitor: ~9 KB more on the first search (once, then cached).
 **Revisit if** the file passes ~200 KB: then split the rows by paper part (the client already fetches parts separately), so a query reads only the parts it needs.
 
+**Amendment (2026-12-12) — the `search index` budget goes 175 → 200 KB.** One OCR batch (commit 3434aa6: +338 copies, +4,598 answers, now
+129,157 answers over 34,463 questions and 8,760 copies) took the file from 170.7 to 175.8 KB and turned `main` red. Growth again, so the ceiling
+moves to the split point above and no further: at 200 KB, split the rows by paper part. Cost to a visitor: ~5 KB more on the first search.
+
 ## DECISION-34 — A unanimous `rank_N` in a file name fills a missing AIR; the rest are dumped for a human
 *2026-11-10, GitHub issue #2 ("Missing AIRs for certain toppers … create a dump of missing data points and get it rectified via a script").*
 
@@ -2225,3 +2229,26 @@ to read its candidates' text.
 **Reverse if.** `ix-refs.json` grows past ~300 KB gzip (reconsider the search server), or deploys slow down noticeably.
 
 **Enforced by.** `INV-28` (each file equals its copy's rows in the shards, under the stamp in `copies.json`) and the `copy file` budget.
+
+## DECISION-56 — CI runs the latest LTS Node (26), and CI itself installs and exercises the npm libraries
+*2026-12-12 · active · cites INTENT-24*
+**Decision.** Every workflow and `setup-ocr-vm.sh` use Node 26. With it go `pdfjs-dist` 6 and `sharp` 0.35.6 (Dependabot PR 60) and the
+major action versions (PR 61). A `deps` job in `ci.yml` runs `npm ci` and `tools/deps-smoke.mjs`, which reads a generated PDF and writes a JPEG.
+**Why.** Node 20 reached end-of-life on 2026-04-30. 26 is the newest released line (LTS since 2026-10-28, to 2029-04-30). PR 60 could not go
+in alone: `pdfjs-dist` 6 needs Node 22.13+, and on Node 20 it imports, then fails every PDF with `Promise.withResolvers is not a function`.
+`ocr-pipeline.mjs` caches that error in `.ocr/meta`, so reverting would not have brought those copies back. PR 60 passed CI because nothing
+in CI loaded either library.
+**Measured** (old stack = Node 20.20.2 + current libraries, new = Node 26.15.0 + upgraded). `node build.js`: 45,556 files byte-identical.
+Text of 63 copies (up to 3 per host, 72 links on 25 hosts, those that returned a PDF):
+the same 198,799 characters and the same 110 questions; 59 copies give identical question strings, 4 differ in how one line is assembled. `extract.js` on two further text copies: same question counts, wording differs; on the maths booklet the new reading keeps
+more of each question and adds some stray symbols at line ends.
+Every command the workflows run, against a local mock of
+R2, the Internet Archive, Gemini, GitHub and IndexNow: same requests, same page images sent to the model, same files (bar timings).
+**Rejected.**
+- *Node 24.* Works, but ends 2028-04-30 and is another migration sooner; 22 ends 2027-04-30.
+- *Merging PR 60 alone, or PR 60 without the Node change.* Breaks OCR, see above.
+- *`engines` in `package.json`.* The maintainer's machine runs Node 24, which the libraries accept; it would only add a warning.
+**Note.** A Homebrew Node links the system `zlib`, so its build can split a paper into a different number of parts than the official
+binaries CI uses (seen with 24.3: GS4 in 5 parts, not 4). Harmless, and true before this change.
+**Reverse if.** A runner-only failure after merge: revert the merge commit (the previous site stays up if the deploy itself fails).
+**Enforced by.** The `deps` job; `build`, `syntax`, `workflows`.

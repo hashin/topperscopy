@@ -57,7 +57,9 @@ const BUDGETS = {
   // and 7,895 copies, after the 2026-12-01 re-sweep's +1,280 copies and the nightly OCR). 57 KB of it is the copy-id table (48-bit hashes, incompressible);
   // the rest is question -> copies. Delta-coding the rows measured -5 KB and deduplicating them 0, and both need client code with app.js at 29.95 of 30 KB.
   // Paid once, by a visitor's first search, on top of a bucket of ~5-47 KB (DECISION-33 amendment).
-  'search index': { ceiling: 175, files: ['data/ix-refs.json'], why: 'question -> copies table, fetched once when someone starts to search (DECISION-33)' },
+  // Raised 175 -> 200 KB 2026-12-12: one OCR batch (+338 copies, +4,598 answers) took it 170.7 -> 175.8 KB, nothing regressed.
+  // 200 KB is where the DECISION-33 amendment says to split the rows by paper part instead: do not raise it again.
+  'search index': { ceiling: 200, files: ['data/ix-refs.json'], why: 'question -> copies table, fetched once when someone starts to search (DECISION-33)' },
   'index bucket': { ceiling: 60, files: [], ixBucket: true, why: 'largest data/ix/<two letters>.json — one per query term' },
   // A -deep file is fetched on its own (two papers at a time), so the ceiling is per file, like the part budgets.
   // data/c/<copy>.json (DECISION-55): what one card waits for. Median ~1.7 KB; the ceiling is for the longest booklet.
