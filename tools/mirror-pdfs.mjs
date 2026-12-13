@@ -414,6 +414,8 @@ if (cmd === 'release') {
 // mirror it (gone / failed 3x — the worst case: no R2 copy exists). The issue carries every fact we hold about the file, so the maintainer does not
 // need the repo to act. State lives in GitHub, not the manifest: each issue holds a hidden marker with a hash of the origin URL, and every run lists
 // the open `link-down` issues first — so a run that created issues but lost its commit cannot create them twice.
+// Only a link the site shows counts. A manifest line is never deleted (see MIRROR.md), so a copy dropped on purpose — a duplicate, a takedown —
+// stays there as `gone`; nobody can click that link, so it opens no issue, and one already open is closed as "not on the site" (issue #65).
 if (cmd === 'issues') {
   const REPO = process.env.GITHUB_REPOSITORY, TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN, dry = flag('dry'), maxNew = +arg('max-new', 50);
   if (!dry && (!REPO || !TOKEN)) { console.error('issues needs GITHUB_REPOSITORY and GITHUB_TOKEN (or --dry)'); process.exit(2); }
@@ -425,14 +427,26 @@ if (cmd === 'issues') {
   };
   const mark = u => '<!-- mirror:' + crypto.createHash('sha1').update(u).digest('hex').slice(0, 16) + ' -->';
   const trouble = (u, e) => !ISSUE_HOSTS.includes(hostOf(u)) ? '' : e.status === 'ok' && e.origin === 'down' ? 'down' : e.status === 'gone' ? 'gone' : e.status === 'failed' && (e.tries || 0) >= 3 ? 'failed' : '';
+  // The origin URLs the site links to now: the build the workflow ran just before (MIRROR=off). If it is missing, or holds R2 URLs (so the origins are
+  // unknown), nothing can be told to be off the site and every entry counts, as before.
+  let live = null;
+  try {
+    const cj = JSON.parse(fs.readFileSync('data/copies.json', 'utf8')), urls = new Set();
+    for (const t of Object.values(cj.toppers)) for (const c of t.copies) urls.add(c[2].split('#')[0]);
+    if (base && [...urls].some(u => u.startsWith(base + '/'))) console.error('data/copies.json holds R2 URLs (not built with MIRROR=off) — cannot tell which links are on the site');
+    else if (urls.size) live = urls;
+  } catch (e) { console.error('no usable data/copies.json — cannot tell which links are on the site'); }
+  const onSite = u => !live || live.has(u);
   const open = new Map();                                                // marker → issue number, for issues this tool opened and that are still open
   if (!dry) for (let page = 1; ; page++) {
     const rows = await gh('GET', `/repos/${REPO}/issues?labels=${ISSUE_LABEL}&state=open&per_page=100&page=${page}`);
     for (const i of rows) if (!i.pull_request) { const k = ((i.body || '').match(/<!-- mirror:[0-9a-f]{16} -->/) || [])[0]; if (k) open.set(k, i.number); }
     if (rows.length < 100) break;
   }
-  const todo = Object.entries(m.files).filter(([u, e]) => trouble(u, e) && !open.has(mark(u)));
-  const back = Object.entries(m.files).filter(([u, e]) => ISSUE_HOSTS.includes(hostOf(u)) && !trouble(u, e) && open.has(mark(u)));
+  const todo = Object.entries(m.files).filter(([u, e]) => trouble(u, e) && onSite(u) && !open.has(mark(u)));
+  const back = Object.entries(m.files).filter(([u, e]) => ISSUE_HOSTS.includes(hostOf(u)) && !trouble(u, e) && onSite(u) && open.has(mark(u)));
+  const retired = Object.entries(m.files).filter(([u, e]) => ISSUE_HOSTS.includes(hostOf(u)) && !onSite(u) && open.has(mark(u)));
+  const offSite = Object.entries(m.files).filter(([u, e]) => trouble(u, e) && !onSite(u)).length;
   const site = t => 'https://topperscopy.hashin.me/?q=' + encodeURIComponent(t);
   const body = (u, e, kind) => {
     const r2 = e.status === 'ok' && base ? `${base}/${e.key}` : '';
@@ -448,7 +462,7 @@ if (cmd === 'issues') {
       `This issue closes itself when the nightly check finds the link working again.\n\n<details><summary>Manifest entry</summary>\n\n\`\`\`json\n${JSON.stringify({ [u]: e }, null, 1)}\n\`\`\`\n</details>\n`;
   };
   const by = {}; for (const [u, e] of todo) by[trouble(u, e)] = (by[trouble(u, e)] || 0) + 1;
-  console.log(`${todo.length} unavailable links without an issue ${JSON.stringify(by)} · ${back.length} open issues whose link is back · ${open.size} open now`);
+  console.log(`${todo.length} unavailable links without an issue ${JSON.stringify(by)} · ${back.length} open issues whose link is back · ${retired.length} open issues whose copy is off the site · ${offSite} unavailable entries off the site, skipped · ${open.size} open now`);
   if (dry) { for (const [u, e] of todo.slice(0, 3)) console.log(`\n--- would open: [link down] ${e.topper} — ${e.paper}\n${body(u, e, trouble(u, e))}`); process.exit(0); }
   await gh('POST', `/repos/${REPO}/labels`, { name: ISSUE_LABEL, color: 'B60205', description: 'A publisher link we track is unavailable' });   // 422 = already there
   let made = 0;
@@ -462,6 +476,11 @@ if (cmd === 'issues') {
     const n = open.get(mark(u));
     await gh('POST', `/repos/${REPO}/issues/${n}/comments`, { body: `The link answered with a PDF again on ${e.checked || new Date().toISOString().slice(0, 10)}: ${u}\nThe site links to it once more. Closing.` });
     await gh('PATCH', `/repos/${REPO}/issues/${n}`, { state: 'closed', state_reason: 'completed' }); closed++; await sleep(600);
+  }
+  for (const [u, e] of retired) {
+    const n = open.get(mark(u));
+    await gh('POST', `/repos/${REPO}/issues/${n}/comments`, { body: `This link is no longer on the site — the copy was dropped on purpose (manifest: ${e.err || e.status}), so there is nothing to restore: ${u}\nClosing.` });
+    await gh('PATCH', `/repos/${REPO}/issues/${n}`, { state: 'closed', state_reason: 'not_planned' }); closed++; await sleep(600);
   }
   console.log(`opened ${made}, closed ${closed}` + (todo.length > made ? ` · ${todo.length - made} more wait for the next run (--max-new ${maxNew})` : ''));
   if (todo.length > made && process.env.GITHUB_ACTIONS) console.log(`::warning::${todo.length - made} unavailable links still have no issue — the next run opens up to ${maxNew} more`);

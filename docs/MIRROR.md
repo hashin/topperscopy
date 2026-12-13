@@ -39,13 +39,13 @@ On 2026-11-09 the 9,130 copies were: 5,601 mirrorable, 2,537 dead, 992 skip.
 - **Kill switch:** set `_meta.base` to `""` in `data/pdf-mirror.json` → every copy links to its publisher again; nothing else to undo.
   To stop uploads: set repo variable `MIRROR_ENABLED` to anything but `true`.
 - **Take one file down (takedown request):** delete the object in the R2 dashboard, set its manifest entry to `"status":"gone"` and remove
-  `key/sha256/bytes/origin/miss/checked`; the site then shows the publisher's link. Rights holders are told to open a GitHub issue.
+  `key/sha256/bytes/origin/miss/checked`; the site then shows the publisher's link. Rights holders are told to open a GitHub issue. The same two edits retire a duplicate you dropped from the data (put the reason in `err`); the `link-down` step ignores it once its URL is out of `copies.json`.
 - **Move to a custom domain:** make the bucket reachable on a domain whose DNS is on Cloudflare, put it in `_meta.base`. One line. (`hashin.me`
   is **not** on Cloudflare — DNS is at Spaceship, mail is iCloud — and INTENT-11 says do not migrate nameservers unless Hashin raises it; use a
   separate domain.) `r2.dev` is Cloudflare's development URL: rate-limited, uncached.
 - **Cap:** 100 GB, enforced against the bucket's real size before every upload (`R2_MAX_GB` can only lower it). Raising it needs a code change and an ADR.
 - **Link-down issues (DECISION-35):** `node tools/mirror-pdfs.mjs issues [--dry] [--max-new 50]` — needs `GITHUB_REPOSITORY` + `GITHUB_TOKEN`; `--dry` prints what it would open, no token needed.
-  Only hosts in `ISSUE_HOSTS` (VisionIAS). Label `link-down`; the hidden `<!-- mirror:… -->` line in each issue is how a run recognises it — don't edit it out. Closing an issue by hand while the
+  Only hosts in `ISSUE_HOSTS` (VisionIAS), and only links the site still shows (it reads the `MIRROR=off` build's `copies.json`; a `gone` line for a copy dropped on purpose opens nothing, and an issue already open for one is closed as "no longer on the site", issue #65). Label `link-down`; the hidden `<!-- mirror:… -->` line in each issue is how a run recognises it — don't edit it out. Closing an issue by hand while the
   link is still down makes the next night open a fresh one.
 - **VisionIAS refresh:** `node tools/visionias-urls.mjs [--add-fresh] [--verbose]` (fetches the public `tac.json`, adds new pairs, keeps old ones).
 

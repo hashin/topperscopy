@@ -1671,3 +1671,15 @@ A/B on four static pages (slow 4G, 4× CPU, median of 5, measured on the older `
 (noise); tagged pages fetch +182 KB and add one 95–115 ms task, 3 s after load.
 **Not done / not verified.** Built on `origin/main` (branch `analytics-static-pages`). After rebasing onto DECISION-57, `npm run check` 48/48. Hits reaching GA can only be confirmed in Realtime after a deploy. The
 history-events setting is Hashin's to turn off in GA.
+
+## 2026-12-13 — Issue #65 "[link down] Utkarsh Ujjwal — GS4 (VisionIAS)": a false alarm from the issue bot
+**Asked.** "Fix this issue: [link down] Utkarsh Ujjwal — GS4 (VisionIAS) #65".
+**Found.** Not a dead link. `8c4ef-389463_1405` is the duplicate dropped on 2026-12-08; on 2026-12-12 its manifest line was set to `gone` (92b16a9, per MIRROR.md). The nightly `issues` step
+treated every VisionIAS `gone` line as a refused file and opened #65 (hidden marker `9425f8eef7e654c2` = sha1 of the URL, reproduced locally). Its URL is not in `copies.json`; the kept sibling is.
+It was the only `gone` VisionIAS line and the only open `link-down` issue.
+**Did** (branch `claude/wizardly-fermi-416jx7`). `tools/mirror-pdfs.mjs issues`: skips entries not on the site and closes an open issue for one as `not_planned` ("no longer on the site"). DECISION-35
+amendment, MIRROR.md (two bullets).
+**Verified.** Real manifest, dry run: old code 1 issue to open (#65's marker), new code 0, 1 skipped. Mock GitHub API, 11 assertions: live `gone`/`down` still open issues; off-site `gone` opens none;
+#65-shaped issue and an off-site "up" one close as `not_planned`; a live link that is back still closes as `completed` with the old comment; no or R2-built `copies.json` falls back to the old behaviour with a
+message. `node build.js && npm run check` 48/48 before and after.
+**Not done / not verified.** #65 is still open: the nightly run closes it on its own once this is on `main` (or close it by hand now — nothing will reopen it after the fix). No real GitHub run of the new code.
