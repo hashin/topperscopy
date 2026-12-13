@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T14:00:18.696Z",
+  "generated": "2026-12-13T23:54:43.419Z",
   "floor": 8,
   "frac": 0.6,
   "booklets": [
@@ -3966,7 +3966,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 55,
       "salvaged": 1,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": true
     },
     {
@@ -7484,20 +7484,6 @@
       "low": true
     },
     {
-      "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/6/PSIR-T2-SANJEEV-KUMAR-R583-1750232267625.pdf",
-      "topper": "Sanjeev kumar",
-      "coaching": "NextIAS",
-      "subject": "PSIR",
-      "count": 2,
-      "optional": true,
-      "pages": 51,
-      "model": "gemini-3.1-flash-lite-preview",
-      "geminiPages": 51,
-      "salvaged": 2,
-      "groupMedian": 16,
-      "low": true
-    },
-    {
       "url": "https://sleepyclasses.com/wp-content/uploads/2023/06/Yash-Vishen-Full-Length-Test-1-.pdf",
       "topper": "Shruti Uttam Shrote",
       "coaching": "Sleepy Classes",
@@ -7570,34 +7556,6 @@
       "low": true
     },
     {
-      "url": "https://academy.forumias.com/optional-test-series/slider%20Image/NIHARIKA.pdf",
-      "topper": "Niharika Sinha",
-      "coaching": "ForumIAS",
-      "subject": "PSIR",
-      "count": 2,
-      "optional": true,
-      "pages": 54,
-      "model": "gemma-4-31b-it",
-      "geminiPages": 54,
-      "salvaged": 2,
-      "groupMedian": 13,
-      "low": true
-    },
-    {
-      "url": "https://drive.google.com/file/d/1qZanxOsBVlbBRpSQ17DFQpkEt6zkOEPn/view",
-      "topper": "Rajeshwari",
-      "coaching": "",
-      "subject": "Sociology",
-      "count": 2,
-      "optional": true,
-      "pages": 45,
-      "model": "gemma-4-31b-it",
-      "geminiPages": 45,
-      "salvaged": 0,
-      "groupMedian": 16,
-      "low": true
-    },
-    {
       "url": "https://forumias.com/blog/wp-content/uploads/2026/03/354011_881441_1910108392.pdf",
       "topper": "Kashish Kalra",
       "coaching": "ForumIAS",
@@ -7616,7 +7574,7 @@
           "why": "every strip NONE → whole page"
         }
       ],
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": true
     },
     {
@@ -9622,7 +9580,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 55,
       "salvaged": 3,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": true
     },
     {
@@ -14896,7 +14854,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 29,
       "salvaged": 0,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": true
     },
     {
@@ -19384,7 +19342,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": true
     },
     {
@@ -34974,7 +34932,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -35016,7 +34974,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -37946,7 +37904,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -44396,7 +44354,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -44438,7 +44396,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -53558,7 +53516,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -53572,7 +53530,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 46,
       "salvaged": 0,
-      "groupMedian": 16,
+      "groupMedian": 16.5,
       "low": false
     },
     {
@@ -53586,7 +53544,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 46,
       "salvaged": 0,
-      "groupMedian": 16,
+      "groupMedian": 16.5,
       "low": false
     },
     {
@@ -60652,7 +60610,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 46,
       "salvaged": 1,
-      "groupMedian": 16,
+      "groupMedian": 16.5,
       "low": false
     },
     {
@@ -84526,6 +84484,20 @@
       "low": false
     },
     {
+      "url": "https://drive.google.com/file/d/1qZanxOsBVlbBRpSQ17DFQpkEt6zkOEPn/view",
+      "topper": "Rajeshwari",
+      "coaching": "",
+      "subject": "Sociology",
+      "count": 19,
+      "optional": true,
+      "pages": 45,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 45,
+      "salvaged": 0,
+      "groupMedian": 16.5,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1YAZxrhBOSUQoUbt1UbyNoN-H24mlSjqk/view",
       "topper": "Swati Arya",
       "coaching": "Lukmaan IAS",
@@ -84746,7 +84718,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -110306,7 +110278,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -111622,7 +111594,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 82,
       "salvaged": 0,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -111650,7 +111622,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 82,
       "salvaged": 0,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -111664,7 +111636,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 82,
       "salvaged": 0,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -113522,7 +113494,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 84,
       "salvaged": 0,
-      "groupMedian": 13,
+      "groupMedian": 14,
       "low": false
     },
     {
@@ -114573,6 +114545,20 @@
       "geminiPages": 120,
       "salvaged": 6,
       "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://academy.forumias.com/optional-test-series/slider%20Image/NIHARIKA.pdf",
+      "topper": "Niharika Sinha",
+      "coaching": "ForumIAS",
+      "subject": "PSIR",
+      "count": 30,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 54,
+      "salvaged": 2,
+      "groupMedian": 14,
       "low": false
     },
     {
