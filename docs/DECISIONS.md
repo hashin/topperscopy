@@ -2313,3 +2313,28 @@ real Chrome, 4× CPU, a server-shaped link (200 KB/s, 150 ms, HTTP/1.1), cold, m
 **Enforced by.** `INV-24` (now reads the head and the tables), budgets `index head` and `index rows`. Full ranking compared with
 `main` in Chrome on 358 queries (all sorts, paper chips, exact phrase, names, unknown words): identical. Deploy transition,
 later-build recovery and offline search checked with the worker live, by throwaway scripts.
+
+## DECISION-59 — A person can type in a copy's questions when they are handwritten; `emit` never overwrites them (issue #64)
+*2026-12-13 · accepted · extends DECISION-49 (`emit` replaces a repaired read's questions); cites INTENT-21*
+**Decision.** A question in `data/optionals.json` may carry `manual: true`: typed in from the PDF by a person. `emit` keeps those when it
+replaces a repaired record's OCR list and under `--force`; the OCR's own questions are still merged around them (de-duplicated by the first 64
+letters of the text, manual first). Nothing else about the OCR changed.
+**Why.** Issue #64: Rajeshwari's Sociology Test 1 (Level Up IAS, AIR 2 / 2025, 45 pages) showed 2 questions; her Tests 2, 4 and 5 show 16–17.
+The raw text said `NONE` on 43 of 45 pages. With the PDF open (drive.google.com allowed on 2026-12-13): page 1 is the printed question paper's cover
+(instructions and an empty marks table, no questions) and **every question is handwritten at the top of its first answer page**
+("1) a) Illustrate the limitations of positivist methodology…", marks in the margin). The OCR prompt says "everything handwritten is the answer — ignore
+it completely" (right for the corpus: answers are handwritten), so it saw only pages 13 and 16, where the handwriting is neat. 19 questions
+were typed in from the page images (1a–e, 2a–c, 3a–c, 5a–e, 7a–c) with the words/marks written beside them; the 2 OCR ones are among them.
+A `repaired` optional record has its questions replaced by the OCR list on every `emit` (DECISION-49), so without the flag the next nightly
+run would have put the 2 back. Checked on the real cached record: old `emit` → 2 questions, new `emit` → 19.
+**Rejected.**
+- *A whole-page re-read for booklets with questions on ≤ 10 % of pages* (first version of this change, dropped before merge). 33 optional booklets
+  (1,574 pages, ~525 requests) fit that shape, but the only one anyone could look at was handwritten, and `WHOLE_PAGE_PROMPT` ignores handwriting too.
+  No evidence it helps any of the other 32.
+- *A prompt that also transcribes handwritten question headings.* Needs a real run against the API (no key here) and a way to tell a handwritten
+  question from the first line of the candidate's own answer. Worth trying on this booklet: it is now a test case with a known answer (the 19 above).
+- *A separate `manual-questions.json`.* One more source file, one more place to look; the flag on the row is where `emit` already merges.
+**Reverse if.** A handwriting-aware read reads these booklets as well as a person does: then drop the flag for them and let the OCR own them.
+**Open.** 33 optional booklets read ≤ 10 % of their pages as questions (list: pages with any non-`NONE` strip text, in the `ocr-cache` raw text);
+how many are handwritten-question booklets is unknown.
+**Enforced by.** Not in `npm run check` (needs `.ocr/`). Tested by running `emit` on the 2026-12-13 cache with and without the change (see `docs/SESSIONS.md`).

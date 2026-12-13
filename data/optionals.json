@@ -119176,18 +119176,156 @@
       "folder": "https://drive.google.com/drive/folders/1AIAndBNrgGv9lg-L-tIjl-UniJQ1-1zU",
       "questions": [
         {
+          "page": 3,
+          "question": "Illustrate the limitations of positivist methodology in social science.",
+          "marks": "",
+          "words": "150",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 5,
+          "question": "How do sociology and other social sciences contribute to each other? Give examples.",
+          "marks": "",
+          "words": "150",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 7,
+          "question": "Describe the essential preconditions for the application of each quantitative and qualitative research methods in social science research.",
+          "marks": "",
+          "words": "150",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 9,
+          "question": "What makes sociology a science? Elaborate.",
+          "marks": "",
+          "words": "150",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 11,
+          "question": "Explain the difference between interpretative and critical sociological research, using example of caste census in India to illustrate your answer.",
+          "marks": "",
+          "words": "150",
+          "salvaged": false,
+          "manual": true
+        },
+        {
           "page": 13,
           "question": "Examine Max Weber's method of maintaining objectivity in social research.",
-          "marks": "",
+          "marks": "20",
           "words": "",
-          "salvaged": false
+          "salvaged": false,
+          "manual": true
         },
         {
           "page": 16,
-          "question": "In what ways does Sociology go beyond and refine our common sense understanding of Society?",
-          "marks": "",
+          "question": "In what ways does Sociology go beyond and refine our common sense understanding of Society? Illustrate with suitable examples.",
+          "marks": "20",
           "words": "",
-          "salvaged": false
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 19,
+          "question": "Describe the role of values in sociological research.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 21,
+          "question": "Discuss the connection between the epochs of modernity and the origin of sociological thought.",
+          "marks": "20",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 24,
+          "question": "Discuss whether the scientific method is suitable for studying society. Substantiate with examples.",
+          "marks": "20",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 27,
+          "question": "Describe the utility of historical method in social science research. What are its limitations?",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 29,
+          "question": "What is the distinctiveness of feminist method of social research? Comment.",
+          "marks": "",
+          "words": "150",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 31,
+          "question": "How do qualitative and quantitative methods supplement each other in sociological enquiry?",
+          "marks": "",
+          "words": "150",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 33,
+          "question": "In the context of globalisation, has the scope of sociology been changing in India? Comment.",
+          "marks": "",
+          "words": "150",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 35,
+          "question": "Explain with examples, the explanatory and exploratory designs of social research.",
+          "marks": "",
+          "words": "150",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 37,
+          "question": "How do you differentiate between Reliability & Validity in social science research? Illustrate with examples.",
+          "marks": "",
+          "words": "150",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 39,
+          "question": "Discuss the challenges involved in collecting data through census method. Illustrate the challenges with respect to caste census.",
+          "marks": "20",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 42,
+          "question": "What are variables? How do they facilitate research?",
+          "marks": "20",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 44,
+          "question": "In what way biographies could be used to study social life?",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
         }
       ]
     },
