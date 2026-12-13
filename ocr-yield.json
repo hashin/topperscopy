@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T03:48:54.710Z",
+  "generated": "2026-12-13T06:39:24.023Z",
   "floor": 8,
   "frac": 0.6,
   "booklets": [
@@ -4129,6 +4129,20 @@
       "count": 1,
       "optional": true,
       "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/bd87f-1005490_1987_kanika_rank_64.pdf",
+      "topper": "Kanika",
+      "coaching": "VisionIAS",
+      "subject": "GS1",
+      "count": 2,
+      "optional": false,
+      "pages": 50,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 50,
+      "salvaged": 0,
+      "groupMedian": 19,
       "low": true
     },
     {
@@ -29486,34 +29500,6 @@
       "low": false
     },
     {
-      "url": "https://next-ias-cf.nextias.com/file_library/pdf/original/8753a84a20ad78852d2f922fc896d837/78/mt25fltra015_m25gat01.pdf",
-      "topper": "Kiran Kamate",
-      "coaching": "NextIAS",
-      "subject": "GS2",
-      "count": 10,
-      "optional": false,
-      "pages": 30,
-      "model": "gemma-4-31b-it",
-      "geminiPages": 30,
-      "salvaged": 0,
-      "groupMedian": 19,
-      "low": true
-    },
-    {
-      "url": "https://next-ias-cf.nextias.com/file_library/pdf/original/8753a84a20ad78852d2f922fc896d837/75/mt25fltra015_m25gat02.pdf",
-      "topper": "Kiran Kamate",
-      "coaching": "NextIAS",
-      "subject": "GS2",
-      "count": 10,
-      "optional": false,
-      "pages": 30,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 30,
-      "salvaged": 0,
-      "groupMedian": 19,
-      "low": true
-    },
-    {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%203,%20GS%20Sectional.pdf",
       "topper": "Aakriti",
       "coaching": "Shubhra Ranjan (PSIR)",
@@ -29526,20 +29512,6 @@
       "salvaged": 0,
       "groupMedian": 10,
       "low": false
-    },
-    {
-      "url": "https://next-ias-cf.nextias.com/file_library/pdf/original/8753a84a20ad78852d2f922fc896d837/45/cava25ecl1569_m25gat02.pdf",
-      "topper": "Ananya Rana",
-      "coaching": "NextIAS",
-      "subject": "GS2",
-      "count": 10,
-      "optional": false,
-      "pages": 27,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 27,
-      "salvaged": 0,
-      "groupMedian": 19,
-      "low": true
     },
     {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%208,%20GS%20Sectional.pdf",
@@ -29584,20 +29556,6 @@
       "low": false
     },
     {
-      "url": "https://next-ias-cf.nextias.com/file_library/pdf/original/8753a84a20ad78852d2f922fc896d837/41/cava25ecl1569_m25gat01.pdf",
-      "topper": "Ananya Rana",
-      "coaching": "NextIAS",
-      "subject": "GS2",
-      "count": 10,
-      "optional": false,
-      "pages": 27,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 27,
-      "salvaged": 0,
-      "groupMedian": 19,
-      "low": true
-    },
-    {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%203,%20GS%20Crash%20Course.pdf",
       "topper": "Aakriti",
       "coaching": "Shubhra Ranjan (PSIR)",
@@ -29610,20 +29568,6 @@
       "salvaged": 0,
       "groupMedian": 10,
       "low": false
-    },
-    {
-      "url": "https://next-ias-cf.nextias.com/file_library/pdf/original/c4e79303c48f91abba2d44d6bdc66684/6/gsmact24a1746_m25gat02.pdf",
-      "topper": "Shubham Singh",
-      "coaching": "NextIAS",
-      "subject": "GS3",
-      "count": 10,
-      "optional": false,
-      "pages": 27,
-      "model": "gemma-4-31b-it",
-      "geminiPages": 27,
-      "salvaged": 0,
-      "groupMedian": 20,
-      "low": true
     },
     {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2013,%20GS%20Sectional.pdf",
@@ -29666,6 +29610,76 @@
       "salvaged": 0,
       "groupMedian": 10,
       "low": false
+    },
+    {
+      "url": "https://next-ias-cf.nextias.com/file_library/pdf/original/8753a84a20ad78852d2f922fc896d837/78/mt25fltra015_m25gat01.pdf",
+      "topper": "Kiran Kamate",
+      "coaching": "NextIAS",
+      "subject": "GS2",
+      "count": 10,
+      "optional": false,
+      "pages": 30,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://next-ias-cf.nextias.com/file_library/pdf/original/8753a84a20ad78852d2f922fc896d837/75/mt25fltra015_m25gat02.pdf",
+      "topper": "Kiran Kamate",
+      "coaching": "NextIAS",
+      "subject": "GS2",
+      "count": 10,
+      "optional": false,
+      "pages": 30,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://next-ias-cf.nextias.com/file_library/pdf/original/8753a84a20ad78852d2f922fc896d837/45/cava25ecl1569_m25gat02.pdf",
+      "topper": "Ananya Rana",
+      "coaching": "NextIAS",
+      "subject": "GS2",
+      "count": 10,
+      "optional": false,
+      "pages": 27,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 27,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://next-ias-cf.nextias.com/file_library/pdf/original/8753a84a20ad78852d2f922fc896d837/41/cava25ecl1569_m25gat01.pdf",
+      "topper": "Ananya Rana",
+      "coaching": "NextIAS",
+      "subject": "GS2",
+      "count": 10,
+      "optional": false,
+      "pages": 27,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 27,
+      "salvaged": 0,
+      "groupMedian": 19,
+      "low": true
+    },
+    {
+      "url": "https://next-ias-cf.nextias.com/file_library/pdf/original/c4e79303c48f91abba2d44d6bdc66684/6/gsmact24a1746_m25gat02.pdf",
+      "topper": "Shubham Singh",
+      "coaching": "NextIAS",
+      "subject": "GS3",
+      "count": 10,
+      "optional": false,
+      "pages": 27,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 27,
+      "salvaged": 0,
+      "groupMedian": 20,
+      "low": true
     },
     {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/a4739-36221_1418_abhishek-shukla_rank_50.pdf",
@@ -84761,6 +84775,20 @@
       "geminiPages": 84,
       "salvaged": 0,
       "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/6df7f0dd101cb9fb1519ae4c086aa556/255/pttp221000_tc077-test-07-gs03.pdf",
+      "topper": "SHIVAM",
+      "coaching": "NextIAS",
+      "subject": "GS3",
+      "count": 20,
+      "optional": false,
+      "pages": 54,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "groupMedian": 20,
       "low": false
     },
     {
