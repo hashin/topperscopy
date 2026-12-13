@@ -2161,6 +2161,8 @@ if (cmd === 'emit') {
   const optQ = new Map();                          // base url -> [{page,question,marks,words}]
   const rows = [];
   let units = 0, skippedFlagged = 0, optUnits = 0, optOrphans = 0, salvagedRows = 0;
+  let optExcluded = 0;
+  const exUrls = new Set(((() => { try { return JSON.parse(fs.readFileSync(path.join(DATA, 'questions.exclude.json'), 'utf8')); } catch { return {}; } })().urls || []).filter(u => u && !u.startsWith('_')));
 
   // Mathematics / Statistics were skipped here until 2026-12-01 ("pure notation"); they are kept now —
   // cleanNotationQuestion() reads them and build.js renders the LaTeX — so Practice covers every optional.
@@ -2174,7 +2176,10 @@ if (cmd === 'emit') {
       else {
         const arr = optQ.get(base) || [];
         if (replace) arr.replace = true;
-        for (const q of questions) arr.push({ page: q.page || null, question: q.question, marks: q.marks || '', words: q.words || '', salvaged: !!q.salvaged });
+        for (const q of questions) {
+          if (exUrls.has(m.url.split('#')[0] + '#page=' + q.page)) { optExcluded++; continue; }   // data/questions.exclude.json: not a question (answer text), would come back every run otherwise
+          arr.push({ page: q.page || null, question: q.question, marks: q.marks || '', words: q.words || '', salvaged: !!q.salvaged });
+        }
         optQ.set(base, arr);
         optUnits++;
         return;

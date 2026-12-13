@@ -257,6 +257,8 @@ function loadSources() {
   if (before - rows.length) console.log(`questions.exclude.json dropped ${before - rows.length} row(s)`);
 
   const optionals = readJson(path.join(DATA, 'optionals.json'), { entries: [] }).entries || [];
+  // the same denylist for an optional copy's OCR'd questions (by `<pdf url>#page=N`): the CSV rows above are not where they live
+  for (const o of optionals) if (Array.isArray(o.questions)) o.questions = o.questions.filter(q => !exUrls.has((o.url || '').split('#')[0] + '#page=' + q.page));
   const links = readJson(path.join(DATA, 'link-copies.json'), { entries: [] }).entries || [];
 
   // VisionIAS re-hosted its booklets under new URLs (DECISION-31). Every source file keeps the old URL —

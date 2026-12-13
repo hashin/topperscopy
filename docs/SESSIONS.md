@@ -1730,3 +1730,14 @@ skips the cached `data/ix/` copy, falls back to it offline. `VERSION` not bumped
 **Verified.** Every mismatch case ends in results or "unavailable"; a reload recovers once the server is right; offline search works, also in a
 session that healed a shard. `npm run check` passes. CI (Node 26, another zlib) evidently compresses `app.js` to some 40–55 bytes more than Node 24 here: a first push at 30,683 failed the budget there; comments trimmed to 30,614 (`main` 30,613).
 **Not done.** Not tested on a phone or the live site.
+
+## 2026-12-13 — Sanjeev Kumar's two wrong questions, and a denylist that sticks
+**Asked.** "Fix the two wrong Sanjeev Kumar questions" (the rows DECISION-60 / `OCR-GAPS.md` row 5 named as live wrong data).
+**Found.** NextIAS PSIR `…PSIR-T2-SANJEEV-KUMAR-R583…pdf` (note "Psir Test 4") stored two `salvaged` rows, p45 "7(b). The current global order is in flux. RD Kaplan noted…"
+and p48 "7(c). MK Gandhi defined democracy…": the opening sentences of the candidate's answers, not questions. Deleting them from `data/optionals.json` alone would not stick: `emit` merges
+the OCR record's questions back in on every run (tested on the real cached record: without a guard the two rows came straight back).
+**Did.** Removed the two rows. Put `<pdf url>#page=45` / `#page=48` in `data/questions.exclude.json` `urls` (the form the file already documents), and made both readers of an optional copy's
+questions honour it: `build.js` `loadSources()` and `ocr-pipeline.mjs emit` (the optional branch of `take()`). The copy keeps its entry, with no questions, as a link-only copy.
+**Verified.** `emit` on the real cached record: with the denylist the rows stay out, with an empty denylist they come back. `node build.js && npm run check` 48/48; dataset 135,854 → 135,852 questions.
+**Not done.** The other 2 booklets of the "no question text" group (Shruti Uttam Shrote ×2) store 0 questions, so nothing to remove. No real nightly run.
+
