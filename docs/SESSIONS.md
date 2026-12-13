@@ -1672,6 +1672,31 @@ A/B on four static pages (slow 4G, 4× CPU, median of 5, measured on the older `
 **Not done / not verified.** Built on `origin/main` (branch `analytics-static-pages`). After rebasing onto DECISION-57, `npm run check` 48/48. Hits reaching GA can only be confirmed in Realtime after a deploy. The
 history-events setting is Hashin's to turn off in GA.
 
+## 2026-12-13 — Issue #65 "[link down] Utkarsh Ujjwal — GS4 (VisionIAS)": a false alarm from the issue bot
+**Asked.** "Fix this issue: [link down] Utkarsh Ujjwal — GS4 (VisionIAS) #65".
+**Found.** Not a dead link. `8c4ef-389463_1405` is the duplicate dropped on 2026-12-08; on 2026-12-12 its manifest line was set to `gone` (92b16a9, per MIRROR.md). The nightly `issues` step
+treated every VisionIAS `gone` line as a refused file and opened #65 (hidden marker `9425f8eef7e654c2` = sha1 of the URL, reproduced locally). Its URL is not in `copies.json`; the kept sibling is.
+It was the only `gone` VisionIAS line and the only open `link-down` issue.
+**Did** (branch `claude/wizardly-fermi-416jx7`). `tools/mirror-pdfs.mjs issues`: skips entries not on the site and closes an open issue for one as `not_planned` ("no longer on the site"). DECISION-35
+amendment, MIRROR.md (two bullets).
+**Verified.** Real manifest, dry run: old code 1 issue to open (#65's marker), new code 0, 1 skipped. Mock GitHub API, 11 assertions: live `gone`/`down` still open issues; off-site `gone` opens none;
+#65-shaped issue and an off-site "up" one close as `not_planned`; a live link that is back still closes as `completed` with the old comment; no or R2-built `copies.json` falls back to the old behaviour with a
+message. `node build.js && npm run check` 48/48 before and after.
+**Not done / not verified.** #65 is still open: the nightly run closes it on its own once this is on `main` (or close it by hand now — nothing will reopen it after the fix). No real GitHub run of the new code.
+
+## 2026-12-13 — Issue #64 "[fix] Sociology — Examine Max Weber's method of maintaining objectivity…": a 45-page copy shows 2 questions (DECISION-59)
+**Asked.** "Fix this issue: … #64" (only 2 questions listed for Rajeshwari's Sociology copy; "some of the questions are handwritten"). Later: "Unblock drive.google.com".
+**Found.** Rajeshwari, AIR 2 / 2025, Level Up IAS Sociology "Test 1"; Tests 2, 4, 5 in the same folder show 16–17 questions. The raw OCR text said `NONE` on 43 of 45 pages.
+First guess (printed questions lower than the 38 % strip) was wrong: with the PDF open (it needed `drive.google.com` and `drive.usercontent.google.com`, both added to the
+Default environment's allowlist), every question is handwritten at the top of its first answer page, and the prompt ignores handwriting.
+**Did** (branch `claude/affectionate-edison-ceutke`). Typed in the 19 questions with their words/marks from the page images (`data/optionals.json`, `manual: true`);
+`ocr-pipeline.mjs emit` keeps `manual` questions when it replaces a repaired read or runs with `--force`. DECISION-59, OCR-GAPS item 5.
+**Verified.** Real `emit` on the 2026-12-13 `ocr-cache` record: old code leaves this copy with 2 questions, new code with 19. `node build.js && npm run check` (see below).
+**Withdrawn.** A whole-page re-read rule for booklets with questions on ≤ 10 % of pages (33 booklets, ~525 requests) that I wrote first: it would not have helped this copy and
+nothing shows it helps the others. Its first version also listed the 422k-file `graw/` directory once per booklet and took minutes — a trap for anything that touches `graw/`.
+**Not done / not verified.** Handwriting was read by eye from 110-dpi crops; a word or two (e.g. "epochs of modernity", "In what way biographies could be used…") could be off by a letter.
+A handwriting-aware OCR prompt is not written (needs the Gemini key). The other 32 booklets that look alike were not looked at. No real Gemini or nightly run.
+
 ## 2026-12-13 — A queued OCR run starts from the latest `main`
 **Found.** OCR run 48952150674 was queued at 08:25 behind another run, checked out the commit `main` had then, and its
 `git pull --rebase` hit a conflict: the commit failed. The Gemini step and both cache saves had succeeded. Not caused by the Node upgrade (Node 20).

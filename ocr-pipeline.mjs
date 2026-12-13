@@ -2116,7 +2116,10 @@ if (cmd === 'emit') {
   for (const [base, list] of optQ) {
     const entry = opByBase.get(base);
     if (!entry) continue;
-    const prior = (!args.includes('--force') && !list.replace && Array.isArray(entry.questions)) ? cleanDebris(entry.questions, entry.subject) : [];
+    // `manual: true` = typed in from the PDF by a person (a booklet whose questions are handwritten, which the printed-text prompt
+    // ignores, issue #64). A replace or `--force` drops the OCR's earlier read, never those.
+    const had = Array.isArray(entry.questions) ? cleanDebris(entry.questions, entry.subject) : [];
+    const prior = (!args.includes('--force') && !list.replace) ? had : had.filter(q => q.manual);
     const seen = new Set();
     entry.questions = prior.concat(list)
       .sort((a, b) => (a.page || 0) - (b.page || 0))

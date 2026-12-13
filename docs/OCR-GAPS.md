@@ -94,3 +94,6 @@ printed question on them. The site showed one half-question. What happened:
    recall is still limited (see above): a question-paper page that the strip read as `NONE` is not found.
 4. **Decided: read them too (DECISION-50).** A never-read cluster member does not borrow its test's questions; `plan` makes every copy its own OCR unit,
    so each gets its own questions and page anchors. They queue behind new booklets and repairs, about 5,000 requests for the 558 with a read sibling. `validate` compares the reads of a test and withholds only the outliers.
+5. **Handwritten questions (DECISION-59).** Some booklets have the question handwritten at the top of each answer (Level Up IAS Sociology
+   Test 1 was one); every read ignores handwriting, so they read as `low-yield` or `no-questions`. That copy was typed in by hand (`manual: true`
+   on its questions in `optionals.json`, kept by `emit`). A handwriting-aware read is not built; that copy is its test case.
