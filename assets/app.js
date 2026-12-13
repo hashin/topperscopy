@@ -207,7 +207,9 @@
   // Question numbers only mean something within one build. A bucket from another build = a deploy landed meanwhile: start over, once.
   function ixStale(why) {
     if (IX_RETRIED) return ixFail(why);
-    IX_RETRIED = true; IX = null; IX_T = {}; delete LOADS[IX_HEAD]; ensureIx();
+    IX_RETRIED = true; IX = null; IX_T = {};
+    for (var u in LOADS) if (!u.indexOf('data/ix')) delete LOADS[u];   // head and files: a new head can name the same build
+    ensureIx();
   }
   function ixKey(t) { return t.slice(0, 2).replace(/[^a-z0-9]/g, function (ch) { return '_' + ch.charCodeAt(0).toString(16); }); }
   // A file of data/ix/ (a bucket, or a paper's table: DECISION-57), or null while it downloads.
@@ -215,7 +217,7 @@
     if (IX_T[key]) return IX_T[key];
     var b = IX.b, url = 'data/ix/' + key + '.json?v=' + b;
     if (LOADS[url]) return null;
-    load(url).then(function (d) {
+    load(url, IX_RETRIED).then(function (d) {   // the retry skips sw.js's copy, which may be the wrong file
       if (!IX || IX.b !== b) return;
       if (d.b !== b) return ixStale(new Error('build ' + d.b + ' vs ' + b));
       for (var tok in d.t) { var n = 0; d.t[tok] = d.t[tok].map(function (gap) { return n += gap; }); }

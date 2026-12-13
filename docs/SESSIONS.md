@@ -1709,3 +1709,13 @@ A handwriting-aware OCR prompt is not written (needs the Gemini key). The other 
 **Why.** It shares the `mirror-pdfs` queue with `release-r2.yml`, so it can wait behind it and then work from a stale `data/pdf-mirror.json`.
 Not seen to happen.
 **Did.** `ref: main` on its checkout. `moderate.yml`, `ocr.yml` and `update-hero.yml` are unchanged.
+
+## 2026-12-13 — Search could stay on "Searching…" after a build mismatch (DECISION-57 amendment)
+**Asked.** Fix the stuck search noted on 2026-12-12.
+**Found.** Reproduced on `main` in real Chrome with one bucket or table stamped as another build: four cases hang. With the service worker a
+reload did not clear it either (the wrong file stays cached under `?v=`), contrary to what the note said.
+**Did** (branch `search-stale-hang`). `app.js`: `ixStale()` forgets all `data/ix` downloads, the retry is a reload fetch. `sw.js`: that reload
+skips the cached `data/ix/` copy, falls back to it offline. `VERSION` not bumped.
+**Verified.** Every mismatch case ends in results or "unavailable"; a reload recovers once the server is right; offline search works, also in a
+session that healed a shard. `npm run check` passes. `app.js` 30,690 of 30,720 bytes gzip: the next client change needs room made first.
+**Not done.** Not tested on a phone or the live site.

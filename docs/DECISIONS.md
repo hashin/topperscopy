@@ -2255,6 +2255,12 @@ binaries CI uses (seen with 24.3: GS4 in 5 parts, not 4). Harmless, and true bef
 **Reverse if.** A runner-only failure after merge: revert the merge commit (the previous site stays up if the deploy itself fails).
 **Enforced by.** The `deps` job; `build`, `syntax`, `workflows`.
 
+**Amendment (2026-12-13) — a file from another build no longer leaves search stuck.** `ixStale()` cleared the files it held but not
+`load()`'s record of them, so if the re-fetched head named the same build (one of the two files served stale) nothing asked for them again:
+"Searching…" for good. It now forgets every `data/ix` download, and the retry asks with `cache: 'reload'`; `sw.js` answers that from the
+network for `data/ix/` (its cache-first copy may be the wrong file, which a page reload alone could not get rid of), falling back to the
+copy when offline. A build mismatch that persists ends in "Search is unavailable — reload to retry".
+
 ## DECISION-58 — Analytics on every page, from one block, only on the live host (2026-12-12)
 **Context.** Hashin asked whether the Actions jobs or any backend skew the Analytics numbers. They don't (no job runs a page's script), but the ~24,000 static pages had no tag, so a visit from a search
 engine to a topper or question page was never counted, and any local preview or perf run was.
