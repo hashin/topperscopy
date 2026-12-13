@@ -106730,23 +106730,7 @@
       "source": "NextIAS",
       "by": "nextias.com",
       "note": "Psir Test 4 — NextIAS test series",
-      "verified": true,
-      "questions": [
-        {
-          "page": 45,
-          "question": "7(b). The current global order is in flux. RD Kaplan noted that the rise of China can lead to a new cold war between them and USA.",
-          "marks": "",
-          "words": "",
-          "salvaged": true
-        },
-        {
-          "page": 48,
-          "question": "7(c). MK Gandhi defined democracy as the mobilization of social, political and economic resources for the common good.",
-          "marks": "",
-          "words": "",
-          "salvaged": true
-        }
-      ]
+      "verified": true
     },
     {
       "topper": "Sanjeev kumar",

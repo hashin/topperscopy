@@ -2374,6 +2374,6 @@ the four booklets with their old cached reads and no stamp → `freepass` re-rea
 **Reverse if.** A real run shows `paper-v1` rows with answer text in them (the paper pages end at the first page with < 4 body lines, so a typed *answer* directly after
 the paper could leak in).
 **Open.** Not covered, left in `docs/OCR-GAPS.md`: 14 handwritten-heading booklets (needs a handwriting-aware prompt or typing in), 8 printed papers on photographed inserts
-(whole-page read plus splitting sub-parts), Bhavika Chopra (poppler renders 86 of 87 pages blank; `pypdf` extracts the images), Sanjeev Kumar's two stored "questions" are the first
-lines of answers (wrong data, live), and Ashi Tomar's typed paper (a different layout from "Q.n)"; 9 of 10 stored). How many other cached hits are `paperStale` is unknown until the first nightly `freepass`.
+(whole-page read plus splitting sub-parts), Bhavika Chopra (poppler renders 86 of 87 pages blank; `pypdf` extracts the images), Sanjeev Kumar's two stored "questions" were the first
+lines of answers (removed the same day, see `docs/SESSIONS.md`), and Ashi Tomar's typed paper (a different layout from "Q.n)"; 9 of 10 stored). How many other cached hits are `paperStale` is unknown until the first nightly `freepass`.
 **Enforced by.** Not in `npm run check` (needs PDFs). `textpaper` is the test: it prints the rows for one PDF.
