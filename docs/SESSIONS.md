@@ -1661,3 +1661,13 @@ head still carries the old stamp, `ixStale()` leaves the bucket's load memoised 
 ## 2026-12-12 — Wiki budget list still named the old search index budget
 **Did** (branch `wiki-search-budgets`). `wiki/Quality-Gates.md`: `search index 150 KB` → `index head` 12 and `index rows` 80 (missed in PR 66); added the
 `copy file`, `pyq.js` and `PYQ subject` budgets the list left out. Docs only.
+
+## 2026-12-12 (cont.) — Analytics: tag static pages, stop counting localhost (DECISION-58, INV-29)
+**Asked.** Do GitHub Actions or any backend affect the Analytics numbers? Then "Yes, fix both", and check the effect on performance.
+**Found.** No job adds hits. Static pages had no tag; localhost was not excluded. On the live site the first search of a visit also sends an automatic `page_view` (GA's "browser history events" setting).
+**Did.** DECISION-58. Edited `index.html`, `build.js`, `tools/check.mjs` and the docs.
+**Verified.** 29,699 static pages tagged, 1,459 redirect stubs untagged. Real Chrome, collection hosts blocked: `localhost`/`127.0.0.1` never request `gtag.js`; the live hostname (mapped to a local server) does.
+A/B on four static pages (slow 4G, 4× CPU, median of 5, measured on the older `seo-distribution` build): load and LCP differences go both ways
+(noise); tagged pages fetch +182 KB and add one 95–115 ms task, 3 s after load.
+**Not done / not verified.** Built on `origin/main` (branch `analytics-static-pages`). After rebasing onto DECISION-57, `npm run check` 48/48. Hits reaching GA can only be confirmed in Realtime after a deploy. The
+history-events setting is Hashin's to turn off in GA.

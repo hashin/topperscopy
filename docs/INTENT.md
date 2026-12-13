@@ -314,6 +314,10 @@ deploy. DECISION-54.
 Hashin: "upgrade everything to the latest Node and see how much the migration can take", tested so that it can be deployed without
 breaking the system. It may wait for running jobs. DECISION-56.
 
+## INTENT-25 — Analytics should count real visits, static pages included (2026-12-12)
+Hashin asked whether any Actions job or backend affects the Google Analytics numbers, and on hearing that static pages were untracked and local runs counted: "Yes, fix both", and "see if it will
+affect the performance of the site". Done as DECISION-58 (guard: INV-29).
+
 ## Open questions Hashin has not settled
 
 Record them here rather than guessing. Move them into an `INTENT-n` once he decides.

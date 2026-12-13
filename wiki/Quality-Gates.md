@@ -40,6 +40,7 @@ Each check cites the `INTENT-n` / `DECISION-n` it protects, so a future session 
 |---|---|
 | INV-8 | No framework, module or bundler syntax in `assets/app.js` |
 | INV-9 | No external `<script>` in `<head>`; `gtag.js` injected after `load` + idle |
+| INV-29 | Static pages carry the Analytics tag; `gtag.js` loads only on the live host |
 | INV-10 | Every path `build.js` writes is gitignored and untracked |
 | INV-11 | `tools/` and source-only data files are excluded from the deploy |
 | INV-12 | `#resultmeta` is an `aria-live` region |

@@ -60,7 +60,8 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 
-<!-- Google Analytics 4 (Measurement ID also mirrored as GA_ID in assets/app.js) -->
+<!-- Google Analytics 4. This one block is the whole tag: build.js copies it onto every static page (DECISION-56). -->
+<!-- GA:START -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){ dataLayer.push(arguments); }
@@ -68,8 +69,9 @@
   gtag('config', 'G-VTL4V9JQBH', { send_page_view: false, anonymize_ip: true });
   /* gtag.js (~170 KB) is fetched 3 s after the page has loaded, once the browser is idle, so it never competes with
      copies.json / app.js for the connection, and its ~150 ms of script (on a mid-range phone) does not land on a returning
-     visitor's first keystrokes. Events fired before it arrives wait in dataLayer and are replayed by it. */
-  addEventListener('load', function () {
+     visitor's first keystrokes. Events fired before it arrives wait in dataLayer and are replayed by it.
+     Only the live site fetches it, so local previews and test runs stay out of the reports. */
+  if (location.hostname === 'topperscopy.hashin.me') addEventListener('load', function () {
     setTimeout(function () {
       (window.requestIdleCallback || function (f) { setTimeout(f, 2000); })(function () {
         var s = document.createElement('script'); s.async = true;
@@ -78,6 +80,7 @@
     }, 3000);
   });
 </script>
+<!-- GA:END -->
 
 </head>
 <body>

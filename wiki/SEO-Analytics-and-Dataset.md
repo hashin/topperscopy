@@ -38,8 +38,9 @@ upsckata.com (DECISION-20 / INTENT-10). Don't add it back without asking.
 
 ## Analytics
 
-Google Analytics 4, Measurement ID `G-VTL4V9JQBH` (in `index.html` and `GA_ID` in `app.js`). `send_page_view` is off; the app
-sends SPA page views on tab change plus custom events:
+Google Analytics 4, Measurement ID `G-VTL4V9JQBH`. The tag is one block in `index.html`; `build.js` copies it onto every static
+page, which sends one `page_view`. It loads only on `topperscopy.hashin.me`, so local runs are not counted (DECISION-58). In the
+app `send_page_view` is off; it sends SPA page views on tab change plus custom events:
 
 `search`, `filter_change`, `copy_open`, `question_open`, `pdf_open` (outbound, with topper/paper/source/page),
 `optional_subject_view`, `practice_open`, `practice_question`, `practice_topic`, `theme_change`, `tab_view`, `submit_kind`,

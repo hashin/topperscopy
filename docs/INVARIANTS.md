@@ -38,6 +38,7 @@ npm run check        # ~2 seconds, plain Node, no browser
 |---|---|---|
 | `INV-8` | No framework, module or bundler syntax reaches `assets/app.js` | DECISION-2 |
 | `INV-9` | No external `<script>` in `<head>`; `gtag.js` is injected after `load` + idle | DECISION-3, DECISION-27 |
+| `INV-29` | Static pages carry the Analytics tag and send a `page_view`; `gtag.js` loads only on `topperscopy.hashin.me` | DECISION-58 |
 | `INV-10` | Every path `build.js` writes is gitignored and untracked | DECISION-4 |
 | `INV-11` | `tools/` and the source-only data files are excluded from the deployed site | DECISION-8 |
 | `INV-12` | `#resultmeta` is an `aria-live` region — screen readers hear result counts | INTENT-3 |

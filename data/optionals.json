@@ -28723,6 +28723,13 @@
         },
         {
           "page": 24,
+          "question": "A key element of India USA partnership is strong security and defence collaboration. Elucidate.",
+          "marks": "15",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 24,
           "question": "A key element of India-USA partnership is strong security and defence cooperation. Explain.",
           "marks": "15",
           "words": "",
@@ -34432,7 +34439,16 @@
       "source": "VisionIAS",
       "note": "VisionIAS answer booklet — Sociology optional",
       "by": "visionias.in",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 1,
+          "question": "What do you understand by 'probity in governance'? Based on your understanding of the term, suggest measures for ensuring probity in government. (Answer in 150 words)",
+          "marks": "",
+          "words": "150",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Shivani Panchal",
@@ -39830,6 +39846,20 @@
         {
           "page": 29,
           "question": "Liberalism is a view of a thing and not a theory. Comment.",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 29,
+          "question": "The emergence of new actors and social forces are forcing a rethink of the overdeveloped thesis of the state .Critically evaluate.",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 29,
+          "question": "The state is based on power relations between classes. Comment.",
           "marks": "",
           "words": "",
           "salvaged": false
@@ -72376,6 +72406,13 @@
         },
         {
           "page": 10,
+          "question": "Let f : R -> R be defined by f(x) = { x^2 sin 1/x, x != 0; 0, x = 0. Show that f is differentiable on R but f' is not continuous on R.",
+          "marks": "13",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 10,
           "question": "Let f : R -> R be defined by",
           "marks": "",
           "words": "",
@@ -72448,6 +72485,13 @@
           "page": 29,
           "question": "Using modified Euler's method, find an approximate value of y when x=0.3, given that dy/dx=x+y and y=1 when x=0.",
           "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 30,
+          "question": "For the given set of data points (x1, f(x1)), (x2, f(x2)), ... (xn, f(xn)) write an algorithm to find the value of f(x) by using Lagrange's interpolation formula.",
+          "marks": "15",
           "words": "",
           "salvaged": false
         },
@@ -99695,7 +99739,44 @@
       "source": "VisionIAS",
       "note": "VisionIAS answer booklet — Sociology optional",
       "by": "visionias.in",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 32,
+          "question": "'Power corrupts and absolute power corrupts absolutely'. Analyse the sociological relevance of the statement.",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 34,
+          "question": "There is a strong correspondence between sociology of religion and sociology of knowledge. Comment.",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 36,
+          "question": "Examine digital parenting as a need of the hour in an increasingly digitised world.",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 38,
+          "question": "Many social theorists have built on Marx' conflict theory to bolster it, grow it and refine it over the years. Comment",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 40,
+          "question": "Rostow's growth model asserted that all countries exist somewhere on the linear spectrum, and climb upward through each stage in the development process. Comment",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Vishali P",
@@ -107293,6 +107374,13 @@
         },
         {
           "page": 45,
+          "question": "What are the challenges faced by informal",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 45,
           "question": "What are the challenges faced by informal and rural labor in India",
           "marks": "",
           "words": "",
@@ -109597,6 +109685,13 @@
           "marks": "",
           "words": "",
           "salvaged": false
+        },
+        {
+          "page": 45,
+          "question": "Q.5 Answer the following in about 150 words each: [10x5 = 50 Marks] (a) Breifly explain the importance of inter- linking of rivers in India. (b) Explain the role of \"Hill Area Development Programmme\" in reducing regional imbalance in India. (c) Describe the salient features of National Health Mission. (d) How can environmental education be made value oriented? (e) Write short note on Integrated Rural Development Programmes.",
+          "marks": "50",
+          "words": "150",
+          "salvaged": true
         },
         {
           "page": 55,
@@ -115016,7 +115111,72 @@
       "source": "NextIAS",
       "by": "nextias.com",
       "note": "CSE 2023 PSIR - TEST 9 — NextIAS test series",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 2,
+          "question": "Discuss the Harm Principle of Mill. (10 Marks, 150 Words) (b) Plato's theory of justice reflects totalitarianism in his ideas. Discuss. (10 Marks, 150 Words) (c) Revolution is the indispensable midwife of social change' (Karl Marx) (10 Marks, 150 Words) (d) Examine the difference Principle in Rawls' theory of justice (10 Marks, 150 Words) (e) Discuss the multiculturalist view of rights/Human Rights. (10 Marks, 150 Words)",
+          "marks": "10",
+          "words": "150",
+          "salvaged": false
+        },
+        {
+          "page": 2,
+          "question": "How Gramsci has differentiated Hegemony from Domination. What is the role of intellectuals in creating hegemony in society? (15 Marks, 200 Words) (b) Explain how deliberative democracy reflects both- collective will as well personal freedom. Also, discuss how Deliberative is different from participatory democracy (15 Marks, 200 Words) (c) Power is resorted when the authority fails to get legitimacy in society. In light of this statement, discuss the relation among Power, authority and legitimacy. (20 Marks, 250 Words)",
+          "marks": "15",
+          "words": "200",
+          "salvaged": false
+        },
+        {
+          "page": 2,
+          "question": "Arthshastra does not directly concern with the state, yet it is an influential treatise on statecraft. Examine. (15 Marks, 200 Words) (b) How is radical feminism different from another perspective of feminism? Are they contradictory? (15 Marks, 200 Words) (c) Discuss how Gandhi's concept of Swaraj did not simply mean political independence from foreign rule; it also implied the idea of cultural and moral independence. (20 Marks, 250 Words)",
+          "marks": "15",
+          "words": "200",
+          "salvaged": false
+        },
+        {
+          "page": 2,
+          "question": "In Marxist ideology, the basis of everything is materialistic, which makes it narrow in its analysis of the nature of the state. Critically examine. (15 Marks, 200 Words) (b) Do you agree that Behavioural revolution makes political science indeed a science of politics? (15 Marks, 200 Words) (c) Trace the evolution of the relationship of state and individual in Western political thought from ancient to contemporary times. (20 Marks, 250 Words)",
+          "marks": "15",
+          "words": "200",
+          "salvaged": false
+        },
+        {
+          "page": 2,
+          "question": "Discuss the liberal perspective of the national movement. (10 Marks, 150 Words) (b) Makers of the Indian constitution have tried to accommodate the social and cultural diversity of Indian society within the democratic framework. Examine. (10 Marks, 150 Words) (c) Fundamental Rights and Directive Principle of States are not in conflict with each other instead, both complement each other. Examine. (10 Marks, 150 Words)",
+          "marks": "10",
+          "words": "150",
+          "salvaged": false
+        },
+        {
+          "page": 3,
+          "question": "Explain how the Green Revolution has a significant role in increasing political participation. (10 Marks, 150 Words) (e) Explain the evolution of strategies within the environmental movement in India, highlighting some recent environmental movements that exemplify these changes. (10 Marks, 150 Words)",
+          "marks": "10",
+          "words": "150",
+          "salvaged": false
+        },
+        {
+          "page": 3,
+          "question": "Discuss the constitutional provisions related to the Election Commission Of India and also examine the challenges involved in its appointment process. (15 Marks, 200 Words) (b) Evaluate the success of constitutional methods in Indian National Movements. (15 Marks, 200 Words) (c) Do you agree that Panchayati Raj Institutions have been successful in decentralising the governing powers at the grass root level? How far does it remain effective? (20 Marks, 250 Words)",
+          "marks": "15",
+          "words": "200",
+          "salvaged": false
+        },
+        {
+          "page": 3,
+          "question": "Discuss the tools of cooperative federalism in the Indian constitution. Discuss the challenges it is facing in recent times. (15 Marks, 200 Words) (b) Discuss the factors responsible for the decline in the productivity of parliament in recent times. (15 Marks, 200 Words) (c) What are the current challenges faced by the Indian judiciary, and suggest reforms to address these issues to ensure a more effective and efficient legal system. (20 Marks, 250 Words)",
+          "marks": "15",
+          "words": "200",
+          "salvaged": false
+        },
+        {
+          "page": 3,
+          "question": "Discuss changing profile of Indian legislators. Analyse its impact on the role of the parliament as a deliberative and legislative body. (15 Marks, 200 Words) (b) Examine the reasons for the issue of ethnicity in the northeast. Also, explain how it impacts the development of the region. (15 Marks, 200 Words) (c) Discuss the nature of women's movements in India. Also, critically examine the success of these movements in increasing the political participation of women in the democratic process. (20 Marks, 250 Words)",
+          "marks": "15",
+          "words": "200",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Nishanth T",
@@ -116681,7 +116841,16 @@
       "source": "Sleepy Classes",
       "by": "sleepyclasses.com",
       "note": "PSIR optional — test-series copy (Paper 1 – Chapters 1 to 3)",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 10,
+          "question": "What according to you is the best method to investigate school violence and associated cases? Justify your answers. 10M",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Shruti Uttam Shrote",
@@ -116938,7 +117107,23 @@
       "source": "Sleepy Classes",
       "by": "sleepyclasses.com",
       "note": "PSIR optional — test-series copy (Paper 1 – Chapters 7, 8 & 9)",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 8,
+          "question": "Does social media still qualify as an agent of free speech? What impact does it continue to have on the Indian democracy?",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 10,
+          "question": "While the constitution explicitly gives its citizens' liberty to choose their religion, its the states, today, that are changing course and making it harder to make that choice. Critically discuss the issue of anti-conversion laws in India?",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Shruti Uttam Shrote",
@@ -124937,6 +125122,13 @@
           "marks": "20",
           "words": "",
           "salvaged": true
+        },
+        {
+          "page": 3,
+          "question": "A. What do you understand the dynamics of “caste mobility”? How did Sanskritization contribute towards it? (20 marks) b. Examine the role of S.C Roy in highlighting the customary laws in tribal societies. (15 marks) c. Discuss the prominent contributions of M.N Srinivas to Anthropology and to what extent was he was influenced by British Anthropologists.",
+          "marks": "20",
+          "words": "",
+          "salvaged": true
         }
       ]
     },
@@ -125269,6 +125461,13 @@
           "marks": "",
           "words": "",
           "salvaged": true
+        },
+        {
+          "page": 5,
+          "question": "A. Discuss India’s leadership initiatives in championing the Global South – its role at the 19th NAM Summit, outreach to Africa and Latin America, and advocacy for a new international economic order at forums like the WTO. (20 marks) b. Comment on how political turmoil in Bangladesh and the “India Out” campaign in the Maldives have affected India’s neighborhood policy. (15 marks) c. Discuss how India managed a diplomatic balancing act in West Asia during the 2023 Israel–Hamas war while simultaneously deepening its partnerships with the Gulf Arab states.",
+          "marks": "20",
+          "words": "",
+          "salvaged": true
         }
       ]
     },
@@ -125281,7 +125480,16 @@
       "source": "ForumIAS",
       "by": "forumias.com",
       "note": "MGP answer copy — Sample MGP (Optional) Copy",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 4,
+          "question": "A. Examine the impact of the 1991 economic reforms on the structure and autonomy of Indian democracy in the context of federal fiscal relations, the politics of reservations, and the rise of regulatory institutions. (20 marks) b. “Before it could be a struggle against colonialism, it was a struggle about colonialism.” (Bipan Chandra) Discuss. (15 marks) c. Compare and contrast Gandhian village swaraj and the Nehru–Mahalanobis heavy industry strategy as competing paradigms of Indian development.",
+          "marks": "20",
+          "words": "",
+          "salvaged": true
+        }
+      ]
     },
     {
       "topper": "Sandeep T",
@@ -133542,6 +133750,20 @@
           "salvaged": false
         },
         {
+          "page": 4,
+          "question": "What are the causes for and consequences of agrarian inequality in India? (b) Can India claim to be a secular society while religion continues to constitute the life-flood of social life? Contextualise. (c) Is the safety of women in peril due to a lack of political and social commitment?",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 4,
+          "question": "Analyse the linkages between the socio-cultural marginalisation and educational marginalisation. (c) Examine the socio-cultural factors influencing fertility and mortality in India. (b) Examine the impact of platform or gig economy on workers in India.",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
           "page": 23,
           "question": "Critically examine the role of caste and identity in Indian politics",
           "marks": "",
@@ -136108,6 +136330,20 @@
         {
           "page": 29,
           "question": "\"Unexamined life is not worth living\"-Socrates. Comment.",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 29,
+          "question": "Hobbes's political theory is based on psychological egoism and the social contract. Discuss",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 29,
+          "question": "\"Dear is Plato, but dearer still is truth\"- Aristotle. In the light of the above statement establish that Aristotle is not only the greatest disciple of Plato, but is also his greatest critic.",
           "marks": "",
           "words": "",
           "salvaged": false
@@ -141310,7 +141546,30 @@
       "source": "Shubhra Ranjan (PSIR)",
       "by": "shubhraranjan.com",
       "note": "Test 2, PSIR Crash Course",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 3,
+          "question": "Peasant movements in 18th and 19th centuries of the British colonial period had the sole purpose of restoring the earlier forms of rule and social relations. Comment.",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 27,
+          "question": "(b.) The green Revolution heralded a new era for agriculture in India but it also changed the country's politics. Discuss",
+          "marks": "",
+          "words": "",
+          "salvaged": true
+        },
+        {
+          "page": 50,
+          "question": "Give an assessment of the role of ECI in the conduct of free and fair elections in India.",
+          "marks": "",
+          "words": "",
+          "salvaged": true
+        }
+      ]
     },
     {
       "topper": "Krishna Joshi",
@@ -144054,8 +144313,22 @@
         },
         {
           "page": 37,
+          "question": "Que.5(c) Explain the New Horizons in India Africa relations.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 37,
           "question": "Explain the New horizons in India Africa rela",
           "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 39,
+          "question": "Elaborate the reasons why India needs more FTAs.",
+          "marks": "10",
           "words": "",
           "salvaged": false
         },
@@ -145997,7 +146270,23 @@
       "source": "Shubhra Ranjan (PSIR)",
       "by": "shubhraranjan.com",
       "note": "Test 4, PSIR Crash Course",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 43,
+          "question": "In recent times certain developments have given rise to increasing concerns among India's strategic community w.r.t. its reliance on Russia. Elucidate. To what extent do you support the view that in order to protect its interest vis-à-vis China, India has to forget its reliance on Russia?",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 47,
+          "question": "Enumerate some of the recent developments in relations b/w Japan & India. To what extent India's decisions to withdraw from RCEP create dilemma for Japan?",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Sadaf Choudhary",
@@ -146534,7 +146823,23 @@
       "source": "Shubhra Ranjan (PSIR)",
       "by": "shubhraranjan.com",
       "note": "Test 1, PSIR Crash Course",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 31,
+          "question": "Give the salient features of the theory of natural rights. What is the relationship between natural rights and human rights? Analyse the debate around the Asian values? (20 MARKS).",
+          "marks": "20",
+          "words": "",
+          "salvaged": true
+        },
+        {
+          "page": 44,
+          "question": "Relative Autonomy Theory of the State. (10 MARKS).",
+          "marks": "10",
+          "words": "",
+          "salvaged": true
+        }
+      ]
     },
     {
       "topper": "Sai Manasa Nc",
@@ -149292,7 +149597,23 @@
       "source": "Sleepy Classes",
       "by": "sleepyclasses.com",
       "note": "Sociology optional — test-series copy (Paper 1 – Chapter 4)",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 8,
+          "question": "How does Marx view social conflict as an essential element in social change?",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 10,
+          "question": "Farmer Suicides is a major issue facing Indian agricultural society. Evaluate the same using Durkheim's theory of suicide and offer ways out of this issue.",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Aditya Keshri",
@@ -149395,7 +149716,30 @@
       "source": "Sleepy Classes",
       "by": "sleepyclasses.com",
       "note": "Sociology optional — test-series copy (Paper 2 – Part C5, C6 & C7)",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 2,
+          "question": "Do you agree that Social movements are caused by opportunity structures that are generated by media? Why?",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 4,
+          "question": "Compare and Contrast the Backward Class movements of the North and South India.",
+          "marks": "",
+          "words": "",
+          "salvaged": true
+        },
+        {
+          "page": 6,
+          "question": "Is Population a liability or an asset? Comment",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Aditya Keshri",
@@ -149464,25 +149808,18 @@
       "verified": true,
       "questions": [
         {
-          "page": 2,
-          "question": "\"Constitutional morality is not a natural sentiment. It has to be cultivated\" - Ambedkar. In the light of this statement, discuss the concept of constitutional morality.",
+          "page": 15,
+          "question": "Examine the disparity between elementary and higher education accessibility, considering how the former is universally available while the latter is predominantly accessible only to the affluent.",
           "marks": "",
           "words": "",
           "salvaged": false
         },
         {
-          "page": 3,
-          "question": "② Agitation by various dominant castes across the country have been increasingly viewed as new forms of social movements. Do you agree?",
+          "page": 18,
+          "question": "Analyze the role of social institutions in shaping the reproductive health of women in India.",
           "marks": "",
           "words": "",
-          "salvaged": true
-        },
-        {
-          "page": 5,
-          "question": "③ Working class in India has had a long and dynamic history. Describe various developments in India that have caused this.",
-          "marks": "",
-          "words": "",
-          "salvaged": true
+          "salvaged": false
         }
       ]
     },
@@ -149495,7 +149832,79 @@
       "source": "Sleepy Classes",
       "by": "sleepyclasses.com",
       "note": "Sociology optional — test-series copy (Full Length Test Paper 1)",
-      "verified": true
+      "verified": true,
+      "questions": [
+        {
+          "page": 2,
+          "question": "How does Sociology focus on interaction differ from Common sense?",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 4,
+          "question": "Briefly discuss various feminist perspectives challenging the traditional research methodology.",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 6,
+          "question": "What were the contributions of counter-enlightenment to the development of society?",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 8,
+          "question": "Is objectivity desired in Sociology? Comment",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 10,
+          "question": "(1b) Examine the salient features of Weberian bureaucracy 10M",
+          "marks": "",
+          "words": "",
+          "salvaged": true
+        },
+        {
+          "page": 12,
+          "question": "(2a) Identify the 3 functional postulates given by RK Merton. Explain with examples. 20M",
+          "marks": "",
+          "words": "",
+          "salvaged": true
+        },
+        {
+          "page": 22,
+          "question": "4a) What according to R.K Merton is the difference between Unanticipated consequences and latent functions. Give examples to elaborate.",
+          "marks": "",
+          "words": "",
+          "salvaged": true
+        },
+        {
+          "page": 26,
+          "question": "Examine Parsons' Cybernetic Hierarchy of control. Substantiate your answer with example.",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 30,
+          "question": "Hierarchy is the necessary evil in the society. Illustrate",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        },
+        {
+          "page": 46,
+          "question": "Examine the challenge of maintaining objectivity and value-neutrality in context of Social Research. Elaborate with suitable examples.",
+          "marks": "",
+          "words": "",
+          "salvaged": false
+        }
+      ]
     },
     {
       "topper": "Aditya Keshri",
@@ -150076,6 +150485,27 @@
         {
           "page": 2,
           "question": "4 a. \"Caste is becoming weaker and stronger at the same time in present India\". Analyze. b. Write a short note on Y Singh perspective on Modernisation of Indian Tradition. c. Critically analyze the forms in which untouchability is being still practiced in India.",
+          "marks": "",
+          "words": "",
+          "salvaged": true
+        },
+        {
+          "page": 2,
+          "question": "A. Critically analyze the structural functionalist perspective in the study of Indian Society. b. With reference to their understanding of the Indian village, compare the perspectives of M.N. Srinivas and S.C. Dube. c. Discuss the social background of Indian nationalism.",
+          "marks": "",
+          "words": "",
+          "salvaged": true
+        },
+        {
+          "page": 2,
+          "question": "A. 'Tradition and Modernity co exist in contemporary Indian society'. Discuss the factors responsible for this continuity and change in India. b. Critically analyze the social consequences of Land reforms. c. Critically analyze M.N Srinivas conception of \"Dominant Caste\".",
+          "marks": "",
+          "words": "",
+          "salvaged": true
+        },
+        {
+          "page": 2,
+          "question": "A. \"Caste is becoming weaker and stronger at the same time in present India\". Analyze. b. Write a short note on Y Singh perspective on Modernisation of Indian Tradition. c. Critically analyze the forms in which untouchability is being still practiced in India.",
           "marks": "",
           "words": "",
           "salvaged": true
