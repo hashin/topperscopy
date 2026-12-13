@@ -1696,3 +1696,10 @@ Default environment's allowlist), every question is handwritten at the top of it
 nothing shows it helps the others. Its first version also listed the 422k-file `graw/` directory once per booklet and took minutes — a trap for anything that touches `graw/`.
 **Not done / not verified.** Handwriting was read by eye from 110-dpi crops; a word or two (e.g. "epochs of modernity", "In what way biographies could be used…") could be off by a letter.
 A handwriting-aware OCR prompt is not written (needs the Gemini key). The other 32 booklets that look alike were not looked at. No real Gemini or nightly run.
+
+## 2026-12-13 — A queued OCR run starts from the latest `main`
+**Found.** OCR run 48952150674 was queued at 08:25 behind another run, checked out the commit `main` had then, and its
+`git pull --rebase` hit a conflict: the commit failed. The Gemini step and both cache saves had succeeded. Not caused by the Node upgrade (Node 20).
+**Did.** `ocr-gemini.yml` checks out `ref: main`, as `wayback.yml` and `release-r2.yml` already do.
+**Not done.** Only the queued-run case. A commit to the same files by another job *during* a run (an approved submission into
+`optionals.json`) can still conflict. `mirror-pdfs.yml`, `ocr.yml`, `moderate.yml` and `update-hero.yml` have no `ref: main`.

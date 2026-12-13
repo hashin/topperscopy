@@ -75,7 +75,10 @@ jobs:
     timeout-minutes: 350
     if: ${{ vars.OCR_GEMINI_ENABLED == 'true' }}
     steps:
+      # `ref: main`, not the default: a run queued behind another one would otherwise check out the commit that was main when
+      # it was *queued*, lack that run's results and fail to push its own (run 48952150674, 2026-12-12).
       - uses: actions/checkout@v7
+        with: { ref: main }
       - uses: actions/setup-node@v7
         with: { node-version: 26 }
 
