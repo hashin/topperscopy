@@ -42,7 +42,10 @@ jobs:
     timeout-minutes: 350
     if: ${{ vars.MIRROR_ENABLED == 'true' }}
     steps:
+      # `ref: main`, not the default: this shares a queue with release-r2, and a run that waited would otherwise check out the
+      # commit that was main when it was *queued*, work from a stale manifest and fail to push it.
       - uses: actions/checkout@v7
+        with: { ref: main }
       - uses: actions/setup-node@v7
         with: { node-version: 26 }
 

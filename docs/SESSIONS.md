@@ -1703,3 +1703,9 @@ A handwriting-aware OCR prompt is not written (needs the Gemini key). The other 
 **Did.** `ocr-gemini.yml` checks out `ref: main`, as `wayback.yml` and `release-r2.yml` already do.
 **Not done.** Only the queued-run case. A commit to the same files by another job *during* a run (an approved submission into
 `optionals.json`) can still conflict. `mirror-pdfs.yml`, `ocr.yml`, `moderate.yml` and `update-hero.yml` have no `ref: main`.
+
+## 2026-12-13 — The nightly mirror also starts from the latest `main`
+**Asked.** Add the OCR fix (PR 71) to `mirror-pdfs.yml`.
+**Why.** It shares the `mirror-pdfs` queue with `release-r2.yml`, so it can wait behind it and then work from a stale `data/pdf-mirror.json`.
+Not seen to happen.
+**Did.** `ref: main` on its checkout. `moderate.yml`, `ocr.yml` and `update-hero.yml` are unchanged.
