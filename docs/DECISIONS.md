@@ -2314,6 +2314,12 @@ real Chrome, 4× CPU, a server-shaped link (200 KB/s, 150 ms, HTTP/1.1), cold, m
 `main` in Chrome on 358 queries (all sorts, paper chips, exact phrase, names, unknown words): identical. Deploy transition,
 later-build recovery and offline search checked with the worker live, by throwaway scripts.
 
+**Amendment (2026-12-13) — a file from another build no longer leaves search stuck.** `ixStale()` cleared the files it held but not
+`load()`'s record of them, so if the re-fetched head named the same build (one of the two files served stale) nothing asked for them again:
+"Searching…" for good. It now forgets every `data/ix` download, and the retry asks with `cache: 'reload'`; `sw.js` answers that from the
+network for `data/ix/` (its cache-first copy may be the wrong file, which a page reload alone could not get rid of), falling back to the
+copy when offline. A build mismatch that persists ends in "Search is unavailable — reload to retry".
+
 ## DECISION-59 — A person can type in a copy's questions when they are handwritten; `emit` never overwrites them (issue #64)
 *2026-12-13 · accepted · extends DECISION-49 (`emit` replaces a repaired read's questions); cites INTENT-21*
 **Decision.** A question in `data/optionals.json` may carry `manual: true`: typed in from the PDF by a person. `emit` keeps those when it

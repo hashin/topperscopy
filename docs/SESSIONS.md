@@ -1720,3 +1720,13 @@ and six publisher hosts on the Default environment's allowlist (the user approve
 **Verified.** `textpaper` on all 32 PDFs: only the four match. 12 ForumIAS scans: 0 free-pass hits. Mock cache → `freepass` re-read (13/16/17/7 → 28 each) → `emit`: the four booklets 2/3/1/3 → 28/28/27/28
 (+102 questions in `data/optionals.json`). `node build.js && npm run check` 48/48; dataset 135,752 → 135,854.
 **Not done / not verified.** No real nightly run; how many other cached hits are `paperStale` is unknown until it runs. Rows 1, 2, 4, 5, 7 of the OCR-GAPS table are open. Sanjeev Kumar's two wrong rows are not removed.
+
+## 2026-12-13 — Search could stay on "Searching…" after a build mismatch (DECISION-57 amendment)
+**Asked.** Fix the stuck search noted on 2026-12-12.
+**Found.** Reproduced on `main` in real Chrome with one bucket or table stamped as another build: four cases hang. With the service worker a
+reload did not clear it either (the wrong file stays cached under `?v=`), contrary to what the note said.
+**Did** (branch `search-stale-hang`). `app.js`: `ixStale()` forgets all `data/ix` downloads, the retry is a reload fetch. `sw.js`: that reload
+skips the cached `data/ix/` copy, falls back to it offline. `VERSION` not bumped.
+**Verified.** Every mismatch case ends in results or "unavailable"; a reload recovers once the server is right; offline search works, also in a
+session that healed a shard. `npm run check` passes. CI (Node 26, another zlib) evidently compresses `app.js` to some 40–55 bytes more than Node 24 here: a first push at 30,683 failed the budget there; comments trimmed to 30,614 (`main` 30,613).
+**Not done.** Not tested on a phone or the live site.

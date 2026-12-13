@@ -59,7 +59,8 @@ self.addEventListener('fetch', function (e) {
   if (/\/data\/(questions-[a-z0-9-]+|ix\/[a-z0-9_]+|c\/[a-z0-9]+|pyq\/[a-z0-9-]+)\.json$/.test(url.pathname) && /^\?v=[0-9a-f]+$/.test(url.search)) {
     e.respondWith(caches.open(VERSION).then(function (c) {
       return c.match(e.request).then(function (hit) {
-        if (hit) return hit;
+        // A forced re-fetch of a search file skips the copy held here: it may be the other build's file (DECISION-57).
+        if (hit && !(e.request.cache === 'reload' && url.pathname.indexOf('/data/ix/') >= 0)) return hit;
         return fetch(e.request).then(function (res) {
           if (res && res.ok) {
             c.put(e.request, res.clone());
@@ -72,7 +73,7 @@ self.addEventListener('fetch', function (e) {
             });
           }
           return res;
-        });
+        }).catch(function (err) { if (hit) return hit; throw err; });   // offline
       });
     }));
     return;
