@@ -1695,6 +1695,12 @@ could flood the tracker; `ISSUE_HOSTS` in the tool is a one-line list to widen. 
 no file to lose.
 **Known risk / reverse if.** A VisionIAS-wide outage or an IP block of GitHub's runners would open up to 50 issues a night until it ends; remove the `issues` step or empty
 `ISSUE_HOSTS` to stop. A one-off 403 while *first* mirroring marks a file `gone` and opens an issue — it closes itself if a later `--retry-gone` run succeeds.
+**Amendment (2026-12-13, issue #65).** Only a link the site shows can open an issue. The 2026-12-08 duplicate (VisionIAS test 1405 listed as GS1 and GS4) was dropped from the data, and on 2026-12-12 its manifest
+line was set to `gone` as the runbook's takedown step says; that night `issues` read `gone` as "the publisher refused it" and opened #65 for a link nobody can reach. `issues` now reads `data/copies.json` (built with
+`MIRROR=off` by the step before it) and skips any entry whose URL is not in it; an open issue for such an entry is closed as `not_planned` with "no longer on the site", never with "the link answered again".
+If `copies.json` is missing or holds R2 URLs the live set is unknown and the old behaviour applies, with a message. **Rejected.** *Deleting the manifest line* — MIRROR.md §1 says never delete lines; the `gone` line is the record
+that this file was taken down on purpose, and the takedown step depends on it. *A new `retired` status* — a second way to say "nobody links to this" that `build.js`, `status` and INV-20 would all have to learn;
+the build's own copy list already is the truth. **Reverse if** a copy can be on the site under a URL other than the one its manifest line is keyed by (today they are the same string, `#page` stripped).
 
 ## DECISION-36 — Every copy is snapshotted on the Internet Archive by a nightly workflow, with the ledger committed to `data/wayback.json`
 *2026-11-10, INTENT-16. Extends DECISION-32 (a second line of defence beside the R2 mirror); supersedes nothing.*
