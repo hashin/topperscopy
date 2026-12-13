@@ -1710,6 +1710,17 @@ A handwriting-aware OCR prompt is not written (needs the Gemini key). The other 
 Not seen to happen.
 **Did.** `ref: main` on its checkout. `moderate.yml`, `ocr.yml` and `update-hero.yml` are unchanged.
 
+## 2026-12-13 — The other 32 booklets of #64; typed question papers read whole
+**Asked.** "Look at the other 32 booklets", then "start with the text-layer read and record the findings".
+**Found.** The 33 low-yield optional booklets have six causes (table in `docs/OCR-GAPS.md`): 14 handwritten headings, 8 printed paper on photographed inserts,
+4 typed paper in the text layer, 1 poppler-blank, 3 no question text, 2 already fine/false, 1 slip below the strip. Needed `drive.google.com`, `drive.usercontent.google.com`
+and six publisher hosts on the Default environment's allowlist (the user approved; they persist for later sessions). Wrong data live: Sanjeev Kumar's 2 "questions" are answer lines.
+**Did.** `paperQuestions()` + `cleanPaperQuestion()` + `paperStale()` + `textpaper` in `ocr-pipeline.mjs` (DECISION-60): the four ForumIAS booklets give 28/28/27/28 questions
+(were 2/3/1/3 stored). `freepass` re-reads stale cached hits from the file (no API); `emit` lets a paper read replace the old short read.
+**Verified.** `textpaper` on all 32 PDFs: only the four match. 12 ForumIAS scans: 0 free-pass hits. Mock cache → `freepass` re-read (13/16/17/7 → 28 each) → `emit`: the four booklets 2/3/1/3 → 28/28/27/28
+(+102 questions in `data/optionals.json`). `node build.js && npm run check` 48/48; dataset 135,752 → 135,854.
+**Not done / not verified.** No real nightly run; how many other cached hits are `paperStale` is unknown until it runs. Rows 1, 2, 4, 5, 7 of the OCR-GAPS table are open. Sanjeev Kumar's two wrong rows are not removed.
+
 ## 2026-12-13 — Search could stay on "Searching…" after a build mismatch (DECISION-57 amendment)
 **Asked.** Fix the stuck search noted on 2026-12-12.
 **Found.** Reproduced on `main` in real Chrome with one bucket or table stamped as another build: four cases hang. With the service worker a
@@ -1717,5 +1728,5 @@ reload did not clear it either (the wrong file stays cached under `?v=`), contra
 **Did** (branch `search-stale-hang`). `app.js`: `ixStale()` forgets all `data/ix` downloads, the retry is a reload fetch. `sw.js`: that reload
 skips the cached `data/ix/` copy, falls back to it offline. `VERSION` not bumped.
 **Verified.** Every mismatch case ends in results or "unavailable"; a reload recovers once the server is right; offline search works, also in a
-session that healed a shard. `npm run check` passes. `app.js` 30,690 of 30,720 bytes gzip: the next client change needs room made first.
+session that healed a shard. `npm run check` passes. CI (Node 26, another zlib) evidently compresses `app.js` to some 40–55 bytes more than Node 24 here: a first push at 30,683 failed the budget there; comments trimmed to 30,614 (`main` 30,613).
 **Not done.** Not tested on a phone or the live site.

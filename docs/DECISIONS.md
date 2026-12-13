@@ -2255,12 +2255,6 @@ binaries CI uses (seen with 24.3: GS4 in 5 parts, not 4). Harmless, and true bef
 **Reverse if.** A runner-only failure after merge: revert the merge commit (the previous site stays up if the deploy itself fails).
 **Enforced by.** The `deps` job; `build`, `syntax`, `workflows`.
 
-**Amendment (2026-12-13) — a file from another build no longer leaves search stuck.** `ixStale()` cleared the files it held but not
-`load()`'s record of them, so if the re-fetched head named the same build (one of the two files served stale) nothing asked for them again:
-"Searching…" for good. It now forgets every `data/ix` download, and the retry asks with `cache: 'reload'`; `sw.js` answers that from the
-network for `data/ix/` (its cache-first copy may be the wrong file, which a page reload alone could not get rid of), falling back to the
-copy when offline. A build mismatch that persists ends in "Search is unavailable — reload to retry".
-
 ## DECISION-58 — Analytics on every page, from one block, only on the live host (2026-12-12)
 **Context.** Hashin asked whether the Actions jobs or any backend skew the Analytics numbers. They don't (no job runs a page's script), but the ~24,000 static pages had no tag, so a visit from a search
 engine to a topper or question page was never counted, and any local preview or perf run was.
@@ -2320,6 +2314,12 @@ real Chrome, 4× CPU, a server-shaped link (200 KB/s, 150 ms, HTTP/1.1), cold, m
 `main` in Chrome on 358 queries (all sorts, paper chips, exact phrase, names, unknown words): identical. Deploy transition,
 later-build recovery and offline search checked with the worker live, by throwaway scripts.
 
+**Amendment (2026-12-13) — a file from another build no longer leaves search stuck.** `ixStale()` cleared the files it held but not
+`load()`'s record of them, so if the re-fetched head named the same build (one of the two files served stale) nothing asked for them again:
+"Searching…" for good. It now forgets every `data/ix` download, and the retry asks with `cache: 'reload'`; `sw.js` answers that from the
+network for `data/ix/` (its cache-first copy may be the wrong file, which a page reload alone could not get rid of), falling back to the
+copy when offline. A build mismatch that persists ends in "Search is unavailable — reload to retry".
+
 ## DECISION-59 — A person can type in a copy's questions when they are handwritten; `emit` never overwrites them (issue #64)
 *2026-12-13 · accepted · extends DECISION-49 (`emit` replaces a repaired read's questions); cites INTENT-21*
 **Decision.** A question in `data/optionals.json` may carry `manual: true`: typed in from the PDF by a person. `emit` keeps those when it
@@ -2342,5 +2342,38 @@ run would have put the 2 back. Checked on the real cached record: old `emit` →
 - *A separate `manual-questions.json`.* One more source file, one more place to look; the flag on the row is where `emit` already merges.
 **Reverse if.** A handwriting-aware read reads these booklets as well as a person does: then drop the flag for them and let the OCR own them.
 **Open.** 33 optional booklets read ≤ 10 % of their pages as questions (list: pages with any non-`NONE` strip text, in the `ocr-cache` raw text);
-how many are handwritten-question booklets is unknown.
+how many are handwritten-question booklets is unknown. *(Answered the same day, DECISION-60: 14 of the 33.)*
 **Enforced by.** Not in `npm run check` (needs `.ocr/`). Tested by running `emit` on the 2026-12-13 cache with and without the change (see `docs/SESSIONS.md`).
+
+## DECISION-60 — A typed question paper in the text layer is read whole, by its numbering (the other 32 booklets of #64)
+*2026-12-13 · accepted · extends DECISION-59; touches the free pass (`freepass`/`getPdf`) and `emit`*
+**Decision.** `paperQuestions()` in `ocr-pipeline.mjs` reads a question *paper* that sits in the PDF text layer: it joins the paper's pages,
+splits at `Q.1) Q.2) …` taken in sequence, then at `a. b. c.` in sequence, puts a part's own `(15 marks)` on the row and turns the items of a
+"short notes" stem into "Short note on …". It returns nothing unless ≥ 4 numbered questions and ≥ 8 parts are there. `getPdf` tries it before the old
+line-start `extractQuestions()`; rows it makes carry `paper: true` and get a light gate (`cleanPaperQuestion`: 20–1,500 chars, ≥ 70 % letters, no
+Devanagari, no garble run, no instruction text) instead of the line-start gate. `meta.paperV` stamps the read. A paper read **replaces** the
+booklet's earlier read in `emit` (`take(…, replace)`), because the earlier one is the same text read short. Maintainer check, writes nothing:
+`node ocr-pipeline.mjs textpaper <pdf|url> [--raw]`.
+**Why.** "Look at the other 32 booklets" (after #64) found the 33 low-yield optional booklets have six different causes (table in `docs/OCR-GAPS.md`),
+and one of them costs nothing to fix. Four ForumIAS booklets (Niharika Sinha ×3 PSIR, Anurag Singh Anthropology) carry the whole typed paper on pages 2–5:
+8 questions with a/b/c parts, ~28 questions each. `extractQuestions()` reads one line-start question at a time, so it kept each question's first
+part only ("A. Critically examine … (20 marks)") — and the free pass counted that a hit, so the booklet never reached Gemini. Stored: 2, 3, 1 and 3 questions.
+With the new read, on the real PDFs: **28, 28, 27, 28**. The one missing is dropped by the garble filter (a text-layer split, "th e least Gandhian").
+**Reaching booklets already in the cache.** A cached free-pass read has no `paperV`. `freepass` re-reads (download + text layer, **no API**) the cached hits
+that have no stamp, are not scans, and whose questions all sit on pages ≤ 8 (`paperStale`); if the download fails the old read is kept. A booklet whose
+read comes out the same is stamped and not fetched again. Bump `PAPER_V` after changing `paperQuestions()`.
+**Verified.** (1) `textpaper` on all 32 downloaded booklets: only these four match; the other 28 say "no paper" (no false positive on the 12 handwritten,
+8 photographed-paper, 3 no-text and 1 poppler-blank booklets). (2) 12 ForumIAS GS/Essay scans through `freepass`: 0 hits, as before. (3) Mock cache holding
+the four booklets with their old cached reads and no stamp → `freepass` re-read them from the live URLs (13, 16, 17, 7 → 28 each) → `emit` replaced
+2 / 3 / 1 / 3 stored questions with 28, 28, 27, 28 in `data/optionals.json` (+102). (4) `node build.js && npm run check`: 48/48; dataset 135,752 → 135,854 questions.
+**Rejected.**
+- *Teaching `extractQuestions()` in `assets/extract.js` to do this.* That file ships to the browser (INV budget) and serves the Submit tab; a paper parser
+  with a header/footer heuristic belongs on the maintainer side.
+- *Sending these booklets to Gemini instead (`redo`).* The strip prompt reads the top 38 % of pages 1–3 whole and would split sub-parts badly; the text is already exact.
+- *Repairing text-layer word splits ("I ndia", "Maldive s").* They are rare (~1 in 28) and "a" / "s" / "I" are real words; a repair would make correct text wrong. The garble filter drops the worst.
+**Reverse if.** A real run shows `paper-v1` rows with answer text in them (the paper pages end at the first page with < 4 body lines, so a typed *answer* directly after
+the paper could leak in).
+**Open.** Not covered, left in `docs/OCR-GAPS.md`: 14 handwritten-heading booklets (needs a handwriting-aware prompt or typing in), 8 printed papers on photographed inserts
+(whole-page read plus splitting sub-parts), Bhavika Chopra (poppler renders 86 of 87 pages blank; `pypdf` extracts the images), Sanjeev Kumar's two stored "questions" are the first
+lines of answers (wrong data, live), and Ashi Tomar's typed paper (a different layout from "Q.n)"; 9 of 10 stored). How many other cached hits are `paperStale` is unknown until the first nightly `freepass`.
+**Enforced by.** Not in `npm run check` (needs PDFs). `textpaper` is the test: it prints the rows for one PDF.
