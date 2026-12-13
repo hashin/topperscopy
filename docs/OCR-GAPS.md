@@ -97,3 +97,23 @@ printed question on them. The site showed one half-question. What happened:
 5. **Handwritten questions (DECISION-59).** Some booklets have the question handwritten at the top of each answer (Level Up IAS Sociology
    Test 1 was one); every read ignores handwriting, so they read as `low-yield` or `no-questions`. That copy was typed in by hand (`manual: true`
    on its questions in `optionals.json`, kept by `emit`). A handwriting-aware read is not built; that copy is its test case.
+6. **Typed question paper in the text layer (DECISION-60).** ForumIAS test papers (`Q.1) … a. … b. …`) are read whole by `paperQuestions()` in the free pass,
+   no API. `node ocr-pipeline.mjs textpaper <pdf>` shows what a PDF gives.
+
+## The 33 low-yield optional booklets, looked at (2026-12-13)
+
+The rule: optional, ≥ 20 pages, ≥ 1 question stored, ≤ 10 % of pages with any non-`NONE` strip text. 32 of the 33 PDFs were downloaded
+and 6–12 pages of each sampled at low resolution (Rajeshwari's, #64, was done in full). Six causes, not one:
+
+| # | Cause | n | Booklets | What would fix it |
+|---|---|---|---|---|
+| 1 | Question **handwritten** at the head of each answer | 14 | Rajeshwari Suve (fixed by hand, #64); Shoham Teberiwal; Madhukant ×2 (NextIAS Maths; text layer is only the index table); Sadaf Choudhary ×4; Garima Lekhwani; Catherine Saranya ×2; Ananya Rana; Krishna Joshi; Srishti Dabas | handwriting-aware prompt (needs the API key; Rajeshwari's 19 are the answer key), or typing in (`manual: true`) |
+| 2 | Printed paper on a few **inserted pages**, photographed or small, read short or with sub-parts merged | 8 | Aradhana Chouhan (pp 2/13/24/33/44, never whole-read, 3 stored); Rekulwar ×2 (NextIAS PSIR Test-09, ~25 sub-questions on pp 2–3, 9 and 5 stored, Q1(a–e) in one string); Seshan M S (pp 2–3, 1 garbled); Jubin Mahapatra; Srushti Deshmukh ×2 (6 and 3 of ~18–20); Vishali P (clean typed paper pp 3–4, ~21 questions, 4 stored) | whole-page read of those pages + splitting sub-parts into rows |
+| 3 | **Typed paper in the text layer** | 4 | Niharika Sinha ×3 (ForumIAS PSIR), Anurag Singh (ForumIAS Anthropology) | **Done** — 9 stored → 111 read (28, 28, 27, 28) |
+| 4 | **Poppler cannot render** the pages | 1 | Bhavika Chopra (VisionIAS Sociology, 87 pp): a malformed number in a content stream (`-4.030629 e-05 cm`) makes `pdftoppm`/`pdftocairo` draw 86 pages blank, so Gemini saw white. `pypdf` extracts the page JPEGs and they show printed questions. How many other PDFs do this is unknown. | render with another tool (mutool / pdfium) or extract the embedded images |
+| 5 | **No question text** in the booklet | 3 | Sanjeev Kumar (NextIAS PSIR) — its 2 stored "questions" are the first lines of answers, **wrong data live on the site**; Shruti Uttam Shrote ×2 (Sleepy) | remove the 2 rows; nothing to read |
+| 6 | Already complete / false match | 2 | Tejaswini Singh (10 of 10 stored), Ashi Tomar (9 of 10; typed text layer in a layout `paperQuestions()` does not match) | — |
+| 7 | Printed slip **below** the top strip | 1 | Soham Shailendra (Lukmaan Public Administration): Hindi/English slip ~65 % down the page | a render height that reaches it |
+
+(14 + 8 + 4 + 1 + 3 + 2 + 1 = 33.) The first version of this note said a whole-page rule would help "2 of 7"; it would help at most the 8 in row 2, and those
+also need sub-part splitting, so it was not built. Sampling was by eye at low resolution: causes are firm, per-booklet question counts in rows 2 and 7 are estimates.

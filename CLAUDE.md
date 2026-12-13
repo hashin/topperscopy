@@ -165,7 +165,7 @@ submission issue → `.github/scripts/apply-submission.mjs` writes to the source
 validates → commits only the source diff. `ocr.yml` / `ocr-gemini.yml` do the same for OCR output.
 **OCR gaps:** `ocr-gemini.yml` also commits `ocr-gaps.json` (`node ocr-pipeline.mjs gaps`): every copy whose OCR read is incomplete, with a
 reason code and the pages involved (question-paper layout, batches marked read with no answer, …). Read `docs/OCR-GAPS.md` before changing the OCR
-(DECISION-48); `redo --gaps <reason>` queues a class. Since DECISION-49 `gemini` repairs finished reads by itself (failed requests
+(DECISION-48); `redo --gaps <reason>` queues a class. A typed question paper in the text layer (`Q.1) … a. … b. …`, ForumIAS) is read whole by the free pass (`paperQuestions()`, DECISION-60; `ocr-pipeline.mjs textpaper <pdf>` shows it); `docs/OCR-GAPS.md` lists the 33 low-yield optional booklets by cause. Since DECISION-49 `gemini` repairs finished reads by itself (failed requests
 re-read once, question-paper/cut pages read whole) and never marks an unanswered page read.
 **IndexNow:** after each deploy the `indexnow` job sends the URLs that build added or removed (`tools/indexnow.mjs`; the public key is the
 `<32 hex>.txt` file at the root; `-f indexnow_all=true` on the workflow sends everything; DECISION-54).
