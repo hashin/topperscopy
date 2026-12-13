@@ -6,9 +6,7 @@ Live: **https://topperscopy.hashin.me**
 
 ## Credit
 
-The question-level database — which topper answered which question, on which page of which PDF —
-comes from **[upsckata.com — "Topper Copies"](https://toppercopies.upsckata.com/)**. This repo is an
-independent, non-commercial mirror. The previous-year-question bank (`data/pyq.json`, the `/pyq/` pages and Practice's
+This repo is an independent, non-commercial mirror. The previous-year-question bank (`data/pyq.json`, the `/pyq/` pages and Practice's
 "UPSC papers" source) is likewise typed from UPSC's published question papers by upsckata.com — each question links to the
 UPSC PDF it comes from. It adds:
 
