@@ -1671,3 +1671,10 @@ A/B on four static pages (slow 4G, 4× CPU, median of 5, measured on the older `
 (noise); tagged pages fetch +182 KB and add one 95–115 ms task, 3 s after load.
 **Not done / not verified.** Built on `origin/main` (branch `analytics-static-pages`). After rebasing onto DECISION-57, `npm run check` 48/48. Hits reaching GA can only be confirmed in Realtime after a deploy. The
 history-events setting is Hashin's to turn off in GA.
+
+## 2026-12-13 — A queued OCR run starts from the latest `main`
+**Found.** OCR run 48952150674 was queued at 08:25 behind another run, checked out the commit `main` had then, and its
+`git pull --rebase` hit a conflict: the commit failed. The Gemini step and both cache saves had succeeded. Not caused by the Node upgrade (Node 20).
+**Did.** `ocr-gemini.yml` checks out `ref: main`, as `wayback.yml` and `release-r2.yml` already do.
+**Not done.** Only the queued-run case. A commit to the same files by another job *during* a run (an approved submission into
+`optionals.json`) can still conflict. `mirror-pdfs.yml`, `ocr.yml`, `moderate.yml` and `update-hero.yml` have no `ref: main`.
