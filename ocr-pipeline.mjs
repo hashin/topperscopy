@@ -249,9 +249,10 @@ async function getPdf(url, opts = {}) {
       pages.push({ page: i, lines });
     }
     meta.textChars = textChars;
+    meta.paperV = PAPER_V;                                         // this read knew about typed question papers
     // free heuristic
     if (textChars > 200) {
-      const { questions, count, method } = extractQuestions(pages);
+      const { questions, count, method } = paperQuestions(pages) || extractQuestions(pages);   // a typed numbered paper first (DECISION-60)
       meta.freepass = { count, method, questions };
     } else {
       meta.freepass = { count: 0, method: 'none' };
@@ -265,6 +266,11 @@ async function getPdf(url, opts = {}) {
   return meta;
 }
 let KEEP_PDFS = false;
+// Bump when paperQuestions() changes what it reads: a cached free-pass read without this stamp whose questions all sit on the
+// first pages (where a typed paper lives) is read again once — from the file, not from the model — see `freepass`.
+const PAPER_V = 1;
+const paperStale = m => !!m && !m.error && !m.paperV && m.textChars > 200 && m.freepass && m.freepass.count > 0
+  && (m.freepass.questions || []).every(q => (q.page || 99) <= 8);
 
 // sources confirmed by sampling to be pure image scans (0 text layer) — no point
 // downloading them for the free text-layer pass; they go straight to "needs vision".
@@ -789,11 +795,73 @@ function cleanTextLayerQuestion(text, essay) {
   if (essay && !/[.?][""'']?$/.test(s)) return null;                         // essay topic must be a complete sentence
   return s;
 }
+/** A typed question PAPER in the text layer (ForumIAS "ATS"/"Answer Writing Focus Group" test papers, some Sleepy / Shankar
+ *  inserts): "Q.1) Answer the following in 150 words. (10*5 = 50 Marks) a. … b. …" then "Q.2) a. … (20 marks) b. … (15 marks)".
+ *  extractQuestions() reads one line-start question at a time, so on such a paper it keeps only each question's FIRST part
+ *  ("a. Elaborate …") — 3 of ~23 for #64-class booklets — and the old free-pass accepted that as a hit, so the booklet never
+ *  reached Gemini. This reads the paper whole: joins the paper pages, splits at "Q.n)" in sequence (1, 2, 3 … — a stray "Q.7"
+ *  in running text does not count), then at "a." "b." "c." in sequence, and puts a part's own "(15 marks)" on the row. A
+ *  "short notes" stem turns each item into "Short note on …". Returns null unless the whole shape is there (≥ 4 numbered
+ *  questions, ≥ 8 parts), so a booklet whose text layer is only answers, or a garbled one, still goes to vision. */
+function paperQuestions(pages) {
+  const start = pages.findIndex(p => p.lines.some(l => /^Q\.?\s*1\s*[.)]\s/i.test(l)));
+  if (start < 0) return null;
+  const seen = new Map();                                              // a line on 2+ pages is a running header/footer
+  for (const p of pages.slice(start, start + 8)) for (const l of new Set(p.lines)) seen.set(l, (seen.get(l) || 0) + 1);
+  const chunks = []; let text = '';
+  for (const p of pages.slice(start, start + 8)) {
+    const keep = p.lines.filter(l => (seen.get(l) < 2 || /^\(\s*\d{1,3}\s*marks?\s*\)$/i.test(l)) && !/^(?:section\s+[a-d]|page\s+\d+(?:\s+of\s+\d+)?|\[\d+\])$/i.test(l)
+      && !/learning centre|@\w+\.\w+|https?:\/\//i.test(l));
+    if (keep.length < 4) break;                                        // a scanned answer page ("CamScanner") ends the paper
+    chunks.push({ at: text.length, page: p.page });
+    text += keep.join(' ') + ' ';
+  }
+  const pageAt = i => { let pg = chunks[0].page; for (const c of chunks) if (c.at <= i) pg = c.page; return pg; };
+  // "Q.n)" markers, in sequence
+  const marks = []; let want = 1;
+  for (const m of text.matchAll(/(?:^|\s)Q\.?\s*(\d{1,2})\s*[.)]\s+/gi)) if (+m[1] === want) { marks.push({ at: m.index, end: m.index + m[0].length }); want++; }
+  if (marks.length < 4) return null;
+  const out = [];
+  marks.forEach((mk, bi) => {
+    const block = text.slice(mk.end, bi + 1 < marks.length ? marks[bi + 1].at : text.length).replace(/\s+/g, ' ').trim();
+    // sub-parts "a." "b." … in sequence
+    const subs = []; let L = 0, from = 0;
+    for (;;) {
+      const rx = new RegExp('(?:^|\\s)\\(?' + 'abcde'[L] + '[.)]\\s+(?=[A-Z“"‘\'(])', 'g'); rx.lastIndex = from;
+      const m = rx.exec(block); if (!m) break;
+      subs.push({ at: m.index, end: m.index + m[0].length }); from = m.index + m[0].length; if (++L > 4) break;
+    }
+    const stem = subs.length ? block.slice(0, subs[0].at).trim() : '';
+    const items = subs.length ? subs.map((s, i) => ({ t: block.slice(s.end, i + 1 < subs.length ? subs[i + 1].at : block.length).trim(), at: mk.end + s.end }))
+      : [{ t: block, at: mk.end }];
+    const stemMarks = (stem.match(/\((\d{1,3})\s*[*×x]\s*\d+/) || [])[1] || '';
+    const shortNotes = /\bshort\s+notes?\b/i.test(stem);
+    for (const it of items) {
+      let t = it.t, marks2 = '';
+      const mm = t.match(/\(\s*(\d{1,3})\s*marks?\s*\)\s*\.?$/i) || t.match(/\s(\d{1,3})\s*marks?\s*\.?$/i);
+      if (mm) { marks2 = mm[1]; t = t.slice(0, mm.index).trim(); }
+      t = t.replace(/\s*[|]\s*$/, '').trim();
+      if (shortNotes) t = 'Short note on ' + t.replace(/[.\s]+$/, '');
+      else if (!subs.length && stem === '' && /^answer the following\b/i.test(t)) continue;
+      out.push({ page: pageAt(it.at), question: t, marks: marks2 || stemMarks, words: ((t + ' ' + stem).match(/\b(\d{2,3})\s*words?\b/i) || [])[1] || '', paper: true });
+    }
+  });
+  return out.length >= 8 ? { count: out.length, method: 'paper-v1', questions: out } : null;
+}
+// A paper-parsed question comes from a typed, numbered paper (INV: only paperQuestions() sets `paper`), so it gets a light
+// gate — length, mostly English letters, no Devanagari, no garble run — instead of the line-start heuristics above.
+function cleanPaperQuestion(q) {
+  const s = String(q.question || '').replace(/\s+/g, ' ').trim();
+  if (s.length < 20 || s.length > 1500 || /[ऀ-ॿ]/.test(s)) return null;
+  if ((s.match(/[A-Za-z]/g) || []).length / s.length < 0.7) return null;
+  if (hasGarbleRun(s) || MATHS_RX.test(s) || INSTRUCTION_RX.test(s)) return null;
+  return s;
+}
 function filterFreepassQuestions(qs, paper) {
   const essay = /essay/i.test(paper || '');
   const out = [];
   for (const q of qs || []) {
-    const clean = cleanTextLayerQuestion(q.question, essay);
+    const clean = q.paper && !NOTATION_RX.test(paper || '') ? cleanPaperQuestion(q) : cleanTextLayerQuestion(q.question, essay);
     if (clean) out.push({ ...q, question: clean });
   }
   return out;
@@ -1124,6 +1192,12 @@ if (cmd === 'freepass') {
       c.redo = true; c.freepassDone = true; c.freepassHit = false; c.error = null; c.knownScan = true;
       continue;
     }
+    if (c.freepassDone && c.freepassHit && !c.error && !c.needsManual && !allScans) {   // an old free-pass hit that may be a typed paper read short
+      const mp = path.join(METADIR, sha1(resolve(c.representative).fetchUrl || c.representative) + '.json');
+      let old = null; try { old = JSON.parse(fs.readFileSync(mp, 'utf8')); } catch {}
+      if (paperStale(old)) { const { fetchUrl } = resolve(c.representative); if (fetchUrl) work.push({ c, fetchUrl, reparse: mp, before: old.freepass.count }); }
+      continue;
+    }
     if (c.freepassDone || c.error || c.needsManual) continue;
     const { fetchUrl, note } = resolve(c.representative);
     if (!fetchUrl) { c.resolveNote = note; c.needsManual = true; continue; }
@@ -1138,8 +1212,12 @@ if (cmd === 'freepass') {
 
   let done = 0, hits = 0, errs = 0;
   const t0 = Date.now();
-  await pool(work.slice(0, limit === Infinity ? work.length : limit), conc, async ({ c, fetchUrl }) => {
+  await pool(work.slice(0, limit === Infinity ? work.length : limit), conc, async ({ c, fetchUrl, reparse, before }) => {
+    let oldText = null;
+    if (reparse) { oldText = fs.readFileSync(reparse, 'utf8'); fs.unlinkSync(reparse); }
     const meta = await getPdf(fetchUrl);
+    if (reparse && meta.error) { fs.writeFileSync(reparse, oldText); return; }       // the file is gone today: keep the read we have
+    if (reparse && meta.freepass && meta.freepass.method === 'paper-v1') console.log(`  paper read ${c.representative.slice(-60)}: ${before} → ${meta.freepass.count} questions`);
     c.freepassDone = true;
     c.numPages = meta.numPages || null;
     c.sizeKB = meta.sizeKB || null;
@@ -1174,6 +1252,24 @@ if (cmd === 'freepass') {
   const needVision = fresh.filter(c => c.freepassDone && !c.freepassHit && !c.error).length;
   console.log(`\nprocessed ${done} downloads · free-pass hits ${hits} (covering ${hitDocs} docs) · units needing vision ${needVision} · errors ${errs}`);
   console.log(`cache updated. next: node ocr-pipeline.mjs gemini → validate → emit`);
+  process.exit(0);
+}
+
+if (cmd === 'textpaper') {
+  // Dry diagnostic: what the free text-layer read gives for ONE pdf (local file or url) — the old line-start read next to the
+  // paper read — after the same filter `freepass`/`emit` apply. Writes nothing.   node ocr-pipeline.mjs textpaper <pdf|url> [--paper "Optional …"]
+  const src = args[0];
+  if (!src) { console.error('usage: textpaper <pdf|url> [--paper "<paper>"]'); process.exit(1); }
+  const buf = new Uint8Array(fs.existsSync(src) ? fs.readFileSync(src) : Buffer.from(await (await fetch(src)).arrayBuffer()));
+  const doc = await (await loadPdfjs()).getDocument({ data: buf, isEvalSupported: false, standardFontDataUrl: STANDARD_FONTS, verbosity: 0 }).promise;
+  const pages = [];
+  for (let i = 1; i <= doc.numPages; i++) pages.push({ page: i, lines: linesFromItems((await (await doc.getPage(i)).getTextContent()).items) });
+  const paper = getArg('paper') || 'Optional';
+  const old = extractQuestions(pages), pq = paperQuestions(pages);
+  if (args.includes("--raw")) console.log(pq && pq.questions.map(q => JSON.stringify(q)).join("\n"));
+  const oldClean = filterFreepassQuestions(old.questions, paper), newClean = filterFreepassQuestions(pq ? pq.questions : [], paper);
+  console.log(`${doc.numPages} pages · line-start read ${old.count} → ${oldClean.length} kept · paper read ${pq ? pq.count : 'no paper'} → ${newClean.length} kept`);
+  for (const q of newClean) console.log(`  p${q.page}  ${q.marks ? '[' + q.marks + '] ' : ''}${q.question.slice(0, 150)}`);
   process.exit(0);
 }
 
@@ -2104,7 +2200,8 @@ if (cmd === 'emit') {
     if (!fs.existsSync(mp)) continue;
     const qs = filterFreepassQuestions(JSON.parse(fs.readFileSync(mp, 'utf8')).freepass?.questions, c.paper);
     if (!qs || !qs.length) continue;
-    take(c.members.find(x => x.url === c.representative) || c.members[0], qs);
+    // a paper read (paper-v1) replaces the earlier line-start read of the same booklet ("A. Critically examine … (20 marks)" ≠ the clean text)
+    take(c.members.find(x => x.url === c.representative) || c.members[0], qs, JSON.parse(fs.readFileSync(mp, 'utf8')).freepass?.method === 'paper-v1');
   }
 
   // merge optional questions into optionals.json — UNION with what's already
