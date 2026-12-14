@@ -1879,3 +1879,11 @@ early. A page is now flagged only when the next page has no writing either; the 
 - Hashin asked to see the "keep only VisionIAS" route (delete un-archived files too) — not chosen; nothing is deleted without an Archive copy.
 - Later the same day: GitHub dry run with the backoff still got 429 on playback after 65 min; playback works from Hashin's Mac. A local run listed no matching
   keys in the bucket (not diagnosed; the R2 key was exposed in a terminal read and needs rotating). Hashin chose DECISION-70: prove by CDX digest only.
+
+## 2026-12-14 — Questions stored a page early: cause found, fix built (DECISION-72)
+**Did.** Traced the early page links to short OCR replies (and, less often, a repeated question kept at the earlier page). Added `tools/page-check.mjs`,
+`page-check.yml`, `data/page-fixes.json` (797 suspect copies, 38 moves from 36 of them already on disk), the apply step in `build.js`, INV-33.
+**Verified.** 61 local booklets: 38 moves, none outside the suspect pages; 12 looked at by eye, all right; the reported examples now open on their pages.
+Command test on a local server: moves, records a 404, asks for nothing the second time. `npm run check` 54/54.
+**Not done.** The other 761 copies (1,664 pages): run `page-check.yml` with the default 25 first, open a few of the logged pages, then limit 0. The workflow has
+never run on GitHub. Prevention at OCR time (check each reply against Tesseract before saving).

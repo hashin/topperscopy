@@ -1,0 +1,52 @@
+name: Fix early question pages
+
+# Manual: look at the suspect pages listed in data/page-fixes.json and move each question to the page that prints it (tools/page-check.mjs,
+# DECISION-72). No API and no secrets: it downloads each listed copy's PDF, renders pages with poppler and reads them with Tesseract.
+# Resumable; try it with a small limit first and open a few of the "p.N -> M <url>" lines in the log.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max copies this run (0 = as many as fit in the time limit)"
+        required: false
+        default: "25"
+
+permissions:
+  contents: write
+  actions: write        # to dispatch "Build & deploy" — a GITHUB_TOKEN push does NOT trigger it
+
+concurrency:
+  group: page-check
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      # `ref: main`: the ledger the last run committed, not the commit that was main when this run was queued.
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+      - name: Install poppler and Tesseract
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr
+
+      - name: Look for questions stored before their page
+        env:
+          LIMIT: ${{ github.event.inputs.limit }}
+        run: node tools/page-check.mjs --minutes 300 --limit "${LIMIT:-0}"
+
+      - name: Commit the ledger and deploy
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/page-fixes.json
+          if git diff --cached --quiet; then echo "ledger unchanged"; exit 0; fi
+          git commit -m "page fixes: $(node -e "const l=require('./data/page-fixes.json');console.log(Object.values(l).reduce((s,e)=>s+((e&&e.moves)||[]).length,0)+' questions moved')")"
+          git pull --rebase --autostash
+          git push
+          gh workflow run "Build & deploy" --ref main

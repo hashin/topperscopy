@@ -103,10 +103,10 @@ export async function blankPagesOf(pdf, pages, tmp) {
 
 /* ---------- ledger ---------- */
 // [1,2,3,7] <-> "1-3,7": a long booklet's checked pages fit one short line
-const pack = a => a.reduce((r, n, i) => { if (n !== a[i - 1] + 1) r.push([n, n]); else r[r.length - 1][1] = n; return r; }, [])
+export const pack = a => a.reduce((r, n, i) => { if (n !== a[i - 1] + 1) r.push([n, n]); else r[r.length - 1][1] = n; return r; }, [])
   .map(([s, e]) => (s === e ? s : s + '-' + e)).join(',');
-const unpack = s => String(s || '').split(',').filter(Boolean).flatMap(x => { const [a, b = a] = x.split('-').map(Number); return Array.from({ length: b - a + 1 }, (_, i) => a + i); });
-const union = (a, b) => [...new Set([...a, ...b])].sort((x, y) => x - y);
+export const unpack = s => String(s || '').split(',').filter(Boolean).flatMap(x => { const [a, b = a] = x.split('-').map(Number); return Array.from({ length: b - a + 1 }, (_, i) => a + i); });
+export const union = (a, b) => [...new Set([...a, ...b])].sort((x, y) => x - y);
 
 export function record(ledger, url, pages, blank) {
   const old = ledger[url] || {};
@@ -114,12 +114,12 @@ export function record(ledger, url, pages, blank) {
   const all = union(old.blank || [], blank);
   if (all.length) ledger[url].blank = all;
 }
-export const readLedger = () => { try { return JSON.parse(fs.readFileSync(LEDGER, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return {}; throw e; } };
+export const readLedger = (file = LEDGER) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return {}; throw e; } };
 // one copy per line, sorted: two runs' diffs stay readable and merge
-export function writeLedger(ledger) {
+export function writeLedger(ledger, file = LEDGER, note = NOTE) {
   const lines = Object.keys(ledger).filter(k => k !== '_note').sort().map(k => JSON.stringify(k) + ':' + JSON.stringify(ledger[k]));
-  fs.writeFileSync(LEDGER + '.tmp', '{\n' + ['"_note":' + JSON.stringify(NOTE), ...lines].join(',\n') + '\n}\n');
-  fs.renameSync(LEDGER + '.tmp', LEDGER);
+  fs.writeFileSync(file + '.tmp', '{\n' + ['"_note":' + JSON.stringify(note), ...lines].join(',\n') + '\n}\n');
+  fs.renameSync(file + '.tmp', file);
 }
 
 /* ---------- what to check ---------- */
@@ -148,7 +148,7 @@ export function pending(ledger, today = Date.now()) {
 }
 
 // where the bytes are: the publisher's link, or our mirror / the Internet Archive while that is down (the rule build.js serves by)
-function source(url, mirror) {
+export function source(url, mirror) {
   const f = (mirror.files || {})[url], base = String((mirror._meta || {}).base || '').replace(/\/$/, '');
   if (f && f.origin === 'down' && f.status === 'ok' && f.key && base) return base + '/' + f.key;
   if (f && f.origin === 'down' && f.status === 'archived' && /^\d{14}$/.test(f.wb || '')) return 'https://web.archive.org/web/' + f.wb + 'id_/' + url;
@@ -156,7 +156,7 @@ function source(url, mirror) {
   return m ? `https://drive.usercontent.google.com/download?id=${m[1]}&export=download&confirm=t` : url;
 }
 
-async function download(url, file) {
+export async function download(url, file) {
   const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(300000) });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const buf = Buffer.from(await r.arrayBuffer());

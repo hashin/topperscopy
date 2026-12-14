@@ -38,6 +38,7 @@ npm run check        # ~2 seconds, plain Node, no browser
 |---|---|---|
 | `INV-8` | No framework, module or bundler syntax reaches `assets/app.js` | DECISION-2 |
 | `INV-9` | No external `<script>` in `<head>`; `gtag.js` is injected after `load` + idle | DECISION-3, DECISION-27 |
+| `INV-33` | Every move in `data/page-fixes.json` goes forward by at most 3 pages, and the built copy shows the question on the new page | DECISION-72 |
 | `INV-32` | A ref on a question-paper page, or on a page `data/blank-pages.json` calls blank, is flagged in the shards, and Practice leaves flagged refs out | DECISION-68, 69 |
 | `INV-29` | Static pages carry the Analytics tag and send a `page_view`; `gtag.js` loads only on `topperscopy.hashin.me` | DECISION-58 |
 | `INV-10` | Every path `build.js` writes is gitignored and untracked | DECISION-4 |
