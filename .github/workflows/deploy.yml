@@ -124,6 +124,12 @@ jobs:
           echo "${{ needs.gate.outputs.hash }}" > _site/build-input.txt   # what the next run's gate compares with
           echo "staged $(du -sh _site | cut -f1)"
 
+      # The readable source stays in the repo; only the copies about to be published are minified (DECISION-64, PERF-PLAN-2026-12 R9).
+      # app.js 30.7 -> 18.8 KB gzip, style.css 9.8 -> 6.2, pyq.js 5.8 -> 4.5. A file the tool cannot process is published as it is: a deploy never fails on this.
+      - name: Minify the deployed app.js, pyq.js and style.css
+        continue-on-error: true
+        run: node tools/minify-site.mjs _site
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

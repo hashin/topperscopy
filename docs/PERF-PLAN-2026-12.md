@@ -15,7 +15,13 @@ Line numbers are as of `22ac7e0`. Code moves: find it by the quoted text, and tr
 | R2 | Fonts and icons cache-first in `sw.js` | 30 min | done (452 → 404 → 358 KB per return visit) | — |
 | R3 | Inter cut to weights 400–700, under a new file name | 30 min | done (48.4 → 36.0 KB; boot 434.3 → 422.1 KB) | look at the page before merge |
 | R4 | Practice: check "is this copy's host dead" once per copy | 30 min | done (4× CPU, GS1: 171 → 13 ms; GS4: 129 → 8 ms) | — |
-| R5–R11 | Briefs (§7) | — | not specified | the questions under each |
+| R5 | Fill the dropdowns on first use (§7) | — | todo | — |
+| R6 | Question pages' "See this question" link searches rare words (§7) | — | todo | decided on Hashin's blanket "implement everything" |
+| R7 | PDF URLs out of the boot file (§7) | — | todo | decided on the same instruction |
+| R8 | Practice reads a practice index (§7) | — | todo | decided on the same instruction |
+| R9 | Minify at deploy time only (§7) | — | done, DECISION-64 (app.js 30.7 → 18.8 KB gzip served) | watch the first deploy |
+| R10 | `?q=` fetches the search index without waiting for `copies.json` (§7) | — | todo | — |
+| R11 | Smaller items (§7) | — | todo | — |
 | F1–F2 | Not performance (§8) | 15 min each | done (F1 on Hashin's blanket "implement everything"; F2 dated notes) | — |
 
 Whoever finishes an item updates its row in the same commit.

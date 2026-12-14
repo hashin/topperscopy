@@ -46,7 +46,7 @@ in `package.json`.
 ---
 
 ## DECISION-2 — Vanilla ES5-ish JavaScript. No framework, no bundler, no TypeScript.
-*2025 (origin) · active · cites INTENT-2, INTENT-4*
+*2025 (origin) · active; the "no minifier" half is superseded by DECISION-64 for the deployed copy only · cites INTENT-2, INTENT-4*
 
 **Decision.** `assets/app.js` is one plain script. No build step for the browser.
 
@@ -2450,3 +2450,20 @@ the 42 touches `assets/`, `index.html`, `sw.js`, `build.js`, a source under `dat
 **Rejected.** *A `paths:` filter on `push`* (above). *Hashing `_site`* (the date stamp changes it daily, and the build would still run). *Stable mtimes* (Pages ignores them, audit §3).
 **Reverse if.** A change ever fails to deploy because a file was wrongly inert: remove that pattern from `INERT`, or deploy with `force`. When in doubt leave a file out of `INERT`: the worst case is a wasted deploy, as before.
 `docs/candidates/*.json` and `.claude/launch.json` are deliberately not inert while the deploy still serves them (F1).
+
+## DECISION-64 — The deploy minifies `app.js`, `pyq.js` and `style.css`; the repo keeps the readable source
+*2026-12-14 · active · supersedes the "no minifier" half of DECISION-2 for the deployed copy only · cites INTENT-2, INTENT-8, `docs/PERF-AUDIT-2026-12-14.md` §3, `docs/PERF-PLAN-2026-12.md` R9*
+**What.** After `deploy.yml` stages `_site/`, `tools/minify-site.mjs _site` runs pinned `terser@5.51.4 -c -m` on `assets/app.js` and `assets/pyq.js` and pinned `lightningcss-cli@1.33.0 --minify` on `assets/style.css`, on the staged
+copies only. A file the tool cannot process (npm unreachable, empty or larger output, a script that does not parse) is published as it is; the step is `continue-on-error`, so a deploy never fails on it.
+**Why.** Measured on this repo (gzip level 9): `app.js` 30,720 → **18,789** (99,084 → 53,333 raw), `style.css` 9,795 → **6,230**, `pyq.js` 5,805 → **4,497**: about 16.9 KB less on a first visit, on the files that gate the first
+cards. DECISION-2 said minifying "buys maybe 4 KB" and costs readability; the second half is untouched because the repo, `docs/`, the checks and every maintainer read the source.
+**Tested.** A full click-through (home, search, an opened card, Practice GS2, PYQs, Optionals, Interviews, Submit, About, theme, a `?q=` deep link) of the minified copy and of the source, side by side on local servers: the same
+result at every step, no page error, no console error; a seeded Practice session of 24 questions plus a dead-host card gave byte-identical output on both. The fallback was exercised by accident: with the arguments in the wrong order terser
+failed and both scripts were left unminified while the stylesheet was minified.
+**Not tested.** The real Actions run (needs `npx` to reach npm from the runner; on failure the readable files ship). Nothing about the minified copy has met a real phone.
+**Rejected.** *A source map:* it would add a file nobody downloads until DevTools opens and the GA `data_error` messages are already plain text; stack traces in GA name short identifiers, which is the price. *Minifying `sw.js`, `extract.js`,
+`analyse.js`:* the worker's VERSION is rewritten by perf tools by regex, and the other two load only on the Submit tab (~1.5 KB together). *Committing the minified files:* two copies of the code to keep in step. *Budgets on the minified size:* `tools/check.mjs`
+stays zero-dependency; the `app.js` budget still measures the source (below).
+**Consequence for the budget.** The `app.js` ceiling (30 KB, source gzip) does not measure what visitors download any more (18.8 KB). It is left alone here. Each later change that needs bytes says so in its own commit, as the
+comment above `BUDGETS` has always required (R10 and R8 do).
+**Reverse if.** A minified file ever misbehaves in production in a way the source does not: remove the step (one `continue-on-error` block) and deploy with `force`.
