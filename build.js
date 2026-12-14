@@ -292,7 +292,12 @@ function loadSources() {
   rows.forEach(r => { r.url = mv(r.url); });
   optionals.forEach(o => { o.url = mv(o.url); });
   links.forEach(e => { e.url = mv(e.url); });
-  return { rows, optionals, links, was };
+
+  // Answer pages with nothing written under the question (tools/blank-pages.mjs, DECISION-69), as "<url served>|<page>".
+  const blank = new Set();
+  for (const [u, e] of Object.entries(readJson(path.join(DATA, 'blank-pages.json'), {})))
+    if (u !== '_note') for (const p of e.blank || []) blank.add(mv(u) + '|' + p);
+  return { rows, optionals, links, was, blank };
 }
 
 /* ======================================================================
@@ -606,7 +611,7 @@ function mergeNearDuplicates(list) {   // list: dedupe() output, most-answered f
 }
 
 // -> { <paper>: { questions: [...], fragments: [...] } } for every paper/subject with text
-function dedupeAll(copies) {
+function dedupeAll(copies, blank) {
   const byPaper = {};
   for (const c of copies) {
     if (!c.q.length) continue;
@@ -617,8 +622,18 @@ function dedupeAll(copies) {
   }
   for (const p of Object.keys(byPaper)) {
     byPaper[p] = { questions: mergeNearDuplicates(dedupe(byPaper[p].questions)), fragments: dedupe(byPaper[p].fragments) };
+    markUnanswered(p, byPaper[p].questions, blank);
   }
   return byPaper;
+}
+
+// A ref that is not an answer gets a third element, 1: Practice does not count it. Either its page holds several of one copy's
+// questions, so it is the question paper (an essay answer has one topic at its head; a GS page may carry two sub-parts; DECISION-68),
+// or nothing is written on it (DECISION-69).
+function markUnanswered(paper, questions, blank) {
+  const limit = paper === 'Essay' ? 2 : 3, on = new Map(), key = r => r[0] + '|' + r[1];
+  for (const q of questions) for (const r of new Set(q.refs.map(key))) on.set(r, (on.get(r) || 0) + 1);
+  for (const q of questions) for (const r of q.refs) if (r[1] && (on.get(key(r)) >= limit || blank.has(key(r)))) r[2] = 1;
 }
 
 /* ======================================================================
@@ -764,7 +779,7 @@ function serializeShardPart(name, questions, fragments) {
   const at = new Map(urls.map((u, i) => [u, i]));
   const tails = new Map();
   const rows = list => list.slice().sort(byText).map(q => {
-    const row = [q[0], q[1].map(r => [at.get(r[0]), r[1]]), q[2], q[3], q[4]];
+    const row = [q[0], q[1].map(r => (r[2] ? [at.get(r[0]), r[1], 1] : [at.get(r[0]), r[1]])), q[2], q[3], q[4]];
     const key = q[0].length > LONG_Q && fnv(q[5] + '|' + q[0]).toString(36);
     if (key && !tails.has(key)) {   // a repeated key (same text twice, or a hash collision) just stays whole
       let cut = q[0].lastIndexOf(' ', LEAD_Q);
@@ -869,8 +884,11 @@ function writePracticeIndex(shards, rowsBy) {
   for (const [name, S] of Object.entries(shards)) {
     const ids = [], at = new Map(), q = [];
     for (const r of S.questions) {
-      const refs = r[1].map(([u, page]) => { if (!at.has(u)) { at.set(u, ids.length); ids.push(copyId(u)); } return [at.get(u), page]; });
-      const [u0, page0] = r[1][0], rows = rowsBy.get(u0) || [];
+      // Only the copies that answer it (DECISION-68, 69). Filtered here, not in the app: `row` is a row of the first ref's own file.
+      const answers = r[1].filter(x => !x[2]);
+      if (!answers.length) continue;
+      const refs = answers.map(([u, page]) => { if (!at.has(u)) { at.set(u, ids.length); ids.push(copyId(u)); } return [at.get(u), page]; });
+      const [u0, page0] = answers[0], rows = rowsBy.get(u0) || [];
       const row = rows.findIndex(x => x[0] === r[0] && x[1] === page0);
       if (row < 0) throw new Error('practice index: no row for a question in ' + u0);
       q.push([fnv(r[5] + '|' + r[0]), refs, r[2], r[3] || '', r[4] || '', row]);
@@ -1224,8 +1242,8 @@ function writePyqData(subjects, copyByUrl) {
     const at = new Map();
     const refsOf = x => {
       const seen = new Set(), out = [];
-      for (const q of x.match) for (const [u, page] of q.refs) {
-        if (seen.has(u) || !copyByUrl.has(u)) continue;
+      for (const q of x.match) for (const [u, page, listed] of q.refs) {
+        if (listed || seen.has(u) || !copyByUrl.has(u)) continue;
         seen.add(u);
         if (!at.has(u)) { at.set(u, urls.length); urls.push(u); }
         out.push([at.get(u), page]);
@@ -1560,7 +1578,7 @@ function writeQuestionPages(qList, copyByUrl, nameToSlug, syl) {
       const tSlug = nameToSlug.get(c.t);
       const tLink = tSlug ? `<a href="${SITE}/topper/${tSlug}/">${esc(c.t)}</a>` : esc(c.t);
       const pdf = c.u + (page ? '#page=' + page : '');
-      return `      <tr><td>${tLink}</td><td>${c.r ? 'AIR ' + c.r : '—'}${c.y ? ' · ' + c.y : ''}</td><td>${esc(c.c || '—')}</td><td><a href="${safeHref(pdf)}" rel="nofollow noopener">${page ? 'p.' + page : 'Open PDF'}</a></td></tr>`;
+      return `      <tr><td>${tLink}</td><td>${c.r ? 'AIR ' + c.r : '—'}${c.y ? ' · ' + c.y : ''}</td><td>${esc(c.c || '—')}</td><td><a href="${safeHref(pdf)}" rel="nofollow noopener">${page ? 'p.' + page : 'Open PDF'}</a>${page > 1 && /^https:\/\/drive\.google\.com\//.test(c.u) ? ' (Drive opens at p.1)' : ''}</td></tr>`;
     }).join('\n');
 
     const tags = q.s.map(id => `<span class="tag">${esc(sylLabel(id))}</span>`).join(' ');
@@ -2356,7 +2374,7 @@ function build() {
     linkOnly: copies.filter(c => c.link || c.optional).length
   };
 
-  const byPaper = dedupeAll(copies);
+  const byPaper = dedupeAll(copies, src.blank);
   const syl = loadSyllabus();
   writeTopics(syl);
   let mapped = 0, total = 0, refs = 0;

@@ -2475,6 +2475,57 @@ For GS1–4, Essay, Other and "Any", Practice loads that index and the one quest
 **Rejected.** Splitting every bucket (many more files for no gain); cutting by size inside a prefix (the lookup rule would need a table).
 **Reverse if.** Two-letter searches feel slow: raise `IX_SPLIT_KB` — `split` is read from the head, so no app change.
 
+## DECISION-68 — Practice does not count a question-paper page as an answer; a Drive page link says Drive opens at page 1
+*2026-12-14 · accepted · cites INTENT-26*
+**Decision.** (1) `markListed()` in `build.js`: when one page holds several of one copy's questions (≥ 2 for Essay, ≥ 3 otherwise) those refs get a third
+element, `1`, in the shard. Practice (`nextPracticeQ`) drops flagged refs, and a question with none left is not offered; `writePyqData()` leaves them out of the
+PYQ answers too. Search, the Questions view, cards and the static pages are unchanged. (2) A link to page > 1 of a `drive.google.com` copy reads
+"… (Drive opens at p.1)" in the app and on `question/` pages. In the app the note is added when the link gets its URL (DECISION-65).
+**Why.** The OCR reads only the printed question, never whether anything was written under it, so a booklet's question paper counted as answered. Seen on real
+pages: Lukmaan essay test p.3 (8 topics, "write TWO"), a Vajiram Ethics paper on p.51. 7,049 refs flagged; Practice stops offering 635 of 1,142 essay topics
+and 538 other questions. Drive: `#page=`, `?page=`, `/preview#page=`, `/view#:0.page.8`, `viewerng`, `docs.google.com/viewer` all open page 1 (or nothing).
+**Rejected.**
+- *Our own pdf.js viewer reading Drive's download URL.* Built and removed. `drive.usercontent.google.com/download` answers `curl` with `access-control-allow-origin: *`
+  and ranges, but a request carrying `Sec-Fetch-Site: cross-site` — every browser adds it — gets 403. Test from a browser, never `curl`, for this.
+- *The same viewer on the Drive API* (`files/<id>?alt=media&key=…`). Official and CORS-enabled, but needs an API key Hashin would create; not tested.
+- *A Cloudflare Worker proxying Drive.* A backend in the request path, and the publisher's file would flow through us.
+- *Removing flagged refs from the data.* They are still true as "this booklet lists the question", which search should find.
+**Cost.** A booklet whose typed paper is read whole (DECISION-60) has every ref flagged though the candidate answered most; those answers are hidden from Practice.
+**Not caught.** A booklet that prints one question per answer page and was left blank: one ref per page looks like an answer. Only looking at the page tells.
+**Open — the handwriting step (not built).** Detect *presence*, not transcribe: 126,370 (copy, page) pairs to check. (a) Blank pages: render below the question at
+low dpi and measure ink — no API; threshold untested. (b) Essays and typed papers: find the page each answer starts on by its handwritten number/title
+(a `HEAD_PROMPT`-like read), and move the ref there — 669 of 985 essay copies have a flagged page. Start with a sample checked by eye.
+**Reverse if.** A page-level presence read exists: then flag from what was seen on the page and drop the count rule.
+**Enforced by.** INV-32.
+
+**With DECISION-66.** Practice now picks from `data/practice-<paper>.json`, so `writePracticeIndex()` leaves flagged refs out there, and drops a question with none left. It cannot be done in the app: `row` points into the first ref's own `data/cu/` file. The app's own filter stays for the shard paths (Optional, and the fallback when the index or a text file fails).
+
+## DECISION-69 — A blank answer page is found by its ink, and Practice does not count it
+*2026-12-14 · accepted · cites INTENT-26; closes the gap DECISION-68 left*
+**Decision.** `tools/blank-pages.mjs` renders each page a question is anchored to at 50 dpi, binarises it against the local paper shade, removes long ruled lines,
+and measures dark pixels between 35 % and 93 % of the height. At most 0.1 % is blank (1.2 % until the first run on GitHub, see **Amended**). Results go to `data/blank-pages.json` (committed; one line per copy);
+`build.js` gives those refs the same third element `1` as question-paper refs, so Practice and the PYQ answers skip them and `app.js` does not change.
+DECISION-68's count rule stays: a printed question paper is full of ink, so this measure cannot replace it. `blank-pages.yml` runs the tool, off until a variable is set.
+**Measured.** 21 GS and optional booklets, labelled by eye before looking at the numbers: 394 question pages. All 23 with no answer at all were flagged, none of the
+others. Highest flagged ink 0.008, lowest written 0.022. 12 pages that are a full printed case study, answered on a later page, read as written (right for that question).
+The threshold was chosen on the same sample, so these numbers are optimistic.
+**Amended 2026-12-14, after a 25-copy run on GitHub.** It flagged 7 pages; by eye, 4 are blank, 2 only copy out the question's given data (0.0014, 0.0025) and 1
+holds a started answer, a diagram and two equations (0.0031). The last three are one Mathematics booklet, a subject the sample did not have. The limit went from
+1.2 % to 0.1 % and those three were taken off the ledger. At 0.1 % no page seen with writing on it is flagged, and 22 of the 27 pages seen truly blank are: the other
+5 (ink or show-through, up to 0.8 %) would now be missed. Ledger entries already made for them stay, having been checked by eye. Skipping Mathematics was
+rejected: a short answer in any subject would still have been called blank. The new limit is fitted to few pages.
+**Guards.** A page almost white all over (< 0.2 % of the whole page; a sample blank shows ≥ 1.1 %, its printed question) is a failed render, not a blank answer.
+A page that will not render is never flagged.
+**Not caught / limits.** An unanswered printed case-study page always reads written. A blank page struck through with a diagonal line or carrying a heavy watermark can read
+written. Very faint handwriting could read blank; none seen. **Essay copies are left out**: an essay often starts on the page after its topic, and only 4 question pages
+in the sample could test it.
+**Rejected.**
+- *Asking Gemini whether a page is answered.* About 128,000 pages against ~1,060 free requests a day, for a question ink answers.
+- *Removing the booklet's printed template first.* Made no difference on the sample and needs every page rendered, not only the question pages.
+- *Running it inside the OCR pipeline.* It must also cover upsckata's and already-read copies, which the OCR never downloads again.
+**Cost.** The first pass downloads each copy once: about 120 GB on GitHub's runners and the publishers' servers (estimate).
+**Reverse if.** Spot-checks of a real run find written pages flagged: raise nothing, lower `BLANK_AT_MOST`, delete the ledger entries and let the run redo them.
+**Enforced by.** INV-32, INV-14 (the tool's copy id), INV-11.
 ## DECISION-70 — R2 release proves an Archive copy by its fingerprint alone (amends DECISION-37)
 
 **Context.** DECISION-37 deletes a non-VisionIAS file from R2 only after (1) the Internet Archive's CDX index lists a 200 capture whose digest equals our

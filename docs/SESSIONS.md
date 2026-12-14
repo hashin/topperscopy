@@ -1834,6 +1834,35 @@ R5–R11, F1, F2 not started: R6–R9 and F1 need Hashin's answers first (the br
 **Did.** The Interviews tab now reads `data/interview-rows.json` — the list packed as one header + rows (trailing nulls dropped). `interview-list.json` is unchanged for the public data link, `update-hero.mjs` and any `app.js` cached before this (so no old-cache breakage). INV-13 proves the two agree. Plan status table: R6 (skipped) and R11 rows added; R0/R1 rows updated after the live check.
 **Verified.** Interview list 164,963 → 155,625 bytes gzip (192.7 KB before R11; the audit's target was 156); `npm run check` 52/52; locally the tab shows 25 cards, the year filter narrows them, an opened card shows its transcript and Telegram link, no page errors.
 
+## 2026-12-14 — Drive page links; Practice showing unanswered questions (DECISION-68)
+**Asked.** Page links into Google Drive copies open at page 1: fix. Practice shows questions no topper answered: see how to read handwriting to stop that.
+**Did** (branch `drive-page-practice`, from `origin/main`). Practice skips question-paper pages; Drive page links say Drive opens at p.1.
+**Not fixed.** Drive still opens at page 1: no URL form jumps, and our own viewer is blocked by Google for browsers (needs a Drive API key to retry).
+**Verified.** `npm run check` 49/49. Local preview: 40 Practice draws each for Essay, GS2, GS4, Optional; every Drive later-page row carried the note (230 of 230).
+Two flagged pages opened in Drive: both question papers.
+**Not done.** Handwriting/blank-page reading (plan in DECISION-68). Nothing committed. Static pages still count listed refs in their answer totals.
+**Lesson.** `curl` got CORS headers Google refuses to browsers. Prove a cross-origin fetch in a browser before building on it.
+
+## 2026-12-14 — Blank answer pages no longer count in Practice (DECISION-69)
+**Asked.** After a report on a prototype: "Yes, build it".
+**Did.** `tools/blank-pages.mjs`, `data/blank-pages.json` (seeded with the 21 sample booklets already downloaded: 23 blank pages), `blank-pages.yml` (off by default),
+`build.js` flags those refs, INV-32 and INV-14 extended, the ledger kept out of the deploy. Built on top of the uncommitted question-page change from branch
+`drive-page-practice`, renumbered to DECISION-68 because `main` had already taken its number.
+**Verified.** `node build.js && npm run check` 49/49. The tool's functions on the sample PDFs give the ledger again (394 pages, 23 blank); against the eye labels: 23 of 23,
+no false flag. The command run in a throwaway copy with sample PDFs served locally: flags, records a 404, asks for nothing the second time. Local preview, Practice,
+Public Administration: a question with 6 copies lists 5 toppers, the blank one gone; no console errors.
+**Not verified.** The command against real publisher links (including Drive) and the workflow on GitHub. Essay copies. Faint scans.
+
+Then rebased onto `main` after #80 and #81: links now arrive after the card renders, so the Drive note is added with the URL; the tool reads `data/cu/`;
+my entries became DECISION-68/69 and INV-32.
+
+Rebased again after #82–#84: Practice now picks from `data/practice-<paper>.json`, so flagged refs are left out when that file is written (not in the app,
+whose `row` belongs to the first ref's file), and INV-31 compares it with the shard's answering refs. Verified: 53/53; the tool test as above; in a local preview a
+GS4 question whose first copy is flagged shows its own text and its 13 answering toppers of 34, no console errors.
+
+## 2026-12-14 — First blank-page run on GitHub; limit lowered (DECISION-69 amended)
+**Did.** Ran `blank-pages.yml` with limit 25: 283 pages read, 7 flagged, 4 copies unreadable (two VisionIAS 403, two "not a PDF"). Looked at all 7: 4 blank, 2 with only
+the given data copied, 1 with a started answer (all three in one Mathematics booklet). Lowered `BLANK_AT_MOST` from 0.012 to 0.001 and took those three off the ledger.
 ## 2026-12-14 — R2 breakdown; release job stuck on archive.org 429s
 
 - R2: 45.70 GB / 3,750 files. VisionIAS 14.67 GB (kept), NextIAS 14.84, ForumIAS 13.28, the rest ~3 GB. Already released: 44.64 GB.
