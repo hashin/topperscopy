@@ -2422,3 +2422,13 @@ forumias.com) + `emit` restored 28/28/28/27 with none of the junk rows. Restored
 - *Skipping Gemini for any booklet that has a paper read.* A paper read has a different failure mode (it only exists where the PDF carries a text layer); the protection belongs where the old list is replaced.
 - *Keying on the booklet's URL in a list.* The flag travels with the data, so a new typed-paper booklet is protected without a code change.
 **Reverse if.** A booklet's paper read is wrong (a PDF re-uploaded with another paper): remove its rows' `paper` flag, or run `emit --force` for it.
+
+## DECISION-63 — `deploy.yml` stops before building when nothing the site is built from changed (PERF-AUDIT-2026-12-14 R1)
+**What.** `deploy.yml` stops before building when `tools/deploy-inputs.mjs` (a hash of every tracked file except a short list `build.js` never reads and the deploy never copies, with `pdf-mirror.json` reduced to the links it yields)
+equals the hash the live site serves at `/build-input.txt`. Inputs `force` and `indexnow_all` always deploy. **Why.** 42 of 95 deploys (2026-11-30 → 12-14) changed no input; each gave every file a new ETag (GitHub Pages stamps unpack time),
+so returning visitors re-downloaded ~0.46 MB and the CDN went cold. Of the 42, 24 were dispatched by other workflows, and a `paths` filter on `push` would have caught about 14.
+**Tested.** T1: `004e388`/`58a41ad` and `cfe12ca`/`92893d7` hash equal, `4472c5a`/`004e388` and `e0628ec`/`cfe12ca` differ. T2: replay over the 99 successful runs listed on 2026-12-14 (history unshallowed): **skip 45, deploy 54**;
+no skipped example touches `assets/`, `index.html`, `sw.js`, `build.js` or a source `data/` file. T3: the YAML parses. **Not tested.** T4 (needs GitHub, after merge): the merge's own run must deploy (no `build-input.txt` live yet), the live file must then equal
+`node tools/deploy-inputs.mjs origin/main`, the next no-input run must stop at `gate` with "not deploying", and `-f force=true` must deploy. **Rejected.** *`paths` filter* (above); *hashing `_site`* (the date stamp changes it daily, and the build would still run);
+*stable mtimes* (Pages ignores them, audit §3). **Reverse if.** A change ever fails to deploy because a file was wrongly inert: remove that pattern, or deploy with `force`.
+Consequence, intended: "updated <date>" on `toppers.html`, JSON-LD `dateModified`, `llms.txt` and `dataset/` stay at the day the data last changed.

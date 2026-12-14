@@ -21,7 +21,7 @@ an ADR to `docs/DECISIONS.md` for any non-obvious choice, and `npm run check` mu
 
 | Command | Does |
 |---|---|
-| `node build.js` | Regenerates everything below (~3 s, zero deps). Precondition for the check. |
+| `node build.js` | Regenerates everything below (~65 s, zero deps). Precondition for the check. |
 | `npm run check` | `tools/check.mjs` — every invariant + gzip budget, ~2 s, no browser. |
 
 ## Do not open these with a file reader — large, generated, gitignored
@@ -158,7 +158,7 @@ Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with �
 1. Edit a source file (table above). 2. `node build.js && npm run check`. 3. Commit only the source file(s) —
 generated files are gitignored. 4. Push; `deploy.yml` rebuilds and redeploys in ~1–2 min.
 
-**Deploy:** `.github/workflows/deploy.yml` — checkout → `node build.js` → rsync the servable subset into
+**Deploy:** `.github/workflows/deploy.yml` — a `gate` job stops the run when nothing the site is built from changed (`tools/deploy-inputs.mjs`, DECISION-63); `-f force=true` overrides. Then checkout → `node build.js` → rsync the servable subset into
 `_site/` (excludes `.git`, `.github`, `tools/`, docs, the maintainer scripts and the big source files) →
 GitHub Pages (`build_type: workflow`). **Moderation:** `moderate.yml` — a collaborator adds `approved` to a
 submission issue → `.github/scripts/apply-submission.mjs` writes to the source files → `node build.js`
