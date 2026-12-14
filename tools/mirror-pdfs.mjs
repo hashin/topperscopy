@@ -378,6 +378,9 @@ if (cmd === 'release') {
     if (sha256(buf) !== e.sha256) return { no: 'R2 object does not match its recorded sha256' };
     const c = await capture(u, b32(crypto.createHash('sha1').update(buf).digest()));
     if (!c.ts) return { no: c.any ? 'the Archive holds a different version of the file' : 'no 200 capture in the Archive index' };
+    // The CDX digest is the SHA-1 of the archived bytes: a match with our R2 copy's SHA-1 proves the Archive holds this exact file. archive.org
+    // refuses the playback fetch from GitHub's runners (HTTP 429, 2026-12-14), so it is skipped unless IA_PLAYBACK=1 (DECISION-70).
+    if (process.env.IA_PLAYBACK !== '1') return { ts: c.ts };
     await iaWait();
     const p = await probe(`${WB}/web/${c.ts}id_/${u}`);
     return p.up ? { ts: c.ts } : { no: 'capture does not play back (' + p.why + ')', busy: /HTTP (429|5\d\d)|timeout/.test(p.why) };

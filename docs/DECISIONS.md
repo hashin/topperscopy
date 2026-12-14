@@ -2474,3 +2474,17 @@ For GS1–4, Essay, Other and "Any", Practice loads that index and the one quest
 **Cost.** Typing a two-letter prefix of a split bucket (`co`, `in`, `re`) fetches 1 + ~23 small files; a three-letter word reads one. About +250 bytes of `app.js`.
 **Rejected.** Splitting every bucket (many more files for no gain); cutting by size inside a prefix (the lookup rule would need a table).
 **Reverse if.** Two-letter searches feel slow: raise `IX_SPLIT_KB` — `split` is read from the head, so no app change.
+
+## DECISION-70 — R2 release proves an Archive copy by its fingerprint alone (amends DECISION-37)
+
+**Context.** DECISION-37 deletes a non-VisionIAS file from R2 only after (1) the Internet Archive's CDX index lists a 200 capture whose digest equals our
+file's SHA-1 and (2) that capture plays back. From 2026-12-09 archive.org answered step 2 with HTTP 429 from GitHub's runners every night; a dry run on
+2026-12-14 paused 5+10+20+30 min and was still refused. 1,653 files (23 GB) that the Archive already holds were stuck in R2.
+
+**Decision (Hashin, 2026-12-14).** Step 1 is enough: the CDX digest is the SHA-1 of the bytes the Archive stored, so a match proves it holds this exact
+file. Playback is skipped unless `IA_PLAYBACK=1`. Everything else stands: VisionIAS stays in R2; a file with no matching capture stays; the R2 object's
+sha256 is re-checked before the proof.
+
+**Risk accepted.** A capture that is indexed but cannot be served. Rare; the copy still links to the publisher while its link is up, and that is when release runs.
+
+**Rejected.** Running release from Hashin's Mac (works, but needs R2 keys on a laptop and a manual run); a cloud session (same datacenter block, and keys).

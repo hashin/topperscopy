@@ -1842,3 +1842,5 @@ R5–R11, F1, F2 not started: R6–R9 and F1 need Hashin's answers first (the br
 - Fix (DECISION-37 amendment): on a refusal the run pauses 5/10/20/30 min, doubles the gap between requests (3 s start, 20 s max), retries the same file;
   stops only after 4 pauses in a row or near its 100-minute budget. Concurrency 1. Logic replayed with a fake `prove()`; not yet run against the real Archive.
 - Hashin asked to see the "keep only VisionIAS" route (delete un-archived files too) — not chosen; nothing is deleted without an Archive copy.
+- Later the same day: GitHub dry run with the backoff still got 429 on playback after 65 min; playback works from Hashin's Mac. A local run listed no matching
+  keys in the bucket (not diagnosed; the R2 key was exposed in a terminal read and needs rotating). Hashin chose DECISION-70: prove by CDX digest only.
