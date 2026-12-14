@@ -1910,3 +1910,8 @@ never run on GitHub. Prevention at OCR time (check each reply against Tesseract 
 **Did.** Full run on GitHub: 12,434 asked, 8,406 tagged, 4,028 no topic. Spot-checked 28 GS tags: mostly right; GS1 "no topic" is mostly questions filed under the wrong paper.
 Fixed 769 lost tags (topic per paper, DECISION-72 amendment) on branch `syl-per-paper`. **Found.** `npm run check` fails: `practice-gs1.json` 202.7 / 200 KB gzip, because more questions carry topics (a topic table would give 198.3).
 Hashin chose to raise the practice-index budget to 220 KB (tools/check.mjs). **Not done.** The 2,009 re-asks (after merge).
+
+## 2026-12-14 — VisionIAS booklets moved to the paper their questions show (DECISION-74)
+**Asked.** "Fix the questions filed under the wrong GS paper." **Found.** 1,018 GS copies' questions mostly fit another paper; 714 were VisionIAS booklets labelled GS1 because the import could not tell GS papers apart.
+**Did** (branch `visionias-papers`). Test-level vote; 818 copies relabelled in `link-copies.json` and `ocr-questions.csv` (only the paper field). **Verified.** Diff touches 818 × 2 JSON lines and 14,124 CSV rows; 8 low-margin tests read by eye; build 33,720 distinct (349 merged), 25,781 mapped; check 54/54.
+**Not done.** 103 split tests; ~378 per-copy flags in other sources (false positives among them). Re-run `syllabus-text.yml` after merge: 2,464 questions are untagged in their new paper.
