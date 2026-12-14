@@ -2401,6 +2401,8 @@ the parser, nothing about the model. Test cases with known answers: Rajeshwari S
 - *Using `HEAD_PROMPT` for every optional booklet.* A printed-question booklet's answers would be read as headings; the opt-in list is the guard.
 **Reverse if.** A real run of `redo_handwritten` on the two test booklets returns answer text as questions (then tighten the prompt, or drop the mode and type these in).
 **Open.** 12 more handwritten-heading booklets (list in `docs/OCR-GAPS.md`); Sadaf's Tests 2, 3, 5 are next by hand. The first real run decides whether the others need typing at all.
+**Amendment 2026-12-14.** Sadaf's Tests 2, 3 and 5 were typed in as well (19 questions each, `manual: true`); Test 2 writes the marks at the right of each heading and they are recorded, Tests 3 and 5 write none, so
+theirs are left blank rather than inferred from the exam's format. 9 handwritten-heading booklets remain (OCR-GAPS row 1).
 
 ## DECISION-62 — A typed-paper read is protected: `emit` keeps committed `paper` rows against any other read (after the 2026-12-13 nightly)
 **What.** A question that DECISION-60's paper read (`paper-v1`) produced is written to `data/optionals.json` with `paper: true`. In `emit`, for an entry that has such rows:

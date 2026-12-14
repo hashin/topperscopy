@@ -1762,6 +1762,17 @@ record is `repaired`, and the nightly cache has none of the paper reads.
 `node build.js && npm run check`: see the PR.
 **Not verified.** A real nightly run. Check the four after the next one (`ocr: gemini vision pass` commit): they should still be 28/28/28/27.
 
+## 2026-12-14 — Sadaf's PSIR Tests 2, 3 and 5 typed in (handwritten headings)
+**Asked.** "Yes, type in Sadaf's Tests 2, 3 and 5" (the next step of DECISION-61).
+**Did.** Read the top 20 % of every page of the three booklets (80 dpi strips, 52 pages each; taller crops for the nine headings that run past the strip) and typed in the 57 questions, 19 per booklet (`manual: true`,
+`data/optionals.json`). They replace the OCR's earlier rows for those copies (Test 2: 3, Test 3: 5, Test 5: 1; all three kinds of page number agree with the old rows where the OCR had them). Test 2 writes the marks at the right of
+each heading (10 / 15 / 20) and they are recorded; Tests 3 and 5 write none, so theirs stay blank. Test 4 was not touched (it was not among the four booklets downloaded for #64).
+**Verified.** Strips read by eye; page numbers checked against the label of each tile; 19 questions per booklet, sorted by page, no duplicate text. `emit` against a scratch cache holding the OCR's old rows for the
+three copies, plain and `repaired`: `optionals.json` unchanged both times (my first run of this test was vacuous, `emit` had crashed on a missing `pdfjs-dist` because I had already removed the symlink; I re-ran it with the
+module present and the `folded questions into 3 entries` line printed).
+**Not verified.** The transcription is mine, from 80–90 dpi crops of handwriting: a misread word is possible, most likely in the long Test 2 headings (p38, p41, p45) and the Test 3 p33 sentence ("a real challenge to in
+conceptualizing", copied as written). No second reader. Whether a real model reads these (the `redo_handwritten` run) is still untested.
+
 ## 2026-12-14 — Performance audit of the live site, and a plan for the sessions that implement it
 **Asked.** "Do a thorough testing of the project … and also the real time performance of the website … suggest me all the changes … just the performance of the website."
 Then: document the suggestions for other sessions (Sonnet 5.5) to implement, R1–R4 completely, with a prompt to start one.
