@@ -3,7 +3,7 @@
 Audited at `78ace72` against https://topperscopy.hashin.me. Follows `PERF-AUDIT-2026-10-03.md`, whose fixes
 (DECISION-25/26/27) are all live. Question asked again: *the number of questions has grown — is it affecting load time?*
 
-**Short answer.** The **first paint is not affected** — it depends only on `copies.json`, which has been flat at 188 KB gzip
+**Short answer.** The **first paint is not affected** — it depends only on `copies.json`, which has been flat at 188 KB gzip [2026-12-14 note: now 303 KB as served]
 for two weeks. **Search on a first visit is affected, linearly**: a search needs every question shard (1.5 MB gzip), and
 that is growing ~19 KB/day. On a mid-range phone on slow 4G a cold search takes **11 s** to complete today; each further
 100 KB adds ~0.5 s. Repeat visits are fast (13 KB, ~1 s) thanks to the service worker. Three cheap fixes below take seconds

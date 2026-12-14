@@ -197,7 +197,7 @@
   /* ---------- the search index (DECISION-33) ---------- */
   function ensureIx() {
     if (IX || IX_ERR || LOADS[IX_HEAD]) return;
-    load(IX_HEAD, IX_RETRIED).then(function (d) { IX = d; rerenderSoon(); }, ixFail);
+    load(IX_HEAD, IX_RETRIED).then(function (d) { IX = d; terms().forEach(function (t) { if (d.keys.indexOf(ixKey(t)) >= 0) ixFile(ixKey(t)); }); rerenderSoon(); }, ixFail);   // ?q= link: buckets start before copies.json lands (R10)
   }
   function ixFail(e) {
     IX_ERR = true; track('data_error', { message: 'index ' + String(e && e.message || e).slice(0, 100) }); rerender();

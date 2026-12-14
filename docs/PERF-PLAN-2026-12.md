@@ -16,7 +16,8 @@ Line numbers are as of `22ac7e0`. Code moves: find it by the quoted text, and tr
 | R3 | Inter cut to weights 400–700, under a new file name | 30 min | done (48.4 → 36.1 KB; before/after screenshots in the PR) | look at the page before merge |
 | R4 | Practice: check "is this copy's host dead" once per copy | 30 min | done (GS1 click at 4×: 188 → 8 ms on this machine) | — |
 | R5–R11 | Briefs (§7) | — | not specified | the questions under each |
-| F1–F2 | Not performance (§8) | 15 min each | todo | F1: say yes |
+| R10 | `?q=` link: buckets before `copies.json` | — | done in part: buckets only; `rows_` tables still wait for `copies.json` (app.js bytes) | — |
+| F1–F2 | Not performance (§8) | 15 min each | F2 done; F1 todo | F1: say yes |
 
 Whoever finishes an item updates its row in the same commit.
 

@@ -56,7 +56,7 @@ bundler also adds a build step between "edit a file" and "see it work", which ma
 maintained in occasional sessions.
 
 **Rejected.** React/Preact (bundle cost, no benefit — this UI is a list and a dialog). A bundler for
-minification alone (`app.js` is 23.8 KB gzipped as-is; minifying buys maybe 4 KB and costs
+minification alone (`app.js` is 23.8 KB gzipped as-is; minifying buys maybe 4 KB [2026-12-14 note: measured 12 KB gzip, 30.6 → 18.7 KB with terser; see PERF-PLAN R9] and costs
 readability in a file that future sessions must read to understand).
 
 **Reverse if.** `app.js` passes ~40 KB gzipped and the complexity is genuinely structural rather

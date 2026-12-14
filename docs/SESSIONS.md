@@ -1806,3 +1806,7 @@ R3: home page at 412 and 1280 px before/after differ in 59 and 1 pixels (>24/255
 **Not done / not verified.** R0 not run against the live host (no Chrome channel here, and it would count in GA). R1's T4 needs GitHub after merge. R2's `claim.cjs` check and an offline reload not run. R4's Practice dead-answer ordering was not compared before/after by eye.
 R5–R11, F1, F2 not started: R6–R9 and F1 need Hashin's answers first (the briefs say so), and R10 needs bytes in `app.js` that only R9 or trimming can free.
 
+
+## 2026-12-14 (later) — F2 and part of R10
+**Did.** F2: dated notes on DECISION-2, the 2026-10-04 audit, and `sizes.mjs` now names `topics.json`. R10 (partial): when `ix-head.json` arrives on a `?q=` link, the term buckets start at once (app.js 30,683 / 30,720). **Verified.** On a 200 KB/s, 150 ms link, `?q=ethics`: `et.json` finished at 1.79 s, `copies.json` at 2.73 s, no file requested twice, no page errors; check 48/48.
+**Not done.** R10's `rows_` prefetch (needs bytes), R11, R5, R6–R9, F1.
