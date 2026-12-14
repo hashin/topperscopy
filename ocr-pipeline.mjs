@@ -746,6 +746,24 @@ function salvageGeminiQuestion(raw, essay) {
   return s;
 }
 
+/** A question read from the HANDWRITTEN heading of an answer (`rec.hand`, HEAD_PROMPT, DECISION-61). The two cleaners above demand ≥ 6 words
+ *  (or ≥ 30 characters) because a printed-question read can also return a stray line of the answer; a heading read cannot, the model was told
+ *  to return only the text next to a question number — and a Short Note title ("Feminist Theory of State.", "Affirmative Action.") is 2–5 words.
+ *  So: strip a label and trailing marks the model kept, and accept ≥ 2 words that read as English. Rows from here carry `salvaged: true`. */
+function cleanHeadingQuestion(raw) {
+  let s = String(raw || '').replace(/\s*<{1,3}\s*CUT\s*>{1,3}\s*$/i, '').replace(/\\n/g, ' ').replace(/[ऀ-ॿ]+/g, ' ').replace(/```(?:json)?/gi, '').replace(/\s+/g, ' ').trim()
+    .replace(/^(?:Q(?:ue(?:stion)?)?[\s.\-]*\d{1,2}|\d{1,2})\s*[.)]?\s*(?:\(\s*[a-e]\s*\))?[\s.:)\-]+(?=["“'‘A-Za-z])/i, '')   // "Q-1(a) " / "2) " the model kept
+    .replace(/\s*\(\s*\d{1,3}\s*(?:marks?)?\s*\)\s*$/i, '').trim();                                   // trailing "(10)" — a "(150 words)" limit stays
+  if (/^[a-z]/.test(s)) s = s[0].toUpperCase() + s.slice(1);
+  if (s.length < 8 || s.length > 900 || /^none\b/i.test(s)) return null;
+  if (RUBRIC_RX.test(s) || INSTRUCTION_RX.test(s) || MATHS_RX.test(s)) return null;
+  if ((s.match(/[A-Za-z]/g) || []).length / s.length < 0.6) return null;
+  const toks = s.split(/\s+/).filter(w => /[A-Za-z]/.test(w));
+  if (toks.length < 2 || hasGarbleRun(s)) return null;
+  if (/\b(?:i think|in my opinion|firstly,|secondly,|to conclude|as per me|according to me)\b/i.test(s)) return null;
+  return s;
+}
+
 /** `freepass` reads whatever pdf.js finds in a PDF text layer and runs the old
  *  extractQuestions() heuristic — no quality gate. That is fine for GS/Essay
  *  booklets but on optional-subject copies (Mathematics especially) and on
@@ -886,6 +904,7 @@ function questionsFromOcr(text, pageNo, opts = {}) {
       }
       let q = cleanGeminiQuestion(chunk, essay, gs4), salvaged = false;
       if (!q && opts.salvage !== false) { q = salvageGeminiQuestion(chunk, essay); salvaged = !!q; }
+      if (!q && opts.hand) { q = cleanHeadingQuestion(chunk); salvaged = !!q; }                // a handwritten-heading read: short titles are real (DECISION-61)
       if (q) out.push({ page: pageNo, question: q, salvaged, marks: (chunk.match(/\b(\d{1,3})\s*marks?\b/i) || [])[1] || '', words: (chunk.match(/\b(\d{2,3})\s*words?\b/i) || [])[1] || '' });
     }
     return out;
@@ -1044,6 +1063,21 @@ const WHOLE_PAGE_PROMPT = [
   'Keep each question\'s own number, every sub-part "(a) …", "(b) …" inside that question\'s string, and its marks / word limit.',
   'Join separate numbered questions with " || ". Instructions, headers and marks tables are not questions.',
   'If the page has no printed question, use exactly: NONE',
+  'Output ONLY a raw JSON array of strings — one entry per image, in order. No markdown, no code fence, no commentary.'
+].join(' ');
+
+/* For booklets whose question is HANDWRITTEN at the head of each answer (DECISION-61): Level Up IAS Sociology Test 1, Shubhra Ranjan's
+ * PSIR crash-course copies by some candidates, some NextIAS Maths copies. GEMINI_PROMPT tells the model to ignore every handwritten
+ * word, which is right for the other 99 % of booklets and blind for these. Used only for booklets queued with `redo --handwritten`.
+ * What tells a heading from the answer under it is the question number in the left margin ("Q-1(a)", "Q.2(b)", "3)") and the marks in
+ * brackets at the right edge of the same line; an answer page has neither. Not run against the API when written (no key in the session):
+ * the test cases are the typed-in copies (Rajeshwari Suve's Sociology Test 1, 19 questions; Sadaf Choudhary's PSIR Test 1, 19). */
+const HEAD_PROMPT = [
+  'Each image is the top of a page from a UPSC Mains answer booklet. The candidate has HANDWRITTEN the exam question at the head of the first page of each answer, and then written the answer below it.',
+  'A page that STARTS an answer has a question number in the left margin of its first line (for example "Q-1(a)", "Q.2(b)", "Q 3", "4)"), usually with the marks in brackets ("(10)", "(15)") at the right edge of that same line. The question is the handwritten text next to that number; it may run over several lines, and it ends where the answer begins (a new paragraph, often after a small gap).',
+  'For such a page return the question exactly as written: do NOT include its number or its marks, keep a word limit such as "(150 words)" and any quotation with its author, and correct nothing. Write short-note titles ("Feminist Theory of State.") as they stand.',
+  'A page with NO question number in the left margin is the continuation of an answer, a cover, a marks table or an instructions page: use exactly NONE. Never return a sentence of the answer as the question.',
+  'If the question runs off the bottom of the image, end that string with the marker <<CUT>>. If a printed (typed) question is present instead, transcribe that.',
   'Output ONLY a raw JSON array of strings — one entry per image, in order. No markdown, no code fence, no commentary.'
 ].join(' ');
 
@@ -1750,7 +1784,8 @@ if (cmd === 'gemini') {
     // whole-page reads and retries of unread pages go in one job; a page found later to be a question paper joins the list
     let why = null;
     const whole = [...new Set([...d.qp, ...d.cut])].filter(p => !(rec.wholePages || []).includes(p));
-    if (whole.length && !rec.wholePage) { rec.wholePages = [...(rec.wholePages || []), ...whole].sort((a, b) => a - b); rec.wholeDone = false; repairs.whole++; why = 'whole'; }
+    // (not for a handwritten-heading booklet: WHOLE_PAGE_PROMPT ignores handwriting and would read its headings as nothing)
+    if (whole.length && !rec.wholePage && !rec.hand) { rec.wholePages = [...(rec.wholePages || []), ...whole].sort((a, b) => a - b); rec.wholeDone = false; repairs.whole++; why = 'whole'; }
     const want = Math.min(rec.numPages || 0, cap), have = new Set(rec.geminiPages);
     if ((rec.resumes || 0) < 2 && Array.from({ length: want }, (_, i) => i + 1).some(p => !have.has(p))) { rec.resumes = (rec.resumes || 0) + 1; repairs.resume++; why = why || 'resume'; }
     return why;
@@ -1759,6 +1794,7 @@ if (cmd === 'gemini') {
   if (only) units = units.filter(c => c.source === only);
   units = units.filter((_, i) => i % of === chunk);
   const jobs = [];
+  const handSet = new Set(readRedo().entries.filter(e => e.hand).map(e => norm(e.url)));
   for (const c of units) {
     const sha = sha1(c.representative);
     const outPath = path.join(OCRDIR, sha + '.json');
@@ -1788,6 +1824,7 @@ if (cmd === 'gemini') {
       else if (rec.engine === 'tesseract') { pages = null; }       // tesseract found everything? still let gemini sweep
     }
     rec.geminiPages = rec.geminiPages || [];
+    if (c.redo && handSet.has(norm(c.representative))) rec.hand = true;             // `redo --handwritten`: read with HEAD_PROMPT (DECISION-61)
     jobs.push({ sha, c, rec, outPath, pages, repair: repairing.has(sha), member: (c.rank || 0) > 0 });
     if (jobs.length >= unitLimit) break;
   }
@@ -1844,7 +1881,7 @@ if (cmd === 'gemini') {
     const qKey = t => t.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 64);
     let seenQ = new Set((job.rec.questions || []).map(q => qKey(q.question)));
     const addQ = (text, page, via) => {
-      for (const q of questionsFromOcr(text, page, { paper: job.c.paper, engine: 'gemini' })) {
+      for (const q of questionsFromOcr(text, page, { paper: job.c.paper, engine: 'gemini', hand: !!job.rec.hand })) {
         const k = qKey(q.question);
         if (seenQ.has(k)) continue;                                  // same topic already caught on an earlier page
         if (via === 'whole') {                                       // the whole page supersedes a strip read cut short on it
@@ -1871,7 +1908,7 @@ if (cmd === 'gemini') {
     while (queue.length && !allDead) {
       if (timeUp()) { stopped = true; break; }
       const sl = queue.shift(), whole = !!sl.whole;
-      const parts = [{ text: whole ? WHOLE_PAGE_PROMPT : PROMPT }];
+      const parts = [{ text: whole ? WHOLE_PAGE_PROMPT : job.rec.hand ? HEAD_PROMPT : PROMPT }];
       const rendered = [];
       t0 = Date.now();
       const imgs = await Promise.all(sl.pages.map(p =>
@@ -2099,7 +2136,7 @@ if (cmd === 'salvage') {
           if (k && !seen.has(k)) { seen.add(k); added.push({ page, question: clean, via: 'reextract', marks, words }); }
           continue;
         }
-        const q = salvageGeminiQuestion(chunk, essay);
+        const q = salvageGeminiQuestion(chunk, essay) || (rec.hand ? cleanHeadingQuestion(chunk) : null);
         if (q) {
           const k = qKey(q);
           if (k && !seen.has(k)) { seen.add(k); added.push({ page, question: q, salvaged: true, via: 'salvage', marks, words }); }
@@ -2222,8 +2259,14 @@ if (cmd === 'emit') {
     // ignores, issue #64). A replace or `--force` drops the OCR's earlier read, never those.
     const had = Array.isArray(entry.questions) ? cleanDebris(entry.questions, entry.subject) : [];
     const prior = (!args.includes('--force') && !list.replace) ? had : had.filter(q => q.manual);
+    // A typed-in question wins over the OCR's own row of the same question even when the OCR kept the printed label ("Q-1(a) Normative …"
+    // from a salvaged read): without this the twin comes back every run. Only against `manual` rows — across the whole corpus a label-blind
+    // key would merge distinct questions that share a stem ("Q.1 / Q.4 Write short notes on the following …").
+    const unlabel = t => qk(String(t).replace(/^\s*(?:q(?:ue(?:stion)?)?[\s.\-]*\d{1,2}\s*\(?[a-e]?\)?|\d{1,2}\s*\(\s*[a-e]\s*\))[\s.:)\-]+/i, ''));
+    const manualKeys = new Set(prior.filter(q => q.manual).map(q => unlabel(q.question)));
     const seen = new Set();
     entry.questions = prior.concat(list)
+      .filter(q => q.manual || !manualKeys.has(unlabel(q.question)))
       .sort((a, b) => (a.page || 0) - (b.page || 0))
       .filter(q => { const k = qk(q.question); if (!k || seen.has(k)) return false; seen.add(k); return true; });
     optMerged++;
@@ -2611,10 +2654,15 @@ if (cmd === 'redo') {
   const clP = path.join(CACHE, 'clusters.json');
   const repOf = new Map();
   if (fs.existsSync(clP)) for (const c of JSON.parse(fs.readFileSync(clP, 'utf8'))) for (const m of c.members || []) repOf.set(norm(m.url), norm(c.representative));
-  picked = [...new Set(picked.map(u => repOf.get(norm(u)) || norm(u)))].filter(u => u && !have.has(u));
+  picked = [...new Set(picked.map(u => repOf.get(norm(u)) || norm(u)))];
+  // --handwritten: the question is handwritten at the head of each answer, so `gemini` reads these with HEAD_PROMPT (DECISION-61).
+  // It also marks a booklet that is already queued.
+  const hand = args.includes('--handwritten');
+  if (hand) for (const e of doc.entries) if (picked.includes(norm(e.url)) && !e.hand) { e.hand = true; if (!args.includes('--dry')) fs.writeFileSync(REDO_PATH, JSON.stringify(doc, null, 2) + '\n'); console.log(`already queued, now handwritten: ${e.url}`); }
+  picked = picked.filter(u => u && !have.has(u));
 
   if (!picked.length) { console.log('nothing new to queue' + (doc.entries.length ? ` (${doc.entries.length} already queued)` : '')); process.exit(0); }
-  for (const u of picked) doc.entries.push({ url: u, was: ycount.get(u) ?? null, want, added: new Date().toISOString().slice(0, 10) });
+  for (const u of picked) doc.entries.push({ url: u, was: ycount.get(u) ?? null, want, added: new Date().toISOString().slice(0, 10), ...(hand ? { hand: true } : {}) });
   console.log(`queued ${picked.length} booklet(s) for re-OCR${want ? ` (target ${want})` : ''}:`);
   for (const u of picked) console.log(`  ${ycount.get(u) ?? '?'}q  ${u}`);
   if (args.includes('--dry')) { console.log('\n--dry: not written'); process.exit(0); }

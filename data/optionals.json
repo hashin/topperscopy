@@ -146491,10 +146491,155 @@
       "questions": [
         {
           "page": 3,
-          "question": "Q-1(a) Normative Approach in Political Theory.",
-          "marks": "",
+          "question": "Normative Approach in Political Theory.",
+          "marks": "10",
           "words": "",
-          "salvaged": true
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 5,
+          "question": "Feminist Theory of State.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 7,
+          "question": "Foucault's Theory of Power.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 9,
+          "question": "Aurobindo's concept of Indian Nationalism.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 11,
+          "question": "Concept of Dharma in Indian Political Philosophy.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 13,
+          "question": "\"One with immediate proximate territory is the natural enemy.\" (Kautilya). Discuss. How far is it appropriate to consider Kautilya as Indian Machiavelli.",
+          "marks": "20",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 17,
+          "question": "Gramsci's Theory with its reconceptualization of relations between base and superstructure and recasting power as hegemony marks a major breakthrough in Marxist Theory. Comment.",
+          "marks": "15",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 20,
+          "question": "\"Power is what keeps the public realm in existence.\" (Hannah Arendt). In light of the above statement, critically examine the relevance of Arendt's theory of power.",
+          "marks": "15",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 23,
+          "question": "Give the salient features of theory of natural rights. What is the relationship between natural rights and human rights? Analyse the debate around Asian values.",
+          "marks": "20",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 27,
+          "question": "\"Liberalism has many critics, both within and without.\" Elucidate.",
+          "marks": "15",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 30,
+          "question": "\"The concept of equality is a fundamental concept in normative political theory. However, it's also one of the most complex and contested.\" Elucidate.",
+          "marks": "15",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 33,
+          "question": "Relative Autonomy Theory of the State.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 35,
+          "question": "Affirmative Action.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 37,
+          "question": "Relationship between Liberty and Equality.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 39,
+          "question": "Difference between Domination and Hegemony.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 41,
+          "question": "Concept of Overdeveloped State.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 43,
+          "question": "\"Deliberative democracy questions narrow and the limited conception of political participation in liberal democracies.\" Comment. Discuss the normative ideas related to deliberative democracies.",
+          "marks": "20",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 47,
+          "question": "Fascism is a hotch-potch of several ideologies and creed. Critically Examine.",
+          "marks": "15",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 50,
+          "question": "\"Plato's philosophy is the most savage and most profound attack on liberal ideas which history can show.\" (Crossman). Discuss.",
+          "marks": "15",
+          "words": "",
+          "salvaged": false,
+          "manual": true
         }
       ]
     },

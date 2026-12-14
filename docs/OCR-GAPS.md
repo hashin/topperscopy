@@ -107,7 +107,7 @@ and 6–12 pages of each sampled at low resolution (Rajeshwari's, #64, was done 
 
 | # | Cause | n | Booklets | What would fix it |
 |---|---|---|---|---|
-| 1 | Question **handwritten** at the head of each answer | 14 | Rajeshwari Suve (fixed by hand, #64); Shoham Teberiwal; Madhukant ×2 (NextIAS Maths; text layer is only the index table); Sadaf Choudhary ×4; Garima Lekhwani; Catherine Saranya ×2; Ananya Rana; Krishna Joshi; Srishti Dabas | handwriting-aware prompt (needs the API key; Rajeshwari's 19 are the answer key), or typing in (`manual: true`) |
+| 1 | Question **handwritten** at the head of each answer | 14 | Rajeshwari Suve (fixed by hand, #64); Shoham Teberiwal; Madhukant ×2 (NextIAS Maths; text layer is only the index table); Sadaf Choudhary ×4; Garima Lekhwani; Catherine Saranya ×2; Ananya Rana; Krishna Joshi; Srishti Dabas | **Prompt written, untested on the API** (`redo_handwritten`, DECISION-61); Sadaf's Test 1 and Rajeshwari's copy are typed in (`manual: true`) and are the answer keys; the rest by hand if the first real run fails |
 | 2 | Printed paper on a few **inserted pages**, photographed or small, read short or with sub-parts merged | 8 | Aradhana Chouhan (pp 2/13/24/33/44, never whole-read, 3 stored); Rekulwar ×2 (NextIAS PSIR Test-09, ~25 sub-questions on pp 2–3, 9 and 5 stored, Q1(a–e) in one string); Seshan M S (pp 2–3, 1 garbled); Jubin Mahapatra; Srushti Deshmukh ×2 (6 and 3 of ~18–20); Vishali P (clean typed paper pp 3–4, ~21 questions, 4 stored) | whole-page read of those pages + splitting sub-parts into rows |
 | 3 | **Typed paper in the text layer** | 4 | Niharika Sinha ×3 (ForumIAS PSIR), Anurag Singh (ForumIAS Anthropology) | **Done** — 9 stored → 111 read (28, 28, 27, 28) |
 | 4 | **Poppler cannot render** the pages | 1 | Bhavika Chopra (VisionIAS Sociology, 87 pp): a malformed number in a content stream (`-4.030629 e-05 cm`) makes `pdftoppm`/`pdftocairo` draw 86 pages blank, so Gemini saw white. `pypdf` extracts the page JPEGs and they show printed questions. How many other PDFs do this is unknown. | render with another tool (mutool / pdfium) or extract the embedded images |
@@ -117,3 +117,5 @@ and 6–12 pages of each sampled at low resolution (Rajeshwari's, #64, was done 
 
 (14 + 8 + 4 + 1 + 3 + 2 + 1 = 33.) The first version of this note said a whole-page rule would help "2 of 7"; it would help at most the 8 in row 2, and those
 also need sub-part splitting, so it was not built. Sampling was by eye at low resolution: causes are firm, per-booklet question counts in rows 2 and 7 are estimates.
+7. **Handwritten question headings (DECISION-61).** `redo --handwritten --urls …` (workflow input `redo_handwritten`) reads a booklet with `HEAD_PROMPT`: the handwritten text next to a
+   question number, `NONE` elsewhere; short titles ("Feminist Theory of State.") are accepted for such a booklet. Tested against a mock model only.

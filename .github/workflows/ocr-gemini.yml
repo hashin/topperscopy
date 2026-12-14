@@ -44,6 +44,10 @@ on:
         description: "Queue a whole paper for re-OCR, e.g. GS4 (uses .ocr/yield.json). Blank = none."
         required: false
         default: ""
+      redo_handwritten:
+        description: "Comma-separated booklet URLs whose QUESTION is handwritten at the head of each answer: re-read with the handwriting prompt (HEAD_PROMPT, DECISION-61). Blank = none."
+        required: false
+        default: ""
       dpi:
         description: "Render DPI (blank = 150). Bump to ~220 for a redo run that needs a sharper header."
         required: false
@@ -118,6 +122,8 @@ jobs:
           REDO='${{ github.event.inputs.redo }}'
           REDO_PAPER='${{ github.event.inputs.redo_paper }}'
           [ -n "$REDO" ] && node ocr-pipeline.mjs redo --urls "$REDO"
+          REDO_HAND='${{ github.event.inputs.redo_handwritten }}'
+          [ -n "$REDO_HAND" ] && node ocr-pipeline.mjs redo --handwritten --urls "$REDO_HAND"
           [ -n "$REDO_PAPER" ] && node ocr-pipeline.mjs redo --paper "$REDO_PAPER"
           node ocr-pipeline.mjs plan
           node ocr-pipeline.mjs freepass --concurrency 8
