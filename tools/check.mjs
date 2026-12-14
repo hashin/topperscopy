@@ -31,6 +31,7 @@ const BUDGETS = {
   // Raised 28 -> 29 KB 2026-11-05 for DECISION-33: the search index reader, per-part loading and the post-search trickle
   // (~1.3 KB net of what they replaced) — feature code that took a browse-only visit from 1,963 to 197 KB of data.
   // Raised 30 -> 31 KB 2026-12-14 for PERF-PLAN-2026-12 R10 (~0.2 KB net): a ?q= link now starts its buckets and tables before copies.json lands (-0.55 s on slow 4G).
+  // R5 and R11 (lazy filter lists, split index buckets, interview rows, the PYQ index request) took ~0.55 KB more: 31,467 bytes = 30.73 KB at the end of R11.
   // The deployed copy is minified (DECISION-64) and is 18.8 KB, so this ceiling now bounds the readable source, not what a visitor downloads.
   'app.js': { ceiling: 31, files: ['assets/app.js'], why: 'DECISION-2: no framework, no bundler; growth here means machinery crept back' },
   topics: { ceiling: 13, files: ['data/topics.json'], why: 'every topic picker\'s titles, GS and every optional subject — fetched on idle or when a picker first needs it (DECISION-40)' },
@@ -387,6 +388,8 @@ check('INV-12', 'INTENT-3', '#resultmeta is a live region', () => {
 check('INV-13', 'DECISION-19', 'Every interview in interview-list.json has its own data/iv/<id>.json transcript', () => {
   if (!exists('data/interview-list.json')) return { ok: false, detail: 'data/interview-list.json missing' };
   const L = JSON.parse(read('data/interview-list.json'));
+  const ci = L.cols.indexOf('i');   // rows, with the column names once (R11)
+  L.interviews = L.interviews.map(r => ({ i: r[ci] }));
   const bad = L.interviews.filter(x => !/^[A-Za-z0-9_-]+$/.test(x.i) || !exists(`data/iv/${x.i}.json`) || typeof JSON.parse(read(`data/iv/${x.i}.json`)) !== 'string');
   return { ok: !bad.length, detail: bad.length ? `${bad.length}/${L.interviews.length} have no matching text, e.g. ${bad[0].i}` : `${L.interviews.length}/${L.interviews.length} resolve` };
 });
@@ -421,6 +424,10 @@ check('INV-24', 'DECISION-33', 'the search index holds exactly the words of ever
     const b = JSON.parse(read(`data/ix/${key}.json`));
     if (b.b !== head.b) return { ok: false, detail: `ix/${key}.json is build ${b.b}, head is ${head.b}` };
     for (const [t, gaps] of Object.entries(b.t)) {
+      // the file the app asks for: a term of 3+ letters in a split two-letter family reads its three-letter file (R11, DECISION-33 amendment)
+      const k2 = t.slice(0, 2).replace(/[^a-z0-9]/g, c => '_' + c.charCodeAt(0).toString(16)), k3 = t.slice(0, 3).replace(/[^a-z0-9]/g, c => '_' + c.charCodeAt(0).toString(16));
+      const home = (head.split || []).includes(k2) && t.length > 2 ? k3 : k2;
+      if (home !== key) return { ok: false, detail: `"${t}" is in ix/${key}.json, the app looks for it in ix/${home}.json` };
       if (want.get(t) !== gaps.length) return { ok: false, detail: `"${t}": ${gaps.length} in the index, ${want.get(t) || 0} in the text` };
       postings += gaps.length; nToks++;
     }

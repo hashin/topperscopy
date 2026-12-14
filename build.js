@@ -847,17 +847,34 @@ function writeCopyFiles(shards) {
 // the files are one set rather than byte-stable like the shard parts.
 // "e.g." and "i.e." are not words: without this, the "e" of a search for e-governance matched nearly every question.
 function ixTokens(text) { return String(text).toLowerCase().replace(/(^|[^\p{L}\p{M}\p{N}])\p{L}\.(?=\p{L}\.|\s)/gu, '$1 ').match(/[\p{L}\p{M}\p{N}]+/gu) || []; }
-function ixKey(token) { return token.slice(0, 2).replace(/[^a-z0-9]/g, ch => '_' + ch.charCodeAt(0).toString(16)); }
+function ixKey(token, n = 2) { return token.slice(0, n).replace(/[^a-z0-9]/g, ch => '_' + ch.charCodeAt(0).toString(16)); }   // n = 3 for a split bucket (PERF-PLAN-2026-12 R11, DECISION-33 amendment)
+const IX_SPLIT_KB = 30;   // a two-letter bucket over this many KB gzip is split by three letters: a term would otherwise download all of it
+// What the question pages need to link to a search that finds them (R6, PERF-PLAN-2026-12): each token's question numbers, and a question's number by paper + text.
+let IX_POSTINGS = new Map(), IX_ROWN = new Map();
 function writeSearchIndex(rows, parts) {
   const postings = new Map();
   rows.forEach((q, n) => {
     for (const tok of new Set(ixTokens(q[0]))) (postings.get(tok) || postings.set(tok, []).get(tok)).push(n);
   });
+  IX_POSTINGS = postings; IX_ROWN = new Map();
+  parts.forEach(([name, , first], i) => { const end = i + 1 < parts.length ? parts[i + 1][2] : rows.length; for (let n = first; n < end; n++) IX_ROWN.set(name + '|' + rows[n][0], n); });
   const buckets = new Map();
   for (const tok of [...postings.keys()].sort()) {
     const key = ixKey(tok), list = postings.get(tok);
     if (!buckets.has(key)) buckets.set(key, {});
     buckets.get(key)[tok] = list.map((n, i) => (i ? n - list[i - 1] : n));
+  }
+  // "co", "in", "re" held 43-51 KB each. A split two-letter key keeps only its two-letter tokens; the rest go to <three letters>. The app
+  // reads head.split: a term of 3+ letters asks for its three-letter file, a term of 2 asks for the two-letter file and every file under it.
+  const split = [];
+  for (const [key, t] of [...buckets]) {
+    if (!/^[a-z0-9]{2}$/.test(key) || zlib.gzipSync(JSON.stringify({ t }), { level: 9 }).length <= IX_SPLIT_KB * 1024) continue;
+    split.push(key); buckets.delete(key);
+    for (const [tok, gaps] of Object.entries(t)) {
+      const k = tok.length > 2 ? ixKey(tok, 3) : key;
+      if (!buckets.has(k)) buckets.set(k, {});
+      buckets.get(k)[tok] = gaps;
+    }
   }
   const starts = parts.filter((p, i) => !i || p[0] !== parts[i - 1][0]);   // each paper's first part; a paper's numbers are one run
   const tables = starts.map(([name, , first], i) => {
@@ -865,7 +882,7 @@ function writeSearchIndex(rows, parts) {
     const urls = [...new Set(slice.flatMap(q => q[1].map(r => r[0])))].sort(), at = new Map(urls.map((u, j) => [u, j]));
     return [name, { first, ids: urls.map(copyId), rows: slice.map(q => q[1].map(r => at.get(r[0])).sort((a, z) => a - z)) }];
   });
-  const head = { n: rows.length, parts, keys: [...buckets.keys()] };
+  const head = { n: rows.length, parts, keys: [...buckets.keys()].sort(), ...(split.length ? { split } : {}) };
   const b = crypto.createHash('sha1').update(JSON.stringify([head, tables, [...buckets]])).digest('hex').slice(0, 8);
   const dir = path.join(DATA, 'ix');
   fs.rmSync(dir, { recursive: true, force: true });
@@ -873,7 +890,7 @@ function writeSearchIndex(rows, parts) {
   for (const [key, t] of buckets) fs.writeFileSync(path.join(dir, key + '.json'), JSON.stringify({ b, t }));
   for (const [name, t] of tables) fs.writeFileSync(path.join(dir, `rows_${name}.json`), JSON.stringify({ b, ...t }));
   fs.writeFileSync(path.join(DATA, 'ix-head.json'), JSON.stringify({ b, ...head }));
-  console.log(`ix/          ${buckets.size} files · ${postings.size} tokens · ${rows.length} questions · build ${b}`);
+  console.log(`ix/          ${buckets.size} files${split.length ? ' (' + split.join(', ') + ' split by three letters)' : ''} · ${postings.size} tokens · ${rows.length} questions · build ${b}`);
 }
 
 /* ======================================================================
@@ -980,13 +997,17 @@ ${list.map(line).join('\n')}
   return { pages, hubs };
 }
 function writeInterviews(docs, generated) {
-  const interviews = docs.map(d => ({
-    i: d.i, b: d.b, n: d.n || null, d: d.d || null, y: d.y, s: d.s || null,
-    o: d.o || [], st: d.st || [], k: d.k || null, h: d.h || null, e: d.e || null, mk: d.mk || null,
-    marks: d.pt != null ? d.pt : null, q: d.q || 0, w: d.w || 0, v: d.v || null, u: d.u || null
-  }));
+  // One row per interview, columns named once (PERF-PLAN-2026-12 R11: 193 -> 156 KB gzip). `v` (Telegram views) is not read by the app and is left out.
+  // `u` is 1 when it is the Telegram post the id names (all 3,863 today: csetranscripts-1775 -> https://t.me/csetranscripts/1775), the URL itself when it is anything else, null when there is none.
+  const cols = ['i', 'b', 'n', 'd', 'y', 's', 'o', 'st', 'k', 'h', 'e', 'mk', 'marks', 'q', 'w', 'u'];
+  const tme = d => 'https://t.me/' + String(d.i).replace(/-(\d+)$/, '/$1');
+  const interviews = docs.map(d => [
+    d.i, d.b, d.n || null, d.d || null, d.y, d.s || null,
+    d.o || [], d.st || [], d.k || null, d.h || null, d.e || null, d.mk || null,
+    d.pt != null ? d.pt : null, d.q || 0, d.w || 0, !d.u ? null : d.u === tme(d) ? 1 : d.u
+  ]);
   const list = {
-    generated, total: interviews.length,
+    generated, total: interviews.length, cols,
     boards: countBy(docs, d => d.b), years: countBy(docs, d => d.y),
     optionals: countBy(docs, d => d.o), states: countBy(docs, d => d.st),
     interviews
@@ -1472,6 +1493,22 @@ ${samples.map(s => `    <li><a href="${safeHref(s.url + (s.page ? '#page=' + s.p
 // answered it. This is the real SEO surface. A page with a single answer is too thin to earn an
 // index slot: it gets noindex,follow and stays out of the sitemap until a second copy lands.
 // Returns the indexable slugs for writeSitemaps().
+// The "See this question" link searches the question's three rarest words, not its first 60 characters: 6-13 terms were 6-13 bucket
+// downloads, against ~46 KB for the three rarest (PERF-AUDIT-2026-12-14 R6, DECISION-65). The question must hold every word, checked against the postings just written;
+// a question the index cannot place keeps the old link, and the build counts them.
+const SEARCH_LINKS = { rare: 0, old: 0 };
+function questionSearchQuery(q, dq) {
+  const n = IX_ROWN.get(q.p.toLowerCase() + '|' + q.text);
+  const toks = [...new Set(ixTokens(q.text))].filter(t => t.length > 2);
+  if (n !== undefined && toks.length) {
+    const df = t => IX_POSTINGS.get(t).length;
+    const pick = new Set(toks.map((t, i) => [t, i]).sort((a, b) => df(a[0]) - df(b[0]) || b[0].length - a[0].length || a[1] - b[1]).slice(0, 3).map(x => x[0]));
+    const words = toks.filter(t => pick.has(t));
+    if (words.every(t => IX_POSTINGS.get(t).includes(n))) { SEARCH_LINKS.rare++; return words.join(' '); }
+  }
+  SEARCH_LINKS.old++;
+  return dq.slice(0, 60);
+}
 function writeQuestionPages(qList, copyByUrl, nameToSlug, syl) {
   const dir = path.join(ROOT, 'question');
   fs.rmSync(dir, { recursive: true, force: true });
@@ -1529,7 +1566,7 @@ function writeQuestionPages(qList, copyByUrl, nameToSlug, syl) {
   <table><thead><tr><th>Topper</th><th>Rank</th><th>Source</th><th>Copy</th></tr></thead><tbody>
 ${rows}
     </tbody></table>
-  <p><a class="cta" href="${SITE}/?q=${encodeURIComponent(dq.slice(0, 60))}">See this question on Topper's Copy by Hashin →</a></p>
+  <p><a class="cta" href="${SITE}/?q=${encodeURIComponent(questionSearchQuery(q, dq))}">See this question on Topper's Copy by Hashin →</a></p>
   <p><a href="${SITE}/paper/${paperSlug(q.p)}/">More ${esc(q.p)} questions →</a></p>`;
 
     const isIndexable = answers.length > 1;
@@ -1547,6 +1584,7 @@ ${rows}
     fs.writeFileSync(path.join(dir, q.slug, 'index.html'), html);
   }
   console.log(`question/   ${qList.length} pages written · ${indexable.size} indexable, ${qList.length - indexable.size} noindex (single answer)`);
+  console.log(`question links ${SEARCH_LINKS.rare} on the rarest words, ${SEARCH_LINKS.old} on the first 60 characters`);
   return indexable;
 }
 

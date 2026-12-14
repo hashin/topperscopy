@@ -211,7 +211,13 @@
     for (var u in LOADS) if (!u.indexOf('data/ix')) delete LOADS[u];
     ensureIx();
   }
-  function ixKey(t) { return t.slice(0, 2).replace(/[^a-z0-9]/g, function (ch) { return '_' + ch.charCodeAt(0).toString(16); }); }
+  function ixKey(t, n) { return t.slice(0, n || 2).replace(/[^a-z0-9]/g, function (ch) { return '_' + ch.charCodeAt(0).toString(16); }); }
+  // The files a term reads. A big two-letter bucket is split by three letters (head.split, R11): a term of 3+ letters reads its own three-letter file,
+  // one of 2 letters reads the two-letter file and every file under it (it prefixes all of them).
+  function ixKeys(t) {
+    var k = ixKey(t), sp = (IX.split || []).indexOf(k) >= 0;
+    return IX.keys.filter(function (x) { return sp ? t.length > 2 ? x === ixKey(t, 3) : x.indexOf(k) === 0 : x === k; });
+  }
   // A file of data/ix/ (a bucket, or a paper's table: DECISION-57), or null while it downloads.
   function ixFile(key) {
     if (IX_T[key]) return IX_T[key];
@@ -247,7 +253,11 @@
   // question shards it is never prefetched on idle — only fetched once that tab is actually opened.
   function ensureInterviewList() {
     if (IV || LOADS['data/interview-list.json']) return;
-    load('data/interview-list.json').then(function (d) { IV = d; fillInterviewFacets(); renderInterviews(); },
+    load('data/interview-list.json').then(function (d) {
+      // rows -> objects; u is 1 for the Telegram post the id names (build.js writeInterviews)
+      d.interviews = d.interviews.map(function (r) { var o = {}; d.cols.forEach(function (c, i) { o[c] = r[i]; }); if (o.u === 1) o.u = 'https://t.me/' + o.i.replace(/-(\d+)$/, '/$1'); return o; });
+      IV = d; fillInterviewFacets(); renderInterviews();
+    },
       function (e) { track('data_error', { message: 'interview-list ' + String(e && e.message || e).slice(0, 100) }); renderInterviews(); });
   }
   // One small file per interview; a transcript is only ever read when its own card is opened.
@@ -429,7 +439,7 @@
     $('#foot-stats').textContent = 'Data snapshot ' + DB.generated;
     $('#about-gen').textContent = 'Database snapshot: ' + DB.generated;
     buildPaperSeg();
-    refreshFacets();
+    if (FACETS) refreshFacets();
     fillSelect($('#sform select[name=paper]'), PAPERS.filter(function (p) { return p !== 'Other'; }).map(function (p) { return [p, p]; })
       .concat(OPTIONALS.map(function (o) { return ['Optional — ' + o, 'Optional — ' + o]; })));
     renderBrowse();
@@ -543,6 +553,8 @@
       });
     });
     ['topper', 'source', 'year', 'sort'].forEach(function (id) {
+      // R5: the three lists (2,329 options) are filled when a visitor first reaches for one, not at boot; only these selects set state.topper/source/year
+      if (id !== 'sort') ['pointerdown', 'focus'].forEach(function (ev) { $('#' + id).addEventListener(ev, wantFacets); });
       $('#' + id).addEventListener('change', function (e) {
         state[id] = e.target.value; state.shown = PAGE; renderBrowse();
         track('filter_change', { filter: id, value: e.target.value || '(all)' });
@@ -584,6 +596,8 @@
     });
     row.replaceChildren(frag);   // built off-DOM and swapped once, so the row never measures 0 for a frame
   }
+  var FACETS = 0;   // a filter list has been reached for (R5)
+  function wantFacets() { if (!FACETS) { FACETS = 1; if (DB) refreshFacets(); } }
   function refreshFacets() {
     var t = {}, s = {}, y = {};
     COPIES.forEach(function (c) {
@@ -671,12 +685,13 @@
 
   // Numbers of the questions holding every term, from the buckets alone (null while one downloads). A bucket needs only the head, not copies.json.
   function ixQs(ts) {
-    var buckets = ts.map(function (t) { var k = ixKey(t); return IX.keys.indexOf(k) < 0 ? {} : ixFile(k); });   // an unknown word costs no 404
-    if (buckets.indexOf(null) >= 0) return null;
+    var buckets = ts.map(function (t) { return ixKeys(t).map(ixFile); });   // an unknown word costs no 404
+    if (buckets.some(function (b) { return b.indexOf(null) >= 0; })) return null;
     var seen = new Uint8Array(IX.n), qs = [];
     ts.forEach(function (t, k) {
-      var b = buckets[k];
-      for (var tok in b) if (t.length > 1 ? tok.lastIndexOf(t, 0) === 0 : tok === t) b[tok].forEach(function (n) { if (seen[n] === k) seen[n] = k + 1; });
+      buckets[k].forEach(function (b) {
+        for (var tok in b) if (t.length > 1 ? tok.lastIndexOf(t, 0) === 0 : tok === t) b[tok].forEach(function (n) { if (seen[n] === k) seen[n] = k + 1; });
+      });
     });
     for (var n = 0; n < IX.n; n++) if (seen[n] === ts.length) qs.push(n);
     return qs;
@@ -1097,6 +1112,7 @@
       self.TC.app = { el: el, track: track, load: load, copyById: copyById, answerRows: answerRows, pStore: pStore, pSave: pSave,
         pBumpStreak: pBumpStreak, renderPractice: renderPractice, openPracticeDialog: openPracticeDialog, setPSrc: setPSrc };
       PYQ_JS = inject('assets/pyq.js');
+      load('data/pyq/index.json').catch(function () {});   // R11: the subject list downloads alongside the script (pyq.js's own load() reuses it)
     }
     return PYQ_JS.then(function () { return fn(self.TC.pyq); }, function () { PYQ_JS = null; });
   }

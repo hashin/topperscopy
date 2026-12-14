@@ -15,13 +15,13 @@ Line numbers are as of `22ac7e0`. Code moves: find it by the quoted text, and tr
 | R2 | Fonts and icons cache-first in `sw.js` | 30 min | done (452 → 404 → 358 KB per return visit) | — |
 | R3 | Inter cut to weights 400–700, under a new file name | 30 min | done (48.4 → 36.0 KB; boot 434.3 → 422.1 KB) | look at the page before merge |
 | R4 | Practice: check "is this copy's host dead" once per copy | 30 min | done (4× CPU, GS1: 171 → 13 ms; GS4: 129 → 8 ms) | — |
-| R5 | Fill the dropdowns on first use (§7) | — | todo | — |
-| R6 | Question pages' "See this question" link searches rare words (§7) | — | todo | decided on Hashin's blanket "implement everything" |
+| R5 | Fill the dropdowns on first use (§7) | — | done (filter options at boot 1,998 → 3; 4× CPU long tasks 327 → 232 ms) | — |
+| R6 | Question pages' "See this question" link searches rare words (§7) | — | done, DECISION-65 (136.9 → 42.0 KB of buckets per click) | Hashin can reverse: one line in `build.js` |
 | R7 | PDF URLs out of the boot file (§7) | — | todo | decided on the same instruction |
 | R8 | Practice reads a practice index (§7) | — | todo | decided on the same instruction |
 | R9 | Minify at deploy time only (§7) | — | done, DECISION-64 (app.js 30.7 → 18.8 KB gzip served) | watch the first deploy |
 | R10 | `?q=` fetches the search index without waiting for `copies.json` (§7) | — | done (slow 4G `?q=ethics` 4,171 → 3,640 ms) | — |
-| R11 | Smaller items (§7) | — | todo | — |
+| R11 | Smaller items (§7) | — | done (interviews 192.8 → 152.2 KB; largest bucket 51.2 → 29.1 KB; PYQs index in parallel) | — |
 | F1–F2 | Not performance (§8) | 15 min each | done (F1 on Hashin's blanket "implement everything"; F2 dated notes) | — |
 
 Whoever finishes an item updates its row in the same commit.
@@ -405,6 +405,9 @@ Each brief gives the problem, the evidence (from the audit), a proposed shape, w
 - **Decide.** Nothing (no behaviour change), but the gain is small. Do it only while touching that code anyway.
 - **Test.** The boot profile (the audit's method) shows `refreshFacets` leaving the boot task. Deep links with `?topper=` still select.
 
+**Done 2026-12-14.** `refreshFacets()` no longer runs at boot: the three selects' `pointerdown` and `focus` call `wantFacets()`, which sets `FACETS` and fills the lists (at once if `copies.json` is in, else from `onData()`). Only those selects set `state.topper/source/year`, and no URL parameter does, so nothing needs the options earlier.
+Measured, cold boot at 4× CPU, 7 runs each: options in the three lists at boot **1,998 → 3**, and 1,998 after the first reach; a topper picked afterwards filters correctly (4 copies); long-task time **327 → 232 ms** median (range 274–412 → 214–547, so the gain is real but noisy). `app.js` +~140 bytes gzip.
+
 ### R6 — Make the static question pages' "See this question" link search for the rarest words
 - **Where.** `build.js:1532`: `<a class="cta" href="${SITE}/?q=${encodeURIComponent(dq.slice(0, 60))}">`. That is 6–13 terms, each a bucket download.
 - **Evidence.** Over 113 pages: 135 KB of buckets on average, against 46 KB for the 3 rarest words.
@@ -413,6 +416,9 @@ Each brief gives the problem, the evidence (from the audit), a proposed shape, w
   visible text. Check that each link still finds its own question as the first hit.
 - **Decide.** Whether "See this question" may show a 3-word query in the search box instead of the sentence a visitor read. Visible behaviour, so Hashin decides.
 - **Test.** For every generated question page, the query must still match that question (a build-time check is cheap). Then repeat the audit's live table.
+
+**Done 2026-12-14, DECISION-65.** `questionSearchQuery()` in `build.js`, checked against the postings at build time (0 of 23,695 fell back). 300 random pages: 136.9 → 42.0 KB of buckets per click. In a browser, 60 random pages: the question shows in the results 60/60 (first card 59) against 47/60 (46) for the old link.
+Hashin's question (may the search box show 3 words instead of the sentence?) was decided by his "implement everything": reversible in one line, see the ADR.
 
 ### R7 — Take the PDF URLs out of the boot file
 - **Evidence.** `copies.json` is 292 KB gzip and serves as 303 KB; the URLs alone are 217 KB. With URLs replaced by `cid`, it would be 153 KB.
@@ -479,6 +485,12 @@ same result text and card count before and after. Cost: `app.js` +193 bytes gzip
   repeated keys. Touches `writeInterviews()` in `build.js` and the Interviews tab reader. The tab opens in 0.6–0.8 s on 4G today, so the gain is modest.
 - **Split big index buckets.** `co.json` is 51.4 of its 60 KB budget. Split any bucket over ~30 KB by three letters; `ix-head.json` must list the split keys (DECISION-33/57).
 - **PYQs tab.** `pyq.js`, `pyq/index.json` and `pyq/<subject>.json` arrive one after another (~0.3 s each). `withPyq()` can request `index.json` together with `pyq.js`.
+
+**Done 2026-12-14 (three items; the interviews one deviates from the brief).**
+- *Interviews list:* rows with a `cols` header, `v` dropped, `u` = 1 where it is the Telegram post the id names. The brief said `u` is `https://t.me/` + `i`; it is `https://t.me/` + `i` with the last `-` turned into `/`, for all 3,863 rows. **192.8 → 152.2 KB gzip** (brief: 156). `app.js` rebuilds objects at load; INV-13 reads through `cols`. Open interview card: source link `https://t.me/csetranscripts/1775`, as before. (DECISION-19 amendment.)
+- *Split buckets:* `co` 51.2, `in` 48.9, `re` 43.2 KB are split by three letters; largest bucket now `pr` 29.1 KB; "india" reads 12.8 KB instead of 48.9, "constitution" 24.3 instead of 51.2. A 2-letter term still reads the whole family. Verified against brute-force counts from the shards. (DECISION-33 amendment.)
+- *PYQs tab:* `withPyq()` requests `data/pyq/index.json` in the same tick as `pyq.js` (16 ms and 16 ms after the click, the subject file at 25 ms; before, the index waited for the script).
+`app.js` is 31,467 bytes gzip (ceiling 31,744).
 
 ## 8. Not performance, found on the way
 

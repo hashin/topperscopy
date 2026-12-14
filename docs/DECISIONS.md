@@ -966,6 +966,10 @@ open (no text shard) until a card is expanded, at which point exactly one year's
 
 ---
 
+**Amendment 2026-12-14 (PERF-PLAN-2026-12 R11).** `data/interview-list.json` is now one row per interview with the column names once (`cols`), without `v` (Telegram views: `app.js` never read it), and with `u` = 1 where it is the Telegram post the id names
+(`csetranscripts-1775` → `https://t.me/csetranscripts/1775`; true for all 3,863 rows — the plan's "`https://t.me/` + `i`" was wrong by that one `-` → `/`). A `u` that is anything else is written as itself, and none stays null. 192.8 → **152.2 KB** gzip. `app.js` turns the rows back
+into objects at load (+~150 bytes); INV-13 reads the rows through `cols`. Search, filters and the transcript files are unchanged.
+
 ## DECISION-20 — Rebrand to "Topper's Copy by Hashin"; the live site no longer names or links
 upsckata.com, `INV-5` narrows to `README.md`
 *2026-09-17 · active · supersedes the credit-prominence clause of DECISION-1 (INTENT-4) · cites INTENT-10*
@@ -1678,6 +1682,13 @@ hashes, incompressible, and must equal `cid()`, INV-14), question → copies row
 identical rows* saves ~3 KB of 98 (31,039 rows have 7,053 distinct values, but the pointer per question costs as much as the row it replaces). Either would also change what `app.js` reads while
 it sits at 29.95 of its 30 KB. So the ceiling was raised, which is what `check.mjs` asks for when the corpus outgrows one. Cost to a visitor: ~9 KB more on the first search (once, then cached).
 **Revisit if** the file passes ~200 KB: then split the rows by paper part (the client already fetches parts separately), so a query reads only the parts it needs.
+
+**Amendment 2026-12-14 (PERF-PLAN-2026-12 R11, split buckets).** Three two-letter buckets had grown to 43–51 KB gzip (`co` 51.2, `in` 48.9, `re` 43.2): a search for "constitution" or "india" downloaded all of one. `writeSearchIndex()` now splits any two-letter bucket
+over `IX_SPLIT_KB` (30) by three letters. `ix-head.json` gains `split:['co','in','re']`; the two-letter file keeps the tokens of two letters, every longer token is in `<three letters>.json`. The app's `ixKeys(t)`: a term of 3+ letters in a split family reads
+its one three-letter file, a term of 2 letters reads the two-letter file and every file under it (it prefixes them all). Result: "india" reads `ind.json` **12.8 KB** (was `in.json` 48.9), "constitution" `con.json` **24.3** (was `co.json` 51.2), "country" `cou.json` 5.1;
+the largest bucket is now `pr.json` 29.1 KB (was 51.2); files 1,530 → 1,598; the head 12 KB budget is unaffected (4.1 KB gzip). INV-24 also proves each token sits in the file the app asks for. Checked against brute force from the shards:
+the copy counts for `constitution` 1,782, `india` 7,185, `co` 8,572, `cons` 6,294, `reform` 2,848, `indian reform` 594 and `ethics co` 1,479 are exactly the page's; `ethics` and `federalism` still give 3,405 and 848 questions. `app.js` +~250 bytes gzip.
+**Reverse if.** A split family's 2-letter terms (every file under it) ever become a common query: they cost what the unsplit bucket did, so nothing is worse than before, but a different split key (e.g. by first letters of the rest) would help them.
 
 ## DECISION-34 — A unanimous `rank_N` in a file name fills a missing AIR; the rest are dumped for a human
 *2026-11-10, GitHub issue #2 ("Missing AIRs for certain toppers … create a dump of missing data points and get it rectified via a script").*
@@ -2467,3 +2478,15 @@ stays zero-dependency; the `app.js` budget still measures the source (below).
 **Consequence for the budget.** The `app.js` ceiling (30 KB, source gzip) does not measure what visitors download any more (18.8 KB). It is left alone here. Each later change that needs bytes says so in its own commit, as the
 comment above `BUDGETS` has always required (R10 and R8 do).
 **Reverse if.** A minified file ever misbehaves in production in a way the source does not: remove the step (one `continue-on-error` block) and deploy with `force`.
+
+## DECISION-65 — The "See this question" link on a question page searches the question's three rarest words
+*2026-12-14 · active · cites INTENT-2, `docs/PERF-AUDIT-2026-12-14.md` R6, `docs/PERF-PLAN-2026-12.md` R6*
+**What.** `build.js` `questionSearchQuery()` builds the link `…/?q=<words>` from the three words of the question's own text with the fewest questions in the index (`IX_POSTINGS`, written by `writeSearchIndex()`), longest first on a tie, ignoring words of one or two
+letters, and written in the order they stand in the question. Before it used the first 60 characters: 6–13 words, as many bucket downloads. The question's number is looked up by paper + text and the build **throws that link away and keeps the old one** unless every chosen word's postings contain that
+number; the build prints how many links went each way (today 23,695 / 0). The visible heading and the page are unchanged; what changes is the text a visitor sees in the search box after clicking the button (e.g. `ageing bliss curse` instead of `Ageing in India : Bliss or Curse?`).
+**Why.** Over 300 random question pages: **136.9 KB of buckets on average for the old link (10.0 terms), 42.0 KB for the new (3.0 terms)**, in line with the audit's 135 vs 46. The search page that opens is also *better*: in a browser over 60 random pages the new link showed the question in the result list 60 times (first card 59) against
+47 (46) for the old one, because a 60-character cut often ended in a half word that no longer matched.
+**Decided by.** The plan listed this as Hashin's call (a visible change). He said "implement everything in the plan" on 2026-12-14; this is recorded so he can reverse it.
+**Rejected.** *Four words:* more bytes for no better hit. *Showing the full sentence in the box but searching the rare words:* needs a second query field in the app (bytes, and `?q=` is also the shared-link format).
+**Reverse if.** Hashin wants the box to show the sentence: change `questionSearchQuery()` back to `dq.slice(0, 60)` (one line), at the price above.
+**Enforced by.** The build's own check (it falls back, and prints, if a chosen word does not hold the question).

@@ -88,7 +88,7 @@ fragments) are deduped separately as `fragments` (containment only). 5. **Syllab
 - `data/ix-head.json` — `{b, n, parts:[[paper, part, first number]], keys:[bucket]}`; question numbers run part by part in each part's file order
   (questions, then fragments). `data/ix/rows_<paper>.json` — `{b, first, ids:[copyId], rows:[[index into ids, once per answer]]}`, row `i` = question
   `first + i`; a search fetches the papers it matches in (DECISION-57). `data/ix/<key>.json` — `{b, t:{token:[gaps between question numbers]}}`,
-  key = the token's first two letters (non `a-z0-9` as `_hex`). `b` stamps a build: numbers only mean something between files with one stamp (DECISION-33, INV-24).
+  key = the token's first two letters (non `a-z0-9` as `_hex`); a two-letter bucket over 30 KB gzip (`co`, `in`, `re` today) is split by three letters — `ix-head.json` then has `split:[…]`, the two-letter file keeps only 2-letter tokens, and a term of 3+ letters reads its three-letter file (R11, DECISION-33 amendment). `b` stamps a build: numbers only mean something between files with one stamp (DECISION-33, INV-24).
 - `data/topics.json` — `{version, papers:{<paper or optional subject>:{name, nodes:[{id,t,g?}]} | {name, same:[…]}}}`: the syllabus without keywords,
   the only syllabus file the app reads (pickers, tags). Mathematics/Statistics question text is LaTeX in the source and `mathText()`'d at load (DECISION-40).
 - `stats` = GS/Essay searchable index (JSON-LD, llms.txt, noscript); `stats.all` = the homepage headline.
@@ -100,8 +100,8 @@ The topper-copy shards, `ix/`, `copies.json` and `topics.json` do not read any o
 7b. **Interviews** — `writeInterviews()` maps `data/interviews.json` straight through (facet counts for
 board/year/optional/state recomputed from the docs, not trusted from the source file's own `meta`) into:
 
-- `data/interview-list.json` — `{generated, total, boards, years, optionals, states, interviews:[{i,b,n,d,y,
-  s,o,st,k,h,e,mk,marks,q,w,v,u}]}`, no transcript text — the Interviews tab's one boot file.
+- `data/interview-list.json` — `{generated, total, cols, boards, years, optionals, states, interviews:[[…one value per col…]]}`, `cols` = `i,b,n,d,y,
+  s,o,st,k,h,e,mk,marks,q,w,u` (`u` is 1 for the Telegram post the id names, `https://t.me/` + id with the last `-` as `/`; `v` views is no longer written — R11), no transcript text — the Interviews tab's one boot file.
 - `data/iv/<id>.json` — one file per interview: the transcript as a bare JSON string (~1.3 KB gzip), fetched
   only when that interview card is opened. (Was one shard per year, ~640 KB gzip to read one transcript.)
 
