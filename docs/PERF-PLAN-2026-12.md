@@ -10,7 +10,7 @@ Line numbers are as of `22ac7e0`. Code moves: find it by the quoted text, and tr
 
 | Item | What | Effort | Status | Needs Hashin |
 |---|---|---|---|---|
-| R0 | Keep perf test runs out of Google Analytics | 15 min | todo | — |
+| R0 | Keep perf test runs out of Google Analytics | 15 min | done (not run against the live host: this container has no Chrome channel) | — |
 | R1 | Skip deploys whose inputs did not change | ~1 h | todo | the new ADR; watch the first runs after merge |
 | R2 | Fonts and icons cache-first in `sw.js` | 30 min | todo (prototyped: −93 KB per return visit) | — |
 | R3 | Inter cut to weights 400–700, under a new file name | 30 min | todo | look at the page before merge |

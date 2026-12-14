@@ -24,8 +24,11 @@ node tools/perf/claim.cjs http://localhost:8772/ slow4g
 ## Measurement traps (each one cost a wrong number before it was found)
 
 - **`localhost` never loads `gtag.js`** (DECISION-58), so a local run is ~180 KB and one ~100 ms task lighter than the live site.
-  To include it, resolve `topperscopy.hashin.me` to the local server with Chrome's `--host-resolver-rules`, and in the same rules
-  send `*.google-analytics.com` to `~NOTFOUND` so the run is not counted.
+  To include it, resolve `topperscopy.hashin.me` to the local server with Chrome's `--host-resolver-rules`.
+  **A run against the live host counts as a visit in GA4 unless it does all three:** adds an init script
+  `window['ga-disable-G-VTL4V9JQBH'] = true;`, launches Chrome with `--host-resolver-rules=MAP www.google.com ~NOTFOUND, MAP *.google-analytics.com ~NOTFOUND, MAP *.analytics.google.com ~NOTFOUND`,
+  and counts requests to `/g/collect`, which must be 0. GA4 now posts to `www.google.com/g/collect`, a host the old recipe did not block.
+  `browser.cjs` does all three and prints `GA hits: N`. Keep `www.googletagmanager.com` resolvable so gtag.js's cost is still measured. Do not use `page.route()` (below).
 - **CDP network throttling does not apply to service-worker fetches.** Once the worker controls the page, slow-4G looked ~3×
   faster than reality. `browser.cjs` blocks the worker on cold runs; anything that needs the worker live must throttle at the
   server (`shaped-server.cjs`).
