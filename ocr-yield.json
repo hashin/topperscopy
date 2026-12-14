@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T23:54:43.419Z",
+  "generated": "2026-12-14T06:46:47.240Z",
   "floor": 8,
   "frac": 0.6,
   "booklets": [
@@ -3778,7 +3778,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 21,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -3956,20 +3956,6 @@
       "low": true
     },
     {
-      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/NIHARIKA-SINHAUPSC_IAS_2025_Toppers_AIR_365_Sample_PSIR_COPY_4.pdf",
-      "topper": "Niharika Sinha",
-      "coaching": "ForumIAS",
-      "subject": "PSIR",
-      "count": 1,
-      "optional": true,
-      "pages": 55,
-      "model": "gemma-4-31b-it",
-      "geminiPages": 55,
-      "salvaged": 1,
-      "groupMedian": 14,
-      "low": true
-    },
-    {
       "url": "https://forumias.com/blog/wp-content/uploads/2023/05/Anuja-Trivedi-Rank-80-MGP-Copy-1-Sociology.pdf",
       "topper": "Anuja Trivedi",
       "coaching": "ForumIAS",
@@ -4002,35 +3988,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 12.5,
-      "low": true
-    },
-    {
-      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686047039670766.pdf",
-      "topper": "Sadaf Choudhary",
-      "coaching": "Shubhra Ranjan (PSIR)",
-      "subject": "PSIR",
-      "count": 1,
-      "optional": true,
-      "pages": 52,
-      "model": "gemma-4-31b-it",
-      "geminiPages": 52,
-      "salvaged": 1,
-      "groupMedian": 12.5,
-      "low": true
-    },
-    {
-      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686047040295688.pdf",
-      "topper": "Sadaf Choudhary",
-      "coaching": "Shubhra Ranjan (PSIR)",
-      "subject": "PSIR",
-      "count": 1,
-      "optional": true,
-      "pages": 52,
-      "model": "gemma-4-31b-it",
-      "geminiPages": 52,
-      "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -7166,7 +7124,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 18,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -7188,7 +7146,7 @@
           "why": "every strip NONE → whole page"
         }
       ],
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -7252,7 +7210,7 @@
           "why": "every strip NONE → whole page"
         }
       ],
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -7574,7 +7532,7 @@
           "why": "every strip NONE → whole page"
         }
       ],
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": true
     },
     {
@@ -7588,7 +7546,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -7610,7 +7568,7 @@
           "why": "every strip NONE → whole page"
         }
       ],
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -7632,7 +7590,7 @@
           "why": "every strip NONE → whole page"
         }
       ],
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -9556,34 +9514,6 @@
       "low": true
     },
     {
-      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/ANURAG-SINGH-UPSC-IAS-2025-Toppers-AIR-120-Sample-ANTHROPOLOGY-Copy-1.pdf",
-      "topper": "Anurag Singh",
-      "coaching": "ForumIAS",
-      "subject": "Anthropology",
-      "count": 3,
-      "optional": true,
-      "pages": 53,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 53,
-      "salvaged": 3,
-      "groupMedian": 15,
-      "low": true
-    },
-    {
-      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/NIHARIKA-SINHAUPSC_IAS_2025_Toppers_AIR_365_Sample_PSIR_COPY_3.pdf",
-      "topper": "Niharika Sinha",
-      "coaching": "ForumIAS",
-      "subject": "PSIR",
-      "count": 3,
-      "optional": true,
-      "pages": 55,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 55,
-      "salvaged": 3,
-      "groupMedian": 14,
-      "low": true
-    },
-    {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/638490549194685939.pdf",
       "topper": "Krishna Joshi",
       "coaching": "Shubhra Ranjan (PSIR)",
@@ -9602,21 +9532,7 @@
           "why": "every strip NONE → whole page"
         }
       ],
-      "groupMedian": 12.5,
-      "low": true
-    },
-    {
-      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686047039827087.pdf",
-      "topper": "Sadaf Choudhary",
-      "coaching": "Shubhra Ranjan (PSIR)",
-      "subject": "PSIR",
-      "count": 3,
-      "optional": true,
-      "pages": 52,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 52,
-      "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -12440,7 +12356,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": true
     },
     {
@@ -14854,7 +14770,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 29,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": true
     },
     {
@@ -14865,20 +14781,6 @@
       "count": 5,
       "optional": true,
       "groupMedian": 13,
-      "low": true
-    },
-    {
-      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686047039983440.pdf",
-      "topper": "Sadaf Choudhary",
-      "coaching": "Shubhra Ranjan (PSIR)",
-      "subject": "PSIR",
-      "count": 5,
-      "optional": true,
-      "pages": 52,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 52,
-      "salvaged": 1,
-      "groupMedian": 12.5,
       "low": true
     },
     {
@@ -16184,7 +16086,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -16198,7 +16100,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -16236,7 +16138,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -16460,7 +16362,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -16474,7 +16376,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -16488,7 +16390,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -16510,7 +16412,7 @@
           "why": "every strip NONE → whole page"
         }
       ],
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -18738,7 +18640,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -18752,7 +18654,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -18766,7 +18668,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -18780,7 +18682,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 27,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -18910,7 +18812,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -18924,7 +18826,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -18938,7 +18840,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -18952,7 +18854,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -18966,7 +18868,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19038,7 +18940,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19052,7 +18954,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19066,7 +18968,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19080,7 +18982,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19094,7 +18996,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19342,7 +19244,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": true
     },
     {
@@ -19356,7 +19258,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19370,7 +19272,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19384,7 +19286,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19398,7 +19300,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19412,7 +19314,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19426,7 +19328,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 24,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19440,7 +19342,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19454,7 +19356,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19468,7 +19370,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19482,7 +19384,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19496,7 +19398,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -19510,7 +19412,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 23,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": true
     },
     {
@@ -25774,7 +25676,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 27,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -25788,7 +25690,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -25802,7 +25704,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -25816,7 +25718,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -25830,7 +25732,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -25868,7 +25770,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -25882,7 +25784,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -25896,7 +25798,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -25910,7 +25812,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -25924,7 +25826,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -25938,7 +25840,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -25952,7 +25854,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -25966,7 +25868,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -25980,7 +25882,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26036,7 +25938,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26050,7 +25952,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26064,7 +25966,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26078,7 +25980,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26092,7 +25994,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26364,7 +26266,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26378,7 +26280,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26392,7 +26294,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26406,7 +26308,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26420,7 +26322,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26434,7 +26336,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26448,7 +26350,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26462,7 +26364,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26476,7 +26378,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26490,7 +26392,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26504,7 +26406,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -26518,7 +26420,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 22,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -29034,7 +28936,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -29300,8 +29202,8 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 15,
-      "low": false
+      "groupMedian": 16,
+      "low": true
     },
     {
       "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-VISHALI-P-AIR805-TEST8-ED.pdf",
@@ -29328,7 +29230,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 27,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -29342,7 +29244,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 29,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -29356,7 +29258,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 27,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -29370,7 +29272,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -29384,7 +29286,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 27,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -29398,7 +29300,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 4,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -31998,7 +31900,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 72,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -32362,7 +32264,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 64,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -32404,7 +32306,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -32418,7 +32320,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -32432,7 +32334,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 49,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -32446,7 +32348,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -32460,7 +32362,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 51,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -34582,7 +34484,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -34596,7 +34498,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -34932,7 +34834,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": false
     },
     {
@@ -34960,7 +34862,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 53,
       "salvaged": 11,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -34974,7 +34876,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": false
     },
     {
@@ -35002,7 +34904,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -35024,7 +34926,7 @@
           "why": "every strip NONE → whole page"
         }
       ],
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -35038,7 +34940,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 49,
       "salvaged": 4,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -35052,7 +34954,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -35066,7 +34968,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -35080,7 +34982,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -35094,7 +34996,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -35108,7 +35010,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -35122,7 +35024,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -37904,7 +37806,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": false
     },
     {
@@ -37918,7 +37820,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 51,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -37932,7 +37834,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -37946,7 +37848,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 4,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -37960,7 +37862,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 4,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -37974,7 +37876,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -37988,7 +37890,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 4,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -40644,7 +40546,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -40658,7 +40560,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -40770,7 +40672,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 53,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41148,7 +41050,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41162,7 +41064,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41176,7 +41078,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41190,7 +41092,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 51,
       "salvaged": 5,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41204,7 +41106,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41218,7 +41120,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41240,7 +41142,7 @@
           "why": "every strip NONE → whole page"
         }
       ],
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41254,7 +41156,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 51,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41268,7 +41170,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41282,7 +41184,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41296,7 +41198,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41310,7 +41212,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41324,7 +41226,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 53,
       "salvaged": 5,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41338,7 +41240,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -41352,7 +41254,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -44354,7 +44256,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": false
     },
     {
@@ -44396,7 +44298,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": false
     },
     {
@@ -44424,7 +44326,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 7,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -44438,7 +44340,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 4,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -44452,7 +44354,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -44466,7 +44368,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 49,
       "salvaged": 6,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -44480,7 +44382,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -44494,7 +44396,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 51,
       "salvaged": 4,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -47594,7 +47496,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -47608,7 +47510,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 4,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -48308,7 +48210,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -48322,7 +48224,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -48336,7 +48238,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 6,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -48350,7 +48252,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -48364,7 +48266,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -48378,7 +48280,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -48392,7 +48294,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 7,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -48406,7 +48308,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -48420,7 +48322,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -48434,7 +48336,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -48476,7 +48378,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 82,
       "salvaged": 1,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -48490,7 +48392,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 80,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -52620,7 +52522,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -52634,7 +52536,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -52732,7 +52634,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -53516,7 +53418,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": false
     },
     {
@@ -53698,7 +53600,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -53712,7 +53614,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -53726,7 +53628,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -53740,7 +53642,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -53754,7 +53656,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 53,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -53768,7 +53670,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -53782,7 +53684,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 53,
       "salvaged": 4,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -53796,7 +53698,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 5,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -53810,7 +53712,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 4,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -53824,7 +53726,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -53866,7 +53768,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 84,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -59266,7 +59168,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -59644,7 +59546,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 53,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -59658,7 +59560,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -60820,7 +60722,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -60834,7 +60736,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -60848,7 +60750,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -60890,7 +60792,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 84,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -60904,7 +60806,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 84,
       "salvaged": 1,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -60918,7 +60820,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 84,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -60932,7 +60834,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 84,
       "salvaged": 1,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -69566,7 +69468,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -69888,7 +69790,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 88,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -69944,7 +69846,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -70826,7 +70728,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 52,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -70840,7 +70742,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -70854,7 +70756,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -70868,7 +70770,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -70882,7 +70784,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -70896,7 +70798,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -70910,7 +70812,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -70924,7 +70826,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -70938,7 +70840,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -70966,7 +70868,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 84,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -83934,7 +83836,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 88,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -83962,7 +83864,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 84,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -83976,7 +83878,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 54,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -84606,7 +84508,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 62,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -84620,7 +84522,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 82,
       "salvaged": 4,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -84634,7 +84536,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 84,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -84648,7 +84550,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 82,
       "salvaged": 7,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -84662,7 +84564,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 78,
       "salvaged": 5,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -84676,7 +84578,63 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686047039670766.pdf",
+      "topper": "Sadaf Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 19,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686047039827087.pdf",
+      "topper": "Sadaf Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 19,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686047039983440.pdf",
+      "topper": "Sadaf Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 19,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 52,
+      "salvaged": 1,
+      "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/637686047040295688.pdf",
+      "topper": "Sadaf Choudhary",
+      "coaching": "Shubhra Ranjan (PSIR)",
+      "subject": "PSIR",
+      "count": 19,
+      "optional": true,
+      "pages": 52,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -84718,7 +84676,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 51,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": false
     },
     {
@@ -84732,7 +84690,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 84,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -84746,7 +84704,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 84,
       "salvaged": 0,
-      "groupMedian": 15,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -109802,7 +109760,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -109900,7 +109858,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 84,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -110278,7 +110236,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": false
     },
     {
@@ -110726,7 +110684,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 55,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -110852,7 +110810,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 84,
       "salvaged": 5,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -111104,7 +111062,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -111244,7 +111202,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 75,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -111258,7 +111216,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 83,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -111412,7 +111370,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 88,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -111426,7 +111384,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 84,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -111594,7 +111552,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 82,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": false
     },
     {
@@ -111622,7 +111580,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 82,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": false
     },
     {
@@ -111636,7 +111594,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 82,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": false
     },
     {
@@ -111926,7 +111884,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 88,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -111940,7 +111898,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 84,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -112150,7 +112108,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 98,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -112374,7 +112332,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 86,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -112416,7 +112374,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 82,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -112836,7 +112794,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 82,
       "salvaged": 4,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -112850,7 +112808,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 82,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -112864,7 +112822,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -112878,7 +112836,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 98,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -113004,7 +112962,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 86,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -113018,7 +112976,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -113074,7 +113032,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 88,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -113088,7 +113046,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 88,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -113494,7 +113452,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 84,
       "salvaged": 0,
-      "groupMedian": 14,
+      "groupMedian": 17.5,
       "low": false
     },
     {
@@ -113662,7 +113620,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 84,
       "salvaged": 2,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -113718,7 +113676,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 88,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -114016,6 +113974,20 @@
       "low": false
     },
     {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/NIHARIKA-SINHAUPSC_IAS_2025_Toppers_AIR_365_Sample_PSIR_COPY_4.pdf",
+      "topper": "Niharika Sinha",
+      "coaching": "ForumIAS",
+      "subject": "PSIR",
+      "count": 27,
+      "optional": true,
+      "pages": 55,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 55,
+      "salvaged": 1,
+      "groupMedian": 17.5,
+      "low": false
+    },
+    {
       "url": "https://www.shankariasparliament.com/uploads/downloads/SOCIOLOGY-TOPPERS-RIYAZ-WATSON-AIR-791-SIAAN2362871-t10-ED.pdf",
       "topper": "Riyaz Watson J",
       "coaching": "Shankar IAS Parliament",
@@ -114054,7 +114026,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 68,
       "salvaged": 3,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -114068,7 +114040,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 86,
       "salvaged": 1,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -114082,7 +114054,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -114124,7 +114096,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -114138,7 +114110,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 86,
       "salvaged": 0,
-      "groupMedian": 12.5,
+      "groupMedian": 13,
       "low": false
     },
     {
@@ -114279,6 +114251,48 @@
       "geminiPages": 84,
       "salvaged": 1,
       "groupMedian": 20,
+      "low": false
+    },
+    {
+      "url": "https://academy.forumias.com/optional-test-series/slider%20Image/NIHARIKA.pdf",
+      "topper": "Niharika Sinha",
+      "coaching": "ForumIAS",
+      "subject": "PSIR",
+      "count": 28,
+      "optional": true,
+      "pages": 54,
+      "model": "gemma-4-31b-it",
+      "geminiPages": 54,
+      "salvaged": 2,
+      "groupMedian": 17.5,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/ANURAG-SINGH-UPSC-IAS-2025-Toppers-AIR-120-Sample-ANTHROPOLOGY-Copy-1.pdf",
+      "topper": "Anurag Singh",
+      "coaching": "ForumIAS",
+      "subject": "Anthropology",
+      "count": 28,
+      "optional": true,
+      "pages": 53,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 53,
+      "salvaged": 3,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://forumias.com/blog/wp-content/uploads/2026/03/NIHARIKA-SINHAUPSC_IAS_2025_Toppers_AIR_365_Sample_PSIR_COPY_3.pdf",
+      "topper": "Niharika Sinha",
+      "coaching": "ForumIAS",
+      "subject": "PSIR",
+      "count": 28,
+      "optional": true,
+      "pages": 55,
+      "model": "gemma-4-26b-a4b-it",
+      "geminiPages": 55,
+      "salvaged": 3,
+      "groupMedian": 17.5,
       "low": false
     },
     {
@@ -114545,20 +114559,6 @@
       "geminiPages": 120,
       "salvaged": 6,
       "groupMedian": 15,
-      "low": false
-    },
-    {
-      "url": "https://academy.forumias.com/optional-test-series/slider%20Image/NIHARIKA.pdf",
-      "topper": "Niharika Sinha",
-      "coaching": "ForumIAS",
-      "subject": "PSIR",
-      "count": 30,
-      "optional": true,
-      "pages": 54,
-      "model": "gemma-4-31b-it",
-      "geminiPages": 54,
-      "salvaged": 2,
-      "groupMedian": 14,
       "low": false
     },
     {
