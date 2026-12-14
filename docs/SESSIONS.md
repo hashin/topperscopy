@@ -1741,3 +1741,13 @@ questions honour it: `build.js` `loadSources()` and `ocr-pipeline.mjs emit` (the
 **Verified.** `emit` on the real cached record: with the denylist the rows stay out, with an empty denylist they come back. `node build.js && npm run check` 48/48; dataset 135,854 → 135,852 questions.
 **Not done.** The other 2 booklets of the "no question text" group (Shruti Uttam Shrote ×2) store 0 questions, so nothing to remove. No real nightly run.
 
+## 2026-12-13 — Handwritten-heading booklets: Sadaf's Test 1 typed in, a handwriting prompt (untested on the API)
+**Asked.** "Look at the handwritten-heading booklets next", then "Do both [type in by hand and write a handwriting-aware prompt], starting with Sadaf's Test 1".
+**Found.** Sadaf Choudhary's Shubhra Ranjan PSIR Test 1 has 19 legible handwritten headings (1 stored). The siblings of "Test 1" are different papers, so their text can't fill in a copy (DECISION-61).
+**Did.** (1) 19 questions typed in for that booklet with marks (`manual: true`); `emit` now lets a typed-in question beat the OCR's label-prefixed twin. (2) `HEAD_PROMPT`, `redo --handwritten`, workflow input
+`redo_handwritten`, `rec.hand`, `cleanHeadingQuestion()` (short titles for hand reads), `salvage` uses it too. DECISION-61, OCR-GAPS row 1 and item 7.
+**Verified.** Mock Gemini endpoint (`GEMINI_API_BASE`): `HEAD_PROMPT` goes to the handwritten booklet only; 11/19 stored before the short-title cleaner, 19/19 after; `emit` leaves `optionals.json` unchanged
+and the old `emit` brings the twin back. `node build.js && npm run check` 48/48; dataset 135,852 → 135,870. I once ran `freepass` without `--limit` on a fresh plan, which began downloading hundreds of
+booklets; stopped it at once (my own process), nothing from that run is in the diff.
+**Not done / not verified.** Whether a model can read this handwriting and tell a heading from an answer's first line (no API key here). The other 12 booklets, Sadaf's Tests 2, 3, 5 first. Headings were read by eye from 100-dpi crops.
+

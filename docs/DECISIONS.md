@@ -2377,3 +2377,28 @@ the paper could leak in).
 (whole-page read plus splitting sub-parts), Bhavika Chopra (poppler renders 86 of 87 pages blank; `pypdf` extracts the images), Sanjeev Kumar's two stored "questions" were the first
 lines of answers (removed the same day, see `docs/SESSIONS.md`), and Ashi Tomar's typed paper (a different layout from "Q.n)"; 9 of 10 stored). How many other cached hits are `paperStale` is unknown until the first nightly `freepass`.
 **Enforced by.** Not in `npm run check` (needs PDFs). `textpaper` is the test: it prints the rows for one PDF.
+
+## DECISION-61 — Handwritten question headings: a prompt that reads them, opt-in; short titles accepted for those booklets (the 13 booklets after #64)
+*2026-12-13 · accepted · extends DECISION-59 (typed-in questions) and DECISION-49 (repairs); cites `docs/OCR-GAPS.md` row 1*
+**Decision.** (1) `HEAD_PROMPT` in `ocr-pipeline.mjs`: for a booklet where the candidate wrote the question at the head of each answer, the model is asked for
+the handwritten text next to a question number in the left margin ("Q-1(a)", marks "(10)" at the right) and `NONE` for a page without one. It is used **only** for a
+booklet queued with `redo --handwritten` (workflow input `redo_handwritten`); the record keeps `rec.hand`, so repairs of that booklet use it too and skip the whole-page
+read (`WHOLE_PAGE_PROMPT` ignores handwriting). Every other booklet is read exactly as before. (2) For `rec.hand` reads, `cleanHeadingQuestion()` accepts ≥ 2 words
+that read as English (rows carry `salvaged: true`); the printed-question cleaners demand ≥ 6 words / ≥ 30 characters. (3) `emit`: a typed-in (`manual`) question wins over the OCR's
+twin of it even when the OCR kept the printed label ("Q-1(a) Normative …"); applied against `manual` rows only.
+**Why.** Sadaf Choudhary's PSIR crash-course Test 1 (Shubhra Ranjan, 52 pages) stored 1 question; the booklet has 19 handwritten headings (Q-1(a)–(e), 2(a)–(c), 4(a)–(c), 5(a)–(e),
+6(a)–(c); she skipped Q-3), all legible at 75 dpi in the top 17 % of the page. Typed in from the page images (`manual: true`, `data/optionals.json`): 19 questions with their marks.
+**Tested (offline, mock model — no API key here).** `GEMINI_API_BASE` pointed at a local stand-in that answers a `HEAD_PROMPT` request like a perfect reader of that booklet: the
+real `redo --handwritten` → `gemini` → record path sent `HEAD_PROMPT` for 9 requests (pages 1–52) and the ordinary prompt for a control booklet. Parsing: **11 of 19** headings were stored
+before `cleanHeadingQuestion` (all 8 missing were short-note titles of 2–4 words), **19 of 19** after, identical to the typed-in text. `emit` over that read plus the typed-in questions left
+`optionals.json` unchanged; the old `emit` brought a "Q-1(a) …" twin back (20 questions). `node build.js && npm run check` 48/48; dataset 135,852 → 135,870.
+**Not tested.** Whether a model can actually *read* this handwriting, and whether it can tell a heading from the first line of an answer: that needs a real run. The mock proves the plumbing and
+the parser, nothing about the model. Test cases with known answers: Rajeshwari Suve's Sociology Test 1 (19), Sadaf Choudhary's PSIR Test 1 (19).
+**Rejected.**
+- *Letting the siblings' typed text fill in these copies.* "Test 1" of the PSIR crash course is not one paper: `Que.1(a)` is "Normative Approach in Political **Philosophy**" for four copies and "…**Theory**" on Sadaf's page; the
+  Q-4 sets differ entirely. Page anchors must come from the copy itself (DECISION-50).
+- *A label-blind dedupe key for all optional questions.* It would merge 24 more rows in 21 entries today, some of them distinct questions that share a stem ("Q.1 / Q.4 Write short notes on the following …").
+- *Using `HEAD_PROMPT` for every optional booklet.* A printed-question booklet's answers would be read as headings; the opt-in list is the guard.
+**Reverse if.** A real run of `redo_handwritten` on the two test booklets returns answer text as questions (then tighten the prompt, or drop the mode and type these in).
+**Open.** 12 more handwritten-heading booklets (list in `docs/OCR-GAPS.md`); Sadaf's Tests 2, 3, 5 are next by hand. The first real run decides whether the others need typing at all.
+
