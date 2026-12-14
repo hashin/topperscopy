@@ -2402,3 +2402,21 @@ the parser, nothing about the model. Test cases with known answers: Rajeshwari S
 **Reverse if.** A real run of `redo_handwritten` on the two test booklets returns answer text as questions (then tighten the prompt, or drop the mode and type these in).
 **Open.** 12 more handwritten-heading booklets (list in `docs/OCR-GAPS.md`); Sadaf's Tests 2, 3, 5 are next by hand. The first real run decides whether the others need typing at all.
 
+## DECISION-62 — A typed-paper read is protected: `emit` keeps committed `paper` rows against any other read (after the 2026-12-13 nightly)
+**What.** A question that DECISION-60's paper read (`paper-v1`) produced is written to `data/optionals.json` with `paper: true`. In `emit`, for an entry that has such rows:
+(1) a fresh `paper-v1` read replaces them and drops every non-paper row of the booklet (an older or newer paper read is the whole paper); (2) with no fresh paper read, the committed `paper`/`manual` rows are
+kept and **every other OCR row is ignored**, a `repaired` record included; (3) `emit --force` still starts over (manual rows survive it). Entries with no `paper` row behave as before.
+**Why.** PR #74 restored four ForumIAS booklets to 28/28/28/27 questions (+102). The nightly `ocr-gemini.yml` run of 2026-12-13 23:55 UTC (`1e2231f`) took three of them back to 3, 3 and 1 questions (**−25, −25, −26**) and left the fourth, `NIHARIKA.pdf`, at 30 (**+2**): **−74 net**
+(site total 135,852 → 135,778 before PR #76 added 18). The nightly `.ocr` cache (Actions cache / `ocr-cache` branch) had never seen the paper read, which had been made in a session's sandbox; the
+booklets sat in it as old reads, and a Gemini repair record marked `repaired` made `emit` replace the committed list with its own 3. The cache is not reproducible from here, so the exact record is a
+reading of the symptom, not a fact; the failure itself is reproduced (below).
+**Tested.** A scratch `.ocr` with the four booklets as non-hits plus a `repaired` Gemini record of three old-style questions each (the nightly's state): the previous `emit` gave **3/3/3/3**; the new one
+leaves **28/28/28/27** and `optionals.json` byte-identical to the restored file. Starting from the damaged data with the same junk records still in the cache, a real `freepass` (4 downloads from
+forumias.com) + `emit` restored 28/28/28/27 with none of the junk rows. Restored: Niharika Sinha `NIHARIKA.pdf` (30 → 28), Anurag Singh (3 → 28), Niharika Sinha Copies 3 and 4 (3 → 28, 1 → 27). Net +74: 135,796 → 135,870.
+**Not tested.** A real nightly run: it only happens on GitHub. The first one after this merges should leave the four at 28/28/28/27; if it does not, the cause is somewhere other than `emit`'s merge.
+**Rejected.**
+- *Re-running `freepass` for old misses in the nightly (widening `paperStale`).* The nightly cache is the thing we can't see; the guard has to hold whatever it contains. It is also still wanted for
+  new booklets and is unchanged.
+- *Skipping Gemini for any booklet that has a paper read.* A paper read has a different failure mode (it only exists where the PDF carries a text layer); the protection belongs where the old list is replaced.
+- *Keying on the booklet's URL in a list.* The flag travels with the data, so a new typed-paper booklet is protected without a code change.
+**Reverse if.** A booklet's paper read is wrong (a PDF re-uploaded with another paper): remove its rows' `paper` flag, or run `emit --force` for it.

@@ -1751,3 +1751,13 @@ and the old `emit` brings the twin back. `node build.js && npm run check` 48/48;
 booklets; stopped it at once (my own process), nothing from that run is in the diff.
 **Not done / not verified.** Whether a model can read this handwriting and tell a heading from an answer's first line (no API key here). The other 12 booklets, Sadaf's Tests 2, 3, 5 first. Headings were read by eye from 100-dpi crops.
 
+## 2026-12-14 — Nightly OCR undid the typed-paper reads of #74; `emit` now protects them (DECISION-62)
+**Asked.** After PR #76 deployed and the live total was 135,796 rather than the 135,870 I expected: "Yes, fix it and restore the three booklets".
+**Found.** The nightly `ocr: gemini vision pass` (`1e2231f`, 2026-12-13 23:55 UTC) cut 74 questions from `data/optionals.json`: Niharika Sinha PSIR Copy 3 (28 → 3) and Copy 4 (27 → 1), Anurag Singh Anthropology (28 → 3).
+The fourth, `NIHARIKA.pdf`, had been 28 and was left at 30 (extra rows): −74 net. My earlier "live 28/28/27/28" check was true when made and stopped being true that night. The old `emit` replaces a booklet's committed list whenever its OCR
+record is `repaired`, and the nightly cache has none of the paper reads.
+**Did.** `paper: true` on rows from a paper read; `emit` keeps committed paper/manual rows against any other read and lets a fresh paper read replace them (DECISION-62). Re-read the four booklets (4 downloads) and re-emitted:
+28/28/28/27 restored. Ujjwal Priyank's copy (24) is not a paper read (no text layer, 0 characters) and is untouched. I first built the test cache around Ujjwal by mistake and swapped it for `NIHARIKA.pdf` after reading the #74 diff.
+**Verified.** Reproduced the failure (old `emit`: 3/3/3/3) and the fix (28/28/28/27, `optionals.json` byte-identical); restore from the damaged data with junk repaired records in the cache gave the same file.
+`node build.js && npm run check`: see the PR.
+**Not verified.** A real nightly run. Check the four after the next one (`ocr: gemini vision pass` commit): they should still be 28/28/28/27.

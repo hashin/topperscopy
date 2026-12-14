@@ -2215,7 +2215,7 @@ if (cmd === 'emit') {
         if (replace) arr.replace = true;
         for (const q of questions) {
           if (exUrls.has(m.url.split('#')[0] + '#page=' + q.page)) { optExcluded++; continue; }   // data/questions.exclude.json: not a question (answer text), would come back every run otherwise
-          arr.push({ page: q.page || null, question: q.question, marks: q.marks || '', words: q.words || '', salvaged: !!q.salvaged });
+          arr.push({ page: q.page || null, question: q.question, marks: q.marks || '', words: q.words || '', salvaged: !!q.salvaged, ...(q.paper ? { paper: true } : {}) });
         }
         optQ.set(base, arr);
         optUnits++;
@@ -2258,14 +2258,23 @@ if (cmd === 'emit') {
     // `manual: true` = typed in from the PDF by a person (a booklet whose questions are handwritten, which the printed-text prompt
     // ignores, issue #64). A replace or `--force` drops the OCR's earlier read, never those.
     const had = Array.isArray(entry.questions) ? cleanDebris(entry.questions, entry.subject) : [];
-    const prior = (!args.includes('--force') && !list.replace) ? had : had.filter(q => q.manual);
+    // `paper: true` = read whole from a typed question paper in the PDF's text layer (paper-v1, DECISION-60). That read is complete and
+    // exact, so no other read of the same booklet may add to it or take from it: the nightly Gemini pass (a repair of its question-paper
+    // pages, DECISION-49) once replaced 28 such questions with the 3 of an older read (2026-12-13, DECISION-62). A newer paper read still
+    // replaces an older one, and `emit --force` still starts over.
+    const force = args.includes('--force');
+    const freshPaper = list.some(q => q.paper);
+    const keepPaper = !force && !freshPaper && had.some(q => q.paper);
+    const prior = keepPaper ? had.filter(q => q.manual || q.paper)
+      : (!force && !list.replace) ? had : had.filter(q => q.manual);
+    const incoming = freshPaper ? list.filter(q => q.paper) : keepPaper ? [] : list;
     // A typed-in question wins over the OCR's own row of the same question even when the OCR kept the printed label ("Q-1(a) Normative …"
     // from a salvaged read): without this the twin comes back every run. Only against `manual` rows — across the whole corpus a label-blind
     // key would merge distinct questions that share a stem ("Q.1 / Q.4 Write short notes on the following …").
     const unlabel = t => qk(String(t).replace(/^\s*(?:q(?:ue(?:stion)?)?[\s.\-]*\d{1,2}\s*\(?[a-e]?\)?|\d{1,2}\s*\(\s*[a-e]\s*\))[\s.:)\-]+/i, ''));
     const manualKeys = new Set(prior.filter(q => q.manual).map(q => unlabel(q.question)));
     const seen = new Set();
-    entry.questions = prior.concat(list)
+    entry.questions = prior.concat(incoming)
       .filter(q => q.manual || !manualKeys.has(unlabel(q.question)))
       .sort((a, b) => (a.page || 0) - (b.page || 0))
       .filter(q => { const k = qk(q.question); if (!k || seen.has(k)) return false; seen.add(k); return true; });
