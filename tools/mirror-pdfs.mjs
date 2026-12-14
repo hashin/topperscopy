@@ -83,7 +83,7 @@ async function listBucket(r2) {
   let token = '';
   for (;;) {
     const r = await r2('GET', '', { query: 'list-type=2' + (token ? '&continuation-token=' + enc(token) : '') });
-    if (r.status !== 200) throw new Error('bucket list failed: HTTP ' + r.status);
+    if (r.status !== 200) { const b = await r.text().catch(() => ''); throw new Error('bucket list failed: HTTP ' + r.status + ' ' + ((b.match(/<Code>([^<]+)</) || [])[1] || '') + ' ' + ((b.match(/<Message>([^<]+)</) || [])[1] || '')); }   // R2's own reason: no secrets in it
     const x = await r.text();
     for (const c of x.matchAll(/<Contents>([\s\S]*?)<\/Contents>/g)) keys.set((c[1].match(/<Key>([^<]+)</) || [])[1], +(c[1].match(/<Size>(\d+)</) || [])[1] || 0);
     token = x.includes('<IsTruncated>true</IsTruncated>') ? (x.match(/<NextContinuationToken>([^<]+)</) || [])[1] : '';

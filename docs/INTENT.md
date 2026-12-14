@@ -328,7 +328,7 @@ Record them here rather than guessing. Move them into an `INTENT-n` once he deci
 - **Question-first as the default view.** The per-question pages are probably the strongest SEO
   surface, and a student's real query is "how did toppers answer this", not "show me X's GS2 copy".
   Needs Search Console data before deciding (`docs/archive/PERF-UX-AUDIT-2026-09-14.md` Phase 7).
-- **How far to push Gemini.** Asking for structured JSON (including the syllabus node) in the same
+- **How far to push Gemini.** *Settled 2026-12-14: Hashin said do it — DECISION-71 asks for the syllabus node in the same OCR request.* Asking for structured JSON (including the syllabus node) in the same
   OCR pass would close the 44 % syllabus-mapping gap at no extra API cost. Not yet green-lit.
 - **Pre-rendering the first page of result cards.** PageSpeed's mobile CrUX field data (2026-09-15)
   showed CLS failing (0.2) but LCP/INP already "Good" — traced to the `#results-skeleton` collapsing

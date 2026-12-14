@@ -110,17 +110,21 @@ function testKey(e) {
   if (src === 'NextIAS') {
     // filenames end "<studentOrBatchCode>_<testCode>[.pdf]" (sometimes + "_<date>_<time>").
     // the last underscore-segment is the shared test code (M25GAT01, GSMAC2407, FLT2511, TC155, ...).
+    // "…_tc077-test-07-gs-03.pdf": the tc code names the test; the last segment ("03", "gs4") is only the paper, and keying
+    // on it put different tests in one group, so validate held back their reads as "disagreeing" (22 reads on 2026-12-14).
+    const tc = fn.match(/(?:^|[_-])(tc\d{2,4})(?=[_-]|\.pdf$|$)/i);
+    if (tc) return `NextIAS:${tc[1].toUpperCase()}`;
     let base = fn.replace(/\.pdf$/i, '').replace(/(_\d{6})+$/g, '').replace(/_\d{6}_\d{6}$/, '');
     const seg = base.split(/[_-]/).filter(Boolean).pop() || '';
-    if (/^[A-Za-z]{1,6}\d{1,4}[A-Za-z]*\d*$/.test(seg) && seg.length <= 12) return `NextIAS:${seg.toUpperCase()}`;
-    if (/^\d{2,4}$/.test(seg)) return `NextIAS:${seg}`;
+    if (/^[A-Za-z]{1,6}\d{1,4}[A-Za-z]*\d*$/.test(seg) && seg.length <= 12 && !/^gs\d$/i.test(seg)) return `NextIAS:${seg.toUpperCase()}`;
+    if (/^\d{2,4}$/.test(seg) && !/gs[_-]?\d+$/i.test(base)) return `NextIAS:${seg}`;
   }
   if (src === 'Vajiram & Ravi') {
     const gs = (full.match(/GS[_ -]?(?:PAPER[_ -]?)?(?:GS[_ -]?)?([1-4])\b/i) || [])[1];
     const es = /ESSAY/i.test(full);
     const t = (full.match(/\b(?:T|TEST|FLT|SLT|GST|FGST|FGS)[_ -]?(\d{1,2})\b/i) || [])[1];
     if (es && t) return `Vajiram:ESSAY:T${t}`;
-    if (es) return `Vajiram:ESSAY:prog`; // "Essay Programme" with no test no. — still one shared programme
+    // "Essay Programme" with no test number: several different tests (Srishti T1/T2/T3 share it), so no group
     if (gs && t) return `Vajiram:GS${gs}:T${t}`;
   }
   if (src === 'Shubhra Ranjan (PSIR)') {
@@ -896,16 +900,19 @@ function questionsFromOcr(text, pageNo, opts = {}) {
   const gs4 = /gs.?4|ethic/i.test(opts.paper || '');
   if (opts.engine === 'gemini') {
     const out = [];
-    for (const chunk of String(text || '').split(/\s*\|\|\s*|\n(?=\s*\d{1,2}[.)]\s)/)) {
+    for (let chunk of String(text || '').split(/\s*\|\|\s*|\n(?=\s*\d{1,2}[.)]\s)/)) {
+      // "… question. [[gs2.federalism]]": the syllabus topic the model picked (SYL_RULE); off the text, onto the question
+      const tag = (chunk.match(SYL_TAG) || [])[1];
+      chunk = chunk.replace(SYL_TAG_ALL, ' ').trim();
       if (NOTATION_RX.test(opts.paper || '')) {
         const n = cleanNotationQuestion(chunk);
-        if (n) out.push({ page: pageNo, question: n.question, salvaged: false, marks: n.marks, words: '' });
+        if (n) out.push({ page: pageNo, question: n.question, salvaged: false, marks: n.marks, words: '', ...(tag && opts.topics && opts.topics.has(tag) ? { syl: tag } : {}) });
         continue;
       }
       let q = cleanGeminiQuestion(chunk, essay, gs4), salvaged = false;
       if (!q && opts.salvage !== false) { q = salvageGeminiQuestion(chunk, essay); salvaged = !!q; }
       if (!q && opts.hand) { q = cleanHeadingQuestion(chunk); salvaged = !!q; }                // a handwritten-heading read: short titles are real (DECISION-61)
-      if (q) out.push({ page: pageNo, question: q, salvaged, marks: (chunk.match(/\b(\d{1,3})\s*marks?\b/i) || [])[1] || '', words: (chunk.match(/\b(\d{2,3})\s*words?\b/i) || [])[1] || '' });
+      if (q) out.push({ page: pageNo, question: q, salvaged, ...(tag && opts.topics && opts.topics.has(tag) ? { syl: tag } : {}), marks: (chunk.match(/\b(\d{1,3})\s*marks?\b/i) || [])[1] || '', words: (chunk.match(/\b(\d{2,3})\s*words?\b/i) || [])[1] || '' });
     }
     return out;
   }
@@ -1040,6 +1047,38 @@ function readDamage(rec, sha) {
 
 function unitsNeedingOcr(clusters) {
   return clusters.filter(c => (c.redo || (c.freepassDone && !c.freepassHit)) && !c.error && !c.needsManual);
+}
+
+/* The syllabus topic of each question, asked in the same request as its text (no extra call). The model ends each question
+ * with "[[<id>]]" from its paper's topic list; questionsFromOcr() takes it off the text into q.syl, `emit` writes
+ * data/syllabus-gemini.json, and build.js uses it only where keyword scoring found no topic. Essay/Other have no list. */
+// build.js's qKey(), the key data/syllabus-*.json files address a question by. Keep the two identical.
+function buildQKey(text) {
+  return String(text || '')
+    .replace(/^\s*(?:Q(?:uestion)?\.?\s*)?\d{1,3}\s*[.\):\-]*\s+/i, '')
+    .replace(/^\s*\(?[a-e]\)?[\).:]\s+/i, '')
+    .replace(/\s*\(\s*(?:answer\s+in\s+)?\d{1,4}\s*(?:words?|marks?)\s*\)\s*$/i, '')
+    .replace(/\s*\(\s*\d{1,3}\s*\)\s*$/, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+    .slice(0, 110);
+}
+const SYL_TAG = /\[\[\s*([a-z0-9._-]+)\s*\]\]/i, SYL_TAG_ALL = /\[\[[^\]]{0,60}\]\]/g;
+const SYLLABUS = (() => {
+  const read = f => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')).papers || {}; } catch { return {}; } };
+  const all = { ...read('syllabus.json'), ...read('syllabus-optionals.json') };
+  const nodes = p => !all[p] ? [] : (all[p].same || []).reduce((a, q) => a.concat(nodes(q)), all[p].nodes || []);
+  return Object.fromEntries(Object.keys(all).map(p => [p, nodes(p)]));
+})();
+// the syllabus key of a copy: GS1..GS4 as they are, an optional by its subject
+const sylPaper = c => (c.subject && SYLLABUS[c.subject]) ? c.subject : (SYLLABUS[c.paper] ? c.paper : null);
+const topicIds = c => { const p = sylPaper(c); return p ? new Set(SYLLABUS[p].map(n => n.id)) : null; };
+function sylRule(c) {
+  const p = sylPaper(c);
+  if (!p || !SYLLABUS[p].length) return '';
+  return ' After each question (before any <<CUT>> marker, and inside the string), append the id of the ONE syllabus topic below that it fits best, as [[id]], e.g. "… (250 words) [[' + SYLLABUS[p][0].id + ']]". Use only these ids: ' +
+    SYLLABUS[p].map(n => n.id + ' = ' + n.t).join('; ') + '.';
 }
 
 /* The instruction sent with every batch of page images — shared by `gemini`
@@ -1699,7 +1738,7 @@ if (cmd === 'reclean') {
     const essay = /essay/i.test(c.paper || '');
     for (const { page, file } of pages) {
       const raw = fs.readFileSync(path.join(dir, file), 'utf8');
-      let qs = questionsFromOcr(raw, page, { paper: c.paper, engine });
+      let qs = questionsFromOcr(raw, page, { paper: c.paper, engine, topics: topicIds(c) });
       if (engine !== 'gemini') qs = qs.filter(q => questionConfidence(q) >= 3 || essay);
       if (qs.length) { found.push(...qs.map(q => ({ ...q, page, via: engine }))); totalQ += qs.length; }
       else residue.push(page);
@@ -1881,7 +1920,7 @@ if (cmd === 'gemini') {
     const qKey = t => t.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 64);
     let seenQ = new Set((job.rec.questions || []).map(q => qKey(q.question)));
     const addQ = (text, page, via) => {
-      for (const q of questionsFromOcr(text, page, { paper: job.c.paper, engine: 'gemini', hand: !!job.rec.hand })) {
+      for (const q of questionsFromOcr(text, page, { paper: job.c.paper, engine: 'gemini', hand: !!job.rec.hand, topics: topicIds(job.c) })) {
         const k = qKey(q.question);
         if (seenQ.has(k)) continue;                                  // same topic already caught on an earlier page
         if (via === 'whole') {                                       // the whole page supersedes a strip read cut short on it
@@ -1908,7 +1947,7 @@ if (cmd === 'gemini') {
     while (queue.length && !allDead) {
       if (timeUp()) { stopped = true; break; }
       const sl = queue.shift(), whole = !!sl.whole;
-      const parts = [{ text: whole ? WHOLE_PAGE_PROMPT : job.rec.hand ? HEAD_PROMPT : PROMPT }];
+      const parts = [{ text: (whole ? WHOLE_PAGE_PROMPT : job.rec.hand ? HEAD_PROMPT : PROMPT) + sylRule(job.c) }];
       const rendered = [];
       t0 = Date.now();
       const imgs = await Promise.all(sl.pages.map(p =>
@@ -2064,12 +2103,20 @@ if (cmd === 'validate') {
     // A copy that read nothing (lost batches, a dead page range) says nothing about what the test asked: compare only
     // reads that found questions. Counting it as "disagree" held back 214 good questions in 24 copies (DECISION-49).
     const got = all.filter(g => (g.questions || []).length);
+    // Essay: each candidate writes on topics they chose from the paper, so two copies of one test rightly differ.
+    if (got.some(g => /essay/i.test(g.paper || ''))) { single++; continue; }
     empty += all.length - got.length;
     if (got.length < 2) { if (got.length === 1) single++; continue; }
     const sets = got.map(g => new Set(g.questions.map(q => key(q.question))));
     const ov = (a, b) => [...sets[a]].filter(x => sets[b].has(x)).length / Math.max(1, Math.min(sets[a].size, sets[b].size));
     const best = sets.map((_, i) => Math.max(...sets.map((__, j) => j === i ? -1 : ov(i, j))));
-    const out = got.filter((_, i) => best[i] < 0.6);
+    let out = got.filter((_, i) => best[i] < 0.6);
+    // Two reads that disagree, one under half the other's size: the small one is a partial read (lost pages, a cut strip),
+    // which cannot disprove the fuller one. Hold back only it.
+    if (got.length === 2 && out.length === 2) {
+      const [a, b] = got.map(g => g.questions.length);
+      if (a * 2 < b) out = [got[0]]; else if (b * 2 < a) out = [got[1]];
+    }
     if (!out.length) { agree++; continue; }
     disagree++;
     flags.push({ key: test, source: got[0].source, overlap: +Math.min(...best).toFixed(2), urls: out.map(g => g.url) });
@@ -2122,7 +2169,7 @@ if (cmd === 'salvage') {
     const added = [];
     pages.sort((a, b) => a.page - b.page);
     const harvest = (text, page) => {
-      for (const chunk of String(text).split(/\s*\|\|\s*|\n(?=\s*\d{1,2}[.)]\s)/)) {
+      for (const chunk of String(text).replace(SYL_TAG_ALL, ' ').split(/\s*\|\|\s*|\n(?=\s*\d{1,2}[.)]\s)/)) {
         if (NOTATION_RX.test(c.paper || rec.paper || '')) {
           const n = cleanNotationQuestion(chunk), k = n && qKey(n.question);
           if (k && !seen.has(k)) { seen.add(k); added.push({ page, question: n.question, via: 'reextract', marks: n.marks, words: '' }); }
@@ -2205,8 +2252,10 @@ if (cmd === 'emit') {
   // cleanNotationQuestion() reads them and build.js renders the LaTeX — so Practice covers every optional.
   let debris = 0;
   const clean = (questions, paper) => { const n = cleanDebris(questions, paper); if (n.length !== questions.length || n.some((q, i) => q !== questions[i])) debris++; return n; };
+  const sylTags = {};                                               // build.js qKey -> [topic id], from the OCR reply (SYL_RULE)
   const take = (m, questions, replace) => {
     questions = clean(questions, m.kind === 'opt' ? m.subject : m.paper);
+    for (const q of questions) if (q.syl) sylTags[buildQKey(q.question)] = [q.syl];
     if (m.kind === 'opt') {
       const base = norm(m.url);
       if (!opByBase.has(base)) { optOrphans++; }   // not in optionals.json — fall through to CSV
@@ -2327,6 +2376,15 @@ if (cmd === 'emit') {
   fs.writeFileSync(csvPath, HEADER + finalRows.join('\n') + (finalRows.length ? '\n' : ''));
   console.log(`wrote data/ocr-questions.csv · ${finalRows.length} rows (${rows.length} fresh from ${units} units, ${skippedFlagged} held back` + (salvagedRows ? `, ${salvagedRows} salvaged` : '') + `)`);
   if (debris) console.log(`cleaned model debris (a raw reply, NONE, <<CUT>>) out of ${debris} copies' questions`);
+  // data/syllabus-gemini.json: union with what is committed, so a partial cache never drops a tag; a new read wins
+  {
+    const sp = path.join(DATA, 'syllabus-gemini.json');
+    let had = {}; try { had = JSON.parse(fs.readFileSync(sp, 'utf8')); } catch {}
+    const all = { ...had, ...sylTags, _note: 'Written by `ocr-pipeline.mjs emit`: the syllabus topic Gemini gave each OCR-read question, keyed by build.js qKey(). build.js uses it only where keyword scoring finds no topic. Hand pins go in syllabus-overrides.json.' };
+    const keys = Object.keys(all).filter(k => k !== '_note').sort();
+    fs.writeFileSync(sp, JSON.stringify(Object.fromEntries([['_note', all._note], ...keys.map(k => [k, all[k]])]), null, 0).replace(/\],"/g, '],\n"') + '\n');
+    console.log(`syllabus-gemini.json · ${Object.keys(sylTags).length} tags from this cache, ${keys.length} in all`);
+  }
   console.log(`optionals.json · folded questions into ${optMerged} entries from ${optUnits} OCR'd units` + (optOrphans ? ` (${optOrphans} not in optionals.json → CSV)` : ''));
 
   // Sweep the redo queue: an entry is honoured once its unit has actually been

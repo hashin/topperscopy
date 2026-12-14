@@ -1691,7 +1691,7 @@ First guess (printed questions lower than the 38 % strip) was wrong: with the PD
 Default environment's allowlist), every question is handwritten at the top of its first answer page, and the prompt ignores handwriting.
 **Did** (branch `claude/affectionate-edison-ceutke`). Typed in the 19 questions with their words/marks from the page images (`data/optionals.json`, `manual: true`);
 `ocr-pipeline.mjs emit` keeps `manual` questions when it replaces a repaired read or runs with `--force`. DECISION-59, OCR-GAPS item 5.
-**Verified.** Real `emit` on the 2026-12-13 `ocr-cache` record: old code leaves this copy with 2 questions, new code with 19. `node build.js && npm run check` (see below).
+**Verified.** Real `emit` on the 2026-12-13 `ocr-cache` record: old code leaves this copy with 2 questions, new code with 19. `node build.js && npm run check` 53/53.
 **Withdrawn.** A whole-page re-read rule for booklets with questions on ≤ 10 % of pages (33 booklets, ~525 requests) that I wrote first: it would not have helped this copy and
 nothing shows it helps the others. Its first version also listed the 422k-file `graw/` directory once per booklet and took minutes — a trap for anything that touches `graw/`.
 **Not done / not verified.** Handwriting was read by eye from 110-dpi crops; a word or two (e.g. "epochs of modernity", "In what way biographies could be used…") could be off by a letter.
@@ -1879,6 +1879,17 @@ early. A page is now flagged only when the next page has no writing either; the 
 - Hashin asked to see the "keep only VisionIAS" route (delete un-archived files too) — not chosen; nothing is deleted without an Archive copy.
 - Later the same day: GitHub dry run with the backoff still got 429 on playback after 65 min; playback works from Hashin's Mac. A local run listed no matching
   keys in the bucket (not diagnosed; the R2 key was exposed in a terminal read and needs rotating). Hashin chose DECISION-70: prove by CDX digest only.
+
+## 2026-12-14 — OCR fixes with no API cost; syllabus topic in the OCR request (DECISION-71)
+**Asked.** "Do the OCR code fixes that cost no API calls", and "ask Gemini for the syllabus node as JSON in the same OCR pass".
+**Found.** OCR-GAPS's two code fixes (lost/unparsed batches marked read, empty reads blocking validate) were already done by DECISION-49; the table still said "Code fix" — updated.
+The 23 `read-not-published` copies had another cause: `testKey()` grouped different tests (NextIAS keyed on "03"/"GS4", Vajiram's essay programme), and Essay copies differ by choice. The last nightly run held back 22 reads in 9 groups.
+**Did** (branch `ocr-free-fixes`, from `origin/main`). `testKey()` uses NextIAS `tcNNN`; no grouping on a paper number or the untested essay programme; validate skips Essay and, with two reads, holds back only one under half the other's size.
+`sylRule()` adds the paper's topic ids to every Gemini prompt; `[[id]]` tags become `q.syl`; `emit` writes `data/syllabus-gemini.json`; `build.js` falls back to it; `ocr-gemini.yml` commits it; `deploy.yml` excludes it.
+**Verified.** On the real `ocr-cache` (`plan` + `validate`): 9 → 3 disagreeing groups, 22 → 5 reads held. `questionsFromOcr()` on a two-question reply: valid tag kept as `syl`, unknown id dropped, text clean.
+Build fallback: a question with no keyword topic took the tagged topic. `node build.js && npm run check` 53/53.
+**Not done / not verified.** No real Gemini request with the new prompt (no key here): whether the model follows the tag rule, and whether the longer prompt changes read quality, shows only after a nightly run.
+The already-read questions (the 44 %) get no tag; a text-only classification pass over them is not built.
 
 ## 2026-12-14 — Questions stored a page early: cause found, fix built (DECISION-72)
 **Did.** Traced the early page links to short OCR replies (and, less often, a repeated question kept at the earlier page). Added `tools/page-check.mjs`,
