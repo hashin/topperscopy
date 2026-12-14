@@ -1,7 +1,7 @@
 /* Topper's Copy by Hashin — the whole client. A free, open, community-built index of UPSC Mains topper answer copies.
  *
  * Data it reads (all written by build.js):
- *   data/boot.json                copies.json without the URLs (a copy's cid + dead-host flag) — the only file needed to boot; urls.json / data/c/ give the links
+ *   data/boot.json                copies.json without the URLs (a copy's cid + dead-host flag) — the only file needed to boot; urls.json / data/cu/ give the links
  *   data/questions-<paper>[-N].json  one shard per paper (numbered parts once split): a table of copy ids
  *                                 (cid(url), see below), then
  *                                 [text, [[idIndex, page], …], [syllabus ids], marks, words, key?] per question —
@@ -294,11 +294,11 @@
     return copyFile(c, name);
   }
   function isCut(r) { return r.q.cut; }
-  // data/c/<id>.json: one copy's questions, full text (~2 KB) — a card no longer waits for the ~100 KB parts they sit in.
+  // data/cu/<id>.json: one copy's questions, full text (~2 KB) — a card no longer waits for the ~100 KB parts they sit in.
   // If it fails (a deploy renamed the set under an old copies.json), the card falls back to its whole paper.
   var CROWS = {};
   function copyFile(c, name) {
-    var id = c.id, url = 'data/c/' + id + '.json?v=' + DB.copyV;
+    var id = c.id, url = 'data/cu/' + id + '.json?v=' + DB.copyV;
     if (CROWS[id]) return CROWS[id];
     if (CROWS[id] === false || !DB.copyV) { if (name) need([name]); return null; }
     if (!LOADS[url]) load(url).then(function (d) {
@@ -834,14 +834,14 @@
   // memoised: new URL() per answer per Practice click was most of the click
   function downOf(c) { return c.down == null ? (c.down = DOWN[hostOf(c.u)] || '') : c.down; }
   var DOWN_MSG = ' no longer serves this copy, so the PDF may show “Access Denied”. The questions below are still searchable.';
-  // PDF links wait for their URL: data/c/<id> brings it with a card's rows; otherwise data/urls.json (an opened card, Practice) — DECISION-65.
+  // PDF links wait for their URL: data/cu/<id> brings it with a card's rows; otherwise data/urls.json (an opened card, Practice) — DECISION-65.
   var NOURL = [], URLS = 0;
   function fixLinks() { NOURL = NOURL.filter(function (x) { if (!x[1].u) return true; x[0].href = safeHref(x[1].u + (x[2] ? '#page=' + x[2] : '')); }); }
   function needUrls() {
     if (URLS || !DB || !DB.urlsV) return;
     URLS = load('data/urls.json?v=' + DB.urlsV).then(function (m) { COPIES.forEach(function (c) { c.u = m[c.id]; }); fixLinks(); }, function () { URLS = 0; });
   }
-  document.addEventListener('toggle', function (e) { var d = e.target; setTimeout(function () { if (d.open && d.querySelector && d.querySelector('a.open[href="#"]')) needUrls(); }, 1500); }, true);   // a card's own data/c/ file usually comes first
+  document.addEventListener('toggle', function (e) { var d = e.target; setTimeout(function () { if (d.open && d.querySelector && d.querySelector('a.open[href="#"]')) needUrls(); }, 1500); }, true);   // a card's own data/cu/ file usually comes first
   function pdfLink(c, page, label, extra) {
     var down = downOf(c);
     var a = el('a', { class: down ? 'open down' : 'open', title: down ? down + DOWN_MSG : null, href: c.u ? safeHref(c.u + (page ? '#page=' + page : '')) : '#', target: '_blank', rel: 'noopener' }, [label]);
@@ -869,7 +869,7 @@
     var d = el('details', { class: 'copy', 'data-i': c.id, open: openIt ? '' : null }, [summary, ql]);
     if (c.link) {
       downNote();
-      d.addEventListener('toggle', function () { if (d.open) copyFile(c); });   // its data/c/ file is just the URL
+      d.addEventListener('toggle', function () { if (d.open) copyFile(c); });   // its data/cu/ file is just the URL
       ql.appendChild(el('div', { class: 'q' }, [el('div', { class: 'txt' }, [c.note || 'Scanned answer copy — not text-searchable. Open it to read.']), pdfLink(c, 0, 'Open copy', { link_only: true })]));
       return d;
     }

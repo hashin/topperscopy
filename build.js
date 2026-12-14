@@ -717,7 +717,7 @@ function writeCopies(copies, toppers, stats, generated, shards) {
   fs.writeFileSync(file, JSON.stringify({ generated, attribution: ATTRIBUTION, stats, shardParts: parts, shardV, shardDV, sylN, copyV, toppers: out }));
   console.log(`copies.json  ${copies.length} copies · ${Object.keys(out).length} toppers · ${(fs.statSync(file).size / 1024).toFixed(0)} KB raw`);
   // The app boots from boot.json, not copies.json (DECISION-65, PERF-AUDIT-2026-12-14 R7): the same file with each URL replaced by the copy's
-  // id and a dead-host flag. The URLs were 73 % of the boot payload; the app gets them from data/urls.json, or from a copy's own data/c/ file.
+  // id and a dead-host flag. The URLs were 73 % of the boot payload; the app gets them from data/urls.json, or from a copy's own data/cu/ file.
   // copies.json stays whole for the tools, the dataset links and anyone reading it.
   const urls = {}, boot = {};
   for (const [name, o] of Object.entries(out)) {
@@ -836,7 +836,7 @@ function writeShards(byPaper, syl, generated, copies) {
   return { shardParts, shardV, shardDV, sylN, copyV };
 }
 
-// data/c/<copyId>.json = one copy's questions, [[full text, page, marks, words], …] by page. A card shows one copy, so it
+// data/cu/<copyId>.json = one copy's questions, [[full text, page, marks, words], …] by page. A card shows one copy, so it
 // reads ~2 KB here instead of the ~100 KB parts its questions sit in (DECISION-55). One stamp for
 // the set: any change re-names them all, which costs little because each is fetched only when its card is shown.
 function writeCopyFiles(shards, copies) {
@@ -844,7 +844,7 @@ function writeCopyFiles(shards, copies) {
   for (const S of Object.values(shards)) for (const q of S.questions.concat(S.fragments))
     for (const [u, page] of q[1]) (by.get(u) || by.set(u, []).get(u)).push([q[0], page, q[3] || '', q[4] || '']);
   for (const c of copies) if (!by.has(c.u)) by.set(c.u, []);   // a link-only copy gets a file too: it carries the URL (DECISION-65)
-  const dir = path.join(DATA, 'c');
+  const dir = path.join(DATA, 'cu');
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir);
   const h = crypto.createHash('sha1');

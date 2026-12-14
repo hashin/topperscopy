@@ -63,8 +63,8 @@ const BUDGETS = {
   'index rows': { ceiling: 80, files: [], ixRows: true, why: 'largest data/ix/rows_<paper>.json — one per paper a search matches in' },
   'index bucket': { ceiling: 60, files: [], ixBucket: true, why: 'largest data/ix/<two letters>.json — one per query term' },
   // A -deep file is fetched on its own (two papers at a time), so the ceiling is per file, like the part budgets.
-  // data/c/<copy>.json (DECISION-55): what one card waits for. Median ~1.7 KB; the ceiling is for the longest booklet.
-  'copy file': { ceiling: 60, files: [], copyFile: true, why: 'largest data/c/<copyId>.json — one per card shown' },
+  // data/cu/<copy>.json (DECISION-55): what one card waits for. Median ~1.7 KB; the ceiling is for the longest booklet.
+  'copy file': { ceiling: 60, files: [], copyFile: true, why: 'largest data/cu/<copyId>.json — one per card shown' },
   'deep part': { ceiling: 160, files: [], deepPart: true, why: 'largest single questions-*-deep.json (GS4 case studies)' },
   // DECISION-46, measured 2026-12-02: pyq.js 5.4 KB; largest subject file ~93 KB (Civil Engineering — long numericals). Neither is
   // part of boot: pyq.js loads when the PYQs tab or Practice's "UPSC papers" is first used, then one subject file at a time.
@@ -73,7 +73,7 @@ const BUDGETS = {
   'interview list': { ceiling: 220, files: ['data/interview-list.json'], why: 'lazy-loaded only when the Interviews tab opens — never part of boot (INTENT-2)' }
 };
 // Every path build.js writes. Must be gitignored and never tracked (DECISION-4).
-const GENERATED = ['/data/copies.json', '/data/boot.json', '/data/urls.json', '/data/questions-*.json', '/data/topics.json', '/data/interview-list.json', '/data/iv/', '/data/ix/', '/data/ix-head.json', '/data/c/',
+const GENERATED = ['/data/copies.json', '/data/boot.json', '/data/urls.json', '/data/questions-*.json', '/data/topics.json', '/data/interview-list.json', '/data/iv/', '/data/ix/', '/data/ix-head.json', '/data/cu/',
   '/toppers.html', '/toppers-*.html', '/sitemap.xml',
   '/sitemap-main.xml', '/sitemap-toppers.xml', '/sitemap-questions.xml', '/sitemap-hubs.xml', '/sitemap-interviews.xml', '/llms.txt', '/robots.txt',
   '/topper/', '/question/', '/paper/', '/optional/', '/interview/', '/interviews/', '/dataset/', '/data/pyq/', '/pyq/', '/sitemap-pyq.xml'];
@@ -330,7 +330,7 @@ check('INV-27', 'DECISION-52', 'No page lives on the sitemap alone: every questi
   return { ok: !bad.length, detail: bad.length ? bad.join('; ') : `${loc('sitemap-questions.xml').length} question pages all reachable from a hub; hubs linked from index.html` };
 });
 
-check('INV-28', 'DECISION-55', 'data/c/<copy>.json holds exactly that copy\'s rows in the shards, full text, under the hash copies.json names', () => {
+check('INV-28', 'DECISION-55', 'data/cu/<copy>.json holds exactly that copy\'s rows in the shards, full text, under the hash copies.json names', () => {
   const want = new Map();
   for (const f of SHARDS.flatMap(shardFiles)) {
     const d = JSON.parse(read(f)), tails = new Map(deepFile(f) ? JSON.parse(read(deepFile(f))).tails : []);
@@ -339,13 +339,13 @@ check('INV-28', 'DECISION-55', 'data/c/<copy>.json holds exactly that copy\'s ro
       (want.get(id) || want.set(id, []).get(id)).push(JSON.stringify([q[0] + (tails.get(q[5]) || ''), page, q[3] || '', q[4] || '']));
     }
   }
-  const files = fs.readdirSync(path.join(ROOT, 'data/c')).map(f => f.replace(/\.json$/, ''));
-  if (files.length !== copies.length) return { ok: false, detail: `${files.length} files in data/c/, ${copies.length} copies` };
-  const bad = files.filter(id => JSON.parse(read(`data/c/${id}.json`))[1].map(r => JSON.stringify(r)).sort().join('\n') !== (want.get(id) || []).sort().join('\n'));
+  const files = fs.readdirSync(path.join(ROOT, 'data/cu')).map(f => f.replace(/\.json$/, ''));
+  if (files.length !== copies.length) return { ok: false, detail: `${files.length} files in data/cu/, ${copies.length} copies` };
+  const bad = files.filter(id => JSON.parse(read(`data/cu/${id}.json`))[1].map(r => JSON.stringify(r)).sort().join('\n') !== (want.get(id) || []).sort().join('\n'));
   return { ok: !bad.length && /^[0-9a-f]{8}$/.test(DB.copyV || ''), detail: bad.length ? `${bad.length} files differ from the shards, e.g. ${bad[0]}` : `${files.length} files match, copyV ${DB.copyV}` };
 });
 
-check('INV-30', 'DECISION-65', 'boot.json is copies.json with each URL replaced by its cid; urls.json and every data/c/ file give back the same URL', () => {
+check('INV-30', 'DECISION-65', 'boot.json is copies.json with each URL replaced by its cid; urls.json and every data/cu/ file give back the same URL', () => {
   const B = JSON.parse(read('data/boot.json')), U = JSON.parse(read('data/urls.json'));
   const names = Object.keys(DB.toppers);
   if (names.length !== Object.keys(B.toppers).length) return { ok: false, detail: 'boot.json and copies.json list different toppers' };
@@ -357,7 +357,7 @@ check('INV-30', 'DECISION-65', 'boot.json is copies.json with each URL replaced 
       const [p, src, url, q, link, note] = a.copies[i], r = b.copies[i], id = cid(url), dead = /^https?:\/\/cdn\.visionias\.in\//.test(url) ? 1 : 0;
       if (r[0] !== p || r[1] !== src || r[2] !== id || r[3] !== q || r[4] !== link || (r[5] || '') !== (note || '') || r[6] !== dead) return { ok: false, detail: `${name} copy ${i}: boot row ${JSON.stringify(r)} does not match ${url}` };
       if (U[id] !== url) return { ok: false, detail: `urls.json[${id}] is not ${url}` };
-      if (exists(`data/c/${id}.json`) && JSON.parse(read(`data/c/${id}.json`))[0] !== url) return { ok: false, detail: `data/c/${id}.json names another URL` };
+      if (exists(`data/cu/${id}.json`) && JSON.parse(read(`data/cu/${id}.json`))[0] !== url) return { ok: false, detail: `data/cu/${id}.json names another URL` };
       n++;
     }
   }
@@ -475,7 +475,7 @@ for (const [name, b] of Object.entries(BUDGETS)) {
       return { ok: max[1] <= b.ceiling, detail: `${sizes.length} files, largest ${max[0]} at ${max[1].toFixed(1)} KB — ${b.why}` };
     }
     if (b.copyFile) {
-      const sizes = fs.readdirSync(path.join(ROOT, 'data/c')).map(f => [f, gzKb('data/c/' + f)]).sort((a, z) => z[1] - a[1]);
+      const sizes = fs.readdirSync(path.join(ROOT, 'data/cu')).map(f => [f, gzKb('data/cu/' + f)]).sort((a, z) => z[1] - a[1]);
       return { ok: sizes[0][1] <= b.ceiling, detail: `${sizes.length} files, largest ${sizes[0][0]} at ${sizes[0][1].toFixed(1)} KB — ${b.why}` };
     }
     if (b.ixBucket || b.ixRows) {
