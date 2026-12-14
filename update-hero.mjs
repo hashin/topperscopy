@@ -77,7 +77,7 @@ const FONTS = path.join(ROOT, 'assets/fonts');
 async function patchOgImage() {
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>
     @font-face { font-family:'Fraunces'; src:url('file://${FONTS}/fraunces-latin.woff2') format('woff2'); font-weight:400 700; }
-    @font-face { font-family:'Inter'; src:url('file://${FONTS}/inter-latin.woff2') format('woff2'); font-weight:400 700; }
+    @font-face { font-family:'Inter'; src:url('file://${FONTS}/inter-latin-400-700.woff2') format('woff2'); font-weight:400 700; }
     body{background:#111c1e;margin:0}
     .big{font-family:'Fraunces',serif;font-weight:600;font-size:32px;color:#F3EDE1;position:absolute;white-space:nowrap;letter-spacing:-0.3px}
     .sub{font-family:'Inter',sans-serif;font-weight:400;font-size:19px;line-height:1.5;color:#AAB5B7;position:absolute;top:350px;left:20px;width:480px}

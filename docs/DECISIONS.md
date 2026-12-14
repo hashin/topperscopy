@@ -1411,6 +1411,10 @@ raising N).
 worker's cache-first/prune logic was unit-tested against a mock `caches`/`fetch` (hit → no network; new version → fetch + prune
 old; copies.json still revalidates). Single-row stability was measured by deleting rows from `ocr-questions.csv` and diffing `shardV`.
 
+**Amendment (2026-12-14, PERF-AUDIT-2026-12-14 R2/R3).** Fonts and icons (`assets/fonts/*.woff2`, `assets/icon*.svg|png`, `favicon.ico`) are cache-first by name in `sw.js`: a changed one gets a new file name (`og.jpg` is excluded, `update-hero.yml` rewrites it in place).
+Inter was instanced to `wght` 400–700 (48.4 → 36.1 KB, same 518 glyphs) and renamed `inter-latin-400-700.woff2` so the cache-first worker fetches it. **Tested.** A return visit after a simulated deploy (HTTP cache cleared) went 455 KB → 404 KB (deploy 1) and 358 KB (deploy 2 onward);
+no font or icon in the list, Inter usable, no page errors. Home page at 412 and 1280 px, Inter vs the cut: 59 and 1 pixels differ by more than 24/255; `document.fonts` shows Inter `loaded 400 700`. No `VERSION` bump.
+
 ## DECISION-28 — Near-duplicate OCR wordings merge at build time; long questions ship their first 250 characters, the rest on demand
 *2026-10-04 · active · supersedes DECISION-27's "Rejected" bullets on F4.1 / F4.4 and DECISION-26's `cache:'reload'` precache ·
 cites INTENT-2, INTENT-3, DECISION-17, DECISION-23, DECISION-27, `docs/PERF-AUDIT-2026-10-04.md` G1–G5*
