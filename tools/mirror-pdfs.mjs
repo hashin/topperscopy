@@ -361,8 +361,9 @@ if (cmd === 'release') {
   }), max);
   console.log(`${eligible.length} mirrored files are not on a kept host · ${todo.length} have a ledger entry and are tried now${dry ? ' (dry run)' : ''}`);
 
-  let iaGate = 0, busyRun = 0, stop = false;
-  const iaWait = async () => { const now = Date.now(), at = Math.max(now, iaGate); iaGate = at + (+process.env.IA_GAP_MS || 1500); if (at > now) await sleep(at - now); };   // one request at a time, politely
+  let iaGate = 0, busyRun = 0, stop = false, gap = +process.env.IA_GAP_MS || 3000;
+  const BACKOFFS = +process.env.IA_BACKOFFS || 4, BACKOFF_MS = +process.env.IA_BACKOFF_MS || 5 * 60000;
+  const iaWait = async () => { const now = Date.now(), at = Math.max(now, iaGate); iaGate = at + gap; if (at > now) await sleep(at - now); };   // one request at a time, politely
   const capture = async (u, digest) => {
     await iaWait();
     const r = await fetch(`${WB}/cdx/search/cdx?url=${enc(u)}&output=json&fl=timestamp,digest&filter=statuscode:200`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(60000) });
@@ -394,7 +395,19 @@ if (cmd === 'release') {
       const [u, e] = todo[next++];
       let r;
       try { r = await prove(u, e); } catch (err) { r = { no: String(err.message || err).slice(0, 70), busy: !!err.busy || err.name === 'TimeoutError' }; }
-      if (r.busy) { if (++busyRun >= 6) { stop = true; console.log(gha + 'archive.org keeps refusing — stopping early; the next run carries on'); } } else busyRun = 0;
+      if (r.busy) {
+        // archive.org rate-limits by IP (HTTP 429). Quitting after a few refusals released nothing for nights on end (2026-12-09..13), so pause
+        // the whole run instead (5, 10, 20 min…), slow the pace, and retry the same file; give up only after BACKOFFS pauses in a row with no success.
+        if (++busyRun > BACKOFFS) { stop = true; console.log(gha + `archive.org still refusing after ${BACKOFFS} pauses — stopping; the next run carries on`); no(r.no); continue; }
+        const wait = Math.min(BACKOFF_MS * 2 ** (busyRun - 1), 30 * 60000);
+        if (Date.now() + wait >= deadline) { stop = true; no(r.no); continue; }
+        gap = Math.min(gap * 2, 20000);
+        console.log(`archive.org refused (${r.no}) — pausing ${Math.round(wait / 60000)} min, then ${gap / 1000} s between requests`);
+        iaGate = Math.max(iaGate, Date.now() + wait);
+        todo.splice(next, 0, [u, e]);                                        // retry this file after the pause
+        continue;
+      }
+      busyRun = 0;
       if (!r.ts) { no(r.no); continue; }
       n++; freed += e.bytes;
       if (dry) continue;

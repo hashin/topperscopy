@@ -1833,3 +1833,12 @@ R5–R11, F1, F2 not started: R6–R9 and F1 need Hashin's answers first (the br
 ## 2026-12-14 (R11 finish + plan status)
 **Did.** The Interviews tab now reads `data/interview-rows.json` — the list packed as one header + rows (trailing nulls dropped). `interview-list.json` is unchanged for the public data link, `update-hero.mjs` and any `app.js` cached before this (so no old-cache breakage). INV-13 proves the two agree. Plan status table: R6 (skipped) and R11 rows added; R0/R1 rows updated after the live check.
 **Verified.** Interview list 164,963 → 155,625 bytes gzip (192.7 KB before R11; the audit's target was 156); `npm run check` 52/52; locally the tab shows 25 cards, the year filter narrows them, an opened card shows its transcript and Telegram link, no page errors.
+
+## 2026-12-14 — R2 breakdown; release job stuck on archive.org 429s
+
+- R2: 45.70 GB / 3,750 files. VisionIAS 14.67 GB (kept), NextIAS 14.84, ForumIAS 13.28, the rest ~3 GB. Already released: 44.64 GB.
+- `release-r2.yml` freed 0 GB on 2026-12-09..13: archive.org answered the CDX/playback proof with HTTP 429 from GitHub runners and the run quit after 6 refusals.
+  1,487 NextIAS+ForumIAS files (20.7 GB) are in R2 *and* the Archive (5 sampled in CDX, all 200); 531 (7.4 GB) have no Archive copy yet (publisher timeouts on Save Page Now) and stay.
+- Fix (DECISION-37 amendment): on a refusal the run pauses 5/10/20/30 min, doubles the gap between requests (3 s start, 20 s max), retries the same file;
+  stops only after 4 pauses in a row or near its 100-minute budget. Concurrency 1. Logic replayed with a fake `prove()`; not yet run against the real Archive.
+- Hashin asked to see the "keep only VisionIAS" route (delete un-archived files too) — not chosen; nothing is deleted without an Archive copy.

@@ -58,8 +58,8 @@ jobs:
           MAX: ${{ github.event.inputs.max }}
           ONLY_HOST: ${{ github.event.inputs.host }}
         run: |
-          # ~3 s per file (R2 read + two Archive requests, paced); 90 minutes is ~1,500 files, so the first pass takes a few nights.
-          args="--minutes 90 --concurrency 2"
+          # ~6 s per file (R2 read + two Archive requests, 3 s apart, one at a time); on HTTP 429 the run pauses 5, 10, 20 min and retries (DECISION-37 amendment).
+          args="--minutes 100 --concurrency 1"
           if [ "$LIVE" != "true" ] || [ "$DRY_INPUT" = "true" ]; then
             args="$args --dry"
             # a scheduled dry run only samples, so the log stays readable and quick
