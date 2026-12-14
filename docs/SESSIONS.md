@@ -1761,3 +1761,26 @@ record is `repaired`, and the nightly cache has none of the paper reads.
 **Verified.** Reproduced the failure (old `emit`: 3/3/3/3) and the fix (28/28/28/27, `optionals.json` byte-identical); restore from the damaged data with junk repaired records in the cache gave the same file.
 `node build.js && npm run check`: see the PR.
 **Not verified.** A real nightly run. Check the four after the next one (`ocr: gemini vision pass` commit): they should still be 28/28/28/27.
+
+## 2026-12-14 — Performance audit of the live site, and a plan for the sessions that implement it
+**Asked.** "Do a thorough testing of the project … and also the real time performance of the website … suggest me all the changes … just the performance of the website."
+Then: document the suggestions for other sessions (Sonnet 5.5) to implement, R1–R4 completely, with a prompt to start one.
+**Found.** Measured on the live site in real Chrome (desktop, phone-4G, phone-slow-4G):
+- `copies.json` is 303 KB as served (188 KB on 2026-10-04), and 73 % of it is PDF URLs. First cards on slow 4G take 2.93 s (2.24 s in October).
+- A cold search on slow 4G completes in 5.4 s (13.4 s in October).
+- Practice GS4 takes 6.9 s to its first question on slow 4G (1.17 MB). An "Another question" click costs ~100 ms at 4× CPU, almost all of it `new URL()` per answer.
+- 42 of the 95 deploys between 2026-11-30 and 2026-12-14 changed no input. Each gave every file a new ETag, so returning visitors re-download ~0.46 MB.
+- A cold boot runs 228 ms of JavaScript at 4× CPU, so bytes, not CPU, are the limit.
+- **The first browser run sent ~59 hits to Google Analytics** (2026-12-14 10:54–11:07 IST, macOS Chrome, `en-gb`, 412×900). GA4 posts to `www.google.com/g/collect`.
+  `tools/perf/README.md`'s recipe does not block that host, and `browser.cjs` blocks nothing at all. Later runs used GA's opt-out flag and blocked the host (0 hits).
+**Did.** Wrote `docs/PERF-AUDIT-2026-12-14.md` (evidence, R1–R11, not-worth-doing, non-performance findings) and `docs/PERF-PLAN-2026-12.md`:
+R0 (stop GA leaks from perf runs) and R1–R4 specified to the line with tests and expected numbers, R5–R11 as briefs, F1–F2, and two prompts for implementing sessions.
+Added a CLAUDE.md "Open items" pointer. No site code changed; R2 and R4 were prototyped only in throwaway copies outside the repo.
+**Verified.**
+- `node build.js && npm run check`: 48/48 at `22ac7e0`.
+- R1's gate script, replayed over the 95 deploys: 42 skipped, 0.1 s per run. Two consecutive deploy commits it skips (`004e388`, `58a41ad`) built byte-identically, 26,236 files.
+- R2 prototype: a return visit after a simulated deploy went 455 → 362 KB.
+- R4 prototype: a GS1 click at 4× CPU went 98 → 6 ms, for +80 bytes gzip (app.js 30,694 / 30,720).
+**Not done / not verified.** No recommendation is implemented. R1 can only be proven on GitHub after merge (plan T4).
+The audit's return-visit timings are optimistic, because CDP throttling skips worker fetches.
+F1 (public maintainer files, including `.claude/launch.json`) needs a yes from Hashin.

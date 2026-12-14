@@ -243,6 +243,8 @@ whole; there is no per-transcript scraping in this repo. See DECISION-19.
 
 ## Open items
 
+- **Performance (2026-12-14):** audit in `docs/PERF-AUDIT-2026-12-14.md`, work plan in `docs/PERF-PLAN-2026-12.md`. R0–R4 are specified to the line,
+  with tests; R5–R11 are briefs to spec before coding. Read the plan's §0 before any browser run against the live site: GA4 counts it unless blocked.
 - **Performance (2026-11-05):** the search index is in (DECISION-33, with the measured before/after). A cold search for a very common word (`india`: 25 open cards span 14 parts) gained little.
   Older, still true: ~1,180 near-duplicate merges were sampled, not all read — a "Report a
   problem" about two different questions shown as one means `nearSame()` in `build.js` needs tightening; `app.js` is ~28.2 / 29 KB.
