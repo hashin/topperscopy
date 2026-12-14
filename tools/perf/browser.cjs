@@ -7,6 +7,8 @@
 const { chromium } = require('playwright-core');
 const BASE = process.argv[2] || 'https://topperscopy.hashin.me/';
 const RUNS = +process.argv[3] || 2;
+const counted = new WeakSet();   // contexts that already have the GA counter (a repeat-visit context is passed to run() twice)
+let gaHits = 0;   // requests to GA's collect endpoints; must stay 0 (printed at the end)
 
 const PROFILES = {
   desktop:  { cpu: 1, net: null },
@@ -15,6 +17,7 @@ const PROFILES = {
 };
 
 const INIT = `
+  window['ga-disable-G-VTL4V9JQBH'] = true;
   window.__p = { lt: [], ev: [], lcp: 0, fcp: 0, cards: 0, final: 0, firstMeta: '' };
   new PerformanceObserver(l => l.getEntries().forEach(e => __p.lt.push([Math.round(e.startTime), Math.round(e.duration)]))).observe({ type: 'longtask', buffered: true });
   new PerformanceObserver(l => l.getEntries().forEach(e => __p.lcp = Math.round(e.startTime))).observe({ type: 'largest-contentful-paint', buffered: true });
@@ -36,6 +39,7 @@ async function run(browser, profName, path, opts = {}) {
   const ctx = opts.ctx || await browser.newContext({ viewport: { width: 412, height: 900 }, serviceWorkers: process.env.SW ? 'allow' : 'block' });
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
+  if (!counted.has(ctx)) { counted.add(ctx); ctx.on('request', r => { if (/\/g\/collect|google-analytics\.com\/.*collect/.test(r.url())) gaHits++; }); }
   await cdp.send('Network.enable');
   if (opts.bypassSW) await cdp.send('Network.setBypassServiceWorker', { bypass: true });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: prof.cpu });
@@ -92,7 +96,9 @@ async function run(browser, profName, path, opts = {}) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome' });
+  // GA4 posts to www.google.com/g/collect. A run against the live host counts as a visit unless collection is blocked here AND GA's own
+  // opt-out is set (INIT). gtag.js itself (www.googletagmanager.com) stays reachable so a run still pays its real cost (PERF-PLAN-2026-12 R0).
+  const browser = await chromium.launch({ channel: 'chrome', args: ['--host-resolver-rules=MAP www.google.com ~NOTFOUND, MAP *.google-analytics.com ~NOTFOUND, MAP *.analytics.google.com ~NOTFOUND'] });
   const results = [];
   await run(browser, 'desktop', '');  // warm Chrome itself, discarded
   const only = process.env.ONLY;
@@ -113,5 +119,6 @@ async function run(browser, profName, path, opts = {}) {
     }
   }
   console.log(JSON.stringify(results, null, 1));
+  console.error('GA hits: ' + gaHits);
   await browser.close();
 })();
