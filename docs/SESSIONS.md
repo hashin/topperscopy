@@ -1880,7 +1880,6 @@ early. A page is now flagged only when the next page has no writing either; the 
 - Later the same day: GitHub dry run with the backoff still got 429 on playback after 65 min; playback works from Hashin's Mac. A local run listed no matching
   keys in the bucket (not diagnosed; the R2 key was exposed in a terminal read and needs rotating). Hashin chose DECISION-70: prove by CDX digest only.
 
-
 ## 2026-12-14 — OCR fixes with no API cost; syllabus topic in the OCR request (DECISION-71)
 **Asked.** "Do the OCR code fixes that cost no API calls", and "ask Gemini for the syllabus node as JSON in the same OCR pass".
 **Found.** OCR-GAPS's two code fixes (lost/unparsed batches marked read, empty reads blocking validate) were already done by DECISION-49; the table still said "Code fix" — updated.
@@ -1898,3 +1897,11 @@ The already-read questions (the 44 %) get no tag; a text-only classification pas
 **Verified.** 12,737 untagged questions listed. Against a mock Gemini (a per-minute 429, a short reply, NONE and unknown ids): 2 × 150 questions asked, short reply re-asked, 102 tagged per run, NONE/unknown stored as `[]`;
 the second run took the next 150. A build then mapped 17,121 (was 16,917) and listed 12,434 untagged. `npm run check` 53/53. YAML parses.
 **Not verified.** A real Gemini run: how well Flash-Lite picks topics. Spot-check some tags after the first run before running it all.
+
+## 2026-12-14 — Questions stored a page early: cause found, fix built (DECISION-73)
+**Did.** Traced the early page links to short OCR replies (and, less often, a repeated question kept at the earlier page). Added `tools/page-check.mjs`,
+`page-check.yml`, `data/page-fixes.json` (797 suspect copies, 38 moves from 36 of them already on disk), the apply step in `build.js`, INV-33.
+**Verified.** 61 local booklets: 38 moves, none outside the suspect pages; 12 looked at by eye, all right; the reported examples now open on their pages.
+Command test on a local server: moves, records a 404, asks for nothing the second time. `npm run check` 54/54.
+**Not done.** The other 761 copies (1,664 pages): run `page-check.yml` with the default 25 first, open a few of the logged pages, then limit 0. The workflow has
+never run on GitHub. Prevention at OCR time (check each reply against Tesseract before saving).

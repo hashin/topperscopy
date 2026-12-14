@@ -262,6 +262,18 @@ function loadSources() {
   for (const o of optionals) if (Array.isArray(o.questions)) o.questions = o.questions.filter(q => !exUrls.has((o.url || '').split('#')[0] + '#page=' + q.page));
   const links = readJson(path.join(DATA, 'link-copies.json'), { entries: [] }).entries || [];
 
+  // Questions the OCR stored before the page that prints them (tools/page-check.mjs, DECISION-73), found by source URL, stored page and
+  // qKey. After the exclude list, which names the stored page; a later re-read that changes the page leaves the entry matching nothing.
+  const fixes = new Map();
+  for (const [u, e] of Object.entries(readJson(path.join(DATA, 'page-fixes.json'), {})))
+    if (u !== '_note') for (const [from, to, key] of e.moves || []) fixes.set(u + '|' + from + '|' + key, to);
+  const fixedPage = (url, page, text) => fixes.get((url || '').split('#')[0] + '|' + page + '|' + qKey(text));
+  for (const r of rows) {
+    const p = fixedPage(r.url, r.page, r.question);
+    if (p) { r.page = p; r.url = r.url.split('#')[0] + '#page=' + p; }
+  }
+  for (const o of optionals) for (const q of o.questions || []) q.page = fixedPage(o.url, q.page, q.question) || q.page;
+
   // VisionIAS re-hosted its booklets under new URLs (DECISION-31). Every source file keeps the old URL —
   // the OCR bot and the mirror stay untouched — and the new one is substituted here, once, so a copy's
   // questions follow it. Applied after the exclude list above, which is written in old URLs.

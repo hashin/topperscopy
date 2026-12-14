@@ -435,6 +435,29 @@ check('INV-32', 'DECISION-69', 'A ref on a question-paper or blank page is flagg
   const app = read('assets/app.js').includes('return !r.listed;');
   return { ok: !bad.length && app && flagged > 0 && (!blank.size || seenBlank > 0), detail: bad.length ? `${bad.length} refs flagged wrongly, e.g. ${bad[0]}` : !app ? 'Practice no longer skips flagged refs' : `${flagged} refs flagged, ${seenBlank} of them on blank pages` };
 });
+check('INV-33', 'DECISION-73', 'A page fix only moves a question forward (up to 3 pages), and the built copy shows it on the new page', () => {
+  const ledger = exists('data/page-fixes.json') ? JSON.parse(read('data/page-fixes.json')) : {};
+  const keyOf = new Function(read('build.js').match(/function qKey\([\s\S]*?\n\}\n/)[0] + 'return qKey;')();
+  const moved = exists('data/visionias-urls.json') ? JSON.parse(read('data/visionias-urls.json')) : {}, mirror = exists('data/pdf-mirror.json') ? JSON.parse(read('data/pdf-mirror.json')) : {};
+  const base = String((mirror._meta || {}).base || '').replace(/\/$/, '');
+  let moves = 0, seen = 0; const bad = [];
+  for (const [u, e] of Object.entries(ledger)) {
+    if (u === '_note' || !e.moves) continue;
+    const n = moved[u] || u, f = (mirror.files || {})[n] || {};
+    const file = [n, f.key && base + '/' + f.key, f.wb && 'https://web.archive.org/web/' + f.wb + 'id_/' + n].filter(Boolean).map(s => 'data/cu/' + cid(s) + '.json').find(exists);
+    const rows = file ? JSON.parse(read(file))[1] : [];
+    for (const [from, to, key] of e.moves) {
+      moves++;
+      if (!(to > from && to <= from + 3)) bad.push(`${u} p.${from} -> ${to}`);
+      // the built text is the merged wording, so not every move can be found again by its key
+      const hit = rows.filter(r => keyOf(r[0]) === key);
+      if (!hit.length) continue;
+      seen++;
+      if (!hit.some(r => r[1] === to)) bad.push(`${u} still at p.${hit[0][1]}, ledger says ${to}`);
+    }
+  }
+  return { ok: !bad.length && (!moves || seen > 0), detail: bad.length ? `${bad.length} wrong, e.g. ${bad[0]}` : `${moves} moves in the ledger, ${seen} found in the built copies` };
+});
 check('INV-10', 'DECISION-4', 'Every generated path is gitignored and untracked', () => {
   const ig = read('.gitignore');
   const notIgnored = GENERATED.filter(g => !ig.split('\n').includes(g));
@@ -446,7 +469,7 @@ check('INV-10', 'DECISION-4', 'Every generated path is gitignored and untracked'
 });
 check('INV-11', 'DECISION-8', 'tools/ and the source-only data files are excluded from the deployed site', () => {
   const dep = read('.github/workflows/deploy.yml');
-  const missing = ['/tools', 'data/questions.csv', 'data/optionals.json', 'data/link-copies.json', 'data/interviews.json', 'data/syllabus-optionals.json', '/update-hero.mjs', '/find-new-sources.mjs', '/docs', '/.claude', 'data/blank-pages.json'].filter(p => !dep.includes(`--exclude='${p}'`));
+  const missing = ['/tools', 'data/questions.csv', 'data/optionals.json', 'data/link-copies.json', 'data/interviews.json', 'data/syllabus-optionals.json', '/update-hero.mjs', '/find-new-sources.mjs', '/docs', '/.claude', 'data/blank-pages.json', 'data/page-fixes.json'].filter(p => !dep.includes(`--exclude='${p}'`));
   return { ok: !missing.length, detail: missing.length ? 'deploy.yml would publish: ' + missing.join(', ') : 'excluded' };
 });
 check('INV-12', 'INTENT-3', '#resultmeta is a live region', () => {

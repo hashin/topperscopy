@@ -2545,7 +2545,6 @@ sha256 is re-checked before the proof.
 
 **Rejected.** Running release from Hashin's Mac (works, but needs R2 keys on a laptop and a manual run); a cloud session (same datacenter block, and keys).
 
-
 ## DECISION-71 — The OCR request also names each question's syllabus topic; validate groups only real tests
 
 *2026-12-14 · accepted · settles INTENT's "How far to push Gemini" open question*
@@ -2579,3 +2578,27 @@ so a run stopped by quota resumes. About 215 requests, one day of Flash-Lite.
 `syllabus-text.yml` runs it **by hand only**, in the `ocr-gemini` concurrency group: it spends the same free quota as the nightly OCR.
 *Rejected:* re-reading the booklets with the DECISION-71 prompt (thousands of image requests for a tag the text alone gives); putting the topic into
 `syllabus-overrides.json` (that file is for hand pins and wins over keywords; a model's guess should not).
+
+## DECISION-73 — A question stored before its page is moved by reading the page, in a ledger build.js applies
+*2026-12-14 · accepted · cites INTENT-26*
+**Problem.** Page links opened the page before the question. The OCR sends 6 page images per request and matches the reply's entries to pages by position. When the
+model drops the entry for a page with no question, every later answer slides back; before DECISION-49 a short reply was saved as it came, and copies already read were
+never re-read. A second, smaller path: a full-length reply repeats the next page's question (or a `<<CUT>>` sliver) on the page before, and the duplicate check keeps the
+earlier page.
+**Decision.** `tools/page-check.mjs` reads the top 45 % of each suspect page with Tesseract. If fewer than 60 % of the question's words are there and one of the next three
+pages has them (and clearly more), the move is recorded in `data/page-fixes.json` as `[stored page, printing page, qKey]` per source URL; `build.js` applies it after the
+exclude list. Forward only. A stored page with more than 150 recognised words is left alone: it is a printed case study that starts there. `page-check.yml` runs it, by hand.
+**Suspects.** 1,760 pages in 797 copies, listed once in the ledger's `check`: published pages that came from a short reply, or whose question also appears in the next
+page's reply, or that other copies of the same test place one page later. Built from the OCR cache on 2026-12-14; `<<CUT>>` alone (280 pages) is left out.
+**Measured.** 61 booklets already on disk, 1,043 questions: 38 moves, all on suspect pages, none outside them. The same method had agreed with the pages checked by eye
+(12 of the moves looked at again: all right; all five reported examples are among the 38). Its one wrong move without the 150-word rule, a case study, is kept in place
+with it. Thresholds were chosen on part of this sample.
+**Not caught.** A question in Hindi or mostly formulas (fewer than 4 English words) is skipped; a print Tesseract cannot read stays where it is; a page one *late* (two
+ForumIAS case studies seen) is not moved back. New reads can still slip through the second path: checking each reply at OCR time is not built.
+**Rejected.**
+- *Editing `ocr-questions.csv` / `optionals.json`.* `emit` merges from the CI cache, which still holds the early page, and the optionals union keeps the smaller page.
+- *Re-reading the suspect copies with Gemini.* Costs requests and can slip the same way.
+- *Shifting every later page of a short batch.* Only 44 % of those pages were early.
+**Cost.** The first run downloads about 13 GB (estimate).
+**Reverse if.** Spot-checks of a run find a move onto the wrong page: delete those `moves` entries; nothing else changes.
+**Enforced by.** INV-33, INV-18, INV-11.
