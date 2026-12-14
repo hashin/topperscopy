@@ -44,6 +44,8 @@ jobs:
       # `ref: main`: the ledger and manifest the earlier nightly runs committed, not the commit that was main when this run was queued.
       - uses: actions/checkout@v7
         with: { ref: main }
+      # …but the script from the commit that started the run (on the schedule that is main itself), so a dry run from a branch tests that branch's code.
+      - run: git fetch -q --depth 1 origin ${{ github.sha }} && git checkout FETCH_HEAD -- tools/mirror-pdfs.mjs
       - uses: actions/setup-node@v7
         with: { node-version: 26 }
 
@@ -58,8 +60,8 @@ jobs:
           MAX: ${{ github.event.inputs.max }}
           ONLY_HOST: ${{ github.event.inputs.host }}
         run: |
-          # ~3 s per file (R2 read + two Archive requests, paced); 90 minutes is ~1,500 files, so the first pass takes a few nights.
-          args="--minutes 90 --concurrency 2"
+          # ~6 s per file (R2 read + two Archive requests, 3 s apart, one at a time); on HTTP 429 the run pauses 5, 10, 20 min and retries (DECISION-37 amendment).
+          args="--minutes 100 --concurrency 1"
           if [ "$LIVE" != "true" ] || [ "$DRY_INPUT" = "true" ]; then
             args="$args --dry"
             # a scheduled dry run only samples, so the log stays readable and quick

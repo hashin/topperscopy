@@ -1753,6 +1753,7 @@ interrupted run is deleted; a key owned by an `ok` entry is not; second run dele
 the workflow on GitHub, `release` against the real bucket, or the CDX proof at scale against real Archive rate limits.
 **Amendment 2026-11-30 — switched on.** `RELEASE_ENABLED=true`. First real run (dispatched, `max` 20): 19 released (0.19 GB), 1 kept (the Archive holds a different version); the bucket listing then read 5,489 objects / 75.37 GB with 0 lost and 0 unrecorded; three released files play back `%PDF-` from `web.archive.org/web/<wb>id_/…` and are 404 on R2. First full run (dispatched 2026-11-30, ~90 min): 1,661 tried, 1,385 released (20.89 GB), 37 left by the time cap; bucket 4,104 objects / 54.48 GB, 0 lost, 0 unrecorded; four random released files play back `%PDF-` from the Archive and are 404 on R2. Kept: 122 R2 read-backs failed (`fetch failed`), 46 captures did not play back, 39 different versions, 32 no 200 capture — all retried nightly. No Archive rate-limit stop at this scale.
 
+**Amendment (2026-12-14):** archive.org rate-limits the proof requests (HTTP 429) from GitHub runners; quitting after 6 refusals released nothing for five nights. `release` now pauses the run on a refusal (5, 10, 20, 30 min; env `IA_BACKOFF_MS`, `IA_BACKOFFS`=4), doubles the request gap (`IA_GAP_MS`, default 3 s, max 20 s) and retries the same file, one file at a time. The rule is unchanged: a file leaves R2 only when the Archive provably holds the identical bytes.
 
 ## DECISION-38 — The VisionIAS URL map is built from exact file names, not from booklet order
 *2026-11-30. Supersedes DECISION-31's pairing rule (points 1 and 5); its build-time substitution (points 2–4) stands.*
@@ -2530,3 +2531,16 @@ in the sample could test it.
 **Cost.** The first pass downloads each copy once: about 120 GB on GitHub's runners and the publishers' servers (estimate).
 **Reverse if.** Spot-checks of a real run find written pages flagged: raise nothing, lower `BLANK_AT_MOST`, delete the ledger entries and let the run redo them.
 **Enforced by.** INV-32, INV-14 (the tool's copy id), INV-11.
+## DECISION-70 — R2 release proves an Archive copy by its fingerprint alone (amends DECISION-37)
+
+**Context.** DECISION-37 deletes a non-VisionIAS file from R2 only after (1) the Internet Archive's CDX index lists a 200 capture whose digest equals our
+file's SHA-1 and (2) that capture plays back. From 2026-12-09 archive.org answered step 2 with HTTP 429 from GitHub's runners every night; a dry run on
+2026-12-14 paused 5+10+20+30 min and was still refused. 1,653 files (23 GB) that the Archive already holds were stuck in R2.
+
+**Decision (Hashin, 2026-12-14).** Step 1 is enough: the CDX digest is the SHA-1 of the bytes the Archive stored, so a match proves it holds this exact
+file. Playback is skipped unless `IA_PLAYBACK=1`. Everything else stands: VisionIAS stays in R2; a file with no matching capture stays; the R2 object's
+sha256 is re-checked before the proof.
+
+**Risk accepted.** A capture that is indexed but cannot be served. Rare; the copy still links to the publisher while its link is up, and that is when release runs.
+
+**Rejected.** Running release from Hashin's Mac (works, but needs R2 keys on a laptop and a manual run); a cloud session (same datacenter block, and keys).
