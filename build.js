@@ -681,6 +681,9 @@ function writeTopics(syl) {
  * 7. Write data/copies.json + data/questions-<paper>.json
  * ====================================================================== */
 
+// Hosts whose files are gone (app.js DOWN; the card says so). Same rule, applied to the URL as served.
+const DEAD_HOSTS = { 'cdn.visionias.in': 1 };
+function hostOfUrl(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
 function writeCopies(copies, toppers, stats, generated, shards) {
   const { shardParts, shardV, shardDV, sylN, copyV } = shards;
   const out = {};
@@ -713,6 +716,22 @@ function writeCopies(copies, toppers, stats, generated, shards) {
   const file = path.join(DATA, 'copies.json');
   fs.writeFileSync(file, JSON.stringify({ generated, attribution: ATTRIBUTION, stats, shardParts: parts, shardV, shardDV, sylN, copyV, toppers: out }));
   console.log(`copies.json  ${copies.length} copies · ${Object.keys(out).length} toppers · ${(fs.statSync(file).size / 1024).toFixed(0)} KB raw`);
+  // The app boots from boot.json, not copies.json (DECISION-65, PERF-AUDIT-2026-12-14 R7): the same file with each URL replaced by the copy's
+  // id and a dead-host flag. The URLs were 73 % of the boot payload; the app gets them from data/urls.json, or from a copy's own data/c/ file.
+  // copies.json stays whole for the tools, the dataset links and anyone reading it.
+  const urls = {}, boot = {};
+  for (const [name, o] of Object.entries(out)) {
+    boot[name] = Object.assign({}, o, { copies: o.copies.map(r => {
+      urls[copyId(r[2])] = r[2];
+      const h = hostOfUrl(r[2]);
+      return [r[0], r[1], copyId(r[2]), r[3], r[4], r[5] || '', DEAD_HOSTS[h] ? 1 : 0];
+    }) });
+  }
+  const ubody = JSON.stringify(urls), urlsV = crypto.createHash('sha1').update(ubody).digest('hex').slice(0, 8);
+  fs.writeFileSync(path.join(DATA, 'urls.json'), ubody);
+  const bfile = path.join(DATA, 'boot.json');
+  fs.writeFileSync(bfile, JSON.stringify({ generated, attribution: ATTRIBUTION, stats, shardParts: parts, shardV, shardDV, sylN, copyV, urlsV, toppers: boot }));
+  console.log(`boot.json    ${(fs.statSync(bfile).size / 1024).toFixed(0)} KB raw · urls.json ${(ubody.length / 1024).toFixed(0)} KB raw`);
 }
 
 // shard: { ids: [copy id, …], questions: [[text, [[idIndex, page], …], [syllabus node ids], marks, words], …], fragments: [same] }
@@ -773,7 +792,7 @@ function partOf(text, n) {
 // one part, so a part's id table stays short and its text compresses like a run from the same exam (a plain text hash
 // scattered them: +6 % gzip). Still stable — it moves only when a question gains a ref with a smaller URL.
 const anchor = q => q[1].reduce((m, r) => (r[0] < m ? r[0] : m), q[1][0][0]);
-function writeShards(byPaper, syl, generated) {
+function writeShards(byPaper, syl, generated, copies) {
   const shards = {};
   for (const [paper, P] of Object.entries(byPaper)) {
     const S = shards[shardOf(paper)] || (shards[shardOf(paper)] = { questions: [], fragments: [] });
@@ -813,27 +832,28 @@ function writeShards(byPaper, syl, generated) {
   }
   console.log(`questions-*.json  ${report.join(' · ')}   (lead + deep)`);
   writeSearchIndex(ixRows, ixParts);
-  const copyV = writeCopyFiles(shards);
+  const copyV = writeCopyFiles(shards, copies);
   return { shardParts, shardV, shardDV, sylN, copyV };
 }
 
 // data/c/<copyId>.json = one copy's questions, [[full text, page, marks, words], …] by page. A card shows one copy, so it
 // reads ~2 KB here instead of the ~100 KB parts its questions sit in (DECISION-55). One stamp for
 // the set: any change re-names them all, which costs little because each is fetched only when its card is shown.
-function writeCopyFiles(shards) {
+function writeCopyFiles(shards, copies) {
   const by = new Map();
   for (const S of Object.values(shards)) for (const q of S.questions.concat(S.fragments))
     for (const [u, page] of q[1]) (by.get(u) || by.set(u, []).get(u)).push([q[0], page, q[3] || '', q[4] || '']);
+  for (const c of copies) if (!by.has(c.u)) by.set(c.u, []);   // a link-only copy gets a file too: it carries the URL (DECISION-65)
   const dir = path.join(DATA, 'c');
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir);
   const h = crypto.createHash('sha1');
   for (const u of [...by.keys()].sort()) {
-    const body = JSON.stringify(by.get(u).sort((a, b) => a[1] - b[1] || byText(a, b)));
+    const body = JSON.stringify([u, by.get(u).sort((a, b) => a[1] - b[1] || byText(a, b))]);   // [url, rows]: the card learns its PDF link from here (DECISION-65)
     fs.writeFileSync(path.join(dir, copyId(u) + '.json'), body);
     h.update(u).update(body);
   }
-  console.log(`c/           ${by.size} per-copy question files`);
+  console.log(`c/           ${by.size} per-copy files`);
   return h.digest('hex').slice(0, 8);
 }
 
@@ -2304,7 +2324,7 @@ function build() {
   console.log(`pyq topics   ${pyqMapped} of ${pyq.reduce((n, S) => n + S.qs.length, 0)} with a topic`);
   writePyqData(pyq, copyByUrl);
 
-  const shards = writeShards(byPaper, syl, generated);
+  const shards = writeShards(byPaper, syl, generated, copies);
   writeCopies(copies, toppers, stats, generated, shards);
   const interviewDocs = loadInterviews();
   writeInterviews(interviewDocs, generated);
