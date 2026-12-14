@@ -2609,3 +2609,17 @@ paper, and "no topic" is `"none:<paper>"`. `syltext` counts a question as asked 
 counts only for a text filed under one paper. Re-asks 2,009 questions. Mock test: 1,188 keys now hold two papers' topics, 0 old tags dropped.
 With the full run in, 24,787 of 34,069 questions have a topic (16,917 before DECISION-72), and `practice-gs1.json` is 202.7 KB gzip, over its 200 KB budget.
 The practice-index budget is now 220 KB (Hashin, 2026-12-14).
+
+## DECISION-74 — VisionIAS "GS papers not separated" booklets take the paper their test's questions show
+
+*2026-12-14 · accepted · Hashin: "fix the questions filed under the wrong GS paper"*
+
+1,890 VisionIAS booklets were imported as "General Studies (GS papers not separated…)" and stored as GS1 by default, so their GS2/GS3/GS4 questions sat
+in GS1 with no GS1 topic. A VisionIAS test id is one paper. For each test, every read question of every copy votes for the GS paper whose syllabus keywords
+score it highest (score ≥ 8), else the paper of its Gemini topic (DECISION-72). A test whose ≥ 5 votes go ≥ 70 % to one paper takes it, for **all** its copies,
+read or not. 169 tests were clear: 818 copies moved (GS2 528, GS3 281, GS4 9), 464 stayed GS1. Edited in place: `paper` in `link-copies.json` (note gets
+"paper read off its questions (2026-12-14)") and the subject field of their 14,124 rows in `ocr-questions.csv`; the nightly `plan` re-reads the labels.
+44 tests with margin < 85 % or going to GS4 were read by eye (sample of 8): all right. Result: 349 questions merged with their twins in the right paper;
+syllabus-mapped 25,577 → 25,781.
+**Left as they are.** 103 tests whose votes split (mostly GS1/GS3, where geography and environment keywords overlap), 8 tests with < 5 votes, and per-copy
+mislabels in other sources (the detector flags 378 copies, but it also flags real Ethics copies as GS2), which need a person to read them.
