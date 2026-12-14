@@ -34,7 +34,7 @@
   function subject(k) {
     if (SUBJ[k]) return SUBJ[k];
     var s = BYK[k];
-    return SUBJ[k] = Promise.all([A.load('data/pyq/' + k + '.json?v=' + s.v), A.load('data/copies.json')]).then(function (r) {
+    return SUBJ[k] = Promise.all([A.load('data/pyq/' + k + '.json?v=' + s.v), A.load('data/boot.json')]).then(function (r) {
       var d = r[0], byId = A.copyById(), pdf = {};
       d.papers.forEach(function (p) { pdf[p[0] + ':' + p[1]] = p[2]; });
       var qs = d.q.map(function (r) {

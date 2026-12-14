@@ -1,7 +1,8 @@
 /* Topper's Copy by Hashin — the whole client. A free, open, community-built index of UPSC Mains topper answer copies.
  *
  * Data it reads (all written by build.js):
- *   data/copies.json              every copy, grouped by topper — the only file needed to boot
+ *   data/boot.json                every copy, grouped by topper, each by its cid and host — the only file needed to boot
+ *   data/urls.json                the PDF URLs, fetched on idle or when a link is first drawn (R7, DECISION-67)
  *   data/questions-<paper>[-N].json  one shard per paper (numbered parts once split): a table of copy ids
  *                                 (cid(url), see below), then
  *                                 [text, [[idIndex, page], …], [syllabus ids], marks, words, key?] per question —
@@ -16,8 +17,8 @@
  *                                 that transcript card is opened
  *
  * A copy's URL is its key everywhere; a shard names a copy by cid(url), a 48-bit hash of it, so a
- * shard and a copies.json from different builds still agree. A shard ref whose copy is not in
- * copies.json is skipped when the shard is indexed — the only thing a cache skew can do.
+ * shard and a boot.json from different builds still agree. A shard ref whose copy is not in
+ * boot.json is skipped when the shard is indexed — the only thing a cache skew can do.
  *
  * Search: a topper-name match comes from the copies (always in memory); a text match is an
  * indexOf() over every question in every loaded shard the paper filter allows. While a needed
@@ -90,10 +91,9 @@
   }
 
   /* ---------- data ---------- */
-  var DB = null;          // parsed data/copies.json
-  var COPIES = [];        // every copy: { t, p, c, u, n, link, note, T (its topper), tlc (name lowercased) }
-  var COPYBYURL = {};
-  var COPYBYID = null;    // cid(url) -> copy; built on the first shard, so visitors who never search never hash 9k URLs
+  var DB = null;          // parsed data/boot.json (R7, DECISION-67: copies.json without the PDF URLs)
+  var COPIES = [];        // every copy: { t, p, c, id (cid(url)), h (host), u (the URL, once data/urls.json is in), n, link, note, T (its topper), tlc (name lowercased) }
+  var COPYBYID = null;    // id -> copy
   var TOPPERS = {};       // name -> { air, year, verified, marks, telegram, copies:[copy] }
   var SHARDS = {};        // shard name -> { questions:[q], fragments:[q], byCopy:{url:[{q,page}]}, cut:{} } — the parts loaded so far
   var SHARD_ERR = {};     // shard name -> true once its download failed (reload the page to retry)
@@ -119,7 +119,7 @@
     try { sessionStorage.setItem('tc-heal', '1'); } catch (e) { return; }   // can't remember it => no reload loop
     HEALED = true;   // every stale shard of this page view calls in here; only the first may heal
     (window.caches ? caches.keys() : Promise.resolve([])).then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })
-      .then(function () { return Promise.all(['./', 'assets/style.css', 'assets/app.js', 'data/copies.json'].map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () {}); })); })
+      .then(function () { return Promise.all(['./', 'assets/style.css', 'assets/app.js', 'data/boot.json'].map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () {}); })); })
       .then(function () { location.reload(); });
   }
 
@@ -232,7 +232,7 @@
     return null;
   }
   function copyById() {
-    if (!COPYBYID) { COPYBYID = {}; COPIES.forEach(function (c) { COPYBYID[cid(c.u)] = c; }); }
+    if (!COPYBYID) { COPYBYID = {}; COPIES.forEach(function (c) { COPYBYID[c.id] = c; }); }
     return COPYBYID;
   }
   // The parts that hold these question numbers, as [shard, part].
@@ -268,7 +268,7 @@
   function scheduleIdle() {
     var c = navigator.connection || {};
     if (c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType || '')) return;
-    (window.requestIdleCallback || function (fn) { setTimeout(fn, 1500); })(ensureSyllabus, { timeout: 4000 });
+    (window.requestIdleCallback || function (fn) { setTimeout(fn, 1500); })(function () { ensureSyllabus(); setTimeout(ensureUrls, 3000); }, { timeout: 4000 });   // the URLs wait a little more: they are 189 KB and a first search comes first
   }
 
   // A shard's question: { id, txt, lc, refs:[{c, page}], s, m, w, p, kind }. Refs are resolved to
@@ -286,7 +286,7 @@
         // a cut question's key is fnv(paper|full text), the id it always had (practice history)
         if (r[5]) { q.id = parseInt(r[5], 36); q.cut = true; sh.cut[r[5]] = q; } else q.id = fnv(q.p + '|' + q.txt);
         into.push(q); added++;
-        refs.forEach(function (ref) { (sh.byCopy[ref.c.u] = sh.byCopy[ref.c.u] || []).push({ q: q, page: ref.page }); });
+        refs.forEach(function (ref) { (sh.byCopy[ref.c.id] = sh.byCopy[ref.c.id] || []).push({ q: q, page: ref.page }); });
       });
     }
     add(d.questions, 'q', sh.questions);
@@ -302,7 +302,7 @@
   }
   // a copy's question rows, or null while they download: from its paper when that is here, else from its own small file
   function copyRows(c) {
-    var name = shardOf(c.p), rows = (SHARDS[name] || { byCopy: {} }).byCopy[c.u] || [];
+    var name = shardOf(c.p), rows = (SHARDS[name] || { byCopy: {} }).byCopy[c.id] || [];
     if (loaded(name)) { if (rows.some(isCut)) need([name]); return rows; }
     return copyFile(c, name);
   }
@@ -311,7 +311,7 @@
   // If it fails (a deploy renamed the set under an old copies.json), the card falls back to its whole paper.
   var CROWS = {};
   function copyFile(c, name) {
-    var id = cid(c.u), url = 'data/c/' + id + '.json?v=' + DB.copyV;
+    var id = c.id, url = 'data/c/' + id + '.json?v=' + DB.copyV;
     if (CROWS[id]) return CROWS[id];
     if (CROWS[id] === false || !DB.copyV) { need([name]); return null; }
     if (!LOADS[url]) load(url).then(function (d) {
@@ -354,7 +354,7 @@
   function practiceText(q, done) {
     if (q.txt != null) return done();
     var c = (q.refs.filter(function (r) { return !downOf(r.c); })[0] || q.refs[0]).c, name = shardOf(q.p);
-    load('data/c/' + cid(c.u) + '.json?v=' + DB.copyV).then(function (d) {
+    load('data/c/' + c.id + '.json?v=' + DB.copyV).then(function (d) {
       var hit = d.filter(function (r) { return fnv(q.p + '|' + r[0]) === q.id; })[0];
       if (!hit) return fail();
       q.txt = hit[0]; q.lc = hit[0].toLowerCase(); done();
@@ -397,14 +397,14 @@
     track('app_ready', { theme: document.documentElement.getAttribute('data-theme') || 'system',
       entry_view: ['browse', 'optionals', 'submit', 'about'].indexOf(initial) < 0 ? 'browse' : initial });
 
-    load('data/copies.json').then(function (d) {
+    load('data/boot.json').then(function (d) {
       DB = d;
       SHARD_PARTS = d.shardParts || {}; SHARD_V = d.shardV || {}; SHARD_DV = d.shardDV || {};
       Object.keys(d.toppers).forEach(function (name) {
         var T = d.toppers[name];
         T.marks = T.marks || {}; T.copies = T.copies.map(function (r) {
-          var c = { t: name, p: r[0], c: r[1], u: r[2], n: r[3], link: !!r[4], note: r[5] || '', T: T, tlc: name.toLowerCase() };
-          COPIES.push(c); COPYBYURL[c.u] = c;
+          var c = { t: name, p: r[0], c: r[1], id: r[2], h: d.hosts[r[6]], n: r[3], link: !!r[4], note: r[5] || '', T: T, tlc: name.toLowerCase() };
+          COPIES.push(c);
           return c;
         });
         TOPPERS[name] = T;
@@ -750,7 +750,7 @@
       var f = ixFile('rows_' + name);
       if (!f) { waiting = true; return; }
       all.push(n);
-      f.rows[n - f.first].forEach(function (ci) { var c = byId[f.ids[ci]]; if (c) (hits[c.u] = hits[c.u] || []).push(n); });
+      f.rows[n - f.first].forEach(function (ci) { var c = byId[f.ids[ci]]; if (c) (hits[c.id] = hits[c.id] || []).push(n); });
     });
     if (waiting) return { hits: {}, loading: true };
     if (state.mode !== 'exact') return { hits: hits };
@@ -759,7 +759,7 @@
     if (!gotAll(parts)) return { hits: {}, loading: true };
     var kept = {};
     for (var u in hits) {
-      var rows = (SHARDS[shardOf(COPYBYURL[u].p)].byCopy[u] || []).filter(function (r) { return matches(r.q.lc, ts, 'exact'); });
+      var rows = (SHARDS[shardOf(copyById()[u].p)].byCopy[u] || []).filter(function (r) { return matches(r.q.lc, ts, 'exact'); });
       if (rows.length) { hits[u].length = Math.min(hits[u].length, rows.length); kept[u] = hits[u]; }
     }
     return { hits: kept, loading: deepWaiting(parts) };
@@ -789,7 +789,7 @@
       var nameHit = ts.length > 0 && !rest.length, inName = rest.length < ts.length;
       var qs = [], score = nameHit ? NAME_HIT_SCORE : 0;
       if (rest.length) {
-        qs = hitsFor(rest)[c.u] || [];
+        qs = hitsFor(rest)[c.id] || [];
         if (!qs.length) return;
         qs.ts = rest;
         score = (inName ? NAME_HIT_SCORE : 0) + qs.length;
@@ -861,7 +861,7 @@
             el('span', { class: 'yg-count' }, [fmt(counts[y]) + (counts[y] === 1 ? ' copy' : ' copies')])]));
         }
       }
-      put(copyCard(x.c, x.qs, x.nameHit, !!open[x.c.u], terms()));
+      put(copyCard(x.c, x.qs, x.nameHit, !!open[x.c.id], terms()));
     });
   }
   function moreLabel(list) { return 'Show ' + Math.min(PAGE, list.length - state.shown) + ' more  ·  ' + fmt(list.length - state.shown) + ' hidden'; }
@@ -894,13 +894,29 @@
   // longer lists. The link stays — the questions are still useful — but says so. Empty this if the old host answers again.
   var DOWN = { 'cdn.visionias.in': 'VisionIAS' };
   // memo: asked per answer, per Practice click
-  function downOf(c) { if (c.down === undefined) c.down = DOWN[hostOf(c.u)] || ''; return c.down; }
+  function hostFor(c) { return c.h || (c.h = hostOf(c.u)); }
+  function downOf(c) { if (c.down === undefined) c.down = DOWN[hostFor(c)] || ''; return c.down; }
+  // The PDF URLs are not in the boot file (R7, DECISION-67): data/urls.json is fetched on idle, or when a link is first drawn. A link drawn before it lands
+  // points at '#', is patched when it does, and a click before then opens the PDF as soon as the URL is known.
+  var URLS = 0, URLQ = [];
+  function ensureUrls() {
+    var url = 'data/urls.json?v=' + (DB && DB.urlsV);
+    if (URLS || !DB || LOADS[url]) return;
+    load(url).then(function (a) {
+      var byId = copyById();
+      a.forEach(function (u) { var c = byId[cid(u)]; if (c) c.u = u; });
+      URLS = 1; URLQ.splice(0).forEach(function (f) { f(); });
+    }, function (e) { track('data_error', { message: 'urls ' + String(e && e.message || e).slice(0, 100) }); });
+  }
+  function whenUrl(c, fn) { if (c.u) fn(); else URLQ.push(fn); }   // a link drawn on a closed card asks for nothing: the file comes 3 s after boot, or when a card opens or a link is clicked
   var DOWN_MSG = ' no longer serves this copy, so the PDF may show “Access Denied”. The questions below are still searchable.';
   function pdfLink(c, page, label, extra) {
     var down = downOf(c);
-    var a = el('a', { class: down ? 'open down' : 'open', title: down ? down + DOWN_MSG : null, href: safeHref(c.u + (page ? '#page=' + page : '')), target: '_blank', rel: 'noopener' }, [label]);
-    a.addEventListener('click', function () {
-      track('pdf_open', Object.assign({ topper: c.t, paper: c.p, source: c.c || 'unknown', page: page || 0, link_domain: hostOf(c.u), outbound: true, transport_type: 'beacon' }, extra || {}));
+    var a = el('a', { class: down ? 'open down' : 'open', title: down ? down + DOWN_MSG : null, href: '#', target: '_blank', rel: 'noopener' }, [label]);
+    whenUrl(c, function () { a.href = safeHref(c.u + (page ? '#page=' + page : '')); });
+    a.addEventListener('click', function (e) {
+      if (!c.u) { e.preventDefault(); URLQ.push(function () { window.open(a.href, '_blank', 'noopener'); }); ensureUrls(); }
+      track('pdf_open', Object.assign({ topper: c.t, paper: c.p, source: c.c || 'unknown', page: page || 0, link_domain: hostFor(c), outbound: true, transport_type: 'beacon' }, extra || {}));
     });
     return a;
   }
@@ -918,8 +934,9 @@
     var ql = el('div', { class: 'qlist' });
     var downName = downOf(c);
     function downNote() { if (downName) ql.appendChild(el('div', { class: 'downnote' }, [downName + DOWN_MSG])); }
-    var d = el('details', { class: 'copy', 'data-i': c.u, open: openIt ? '' : null }, [summary, ql]);
+    var d = el('details', { class: 'copy', 'data-i': c.id, open: openIt ? '' : null }, [summary, ql]);
     if (c.link) {
+      summary.addEventListener('click', ensureUrls);
       downNote();
       ql.appendChild(el('div', { class: 'q' }, [el('div', { class: 'txt' }, [c.note || 'Scanned answer copy — not text-searchable. Open it to read.']), pdfLink(c, 0, 'Open copy', { link_only: true })]));
       return d;
@@ -927,6 +944,7 @@
     var filled = false;
     function fill() {
       if (filled) return;
+      ensureUrls();
       var rows = qs.length ? matchedRows(c, qs) : copyRows(c);
       ql.innerHTML = '';
       downNote();
@@ -943,7 +961,7 @@
         if (r.q.m) meta.push(r.q.m + ' marks');
         if (r.q.w) meta.push(r.q.w + (/\d$/.test(r.q.w) ? ' words' : ''));
         var mspan = el('span', { class: 'qmeta' }, meta.length ? [meta.join('  ·  ')] : []);
-        mspan.appendChild(reportLink(c.p, r.q.txt, c.u, r.page));
+        mspan.appendChild(reportLink(c.p, r.q.txt, c, r.page));
         txt.appendChild(mspan);
         ql.appendChild(el('div', { class: 'q' }, [txt, pdfLink(c, r.page, r.page ? 'Open PDF · p.' + r.page : 'Open PDF')]));
       });
@@ -965,12 +983,15 @@
 
   // A reader who spots OCR damage is the cheapest correction signal we have: one click to a
   // pre-filled issue (the issue form prefills by field id, not &body=).
-  function reportLink(paper, qtext, url, page) {
+  function reportLink(paper, qtext, c, page) {
     var q = String(qtext || '').slice(0, 500);
-    var href = 'https://github.com/' + REPO + '/issues/new?template=report-question-error.yml' +
-      '&title=' + encodeURIComponent('[fix] ' + paper + ' — ' + q.slice(0, 60)) +
-      '&question=' + encodeURIComponent(q) + '&copy=' + encodeURIComponent((url || '') + (url && page ? '#page=' + page : ''));
-    var a = el('a', { class: 'reportq', href: href, target: '_blank', rel: 'noopener' }, ['Report a problem']);
+    function href(url) {
+      return 'https://github.com/' + REPO + '/issues/new?template=report-question-error.yml' +
+        '&title=' + encodeURIComponent('[fix] ' + paper + ' — ' + q.slice(0, 60)) +
+        '&question=' + encodeURIComponent(q) + '&copy=' + encodeURIComponent((url || '') + (url && page ? '#page=' + page : ''));
+    }
+    var a = el('a', { class: 'reportq', href: href(c.u), target: '_blank', rel: 'noopener' }, ['Report a problem']);
+    if (!c.u) whenUrl(c, function () { a.href = href(c.u); });
     a.addEventListener('click', function (e) { e.stopPropagation(); track('report_question', { paper: paper }); });
     return a;
   }
@@ -1041,6 +1062,7 @@
   // Copies whose host no longer serves them (DOWN) go last, and don't count toward "several toppers answered this".
   function liveRefs(q) { return q.refs.filter(function (r) { return !downOf(r.c); }); }
   function answerRows(q, from) {
+    ensureUrls();
     return q.refs.slice().sort(function (a, b) { return (!!downOf(a.c) - !!downOf(b.c)) || (airOf(a.c) || 1e9) - (airOf(b.c) || 1e9); })
       .map(function (r) {
         var meta = [r.c.t];
@@ -1052,7 +1074,7 @@
   function questionCard(q, forceOpen, ts) {
     var head = el('div', { class: 'qhead' });
     head.innerHTML = highlight(dispQ(q.txt) + (q.cut ? '…' : ''), ts);
-    head.appendChild(reportLink(q.p, dispQ(q.txt), q.refs[0].c.u, q.refs[0].page));
+    head.appendChild(reportLink(q.p, dispQ(q.txt), q.refs[0].c, q.refs[0].page));
     var n = q.refs.length;
     var summary = el('summary', {}, [head, el('span', { class: 'qn' }, [n + (n === 1 ? ' answer' : ' answers')]), el('span', { class: 'tags' }, questionTags(q))]);
     var body = el('div', { class: 'qlist' });
@@ -1316,7 +1338,7 @@
         if (state.optSubject !== 'all' && c.p !== state.optSubject) return false;
         if (!ts.length) return true;
         var blob = (c.t + ' ' + c.note + ' ' + c.c).toLowerCase();
-        if (sh) (sh.byCopy[c.u] || []).forEach(function (r) { blob += ' ' + r.q.lc; });
+        if (sh) (sh.byCopy[c.id] || []).forEach(function (r) { blob += ' ' + r.q.lc; });
         return matches(blob, ts, 'all');
       });
       if (!list.length) {

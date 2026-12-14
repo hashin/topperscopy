@@ -711,8 +711,38 @@ function writeCopies(copies, toppers, stats, generated, shards) {
   const parts = {};
   for (const [name, n] of Object.entries(shardParts || {})) if (n > 1) parts[name] = n;
   const file = path.join(DATA, 'copies.json');
-  fs.writeFileSync(file, JSON.stringify({ generated, attribution: ATTRIBUTION, stats, shardParts: parts, shardV, shardDV, sylN, copyV, practiceV, toppers: out }));
+  const rest = { generated, attribution: ATTRIBUTION, stats, shardParts: parts, shardV, shardDV, sylN, copyV, practiceV };
+  fs.writeFileSync(file, JSON.stringify({ ...rest, toppers: out }));
   console.log(`copies.json  ${copies.length} copies · ${Object.keys(out).length} toppers · ${(fs.statSync(file).size / 1024).toFixed(0)} KB raw`);
+  writeBoot(rest, out);
+}
+
+// data/boot.json — what the app boots from (PERF-PLAN-2026-12 R7, DECISION-67): copies.json with the PDF URL of every copy replaced by its copy id
+// (copyId(url), what the shards' refs already use) and an index into `hosts` (a URL's host, www. dropped, for the "host no longer serves it" flag and
+// the analytics link_domain). The URLs are 217 of its 300 KB gzip. They are in data/urls.json, a bare array fetched on idle or when a link is first
+// drawn; the app turns each URL into its copy id with its own cid(), so a boot.json and a urls.json from different builds can never pair a copy with
+// another copy's file. copies.json itself is unchanged: it stays the public machine-readable list, and the mirror and wayback tools read it.
+// rows: [paper, source, copyId, questions, linkOnly, note, host index]
+function writeBoot(rest, out) {
+  const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'unknown'; } };
+  const hosts = [], at = new Map(), urls = [];
+  const toppers = {};
+  for (const [name, t] of Object.entries(out)) {
+    toppers[name] = { ...t, copies: t.copies.map(r => {
+      const h = hostOf(r[2]);
+      if (!at.has(h)) { at.set(h, hosts.length); hosts.push(h); }
+      urls.push(r[2]);
+      return [r[0], r[1], copyId(r[2]), r[3], r[4], r[5] || '', at.get(h)];
+    }) };
+  }
+  urls.sort();
+  const body = JSON.stringify(urls);
+  const urlsV = crypto.createHash('sha1').update(body).digest('hex').slice(0, 8);
+  fs.writeFileSync(path.join(DATA, 'urls.json'), body);
+  const file = path.join(DATA, 'boot.json');
+  fs.writeFileSync(file, JSON.stringify({ ...rest, hosts, urlsV, toppers }));
+  const gz = f => (zlib.gzipSync(fs.readFileSync(f), { level: 9 }).length / 1024).toFixed(0);
+  console.log(`boot.json    ${(fs.statSync(file).size / 1024).toFixed(0)} KB raw, ${gz(file)} KB gzip · urls.json ${urls.length} urls, ${gz(path.join(DATA, 'urls.json'))} KB gzip · ${hosts.length} hosts`);
 }
 
 // shard: { ids: [copy id, …], questions: [[text, [[idIndex, page], …], [syllabus node ids], marks, words], …], fragments: [same] }

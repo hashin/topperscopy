@@ -17,7 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // headroom, so nothing regresses quietly. When the corpus grows past a ceiling (OCR adds
 // questions), raise it deliberately in the same commit and say why.
 const BUDGETS = {
-  boot: { ceiling: 450, files: ['index.html', 'assets/style.css', 'assets/app.js', 'assets/fonts/inter-latin-400-700.woff2', 'assets/fonts/fraunces-latin.woff2', 'data/copies.json'], why: 'everything before the first 25 cards paint — and every topper name is searchable (INTENT-2)' },
+  boot: { ceiling: 450, files: ['index.html', 'assets/style.css', 'assets/app.js', 'assets/fonts/inter-latin-400-700.woff2', 'assets/fonts/fraunces-latin.woff2', 'data/boot.json'], why: 'everything before the first 25 cards paint — and every topper name is searchable (INTENT-2)' },
   // Raised 23 -> 24 KB 2026-09-19 for the shard-splitting logic (DECISION-23) — real feature
   // code, not a dependency, so it's a deliberate raise, not the "machinery crept back" DECISION-2 warns about.
   // Raised 24 -> 25 KB 2026-10-03 for the stale-shard self-heal (DECISION-26, ~0.8 KB) after trimming it to the bone —
@@ -34,6 +34,7 @@ const BUDGETS = {
   // R5 and R11 (lazy filter lists, split index buckets, interview rows, the PYQ index request) took ~0.55 KB more: 31,467 bytes = 30.73 KB at the end of R11.
   // Raised 31 -> 33 KB 2026-12-14 for R8 (DECISION-66): Practice's text-free index reader, the one-copy text read and their fallback to the whole paper
   // (~0.4 KB net of what they replaced; 31,848 bytes = 31.1 KB). Practice's first question on slow 4G no longer waits for 664-1,171 KB of paper text.
+  // R7 (DECISION-67) took ~0.6 KB more for the URL table, the deferred link patching and the click that waits for it: 32,438 bytes = 31.7 KB; the ceiling stays 33.
   // The deployed copy is minified (DECISION-64) and is 18.8 KB, so this ceiling now bounds the readable source, not what a visitor downloads.
   'app.js': { ceiling: 33, files: ['assets/app.js'], why: 'DECISION-2: no framework, no bundler; growth here means machinery crept back' },
   topics: { ceiling: 13, files: ['data/topics.json'], why: 'every topic picker\'s titles, GS and every optional subject — fetched on idle or when a picker first needs it (DECISION-40)' },
@@ -75,7 +76,7 @@ const BUDGETS = {
   'interview list': { ceiling: 220, files: ['data/interview-list.json'], why: 'lazy-loaded only when the Interviews tab opens — never part of boot (INTENT-2)' }
 };
 // Every path build.js writes. Must be gitignored and never tracked (DECISION-4).
-const GENERATED = ['/data/copies.json', '/data/questions-*.json', '/data/topics.json', '/data/interview-list.json', '/data/iv/', '/data/ix/', '/data/ix-head.json', '/data/c/',
+const GENERATED = ['/data/copies.json', '/data/boot.json', '/data/urls.json', '/data/practice-*.json', '/data/questions-*.json', '/data/topics.json', '/data/interview-list.json', '/data/iv/', '/data/ix/', '/data/ix-head.json', '/data/c/',
   '/toppers.html', '/toppers-*.html', '/sitemap.xml',
   '/sitemap-main.xml', '/sitemap-toppers.xml', '/sitemap-questions.xml', '/sitemap-hubs.xml', '/sitemap-interviews.xml', '/llms.txt', '/robots.txt',
   '/topper/', '/question/', '/paper/', '/optional/', '/interview/', '/interviews/', '/dataset/', '/data/pyq/', '/pyq/', '/sitemap-pyq.xml'];
@@ -417,6 +418,28 @@ check('INV-30', 'DECISION-66', 'data/practice-<paper>.json lists exactly the sha
     n += got.length;
   }
   return { ok: true, detail: `${n} questions in ${SHARDS.length} practice indexes, every id, ref, topic, marks and words equal the shards'` };
+});
+check('INV-31', 'DECISION-67', 'data/boot.json is copies.json with each URL swapped for its copy id and host, and data/urls.json holds exactly those URLs under the hash boot.json names', () => {
+  const B = JSON.parse(read('data/boot.json')), urls = JSON.parse(read('data/urls.json'));
+  const rest = o => JSON.stringify({ ...o, toppers: undefined, hosts: undefined, urlsV: undefined });
+  if (rest(B) !== rest(DB)) return { ok: false, detail: 'boot.json differs from copies.json outside the copies (stats, hashes, part counts)' };
+  if (Object.keys(B.toppers).join('\n') !== Object.keys(DB.toppers).join('\n')) return { ok: false, detail: 'the toppers differ in number or order' };
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'unknown'; } };
+  let n = 0;
+  for (const name in DB.toppers) {
+    const a = DB.toppers[name], b = B.toppers[name];
+    if (JSON.stringify({ ...a, copies: 0 }) !== JSON.stringify({ ...b, copies: 0 })) return { ok: false, detail: `${name}: topper fields differ` };
+    if (a.copies.length !== b.copies.length) return { ok: false, detail: `${name}: ${a.copies.length} copies against ${b.copies.length}` };
+    for (let i = 0; i < a.copies.length; i++, n++) {
+      const r = a.copies[i], x = b.copies[i];
+      if (/^https?:/.test(String(x[2]))) return { ok: false, detail: `${name}: boot.json still carries a URL` };
+      if (x[2] !== cid(r[2]) || x[6] !== B.hosts.indexOf(host(r[2])) || x[0] !== r[0] || x[1] !== r[1] || x[3] !== r[3] || x[4] !== r[4] || x[5] !== (r[5] || '')) return { ok: false, detail: `${name}: copy ${i} (${r[2].slice(0, 60)}) differs` };
+    }
+  }
+  const want = copies.map(c => c.u).sort();
+  if (want.join('\n') !== urls.join('\n')) return { ok: false, detail: `urls.json holds ${urls.length} URLs, the copies have ${want.length} — or they differ` };
+  if (crypto.createHash('sha1').update(read('data/urls.json')).digest('hex').slice(0, 8) !== B.urlsV) return { ok: false, detail: 'urls.json hash differs from boot.json.urlsV' };
+  return { ok: true, detail: `${n} copies, ${urls.length} URLs, ${B.hosts.length} hosts; every row, cid and host equals copies.json's` };
 });
 check('INV-24', 'DECISION-33', 'the search index holds exactly the words of every question, and each number points at that question in its part', () => {
   const head = JSON.parse(read('data/ix-head.json'));

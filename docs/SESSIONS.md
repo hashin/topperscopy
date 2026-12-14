@@ -1795,3 +1795,22 @@ Added a CLAUDE.md "Open items" pointer. No site code changed; R2 and R4 were pro
 **Not done / not verified.** No recommendation is implemented. R1 can only be proven on GitHub after merge (plan T4).
 The audit's return-visit timings are optimistic, because CDP throttling skips worker fetches.
 F1 (public maintainer files, including `.claude/launch.json`) needs a yes from Hashin.
+
+## 2026-12-14 (later) — Implemented the performance plan, R0–R11 and F1–F2, on branch `perf-plan`
+**Asked.** "implement everything in the plan. if hitting claude limits, wait for the limits to reset. finish everything and let me know." I took that as the yes for the items the plan left to Hashin: R6's visible link text, R7, R8, R9 (a minifier, superseding half of DECISION-2) and F1 (maintainer files out of the deploy), and as leave to raise the `app.js` budget in steps. Every one of them is reversible and written up as such in its ADR.
+**Found.** The plan's numbers held, with these corrections: R1's replay window is 96 pairs (42 skip, 54 deploy), not 95; R11's Telegram link is `t.me/` + id with the last `-` turned into `/`; the practice index files are larger than the brief said (GS1 206 KB gzip, not 145; refs are most of the bytes); `urls.json` is 189 KB gzip, not 217.
+**Did.** One commit per step on `perf-plan` (nothing on `main`, no pull request): `fa6e98e` R0, `6fd9b4f` R1 (DECISION-63), `9c4fb48` R2, `f668245` R3, `dd7402c` R4, `2d1b16d` F1+F2, `2d690a5` R9 (DECISION-64), `4331417` R10, `d19cc5a` R5+R6+R11 (DECISION-65), `8813d85` R8 (DECISION-66), then R7 (DECISION-67).
+New: `tools/deploy-inputs.mjs`, `tools/minify-site.mjs`, `tools/perf/redeploy.cjs`, `data/practice-<paper>.json`, `data/boot.json`, `data/urls.json`, INV-30 and INV-31, two budgets (`practice index`, plus the `app.js` ceiling 30 → 33 KB, with a comment for each raise).
+**Verified (numbers are in each ADR and in the plan's status table).** Local servers, Chrome, worker blocked unless the test is about the worker, link shaped to 200 KB/s and 150 ms RTT:
+- R1 replayed over 96 deploy pairs; R2 return visit 452 → 358 KB; R3 boot 434.3 → 422.1 KB; R4 click at 4× CPU 171 → 13 ms (GS1); R5 filter options at boot 1,998 → 3; R6 buckets per click 136.9 → 42.0 KB and 60/60 found;
+  R9 `app.js` 30,720 → 18,789 bytes gzip with a click-through identical on source and minified; R10 `?q=ethics` 4,171 → 3,640 ms; R11 interviews 192.8 → 152.2 KB, largest bucket 51.2 → 29.1 KB.
+- R8 paper chosen → question shown: GS1 3,837 → 1,811 ms, GS4 6,848 → 1,315, Optional 3,823 → 1,313, Essay 806 → 814; seeded old and new Practice bodies byte-identical.
+- R7 first cards 2,601 → 2,074 ms, bytes by then 428 → 310 KB, `boot` budget 295.2 KB (it was 437.9 / 450 at the audit). Old and new Open links, report links, GA `link_domain`, exact-phrase result all identical; an early click opens the right PDF; offline works; the minified `app.js` passes the same scripts.
+- `node build.js && npm run check`: 51/51 at the end.
+**Not done / not verified.**
+- R1's T4 (a real skipped run on GitHub) and the first deploy with the minify step can only be seen after merge; nothing here ran in Actions.
+- R0: GA's `gtag.js` request could not be observed (the sandbox proxy blocks `www.googletagmanager.com`); the run sent 0 `/g/collect` hits.
+- Nothing was tried on a real phone; the slow-4G figures are a shaped local link. Phone-4G was not measured for R8.
+- R8 makes offline Practice worse (it needs each question's copy file cached); R7 makes a link clicked in the first ~second wait for `urls.json` and open from a script (a popup blocker may stop it). Both are in their ADRs under "Not better".
+- R7 deviates from the brief: `copies.json` keeps its URLs (published list, mirror/wayback tools), and the c-files do not carry them.
+- The harness shows run-to-run non-determinism in Practice (shard arrival order) and Fraunces timing; seeded comparisons were used where it mattered.

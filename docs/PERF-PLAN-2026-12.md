@@ -17,7 +17,7 @@ Line numbers are as of `22ac7e0`. Code moves: find it by the quoted text, and tr
 | R4 | Practice: check "is this copy's host dead" once per copy | 30 min | done (4× CPU, GS1: 171 → 13 ms; GS4: 129 → 8 ms) | — |
 | R5 | Fill the dropdowns on first use (§7) | — | done (filter options at boot 1,998 → 3; 4× CPU long tasks 327 → 232 ms) | — |
 | R6 | Question pages' "See this question" link searches rare words (§7) | — | done, DECISION-65 (136.9 → 42.0 KB of buckets per click) | Hashin can reverse: one line in `build.js` |
-| R7 | PDF URLs out of the boot file (§7) | — | todo | decided on the same instruction |
+| R7 | PDF URLs out of the boot file (§7) | — | done, DECISION-67 (first cards 2.60 → 2.07 s on slow 4G; boot 300 → 159 KB gzip) | deviates from the brief; a click in the first second waits |
 | R8 | Practice reads a practice index (§7) | — | done, DECISION-66 (slow 4G, paper → question: GS1 3.8 → 1.8 s, GS4 6.8 → 1.3 s, Optional 3.8 → 1.3 s) | text arrives ~0.2 s after the pick; offline Practice is worse |
 | R9 | Minify at deploy time only (§7) | — | done, DECISION-64 (app.js 30.7 → 18.8 KB gzip served) | watch the first deploy |
 | R10 | `?q=` fetches the search index without waiting for `copies.json` (§7) | — | done (slow 4G `?q=ethics` 4,171 → 3,640 ms) | — |
@@ -438,6 +438,10 @@ Hashin's question (may the search box show 3 words instead of the sentence?) was
   Also INV-14, the `boot` budget and the service worker's `copies.json` precache. Copy identity in the build stays the URL (CLAUDE.md: "A PDF URL is a copy's identity").
 - **Decide.** An ADR amending DECISION-17's client side and DECISION-55. Is a card's "Open PDF" allowed to wait for one small fetch? (It already waits for the card's questions.)
 - **Test.** The audit's §1 cold-boot rows, A/B against `origin/main` on throttled Chrome, with DECISION-55's method. `claim.cjs` and `repeat.cjs` must not regress. The app.js budget is the hard part.
+
+**Done 2026-12-14, DECISION-67, with two deviations.** `data/boot.json` (159 KB gzip) replaces `copies.json` for the app, the preload, the service worker and `pyq.js`; `data/urls.json` (189 KB gzip) is fetched 3 s after boot or when a card opens or a link is clicked. (1) `copies.json` keeps its URLs: it is the published list and the mirror, wayback and hero tools read it.
+(2) The URLs are not in the `data/c/` files: `urls.json` is the one source, mapped to copies by the client's own `cid()` so a stale boot file cannot pair a copy with another's link. Cold slow 4G, 5 runs: first cards 2,601 → 2,074 ms; bytes by then 428 → 310 KB; `boot` budget 295.2 KB.
+Identical links, report links, GA `link_domain`/`source` and exact-phrase results between old and new; early click opens the right PDF once the URLs land; offline works. `app.js` 32,438 bytes gzip (ceiling 33 KB, raised again in `tools/check.mjs`).
 
 ### R8 — Practice reads a practice index, not the whole paper
 - **Evidence.** `nextPracticeQ()` waits for `ready(paper)`, which means every part and every `-deep` file.

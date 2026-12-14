@@ -72,7 +72,9 @@ never typos); the merged wordings stay on the kept question as `aka` (syllabus o
 fragments) are deduped separately as `fragments` (containment only). 5. **Syllabus mapping.** 6. **Write**:
 
 - `data/copies.json` — `{generated, attribution, stats, toppers:{"<name>":{air?,year?,verified?,marks?,telegram?,sources?,
-  copies:[[paper, source, url, nQuestions, linkOnly, note?], …]}}}`. Every copy. The only file the app boots from.
+  copies:[[paper, source, url, nQuestions, linkOnly, note?], …]}}}`. Every copy, with its URL: the public machine-readable list, read by `mirror-pdfs.mjs`, `wayback-save.mjs` and the checks; **the app no longer loads it**.
+- `data/boot.json` — what the app boots from (DECISION-67): `copies.json` with each URL replaced by `copyId(url)` and a host index, plus `hosts:[…]` and `urlsV`; copy row `[paper, source, copyId, nQuestions, linkOnly, note, hostIndex]`.
+  `data/urls.json` — the same URLs as a sorted bare array (`?v=` = `boot.json.urlsV`); the app fetches it 3 s after boot, or when a card is opened or a link clicked, and pairs each URL with its copy by `cid(url)` (INV-31).
 - `data/questions-<gs1|gs2|gs3|gs4|essay|other|optional>[-N].json` — `{paper, ids:[…], questions:[[text,
   [[idIndex,page],…], [syllabusNodeIds], marks, words, key?], …], fragments:[same]}`. A question over 500 chars keeps
   only its first ~250 and `key` = `fnv(paper|full text)` base36 (its practice id); the rest is in
@@ -120,7 +122,7 @@ Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with �
 
 ## The app — `index.html` + `assets/app.js` + `assets/style.css` + `sw.js`, vanilla, no build step
 
-- **Boot:** `load('data/copies.json')` → `COPIES` (flat, each with its topper `T` attached), `COPYBYURL`, facets,
+- **Boot:** `load('data/boot.json')` → `COPIES` (flat, each with its topper `T` attached; `c.id` = cid, `c.h` = host, `c.u` = URL once `urls.json` is in; a link drawn before then points at `#` and is patched), facets,
   first 25 cards. Question text is not prefetched (only `topics.json` on idle): browsing costs no text. Parts join their paper's shard one by one. Every download goes
   through one queue (`need()` = whole papers, smallest first; `needParts()` = the parts on screen, ahead of everything), 4 at a time, `-deep` files after parts. A card reads its copy's own
   `data/c/` file unless its whole paper is already loaded (DECISION-55); nothing trickles in after a search.
@@ -140,7 +142,7 @@ Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with �
   Tesseract from CDN only on click), URL sync (`?q=` `?paper=` `?syl=`; one `pushState` on empty→non-empty),
   theme toggle (`localStorage tc-theme`), GA4 `G-VTL4V9JQBH` events.
 - **`sw.js`:** stale-while-revalidate for every same-origin GET, except fonts and icons (cache-first by name — rename on change, PERF-AUDIT-2026-12-14 R2) and `data/questions-*.json?v=<hash>` and `data/ix/*.json?v=<build>`, which are
-  cache-first and pruned when the hash changes (DECISION-27; `-deep` files too), and a `cache:'reload'` of `ix-head.json`, which goes to the network (DECISION-33, 57); shell + `copies.json` precached with
+  cache-first and pruned when the hash changes (DECISION-27; `-deep` files too), and a `cache:'reload'` of `ix-head.json`, which goes to the network (DECISION-33, 57); shell + `boot.json` precached with
   `cache:'no-cache'` — revalidated, so a first visit gets 304s instead of downloading them twice (DECISION-28). On
   `controllerchange` app.js re-requests its loaded `?v=` files through the worker so it keeps the ones fetched before it took
   control — served from the HTTP cache, no bytes (DECISION-29).
