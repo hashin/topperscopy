@@ -2404,7 +2404,9 @@ function build() {
   // the questions no topic was found for, for `ocr-pipeline.mjs syltext` (DECISION-72); not deployed, not committed
   const untagged = [];
   for (const [paper, P] of Object.entries(byPaper)) if (syl && (syl.byPaper[paper] || []).length) for (const q of P.questions) if (!q.s.length) {
-    const k = qKey(q.text); if (!(k in syl.gemini)) untagged.push([paper, k, q.text]);
+    const ids = new Set(syl.byPaper[paper].map(n => n.id));
+    const k = qKey(q.text), v = syl.gemini[k] || [];   // syltext decides about a bare [] (DECISION-72 amendment)
+    if (!v.some(x => x === 'none:' + paper || ids.has(x))) untagged.push([paper, k, q.text]);
   }
   fs.writeFileSync(path.join(DATA, 'syllabus-untagged.json'), JSON.stringify(untagged));
   console.log(`questions    ${total} distinct (+${Object.values(byPaper).reduce((n, P) => n + P.fragments.length, 0)} fragments) from ${refs} refs · ${mapped} syllabus-mapped`);

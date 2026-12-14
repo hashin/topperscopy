@@ -1905,3 +1905,8 @@ the second run took the next 150. A build then mapped 17,121 (was 16,917) and li
 Command test on a local server: moves, records a 404, asks for nothing the second time. `npm run check` 54/54.
 **Not done.** The other 761 copies (1,664 pages): run `page-check.yml` with the default 25 first, open a few of the logged pages, then limit 0. The workflow has
 never run on GitHub. Prevention at OCR time (check each reply against Tesseract before saving).
+
+## 2026-12-14 — syltext: full run, spot-check, topic per paper
+**Did.** Full run on GitHub: 12,434 asked, 8,406 tagged, 4,028 no topic. Spot-checked 28 GS tags: mostly right; GS1 "no topic" is mostly questions filed under the wrong paper.
+Fixed 769 lost tags (topic per paper, DECISION-72 amendment) on branch `syl-per-paper`. **Found.** `npm run check` fails: `practice-gs1.json` 202.7 / 200 KB gzip, because more questions carry topics (a topic table would give 198.3).
+Hashin chose to raise the practice-index budget to 220 KB (tools/check.mjs). **Not done.** The 2,009 re-asks (after merge).

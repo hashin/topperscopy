@@ -1083,13 +1083,21 @@ function sylRule(c) {
 
 // data/syllabus-gemini.json: union with what is committed, so a partial run never drops a tag; the new tag wins.
 // [] = asked, and the model placed it in no topic (`syltext` does not ask again). Returns the number of keys.
+// One question text can sit under two papers (filed as GS3 by one copy, GS4 by another), so a key holds a topic per paper:
+// a new tag replaces only the entry of its own paper ("none:<paper>" = asked, no topic fits). build.js keeps the ids of
+// the paper it is mapping. Before 2026-12-14 a new tag replaced the whole value, which lost 769 tags; a bare [] is from then.
+const sylPaperOf = x => x.startsWith('none:') ? x.slice(5) : (Object.keys(SYLLABUS).find(p => SYLLABUS[p].some(n => n.id === x)) || '');
 function mergeSylGemini(tags) {
   const sp = path.join(DATA, 'syllabus-gemini.json');
   let had = {}; try { had = JSON.parse(fs.readFileSync(sp, 'utf8')); } catch {}
-  const all = { ...had, ...tags };
-  delete all._note;
+  delete had._note;
+  const all = had;
+  for (const [k, v] of Object.entries(tags)) {
+    const papers = new Set(v.map(sylPaperOf));
+    all[k] = (all[k] || []).filter(x => !papers.has(sylPaperOf(x))).concat(v);
+  }
   const keys = Object.keys(all).sort();
-  const note = 'Written by ocr-pipeline.mjs (emit: the topic named in the OCR request; syltext: a text-only pass over untagged questions), keyed by build.js qKey(); [] = no topic fits. build.js uses it only where keyword scoring finds no topic. Hand pins go in syllabus-overrides.json. DECISION-71/72.';
+  const note = 'Written by ocr-pipeline.mjs (emit: the topic named in the OCR request; syltext: a text-only pass over untagged questions), keyed by build.js qKey(); a topic id per paper, "none:<paper>" = no topic fits that paper, a bare [] (before 2026-12-14) = no topic fits. build.js uses it only where keyword scoring finds no topic. Hand pins go in syllabus-overrides.json. DECISION-71/72.';
   fs.writeFileSync(sp, JSON.stringify(Object.fromEntries([['_note', note], ...keys.map(k => [k, all[k]])])).replace(/\],"/g, '],\n"') + '\n');
   return keys.length;
 }
@@ -1218,7 +1226,11 @@ if (cmd === 'syltext') {
   const models = (getArg('models') || 'gemini-3.1-flash-lite,gemini-3.5-flash-lite').split(',').map(n => modelPacer(n.trim()));
   let list; try { list = JSON.parse(fs.readFileSync(path.join(DATA, 'syllabus-untagged.json'), 'utf8')); } catch { console.error('run node build.js first (it writes data/syllabus-untagged.json)'); process.exit(1); }
   let had = {}; try { had = JSON.parse(fs.readFileSync(path.join(DATA, 'syllabus-gemini.json'), 'utf8')); } catch {}
-  const left = list.filter(([p, k]) => !(k in had) && SYLLABUS[p] && SYLLABUS[p].length), todo = left.slice(0, limit);
+  // asked for this paper: an id of its list, or its none marker; a bare [] counts only for a text filed under one paper
+  const papersOf = new Map(); for (const [p, k] of list) (papersOf.get(k) || papersOf.set(k, new Set()).get(k)).add(p);
+  const wasAsked = (p, k) => { const v = had[k]; if (!v) return false; if (!v.length) return papersOf.get(k).size === 1;
+    return v.some(x => x === 'none:' + p || SYLLABUS[p].some(n => n.id === x)); };
+  const left = list.filter(([p, k]) => SYLLABUS[p] && SYLLABUS[p].length && !wasAsked(p, k)), todo = left.slice(0, limit);
   const byP = new Map();
   for (const x of todo) (byP.get(x[0]) || byP.set(x[0], []).get(x[0])).push(x);
   const batches = [];
@@ -1249,7 +1261,7 @@ if (cmd === 'syltext') {
     if (!models.some(m => !m.dead)) { console.log('every model\'s daily quota is spent — the rest next run'); break; }
     if (!res) { failed += b.xs.length; continue; }
     const tags = {};
-    b.xs.forEach((x, i) => { const id = String(res[i] || '').trim(); if (ids.has(id)) { tags[x[1]] = [id]; tagged++; } else { tags[x[1]] = []; none++; } });
+    b.xs.forEach((x, i) => { const id = String(res[i] || '').trim(); if (ids.has(id)) { tags[x[1]] = [id]; tagged++; } else { tags[x[1]] = ['none:' + b.p]; none++; } });
     mergeSylGemini(tags); asked++;
     if (asked % 20 === 0) console.log(`  ${asked}/${batches.length} requests · ${tagged} tagged · ${none} no topic`);
   }

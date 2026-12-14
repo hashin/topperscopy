@@ -2602,3 +2602,10 @@ ForumIAS case studies seen) is not moved back. New reads can still slip through 
 **Cost.** The first run downloads about 13 GB (estimate).
 **Reverse if.** Spot-checks of a run find a move onto the wrong page: delete those `moves` entries; nothing else changes.
 **Enforced by.** INV-33, INV-18, INV-11.
+
+*Amendment 2026-12-14 (topic per paper).* The first full run (8,406 tagged, 4,028 no topic) lost 769 tags: one question text sits under two papers, and
+the later answer replaced the earlier one, so build.js dropped it as another paper's id. `mergeSylGemini()` now replaces only the entry of the tag's own
+paper, and "no topic" is `"none:<paper>"`. `syltext` counts a question as asked for a paper when it holds that paper's id or marker; an old bare `[]`
+counts only for a text filed under one paper. Re-asks 2,009 questions. Mock test: 1,188 keys now hold two papers' topics, 0 old tags dropped.
+With the full run in, 24,787 of 34,069 questions have a topic (16,917 before DECISION-72), and `practice-gs1.json` is 202.7 KB gzip, over its 200 KB budget.
+The practice-index budget is now 220 KB (Hashin, 2026-12-14).
