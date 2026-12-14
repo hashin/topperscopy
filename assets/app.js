@@ -274,7 +274,7 @@
     function add(rows, kind, into) {
       (rows || []).forEach(function (r) {
         var refs = [];
-        r[1].forEach(function (ref) { var c = byId[d.ids[ref[0]]]; if (c) refs.push({ c: c, page: ref[1] }); });
+        r[1].forEach(function (ref) { var c = byId[d.ids[ref[0]]]; if (c) refs.push({ c: c, page: ref[1], listed: ref[2] }); });
         if (!refs.length) return;
         var q = { txt: r[0], lc: r[0].toLowerCase(), refs: refs, s: r[2] || [], m: r[3] || '', w: r[4] || '', kind: kind,
           p: name === 'optional' ? refs[0].c.p : SHARD_PAPER[name] };
@@ -854,7 +854,12 @@
   var DOWN_MSG = ' no longer serves this copy, so the PDF may show “Access Denied”. The questions below are still searchable.';
   // PDF links wait for their URL: data/cu/<id> brings it with a card's rows; otherwise data/urls.json (an opened card, Practice) — DECISION-65.
   var NOURL = [], URLS = 0;
-  function fixLinks() { NOURL = NOURL.filter(function (x) { if (!x[1].u) return true; x[0].href = safeHref(x[1].u + (x[2] ? '#page=' + x[2] : '')); }); }
+  // Drive opens every file at page 1, whatever the link says, so say so beside the page to go to (DECISION-68)
+  function linkTo(a, u, page) {
+    a.href = safeHref(u + (page ? '#page=' + page : ''));
+    if (page > 1 && u.indexOf('https://drive.google.com/') === 0) a.textContent += ' (Drive opens at p.1)';
+  }
+  function fixLinks() { NOURL = NOURL.filter(function (x) { if (!x[1].u) return true; linkTo(x[0], x[1].u, x[2]); }); }
   // one copy's URL from its own small data/cu/ file (a Practice question has 3-12 answers: ~2 KB each, against urls.json's 311 KB)
   function urlOf(c) {
     if (c.u || c.f) return;
@@ -867,8 +872,8 @@
   document.addEventListener('toggle', function (e) { var d = e.target; setTimeout(function () { if (d.open && d.querySelector && d.querySelector('a.open[href="#"]')) needUrls(); }, 1500); }, true);   // a card's own data/cu/ file usually comes first
   function pdfLink(c, page, label, extra) {
     var down = downOf(c);
-    var a = el('a', { class: down ? 'open down' : 'open', title: down ? down + DOWN_MSG : null, href: c.u ? safeHref(c.u + (page ? '#page=' + page : '')) : '#', target: '_blank', rel: 'noopener' }, [label]);
-    if (!c.u) NOURL.push([a, c, page]);
+    var a = el('a', { class: down ? 'open down' : 'open', title: down ? down + DOWN_MSG : null, href: '#', target: '_blank', rel: 'noopener' }, [label]);
+    if (c.u) linkTo(a, c.u, page); else NOURL.push([a, c, page]);
     a.addEventListener('click', function (e) {
       if (!c.u) return e.preventDefault();
       track('pdf_open', Object.assign({ topper: c.t, paper: c.p, source: c.c || 'unknown', page: page || 0, link_domain: hostOf(c.u), outbound: true, transport_type: 'beacon' }, extra || {}));
@@ -1221,7 +1226,9 @@
     lists.forEach(function (list) {
       list.forEach(function (q) {
         if (isOpt ? (psyl && q.p !== psyl) || (pt && q.s.indexOf(pt) < 0) : (psyl && q.s.indexOf(psyl) < 0)) return;
-        base.push(q);
+        // a copy that only lists the question (its question-paper page) has not shown an answer to it (DECISION-68)
+        var refs = q.refs.filter(function (r) { return !r.listed; });
+        if (refs.length) base.push(refs.length < q.refs.length ? Object.assign({}, q, { refs: refs }) : q);
       });
     });
     if (!base.length) {
