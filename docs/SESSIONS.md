@@ -1818,3 +1818,9 @@ R5–R11, F1, F2 not started: R6–R9 and F1 need Hashin's answers first (the br
 
 ## 2026-12-14 (R7)
 **Did.** R7 per DECISION-65; size limit now source 36 KB + minified 21 KB (Hashin chose). In review I moved the per-copy files to `data/cu/` so an old cached app.js cannot read the new shape. **Verified.** boot.json 158.7 KB gzip vs copies.json 295.0; cold load requests only boot.json; link cards, Practice links, down cards, report links checked in Chromium; walk identical to before; check 50/50. **Not verified.** Phone-throttled timings; a real deploy.
+
+## 2026-12-14 (R5)
+**Did.** R5: `refreshFacets` fills the topper/source/year selects on idle (or at once on focus/pointerdown). **Verified.** 1,953/31/14 options present after idle; filtering by year still works; no page errors. **Not verified.** The 29 ms boot-task gain (no throttled profile run).
+
+## 2026-12-14 (R8)
+**Did.** R8 per DECISION-66 (index files, INV-31, practice-index budget, sw.js regex). **Verified.** shaped local link (200 KB/s, 150 ms): GS4 6.9 -> 1.4 s, GS1 3.9 -> 1.9 s, Essay 0.9 s; GS1/GS4/Essay/Any/Optional/GS2-topic in Chromium; walk identical; check 52/52. **Not verified.** Real deploy; Optional (unchanged).

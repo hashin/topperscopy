@@ -68,6 +68,7 @@ const BUDGETS = {
   'deep part': { ceiling: 160, files: [], deepPart: true, why: 'largest single questions-*-deep.json (GS4 case studies)' },
   // DECISION-46, measured 2026-12-02: pyq.js 5.4 KB; largest subject file ~93 KB (Civil Engineering — long numericals). Neither is
   // part of boot: pyq.js loads when the PYQs tab or Practice's "UPSC papers" is first used, then one subject file at a time.
+  'practice index': { ceiling: 200, files: [], practiceIdx: true, why: 'largest data/practice-<paper>.json — what Practice waits on for its first question (DECISION-66)' },
   'pyq.js': { ceiling: 8, files: ['assets/pyq.js'], why: 'the PYQs tab + Practice from UPSC papers, fetched on first use only (DECISION-46)' },
   'pyq subject': { ceiling: 110, files: [], pyqFile: true, why: 'largest data/pyq/<subject>.json — the one file a PYQ view or practice question waits on' },
   'interview list': { ceiling: 220, files: ['data/interview-list.json'], why: 'lazy-loaded only when the Interviews tab opens — never part of boot (INTENT-2)' }
@@ -365,6 +366,27 @@ check('INV-30', 'DECISION-65', 'boot.json is copies.json with each URL replaced 
   return { ok, detail: ok ? `${n} copies, urlsV ${B.urlsV}` : `${Object.keys(U).length} urls for ${n} copies, urlsV ${B.urlsV}` };
 });
 
+check('INV-31', 'DECISION-66', 'Every data/practice-<paper>.json question points at a data/cu/ row whose text hashes to its practice id, and lists exactly the shard\'s questions', () => {
+  const byId = new Map(copies.map(c => [cid(c.u), c])), V = DB.practiceV || {};
+  let n = 0;
+  for (const name of SHARDS) {
+    if (!exists(`data/practice-${name}.json`)) return { ok: false, detail: `data/practice-${name}.json missing` };
+    const P = JSON.parse(read(`data/practice-${name}.json`));
+    if (crypto.createHash('sha1').update(read(`data/practice-${name}.json`)).digest('hex').slice(0, 8) !== V[name]) return { ok: false, detail: `practiceV[${name}] is not the file's hash` };
+    let want = 0; for (const f of shardFiles(name)) want += JSON.parse(read(f)).questions.length;
+    if (P.q.length !== want) return { ok: false, detail: `${name}: ${P.q.length} practice rows, ${want} questions in the shard` };
+    const cache = new Map();
+    for (const [id, refs, , , , row] of P.q) {
+      const c = byId.get(P.ids[refs[0][0]]); if (!c) return { ok: false, detail: `${name}: unknown copy` };
+      const rows = cache.get(c.u) || cache.set(c.u, JSON.parse(read(`data/cu/${P.ids[refs[0][0]]}.json`))[1]).get(c.u);
+      const r = rows[row];
+      if (!r || fnv((name === 'optional' ? c.p : name === 'other' ? 'Other' : name.replace('gs', 'GS').replace('essay', 'Essay')) + '|' + r[0]) !== id) return { ok: false, detail: `${name}: row ${row} of ${c.u} does not hash to ${id}` };
+      n++;
+    }
+  }
+  return { ok: true, detail: `${n} practice rows in ${SHARDS.length} files resolve` };
+});
+
 /* ---- architecture ---- */
 check('INV-8', 'DECISION-2', 'No framework or bundler reaches the browser', () => {
   const js = read('assets/app.js');
@@ -482,6 +504,10 @@ for (const [name, b] of Object.entries(BUDGETS)) {
       const sizes = fs.readdirSync(path.join(ROOT, 'data/ix')).filter(f => f.startsWith('rows_') === !!b.ixRows).map(f => [f, gzKb('data/ix/' + f)]);
       const max = sizes.reduce((m, x) => (x[1] > m[1] ? x : m), ['none', 0]);
       return { ok: max[1] <= b.ceiling, detail: `${sizes.length} files, largest ${max[0]} at ${max[1].toFixed(1)} KB — ${b.why}` };
+    }
+    if (b.practiceIdx) {
+      const sizes = SHARDS.map(n => [n, gzKb(`data/practice-${n}.json`)]).sort((a, z) => z[1] - a[1]);
+      return { ok: sizes[0][1] <= b.ceiling, detail: `${sizes.length} files, largest ${sizes[0][0]} at ${sizes[0][1].toFixed(1)} KB — ${b.why}` };
     }
     const missing = b.files.filter(f => !exists(f));
     if (missing.length) return { ok: false, detail: 'missing: ' + missing.join(', ') };

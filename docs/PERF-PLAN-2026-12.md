@@ -16,7 +16,9 @@ Line numbers are as of `22ac7e0`. Code moves: find it by the quoted text, and tr
 | R3 | Inter cut to weights 400–700, under a new file name | 30 min | done (48.4 → 36.1 KB; before/after screenshots in the PR) | look at the page before merge |
 | R4 | Practice: check "is this copy's host dead" once per copy | 30 min | done (GS1 click at 4×: 188 → 8 ms on this machine) | — |
 | R5–R11 | Briefs (§7) | — | not specified | the questions under each |
+| R5 | Fill the dropdowns on idle or first use | — | done (idle callback or first focus/pointerdown; filters verified) | — |
 | R7 | Take the PDF URLs out of the boot file | — | done (DECISION-65; boot file 295 → 159 KB gzip) | — |
+| R8 | Practice reads a practice index | — | done (DECISION-66; GS4 first question 6.9 → 1.4 s, GS1 3.9 → 1.9 s on a slow-4G-shaped local link) | — |
 | R9 | Minify `app.js`, `pyq.js`, `style.css` at deploy time | — | done (DECISION-64; app.js gzip 30.6 → 18.8 KB, no source map) | — |
 | R10 | `?q=` link: buckets before `copies.json` | — | done in part: buckets only; `rows_` tables still wait for `copies.json` (app.js bytes) | — |
 | F1–F2 | Not performance (§8) | 15 min each | F2 done; F1 done (excludes added, INV-11 extended, R1 INERT updated) | — |
