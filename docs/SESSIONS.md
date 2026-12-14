@@ -1810,3 +1810,5 @@ R5–R11, F1, F2 not started: R6–R9 and F1 need Hashin's answers first (the br
 ## 2026-12-14 (later) — F2 and part of R10
 **Did.** F2: dated notes on DECISION-2, the 2026-10-04 audit, and `sizes.mjs` now names `topics.json`. R10 (partial): when `ix-head.json` arrives on a `?q=` link, the term buckets start at once (app.js 30,683 / 30,720). **Verified.** On a 200 KB/s, 150 ms link, `?q=ethics`: `et.json` finished at 1.79 s, `copies.json` at 2.73 s, no file requested twice, no page errors; check 48/48.
 **Not done.** R10's `rows_` prefetch (needs bytes), R11, R5, R6–R9, F1.
+
+**F1 (2026-12-14).** `deploy.yml` now also excludes /update-hero.mjs, /find-new-sources.mjs, /docs and /.claude (INV-11 lists them; deploy-inputs INERT too). Grepped index.html, assets, sw.js, build.js and every generated page: nothing served links to them.

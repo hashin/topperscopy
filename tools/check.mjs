@@ -375,7 +375,7 @@ check('INV-10', 'DECISION-4', 'Every generated path is gitignored and untracked'
 });
 check('INV-11', 'DECISION-8', 'tools/ and the source-only data files are excluded from the deployed site', () => {
   const dep = read('.github/workflows/deploy.yml');
-  const missing = ['/tools', 'data/questions.csv', 'data/optionals.json', 'data/link-copies.json', 'data/interviews.json', 'data/syllabus-optionals.json'].filter(p => !dep.includes(`--exclude='${p}'`));
+  const missing = ['/tools', 'data/questions.csv', 'data/optionals.json', 'data/link-copies.json', 'data/interviews.json', 'data/syllabus-optionals.json', '/update-hero.mjs', '/find-new-sources.mjs', '/docs', '/.claude'].filter(p => !dep.includes(`--exclude='${p}'`));
   return { ok: !missing.length, detail: missing.length ? 'deploy.yml would publish: ' + missing.join(', ') : 'excluded' };
 });
 check('INV-12', 'INTENT-3', '#resultmeta is a live region', () => {

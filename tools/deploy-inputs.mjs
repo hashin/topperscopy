@@ -12,8 +12,8 @@ const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 // Files build.js never reads and deploy.yml's rsync never copies. Keep in step with both: a file wrongly listed here
 // means a real change does not deploy. deploy.yml itself is an input (its rsync list and Node version shape _site).
 const INERT = [
-  /^tools\//, /^wiki\//, /^\.github\/(?!workflows\/deploy\.yml$)/, /\.md$/,
-  /^(data\/wayback\.json|ocr-yield\.json|ocr-gaps\.json|ocr-pipeline\.mjs|extract\.js|setup-ocr-vm\.sh|package\.json|package-lock\.json|\.gitignore|\.gitattributes)$/,
+  /^tools\//, /^wiki\//, /^docs\//, /^\.claude\//, /^\.github\/(?!workflows\/deploy\.yml$)/, /\.md$/,
+  /^(data\/wayback\.json|ocr-yield\.json|ocr-gaps\.json|ocr-pipeline\.mjs|update-hero\.mjs|find-new-sources\.mjs|extract\.js|setup-ocr-vm\.sh|package\.json|package-lock\.json|\.gitignore|\.gitattributes)$/,
 ];
 
 // data/pdf-mirror.json is rewritten every night (check times), but build.js reads only the link it yields for a file
