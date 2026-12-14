@@ -1829,3 +1829,7 @@ R5–R11, F1, F2 not started: R6–R9 and F1 need Hashin's answers first (the br
 **Did.** R10: `textHits(ts, 1)` starts the matched papers' `rows_` tables from the bucket callback, before `boot.json`. R11: interview list drops `v` and the derivable Telegram `u` (192.7 → 165.0 KB gzip; app derives the link); big search buckets split by three letters (DECISION-67; largest 51.4 → 29.1 KB); `withPyq()` starts `pyq/index.json` with `pyq.js`.
 **Verified.** `npm run check` 52/52; `?q=ethics` on a 200 KB/s, 150 ms link: `rows_*` done ~2.8 s (before `boot.json` at 2.64 s; was 3.3–4.1 s); searches `constitution`, `co`, `in`, `ethics` return results, no page errors; PYQs tab requests `index.json` before `pyq.js`; the interview card shows its Telegram link.
 **Not verified.** A real deploy; typing `co` fetches ~24 small files (by design, see DECISION-67).
+
+## 2026-12-14 (R11 finish + plan status)
+**Did.** The Interviews tab now reads `data/interview-rows.json` — the list packed as one header + rows (trailing nulls dropped). `interview-list.json` is unchanged for the public data link, `update-hero.mjs` and any `app.js` cached before this (so no old-cache breakage). INV-13 proves the two agree. Plan status table: R6 (skipped) and R11 rows added; R0/R1 rows updated after the live check.
+**Verified.** Interview list 164,963 → 155,625 bytes gzip (192.7 KB before R11; the audit's target was 156); `npm run check` 52/52; locally the tab shows 25 cards, the year filter narrows them, an opened card shows its transcript and Telegram link, no page errors.

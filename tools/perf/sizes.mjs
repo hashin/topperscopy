@@ -26,7 +26,7 @@ const stages = {
   // fetched part by part, only those holding the cards on screen; a whole paper for the Questions view or Practice
   'question text, part by part': data.filter(f => /^questions-.*\.json$/.test(f) && !/-deep\.json$/.test(f)).sort().map(f => 'data/' + f),
   'long questions, per part': data.filter(f => /^questions-.*-deep\.json$/.test(f)).sort().map(f => 'data/' + f),
-  'later, on demand': ['assets/fonts/fraunces-latin.woff2', 'data/interview-list.json']
+  'later, on demand': ['assets/fonts/fraunces-latin.woff2', 'data/interview-rows.json']
 };
 const out = {};
 for (const [stage, files] of Object.entries(stages)) {

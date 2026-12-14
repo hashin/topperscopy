@@ -10,7 +10,7 @@
  *                                 a card or practises (DECISION-28)
  *   data/topics.json              every paper's and optional subject's syllabus topics (ids, titles, Paper I/II),
  *                                 written by build.js from the hand-written syllabus files — for topic pickers and tags
- *   data/interview-list.json      every interview transcript's metadata — fetched only when the
+ *   data/interview-rows.json      every interview transcript's metadata — fetched only when the
  *                                 Interviews tab opens, never part of boot
  *   data/iv/<id>.json             one interview's transcript as a JSON string — fetched only when
  *                                 that transcript card is opened
@@ -249,9 +249,11 @@
   // The Interviews tab is a wholly separate corpus nobody browsing copies asked for, so unlike the
   // question shards it is never prefetched on idle — only fetched once that tab is actually opened.
   function ensureInterviewList() {
-    if (IV || LOADS['data/interview-list.json']) return;
-    load('data/interview-list.json').then(function (d) { IV = d; fillInterviewFacets(); renderInterviews(); },
-      function (e) { track('data_error', { message: 'interview-list ' + String(e && e.message || e).slice(0, 100) }); renderInterviews(); });
+    if (IV || LOADS['data/interview-rows.json']) return;
+    load('data/interview-rows.json').then(function (d) {   // one header + rows (R11): back to objects once
+      d.interviews = d.rows.map(function (r) { var o = {}; d.cols.forEach(function (c, j) { o[c] = r[j] == null ? null : r[j]; }); if (!o.o) o.o = []; if (!o.st) o.st = []; return o; });
+      IV = d; fillInterviewFacets(); renderInterviews(); },
+      function (e) { track('data_error', { message: 'interview-rows ' + String(e && e.message || e).slice(0, 100) }); renderInterviews(); });
   }
   // One small file per interview; a transcript is only ever read when its own card is opened.
   function interviewText(iv, cb) {

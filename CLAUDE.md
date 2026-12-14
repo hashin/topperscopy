@@ -26,7 +26,7 @@ an ADR to `docs/DECISIONS.md` for any non-obvious choice, and `npm run check` mu
 
 ## Do not open these with a file reader — large, generated, gitignored
 
-`data/copies.json`, `data/questions-*.json`, `data/topics.json`, `data/ix-head.json`, `data/ix/`, `data/cu/`, `data/interview-list.json`, `data/iv/`,
+`data/copies.json`, `data/questions-*.json`, `data/topics.json`, `data/ix-head.json`, `data/ix/`, `data/cu/`, `data/interview-list.json`, `data/interview-rows.json`, `data/iv/`,
 `toppers*.html`, `topper/`, `question/`, `paper/`, `optional/`, `sitemap*.xml`, `llms.txt`, `robots.txt`,
 `data/pyq/`, `pyq/`, `dataset/` (all written by `build.js`), and the big source files `data/questions.csv` (9 MB), `data/pyq.json` (8.8 MB),
 `data/link-copies.json` (2.4 MB), `data/optionals.json`, `data/interviews.json` (11.5 MB). Inspect them
@@ -103,7 +103,8 @@ The topper-copy shards, `ix/`, `copies.json` and `topics.json` do not read any o
 board/year/optional/state recomputed from the docs, not trusted from the source file's own `meta`) into:
 
 - `data/interview-list.json` — `{generated, total, boards, years, optionals, states, interviews:[{i,b,n,d,y,
-  s,o,st,k,h,e,mk,marks,q,w,u?}]}` (`u` only when it is not `https://t.me/<channel>/<n>` for id `<channel>-<n>`; `v` dropped, PERF-PLAN R11), no transcript text — the Interviews tab's one boot file.
+  s,o,st,k,h,e,mk,marks,q,w,u?}]}` (`u` only when it is not `https://t.me/<channel>/<n>` for id `<channel>-<n>`; `v` dropped, PERF-PLAN R11), no transcript text — the public data link.
+- `data/interview-rows.json` — the same with `interviews` packed as `cols:[…]` + `rows:[[…]]` (trailing nulls dropped; INV-13 proves they agree): the Interviews tab's one boot file.
 - `data/iv/<id>.json` — one file per interview: the transcript as a bare JSON string (~1.3 KB gzip), fetched
   only when that interview card is opened. (Was one shard per year, ~640 KB gzip to read one transcript.)
 
@@ -148,7 +149,7 @@ Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with �
   data fine). The one-time `fromV27` tab migration (DECISION-26) was removed 2026-10-04.
 - **PYQs tab / Practice "UPSC papers"** (DECISION-46): `assets/pyq.js`, injected by `withPyq()` in app.js on first use (not boot, not precached; its CSS is inside it). `data/pyq/index.json` → one `data/pyq/<subject>.json?v=<hash>` at a time
   (cache-first in `sw.js`). Practice has a source toggle (`tc-practice.src`); the tab has subject/year/topic/"with topper answers"/text filters. `?pyq=<subject>#pyq` deep-links (from the `/pyq/` pages).
-- **Interviews tab:** a wholly separate corpus (`data/interview-list.json`), loaded only when that tab
+- **Interviews tab:** a wholly separate corpus (`data/interview-rows.json`), loaded only when that tab
   opens — never prefetched on idle the way copy shards are (DECISION-19). Filters: board, year, optional
   subject, state. Free-text search matches candidate name, board, DAF topics, hobbies and education —
   **not** the transcript text, which is never loaded until a specific card is opened
