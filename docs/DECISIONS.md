@@ -2514,6 +2514,11 @@ holds a started answer, a diagram and two equations (0.0031). The last three are
 1.2 % to 0.1 % and those three were taken off the ledger. At 0.1 % no page seen with writing on it is flagged, and 22 of the 27 pages seen truly blank are: the other
 5 (ink or show-through, up to 0.8 %) would now be missed. Ledger entries already made for them stay, having been checked by eye. Skipping Mathematics was
 rejected: a short answer in any subject would still have been called blank. The new limit is fitted to few pages.
+**Amended again 2026-12-14, after a 200-copy run.** All 57 flags then live were looked at: 52 blank, 5 not. In all 5 the question's stored page is one early, so the
+empty page before it was measured and the answer on the next page missed (four in Abhisheel Jaiswal's Shankar booklets, one in Aakash Shrishrimol's). A page is now
+blank only if the next page has no writing either, and the 5 are off the ledger. On the same 57 the rule drops all 5 and also 7 correct flags (answer on the next
+question's page, or ink there from a cross or a watermark), keeping 45; a miss only leaves the page as it was. Requiring a printed question on the page itself was
+not tried: ink does not tell print from a letterhead. The page numbers themselves are a separate fix.
 **Guards.** A page almost white all over (< 0.2 % of the whole page; a sample blank shows ≥ 1.1 %, its printed question) is a failed render, not a blank answer.
 A page that will not render is never flagged.
 **Not caught / limits.** An unanswered printed case-study page always reads written. A blank page struck through with a diagonal line or carrying a heavy watermark can read
