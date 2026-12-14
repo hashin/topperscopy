@@ -1869,8 +1869,19 @@ the given data copied, 1 with a started answer (all three in one Mathematics boo
 early. A page is now flagged only when the next page has no writing either; the 5 taken off the ledger.
 **Verified.** The new rule on the 57: 45 kept, the 5 wrong and 7 right dropped. Command test on sample booklets: flags, records a 404, asks for nothing the second time.
 **Not done.** The page numbers that are one early (separate session). Nightly run still off. The rule has not run on GitHub yet.
+## 2026-12-14 — R2 breakdown; release job stuck on archive.org 429s
 
-## 2026-12-14 — OCR fixes with no API cost; syllabus topic in the OCR request (DECISION-70)
+- R2: 45.70 GB / 3,750 files. VisionIAS 14.67 GB (kept), NextIAS 14.84, ForumIAS 13.28, the rest ~3 GB. Already released: 44.64 GB.
+- `release-r2.yml` freed 0 GB on 2026-12-09..13: archive.org answered the CDX/playback proof with HTTP 429 from GitHub runners and the run quit after 6 refusals.
+  1,487 NextIAS+ForumIAS files (20.7 GB) are in R2 *and* the Archive (5 sampled in CDX, all 200); 531 (7.4 GB) have no Archive copy yet (publisher timeouts on Save Page Now) and stay.
+- Fix (DECISION-37 amendment): on a refusal the run pauses 5/10/20/30 min, doubles the gap between requests (3 s start, 20 s max), retries the same file;
+  stops only after 4 pauses in a row or near its 100-minute budget. Concurrency 1. Logic replayed with a fake `prove()`; not yet run against the real Archive.
+- Hashin asked to see the "keep only VisionIAS" route (delete un-archived files too) — not chosen; nothing is deleted without an Archive copy.
+- Later the same day: GitHub dry run with the backoff still got 429 on playback after 65 min; playback works from Hashin's Mac. A local run listed no matching
+  keys in the bucket (not diagnosed; the R2 key was exposed in a terminal read and needs rotating). Hashin chose DECISION-70: prove by CDX digest only.
+
+
+## 2026-12-14 — OCR fixes with no API cost; syllabus topic in the OCR request (DECISION-71)
 **Asked.** "Do the OCR code fixes that cost no API calls", and "ask Gemini for the syllabus node as JSON in the same OCR pass".
 **Found.** OCR-GAPS's two code fixes (lost/unparsed batches marked read, empty reads blocking validate) were already done by DECISION-49; the table still said "Code fix" — updated.
 The 23 `read-not-published` copies had another cause: `testKey()` grouped different tests (NextIAS keyed on "03"/"GS4", Vajiram's essay programme), and Essay copies differ by choice. The last nightly run held back 22 reads in 9 groups.
