@@ -15,6 +15,7 @@ _site/
 /data/cu/
 /data/boot.json
 /data/urls.json
+/data/practice-*.json
 /toppers.html
 /toppers-*.html
 /sitemap.xml

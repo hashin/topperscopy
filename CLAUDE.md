@@ -90,6 +90,7 @@ fragments) are deduped separately as `fragments` (containment only). 5. **Syllab
   (questions, then fragments). `data/ix/rows_<paper>.json` — `{b, first, ids:[copyId], rows:[[index into ids, once per answer]]}`, row `i` = question
   `first + i`; a search fetches the papers it matches in (DECISION-57). `data/ix/<key>.json` — `{b, t:{token:[gaps between question numbers]}}`,
   key = the token's first two letters (non `a-z0-9` as `_hex`). `b` stamps a build: numbers only mean something between files with one stamp (DECISION-33, INV-24).
+- `data/practice-<paper>.json` — `{ids:[copyId], q:[[practice id, refs, syllabus ids, marks, words, row]]}`, no text: what Practice picks from (`boot.json.practiceV`); the picked question's text is `data/cu/<cid>.json` row `row` (DECISION-66, INV-31).
 - `data/topics.json` — `{version, papers:{<paper or optional subject>:{name, nodes:[{id,t,g?}]} | {name, same:[…]}}}`: the syllabus without keywords,
   the only syllabus file the app reads (pickers, tags). Mathematics/Statistics question text is LaTeX in the source and `mathText()`'d at load (DECISION-40).
 - `stats` = GS/Essay searchable index (JSON-LD, llms.txt, noscript); `stats.all` = the homepage headline.

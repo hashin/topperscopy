@@ -847,6 +847,11 @@
   // PDF links wait for their URL: data/cu/<id> brings it with a card's rows; otherwise data/urls.json (an opened card, Practice) — DECISION-65.
   var NOURL = [], URLS = 0;
   function fixLinks() { NOURL = NOURL.filter(function (x) { if (!x[1].u) return true; x[0].href = safeHref(x[1].u + (x[2] ? '#page=' + x[2] : '')); }); }
+  // one copy's URL from its own small data/cu/ file (a Practice question has 3-12 answers: ~2 KB each, against urls.json's 311 KB)
+  function urlOf(c) {
+    if (c.u || c.f) return;
+    c.f = 1; load('data/cu/' + c.id + '.json?v=' + DB.copyV).then(function (d) { c.u = d[0]; fixLinks(); }, needUrls);
+  }
   function needUrls() {
     if (URLS || !DB || !DB.urlsV) return;
     URLS = load('data/urls.json?v=' + DB.urlsV).then(function (m) { COPIES.forEach(function (c) { c.u = m[c.id]; }); fixLinks(); }, function () { URLS = 0; });
@@ -1002,7 +1007,7 @@
   // Copies whose host no longer serves them (DOWN) go last, and don't count toward "several toppers answered this".
   function liveRefs(q) { return q.refs.filter(function (r) { return !downOf(r.c); }); }
   function answerRows(q, from) {
-    needUrls();
+    if (q.refs.length > 15) needUrls(); else q.refs.forEach(function (r) { urlOf(r.c); });
     return q.refs.slice().sort(function (a, b) { return (!!downOf(a.c) - !!downOf(b.c)) || (airOf(a.c) || 1e9) - (airOf(b.c) || 1e9); })
       .map(function (r) {
         var meta = [r.c.t];
@@ -1074,7 +1079,8 @@
       b.addEventListener('click', function () {
         if (b.disabled) return;
         state.pp = b.dataset.pp; state.psyl = state.ptopic = '';
-        if (state.pp) need([shardOf(state.pp)]);   // its topic list counts its questions
+        if (state.pp === 'Optional') need(['optional']);   // its subject list counts its questions
+        else if (state.pp && DB.practiceV) practiceIndex(shardOf(state.pp));
         $$('#practice-papers button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.pp === state.pp)); });
         fillPracticeSyl();
       });
@@ -1142,14 +1148,12 @@
     }
     fillPracticeTopic();
     lbl.textContent = 'Topic';
-    var sh = p && SHARDS[shardOf(p)];
-    if (!p || !SYL || !SYL.papers[p] || !sh) {
+    if (!p || !SYL || !SYL.papers[p]) {
       wrap.hidden = true; state.psyl = '';
       sel.innerHTML = '<option value="">Any topic</option>';
       return;
     }
-    var counts = {};
-    sh.questions.forEach(function (q) { q.s.forEach(function (id) { counts[id] = (counts[id] || 0) + 1; }); });
+    var counts = DB.sylN || {};   // questions per syllabus node, from boot.json: no shard needed (DECISION-66)
     sel.innerHTML = '<option value="">Any topic in ' + p + '</option>';
     topicOptions(sel, p, counts);
     if (!(state.psyl && counts[state.psyl])) state.psyl = '';
@@ -1174,17 +1178,39 @@
     if (PRACTICE_WANTED) { body.innerHTML = '<p class="hint">Loading questions…</p>'; return; }
     if (!body.dataset.has && !state.psrc) body.innerHTML = '<p class="hint">Pick a paper (GS, Essay or Optional) and, if you like, a topic — then hit the button for a random Mains question and the toppers who answered it.</p>';
   }
+  // DECISION-66 (R8): Practice picks from data/practice-<paper>.json (no question text, 24-196 KB gzip), not from the paper's shard
+  // (0.6-1.2 MB with its -deep files); the text of the one question picked comes from its copy's data/cu/ file. Optional keeps the shard.
+  var PIDX = {};
+  function practiceIndex(name) {
+    var x = PIDX[name];
+    if (x) return x.q || null;
+    PIDX[name] = {};
+    load('data/practice-' + name + '.json?v=' + DB.practiceV[name]).then(function (d) {
+      var byId = copyById();
+      PIDX[name] = { q: d.q.map(function (r) {
+        var refs = r[1].map(function (f) { return { c: byId[d.ids[f[0]]], page: f[1] }; }).filter(function (f) { return f.c; });
+        return refs.length && { id: r[0], refs: refs, s: r[2], m: r[3], w: r[4], row: r[5], p: SHARD_PAPER[name] || refs[0].c.p };
+      }).filter(Boolean) };
+      if (PRACTICE_WANTED) nextPracticeQ();
+    }, function () { PIDX[name] = { bad: 1 }; if (PRACTICE_WANTED) nextPracticeQ(); });
+    return null;
+  }
+  function practiceList(n, isOpt) {
+    if (ready(n)) return SHARDS[n].questions;
+    if (!isOpt && DB.practiceV && !(PIDX[n] && PIDX[n].bad)) return practiceIndex(n);
+    need([n]); return null;
+  }
   function nextPracticeQ() {
     var pp = state.pp || '', psyl = state.psyl || '', isOpt = pp === 'Optional', pt = isOpt && psyl && state.ptopic;
     var names = isOpt ? ['optional'] : pp ? [shardOf(pp)] : SHARDS_ALL.filter(function (n) { return n !== 'optional'; });
     // "Any" must not cost the whole corpus: a paper already here, else one at random.
-    if (!pp) { var have = names.filter(ready); names = have.length ? have : [ANY_PICK = ANY_PICK || names[Math.floor(Math.random() * names.length)]]; }
-    var missing = names.filter(function (n) { return !ready(n); });
-    if (missing.length) { PRACTICE_WANTED = true; need(missing); renderPractice(); return; }
+    if (!pp) { var have = names.filter(function (n) { return ready(n) || (PIDX[n] && PIDX[n].q); }); names = have.length ? have : [ANY_PICK = ANY_PICK || names[Math.floor(Math.random() * names.length)]]; }
+    var lists = names.map(function (n) { return practiceList(n, isOpt); });
+    if (lists.indexOf(null) >= 0) { PRACTICE_WANTED = true; renderPractice(); return; }
     PRACTICE_WANTED = false;
     var base = [];
-    names.forEach(function (n) {
-      SHARDS[n].questions.forEach(function (q) {
+    lists.forEach(function (list) {
+      list.forEach(function (q) {
         if (isOpt ? (psyl && q.p !== psyl) || (pt && q.s.indexOf(pt) < 0) : (psyl && q.s.indexOf(psyl) < 0)) return;
         base.push(q);
       });
@@ -1210,7 +1236,7 @@
     pBumpStreak();
     $('#practice-open').classList.remove('nudge');
 
-    var body = $('#practice-body'); body.dataset.has = '1'; body.innerHTML = '';
+    function show() { var body = $('#practice-body'); body.dataset.has = '1'; body.innerHTML = '';
     body.appendChild(el('div', { class: 'pq' }, [dispQ(q.txt)]));
     body.appendChild(el('div', { class: 'tags' }, questionTags(q, 'asked ')));
     var rows = answerRows(q, 'practice'), live = liveRefs(q).length;
@@ -1220,7 +1246,11 @@
     body.appendChild(list);
     $('#practice-next').textContent = 'Another question';
     renderPractice();
-    track('practice_question', { paper: q.p, answers: rows.length });
+    track('practice_question', { paper: q.p, answers: rows.length }); }
+    if (q.txt != null) return show();
+    var c0 = q.refs[0].c;
+    load('data/cu/' + c0.id + '.json?v=' + DB.copyV).then(function (d) { q.txt = d[1][q.row][0]; c0.u = d[0]; fixLinks(); show(); },
+      function () { PIDX[shardOf(q.p)] = { bad: 1 }; PRACTICE_WANTED = true; nextPracticeQ(); });   // no text: fall back to the shard
   }
 
   /* ---------- optionals tab ---------- */

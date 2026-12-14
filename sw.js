@@ -57,7 +57,7 @@ self.addEventListener('fetch', function (e) {
     }).catch(function () { return caches.match(url.pathname); }));
     return;
   }
-  if (/\/data\/(questions-[a-z0-9-]+|ix\/[a-z0-9_]+|cu\/[a-z0-9]+|urls|pyq\/[a-z0-9-]+)\.json$/.test(url.pathname) && /^\?v=[0-9a-f]+$/.test(url.search)) {
+  if (/\/data\/(questions-[a-z0-9-]+|ix\/[a-z0-9_]+|cu\/[a-z0-9]+|urls|practice-[a-z0-9]+|pyq\/[a-z0-9-]+)\.json$/.test(url.pathname) && /^\?v=[0-9a-f]+$/.test(url.search)) {
     e.respondWith(caches.open(VERSION).then(function (c) {
       return c.match(e.request).then(function (hit) {
         // A forced re-fetch of a search file skips the copy held here: it may be the other build's file (DECISION-57).

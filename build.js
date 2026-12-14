@@ -685,7 +685,7 @@ function writeTopics(syl) {
 const DEAD_HOSTS = { 'cdn.visionias.in': 1 };
 function hostOfUrl(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
 function writeCopies(copies, toppers, stats, generated, shards) {
-  const { shardParts, shardV, shardDV, sylN, copyV } = shards;
+  const { shardParts, shardV, shardDV, sylN, copyV, practiceV } = shards;
   const out = {};
   for (const name of Object.keys(toppers).sort((a, b) => a.localeCompare(b))) {
     const t = toppers[name], o = {};
@@ -714,7 +714,7 @@ function writeCopies(copies, toppers, stats, generated, shards) {
   const parts = {};
   for (const [name, n] of Object.entries(shardParts || {})) if (n > 1) parts[name] = n;
   const file = path.join(DATA, 'copies.json');
-  fs.writeFileSync(file, JSON.stringify({ generated, attribution: ATTRIBUTION, stats, shardParts: parts, shardV, shardDV, sylN, copyV, toppers: out }));
+  fs.writeFileSync(file, JSON.stringify({ generated, attribution: ATTRIBUTION, stats, shardParts: parts, shardV, shardDV, sylN, copyV, practiceV, toppers: out }));
   console.log(`copies.json  ${copies.length} copies · ${Object.keys(out).length} toppers · ${(fs.statSync(file).size / 1024).toFixed(0)} KB raw`);
   // The app boots from boot.json, not copies.json (DECISION-65, PERF-AUDIT-2026-12-14 R7): the same file with each URL replaced by the copy's
   // id and a dead-host flag. The URLs were 73 % of the boot payload; the app gets them from data/urls.json, or from a copy's own data/cu/ file.
@@ -730,7 +730,7 @@ function writeCopies(copies, toppers, stats, generated, shards) {
   const ubody = JSON.stringify(urls), urlsV = crypto.createHash('sha1').update(ubody).digest('hex').slice(0, 8);
   fs.writeFileSync(path.join(DATA, 'urls.json'), ubody);
   const bfile = path.join(DATA, 'boot.json');
-  fs.writeFileSync(bfile, JSON.stringify({ generated, attribution: ATTRIBUTION, stats, shardParts: parts, shardV, shardDV, sylN, copyV, urlsV, toppers: boot }));
+  fs.writeFileSync(bfile, JSON.stringify({ generated, attribution: ATTRIBUTION, stats, shardParts: parts, shardV, shardDV, sylN, copyV, practiceV, urlsV, toppers: boot }));
   console.log(`boot.json    ${(fs.statSync(bfile).size / 1024).toFixed(0)} KB raw · urls.json ${(ubody.length / 1024).toFixed(0)} KB raw`);
 }
 
@@ -832,8 +832,9 @@ function writeShards(byPaper, syl, generated, copies) {
   }
   console.log(`questions-*.json  ${report.join(' · ')}   (lead + deep)`);
   writeSearchIndex(ixRows, ixParts);
-  const copyV = writeCopyFiles(shards, copies);
-  return { shardParts, shardV, shardDV, sylN, copyV };
+  const cf = writeCopyFiles(shards, copies);
+  const practiceV = writePracticeIndex(shards, cf.rows);
+  return { shardParts, shardV, shardDV, sylN, copyV: cf.copyV, practiceV };
 }
 
 // data/cu/<copyId>.json = one copy's questions, [[full text, page, marks, words], …] by page. A card shows one copy, so it
@@ -848,13 +849,36 @@ function writeCopyFiles(shards, copies) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir);
   const h = crypto.createHash('sha1');
+  const rowsBy = new Map();
   for (const u of [...by.keys()].sort()) {
+    rowsBy.set(u, by.get(u));
     const body = JSON.stringify([u, by.get(u).sort((a, b) => a[1] - b[1] || byText(a, b))]);   // [url, rows]: the card learns its PDF link from here (DECISION-65)
     fs.writeFileSync(path.join(dir, copyId(u) + '.json'), body);
     h.update(u).update(body);
   }
   console.log(`c/           ${by.size} per-copy files`);
-  return h.digest('hex').slice(0, 8);
+  return { copyV: h.digest('hex').slice(0, 8), rows: rowsBy };
+}
+
+// data/practice-<paper>.json (DECISION-66, PERF-AUDIT-2026-12-14 R8): what Practice picks a question from, without the paper's question text.
+// { ids:[copyId], q:[[practice id, [[idIndex, page]], syllabus ids, marks, words, row]] }. The practice id is the one the app has always
+// kept in tc-practice.seen: fnv(paper|full text). `row` = where the full text sits in the first answering copy's data/cu/ file.
+function writePracticeIndex(shards, rowsBy) {
+  const practiceV = {};
+  for (const [name, S] of Object.entries(shards)) {
+    const ids = [], at = new Map(), q = [];
+    for (const r of S.questions) {
+      const refs = r[1].map(([u, page]) => { if (!at.has(u)) { at.set(u, ids.length); ids.push(copyId(u)); } return [at.get(u), page]; });
+      const [u0, page0] = r[1][0], rows = rowsBy.get(u0) || [];
+      const row = rows.findIndex(x => x[0] === r[0] && x[1] === page0);
+      if (row < 0) throw new Error('practice index: no row for a question in ' + u0);
+      q.push([fnv(r[5] + '|' + r[0]), refs, r[2], r[3] || '', r[4] || '', row]);
+    }
+    const body = JSON.stringify({ ids, q });
+    fs.writeFileSync(path.join(DATA, `practice-${name}.json`), body);
+    practiceV[name] = crypto.createHash('sha1').update(body).digest('hex').slice(0, 8);
+  }
+  return practiceV;
 }
 
 // The search index (DECISION-33): a query fetches a few small files instead of every question's text. A question is
