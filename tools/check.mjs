@@ -71,10 +71,10 @@ const BUDGETS = {
   'practice index': { ceiling: 200, files: [], practiceIdx: true, why: 'largest data/practice-<paper>.json — what Practice waits on for its first question (DECISION-66)' },
   'pyq.js': { ceiling: 8, files: ['assets/pyq.js'], why: 'the PYQs tab + Practice from UPSC papers, fetched on first use only (DECISION-46)' },
   'pyq subject': { ceiling: 110, files: [], pyqFile: true, why: 'largest data/pyq/<subject>.json — the one file a PYQ view or practice question waits on' },
-  'interview list': { ceiling: 220, files: ['data/interview-list.json'], why: 'lazy-loaded only when the Interviews tab opens — never part of boot (INTENT-2)' }
+  'interview list': { ceiling: 220, files: ['data/interview-rows.json'], why: 'lazy-loaded only when the Interviews tab opens — never part of boot (INTENT-2)' }
 };
 // Every path build.js writes. Must be gitignored and never tracked (DECISION-4).
-const GENERATED = ['/data/copies.json', '/data/boot.json', '/data/urls.json', '/data/questions-*.json', '/data/topics.json', '/data/interview-list.json', '/data/iv/', '/data/ix/', '/data/ix-head.json', '/data/cu/',
+const GENERATED = ['/data/copies.json', '/data/boot.json', '/data/urls.json', '/data/questions-*.json', '/data/topics.json', '/data/interview-list.json', '/data/interview-rows.json', '/data/iv/', '/data/ix/', '/data/ix-head.json', '/data/cu/',
   '/toppers.html', '/toppers-*.html', '/sitemap.xml',
   '/sitemap-main.xml', '/sitemap-toppers.xml', '/sitemap-questions.xml', '/sitemap-hubs.xml', '/sitemap-interviews.xml', '/llms.txt', '/robots.txt',
   '/topper/', '/question/', '/paper/', '/optional/', '/interview/', '/interviews/', '/dataset/', '/data/pyq/', '/pyq/', '/sitemap-pyq.xml'];
@@ -432,6 +432,9 @@ check('INV-13', 'DECISION-19', 'Every interview in interview-list.json has its o
   if (!exists('data/interview-list.json')) return { ok: false, detail: 'data/interview-list.json missing' };
   const L = JSON.parse(read('data/interview-list.json'));
   const bad = L.interviews.filter(x => !/^[A-Za-z0-9_-]+$/.test(x.i) || !exists(`data/iv/${x.i}.json`) || typeof JSON.parse(read(`data/iv/${x.i}.json`)) !== 'string');
+  const P = JSON.parse(read('data/interview-rows.json'));   // the packed copy the app reads must say the same thing
+  const same = P.rows.length === L.interviews.length && P.rows.every((r, k) => P.cols.every((c, j) => JSON.stringify(r[j] ?? null) === JSON.stringify(L.interviews[k][c] ?? null)));
+  if (!same) return { ok: false, detail: 'data/interview-rows.json disagrees with interview-list.json' };
   return { ok: !bad.length, detail: bad.length ? `${bad.length}/${L.interviews.length} have no matching text, e.g. ${bad[0].i}` : `${L.interviews.length}/${L.interviews.length} resolve` };
 });
 

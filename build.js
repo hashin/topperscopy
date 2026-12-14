@@ -12,7 +12,8 @@
  *        v
  *   data/copies.json                     every copy, grouped by topper — the only file the app needs to boot
  *   data/questions-<paper>.json          one shard per paper: deduped question text + which copy/page answers it
- *   data/interview-list.json             every interview transcript's metadata (no text) — the Interviews tab boots from this
+ *   data/interview-list.json             every interview transcript's metadata (no text) — public data link
+ *   data/interview-rows.json             the same, packed as one header + rows — the Interviews tab boots from this
  *   data/iv/<id>.json                    one file per interview: the transcript as a JSON string, fetched only when that transcript is opened
  *   topper/, question/, paper/, optional/, toppers*.html, sitemap*.xml, robots.txt, llms.txt   (SEO)
  *   index.html                           the <!-- STATIC --> / <!-- LD --> / <!-- META --> markers are refilled
@@ -1057,6 +1058,12 @@ function writeInterviews(docs, generated) {
     interviews
   };
   fs.writeFileSync(path.join(DATA, 'interview-list.json'), JSON.stringify(list));
+  // The Interviews tab reads this packed copy (PERF-PLAN R11): one header, one array per interview, trailing nulls dropped —
+  // 165 → 156 KB gzip. interview-list.json stays as it was for the public data link, update-hero.mjs, and an app.js cached before this.
+  const cols = ['i', 'b', 'n', 'd', 'y', 's', 'o', 'st', 'k', 'h', 'e', 'mk', 'marks', 'q', 'w', 'u'];
+  const rows = interviews.map(x => { const r = cols.map(c => (x[c] === undefined ? null : x[c])); while (r.length && r[r.length - 1] == null) r.pop(); return r; });
+  const { interviews: _all, ...facets } = list;
+  fs.writeFileSync(path.join(DATA, 'interview-rows.json'), JSON.stringify({ ...facets, cols, rows }));
 
   for (const f of fs.readdirSync(DATA)) if (/^interview-text-.*\.json$/.test(f)) fs.unlinkSync(path.join(DATA, f));   // retired per-year shards
   const ivDir = path.join(DATA, 'iv');

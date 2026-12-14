@@ -9,6 +9,7 @@ _site/
 /data/copies.json
 /data/questions-*.json
 /data/interview-list.json
+/data/interview-rows.json
 /data/iv/
 /data/ix/
 /data/ix-head.json
