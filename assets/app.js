@@ -581,7 +581,17 @@
     });
     row.replaceChildren(frag);   // built off-DOM and swapped once, so the row never measures 0 for a frame
   }
+  // ~2,300 options cost 29 ms of a cold boot at 4x CPU; filled on idle, or at once when a filter is touched (PERF-AUDIT-2026-12-14 R5)
+  var FACETS = 0;
   function refreshFacets() {
+    if (FACETS === 2) return fillFacets();
+    if (FACETS) return;
+    FACETS = 1;
+    function go() { if (FACETS === 1) { FACETS = 2; fillFacets(); } }
+    ['topper', 'source', 'year'].forEach(function (id) { ['focus', 'pointerdown'].forEach(function (ev) { $('#' + id).addEventListener(ev, go, { once: true }); }); });
+    (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(go, { timeout: 3000 });
+  }
+  function fillFacets() {
     var t = {}, s = {}, y = {};
     COPIES.forEach(function (c) {
       if (c.t !== 'Unknown') t[c.t] = (t[c.t] || 0) + 1;
