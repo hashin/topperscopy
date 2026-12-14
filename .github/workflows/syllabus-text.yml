@@ -33,6 +33,7 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-node@v7
         with: { node-version: 26 }
+      - run: npm install --omit=dev --silent      # ocr-pipeline.mjs loads pdfjs-dist at start, even for syltext
 
       - name: Build (writes data/syllabus-untagged.json)
         run: MIRROR=off node build.js
