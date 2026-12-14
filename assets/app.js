@@ -329,6 +329,38 @@
     return rows.length < qs.length && loaded(name) && !ready(name) ? null : rows;
   }
   var PRACTICE_WANTED = false, practiceIntent = null, ANY_PICK = '';   // Practice "Any": the one paper picked while none is here
+  // Practice reads a paper's text-free index (data/practice-<paper>.json, R8, DECISION-66) instead of the whole paper (~0.2 of its bytes); the
+  // chosen question's text comes from one answering copy's data/c/ file. The whole paper is only a fallback, and is used whenever it is already here.
+  var PIX = {}, PIX_BAD = {}, PSEQ = 0;
+  function pqs(name) { return ready(name) ? SHARDS[name].questions : PIX_BAD[name] ? null : PIX[name] || null; }
+  function optQs() { return pqs('optional') || (SHARDS.optional && SHARDS.optional.questions) || []; }
+  function needPix(name) {
+    if (!DB || ready(name)) return;
+    var v = (DB.practiceV || {})[name], url = 'data/practice-' + name + '.json?v=' + v;
+    if (PIX_BAD[name] || !v) { PIX_BAD[name] = 1; return need([name]); }
+    if (PIX[name] || LOADS[url]) return;
+    load(url).then(function (d) {
+      var byId = copyById();
+      PIX[name] = d.q.map(function (r) {
+        var refs = [];
+        r[1].forEach(function (ref) { var c = byId[d.ids[ref[0]]]; if (c) refs.push({ c: c, page: ref[1] }); });
+        return refs.length && { id: parseInt(r[0], 36), refs: refs, s: r[2], m: r[3], w: r[4], p: name === 'optional' ? refs[0].c.p : SHARD_PAPER[name], txt: null };
+      }).filter(Boolean);
+      if ($('#practice').open) { fillPracticeSyl(); if (PRACTICE_WANTED) nextPracticeQ(); }
+      rerenderSoon();
+    }, function () { PIX_BAD[name] = 1; needPix(name); rerenderSoon(); });
+  }
+  // a question from the index has no text yet: its row in one answering copy's file is the one whose fnv(paper|text) is its id
+  function practiceText(q, done) {
+    if (q.txt != null) return done();
+    var c = (q.refs.filter(function (r) { return !downOf(r.c); })[0] || q.refs[0]).c, name = shardOf(q.p);
+    load('data/c/' + cid(c.u) + '.json?v=' + DB.copyV).then(function (d) {
+      var hit = d.filter(function (r) { return fnv(q.p + '|' + r[0]) === q.id; })[0];
+      if (!hit) return fail();
+      q.txt = hit[0]; q.lc = hit[0].toLowerCase(); done();
+    }, fail);
+    function fail() { PIX_BAD[name] = 1; PRACTICE_WANTED = true; needPix(name); renderPractice(); }
+  }
   function onShardLoaded(name) {
     if (loaded(name)) track('shard_loaded', { shard: name });
     if (name === 'optional' && practiceIntent && loaded(name)) { openPracticeFor(practiceIntent); practiceIntent = null; }
@@ -648,7 +680,7 @@
   // how many questions of `subject` (optional shard) each topic has
   function topicCounts(subject) {
     var c = {};
-    if (SHARDS.optional) SHARDS.optional.questions.forEach(function (q) { if (q.p === subject) q.s.forEach(function (id) { c[id] = (c[id] || 0) + 1; }); });
+    optQs().forEach(function (q) { if (q.p === subject) q.s.forEach(function (id) { c[id] = (c[id] || 0) + 1; }); });
     return c;
   }
   function sylLabel(id) {
@@ -1080,7 +1112,7 @@
       b.addEventListener('click', function () {
         if (b.disabled) return;
         state.pp = b.dataset.pp; state.psyl = state.ptopic = '';
-        if (state.pp) need([shardOf(state.pp)]);   // its topic list counts its questions
+        if (state.pp) needPix(shardOf(state.pp));   // its topic list counts its questions
         $$('#practice-papers button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.pp === state.pp)); });
         fillPracticeSyl();
       });
@@ -1130,7 +1162,7 @@
   // optional subjects with practisable questions, with counts (needs the optional shard)
   function optSubjects() {
     var m = {};
-    if (SHARDS.optional) SHARDS.optional.questions.forEach(function (q) { m[q.p] = (m[q.p] || 0) + 1; });
+    optQs().forEach(function (q) { m[q.p] = (m[q.p] || 0) + 1; });
     return m;
   }
   // the second dropdown: syllabus topics of a GS/Essay paper, or the list of optional subjects
@@ -1149,14 +1181,14 @@
     }
     fillPracticeTopic();
     lbl.textContent = 'Topic';
-    var sh = p && SHARDS[shardOf(p)];
+    var sh = p && pqs(shardOf(p));
     if (!p || !SYL || !SYL.papers[p] || !sh) {
       wrap.hidden = true; state.psyl = '';
       sel.innerHTML = '<option value="">Any topic</option>';
       return;
     }
     var counts = {};
-    sh.questions.forEach(function (q) { q.s.forEach(function (id) { counts[id] = (counts[id] || 0) + 1; }); });
+    sh.forEach(function (q) { q.s.forEach(function (id) { counts[id] = (counts[id] || 0) + 1; }); });
     sel.innerHTML = '<option value="">Any topic in ' + p + '</option>';
     topicOptions(sel, p, counts);
     if (!(state.psyl && counts[state.psyl])) state.psyl = '';
@@ -1185,13 +1217,13 @@
     var pp = state.pp || '', psyl = state.psyl || '', isOpt = pp === 'Optional', pt = isOpt && psyl && state.ptopic;
     var names = isOpt ? ['optional'] : pp ? [shardOf(pp)] : SHARDS_ALL.filter(function (n) { return n !== 'optional'; });
     // "Any" must not cost the whole corpus: a paper already here, else one at random.
-    if (!pp) { var have = names.filter(ready); names = have.length ? have : [ANY_PICK = ANY_PICK || names[Math.floor(Math.random() * names.length)]]; }
-    var missing = names.filter(function (n) { return !ready(n); });
-    if (missing.length) { PRACTICE_WANTED = true; need(missing); renderPractice(); return; }
+    if (!pp) { var have = names.filter(pqs); names = have.length ? have : [ANY_PICK = ANY_PICK || names[Math.floor(Math.random() * names.length)]]; }
+    var missing = names.filter(function (n) { return !pqs(n); });
+    if (missing.length) { PRACTICE_WANTED = true; missing.forEach(needPix); renderPractice(); return; }
     PRACTICE_WANTED = false;
     var base = [];
     names.forEach(function (n) {
-      SHARDS[n].questions.forEach(function (q) {
+      pqs(n).forEach(function (q) {
         if (isOpt ? (psyl && q.p !== psyl) || (pt && q.s.indexOf(pt) < 0) : (psyl && q.s.indexOf(psyl) < 0)) return;
         base.push(q);
       });
@@ -1213,10 +1245,17 @@
     var fresh = pool.filter(function (q) { return seen.indexOf(q.id) < 0; });
     if (!fresh.length) { fresh = pool; seen = []; }
     var q = fresh[Math.floor(Math.random() * fresh.length)];
-    seen.push(q.id); o.seen[key] = seen.slice(-600); pSave(o);
-    pBumpStreak();
-    $('#practice-open').classList.remove('nudge');
-
+    var my = ++PSEQ;
+    if (q.txt == null && !$('#practice-body').dataset.has) $('#practice-body').innerHTML = '<p class="hint">Loading the question…</p>';
+    practiceText(q, function () {
+      if (my !== PSEQ) return;   // a later click superseded this one while its text was on the way: it is not "seen"
+      seen.push(q.id); o.seen[key] = seen.slice(-600); pSave(o);
+      pBumpStreak();
+      $('#practice-open').classList.remove('nudge');
+      showPractice(q);
+    });
+  }
+  function showPractice(q) {
     var body = $('#practice-body'); body.dataset.has = '1'; body.innerHTML = '';
     body.appendChild(el('div', { class: 'pq' }, [dispQ(q.txt)]));
     body.appendChild(el('div', { class: 'tags' }, questionTags(q, 'asked ')));

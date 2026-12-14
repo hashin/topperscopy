@@ -85,6 +85,8 @@ fragments) are deduped separately as `fragments` (containment only). 5. **Syllab
   `''`) and `sylN` (questions per syllabus node, for the filter's counts): the app requests `…-N.json?v=<hash>` and the service worker serves that URL cache-first for good. `node tools/perf/sizes.mjs` prints the payload by stage.
 - `data/c/<copyId>.json` — one copy's questions, `[[text, page, marks, words], …]`, full text; what a card reads (DECISION-55, INV-28). `copies.json.copyV` stamps the
   whole set (`?v=`, cache-first in the service worker).
+- `data/practice-<paper>.json` — Practice's text-free index of one shard (`optional` = every subject): `{paper, ids:[copyId], q:[[id (base 36 of fnv(paper|full text)), [[idIndex,page],…], syllabusIds, marks, words], …]}`, standalone questions only, sorted by id.
+  `copies.json.practiceV` = `{<paper>: ?v= hash}`. The question's text is read from one answering copy's `data/c/` file, where the row with `fnv(paper|text) = id` is it; the whole paper is only the fallback (DECISION-66, INV-30).
 - `data/ix-head.json` — `{b, n, parts:[[paper, part, first number]], keys:[bucket]}`; question numbers run part by part in each part's file order
   (questions, then fragments). `data/ix/rows_<paper>.json` — `{b, first, ids:[copyId], rows:[[index into ids, once per answer]]}`, row `i` = question
   `first + i`; a search fetches the papers it matches in (DECISION-57). `data/ix/<key>.json` — `{b, t:{token:[gaps between question numbers]}}`,
@@ -132,7 +134,7 @@ Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with �
   otherwise every question of the copy (`copyRows()`). Every change rebuilds the first
   `state.shown` cards and re-opens the ones that were open; "Show more" appends before its own button.
 - **Questions view** (`#qview`) and the **syllabus filter** (`#syl`, from `data/topics.json`, GS papers then every optional subject) read whole papers via `need()`. **Practice**
-  `<dialog>` (random question, prefers ≥3 answers; "Any" = a paper already here, else one at random; Optional → Subject → Topic; `localStorage tc-practice` = `{seen:{<paper> | opt:<subject>[:<topic>]:[fnv(text)]},
+  `<dialog>` (reads `data/practice-<paper>.json`, not the paper — DECISION-66; random question, prefers ≥3 answers; "Any" = a paper already here, else one at random; Optional → Subject → Topic; `localStorage tc-practice` = `{seen:{<paper> | opt:<subject>[:<topic>]:[fnv(text)]},
   s:{d,n,t}}`), **Optionals tab** (subject grid over the same `COPIES`; a subject's "Show" picker = Copies / Every question / one topic — a topic lists its
   questions, each opening to the toppers who answered it; its search box also matches question text once the `optional` shard is in), **Submit tab** (lazy `assets/extract.js` + `assets/analyse.js`; pdf.js /
   Tesseract from CDN only on click), URL sync (`?q=` `?paper=` `?syl=`; one `pushState` on empty→non-empty),

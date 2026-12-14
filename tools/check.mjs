@@ -32,8 +32,10 @@ const BUDGETS = {
   // (~1.3 KB net of what they replaced) — feature code that took a browse-only visit from 1,963 to 197 KB of data.
   // Raised 30 -> 31 KB 2026-12-14 for PERF-PLAN-2026-12 R10 (~0.2 KB net): a ?q= link now starts its buckets and tables before copies.json lands (-0.55 s on slow 4G).
   // R5 and R11 (lazy filter lists, split index buckets, interview rows, the PYQ index request) took ~0.55 KB more: 31,467 bytes = 30.73 KB at the end of R11.
+  // Raised 31 -> 33 KB 2026-12-14 for R8 (DECISION-66): Practice's text-free index reader, the one-copy text read and their fallback to the whole paper
+  // (~0.4 KB net of what they replaced; 31,848 bytes = 31.1 KB). Practice's first question on slow 4G no longer waits for 664-1,171 KB of paper text.
   // The deployed copy is minified (DECISION-64) and is 18.8 KB, so this ceiling now bounds the readable source, not what a visitor downloads.
-  'app.js': { ceiling: 31, files: ['assets/app.js'], why: 'DECISION-2: no framework, no bundler; growth here means machinery crept back' },
+  'app.js': { ceiling: 33, files: ['assets/app.js'], why: 'DECISION-2: no framework, no bundler; growth here means machinery crept back' },
   topics: { ceiling: 13, files: ['data/topics.json'], why: 'every topic picker\'s titles, GS and every optional subject — fetched on idle or when a picker first needs it (DECISION-40)' },
   'shard gs1': { ceiling: 200, shard: 'gs1', why: 'the largest single download a GS1 text query waits on (INTENT-2) — split into parts once it outgrows one file, DECISION-23' },
   'shard gs2': { ceiling: 180, shard: 'gs2', why: '' },
@@ -68,6 +70,7 @@ const BUDGETS = {
   // DECISION-46, measured 2026-12-02: pyq.js 5.4 KB; largest subject file ~93 KB (Civil Engineering — long numericals). Neither is
   // part of boot: pyq.js loads when the PYQs tab or Practice's "UPSC papers" is first used, then one subject file at a time.
   'pyq.js': { ceiling: 8, files: ['assets/pyq.js'], why: 'the PYQs tab + Practice from UPSC papers, fetched on first use only (DECISION-46)' },
+  'practice index': { ceiling: 230, files: [], practiceFile: true, why: 'largest data/practice-<paper>.json — the one file Practice\'s first question waits on (DECISION-66)' },
   'pyq subject': { ceiling: 110, files: [], pyqFile: true, why: 'largest data/pyq/<subject>.json — the one file a PYQ view or practice question waits on' },
   'interview list': { ceiling: 220, files: ['data/interview-list.json'], why: 'lazy-loaded only when the Interviews tab opens — never part of boot (INTENT-2)' }
 };
@@ -394,6 +397,27 @@ check('INV-13', 'DECISION-19', 'Every interview in interview-list.json has its o
   return { ok: !bad.length, detail: bad.length ? `${bad.length}/${L.interviews.length} have no matching text, e.g. ${bad[0].i}` : `${L.interviews.length}/${L.interviews.length} resolve` };
 });
 
+check('INV-30', 'DECISION-66', 'data/practice-<paper>.json lists exactly the shard\'s standalone questions, each under its practice id, with the hash copies.json names', () => {
+  let n = 0;
+  for (const s of SHARDS) {
+    const f = `data/practice-${s}.json`;
+    if (!exists(f)) return { ok: false, detail: `${f} is missing` };
+    const raw = read(f), ix = JSON.parse(raw);
+    if (crypto.createHash('sha1').update(raw).digest('hex').slice(0, 8) !== (DB.practiceV || {})[s]) return { ok: false, detail: `${f}: hash differs from copies.json.practiceV` };
+    const want = [];
+    for (const pf of shardFiles(s)) {
+      const d = JSON.parse(read(pf)), tails = new Map(deepFile(pf) ? JSON.parse(read(deepFile(pf))).tails : []);
+      for (const r of d.questions) {
+        const paper = s === 'optional' ? copies.find(c => cid(c.u) === d.ids[r[1][0][0]]).p : { gs1: 'GS1', gs2: 'GS2', gs3: 'GS3', gs4: 'GS4', essay: 'Essay', other: 'Other' }[s];
+        want.push(fnv(paper + '|' + r[0] + (tails.get(r[5]) || '')).toString(36) + '|' + r[1].map(x => d.ids[x[0]] + ':' + x[1]).sort().join(',') + '|' + (r[2] || []).join(',') + '|' + (r[3] || '') + '|' + (r[4] || ''));
+      }
+    }
+    const got = ix.q.map(r => r[0] + '|' + r[1].map(x => ix.ids[x[0]] + ':' + x[1]).sort().join(',') + '|' + r[2].join(',') + '|' + r[3] + '|' + r[4]);
+    if (want.length !== got.length || want.sort().join('\n') !== got.sort().join('\n')) return { ok: false, detail: `${f}: ${got.length} rows against ${want.length} questions in the shard, or a row differs` };
+    n += got.length;
+  }
+  return { ok: true, detail: `${n} questions in ${SHARDS.length} practice indexes, every id, ref, topic, marks and words equal the shards'` };
+});
 check('INV-24', 'DECISION-33', 'the search index holds exactly the words of every question, and each number points at that question in its part', () => {
   const head = JSON.parse(read('data/ix-head.json'));
   const toks = t => t.toLowerCase().replace(/(^|[^\p{L}\p{M}\p{N}])\p{L}\.(?=\p{L}\.|\s)/gu, '$1 ').match(/[\p{L}\p{M}\p{N}]+/gu) || [];
@@ -453,6 +477,11 @@ for (const [name, b] of Object.entries(BUDGETS)) {
       const sizes = SHARDS.flatMap(shardFiles).map(deepFile).filter(Boolean).map(f => [f, gzKb(f)]);
       const max = sizes.reduce((m, x) => (x[1] > m[1] ? x : m), ['none', 0]);
       return { ok: max[1] <= b.ceiling, detail: `${sizes.length} files, largest ${max[0]} at ${max[1].toFixed(1)} KB` + (b.why ? ' — ' + b.why : '') };
+    }
+    if (b.practiceFile) {
+      const sizes = fs.readdirSync(path.join(ROOT, 'data')).filter(f => /^practice-.*\.json$/.test(f)).map(f => [f, gzKb('data/' + f)]);
+      const max = sizes.reduce((m, x) => (x[1] > m[1] ? x : m), ['none', 0]);
+      return { ok: max[1] <= b.ceiling, detail: `${sizes.length} files, largest ${max[0]} at ${max[1].toFixed(1)} KB — ${b.why}` };
     }
     if (b.pyqFile) {
       const sizes = fs.readdirSync(path.join(ROOT, 'data/pyq')).map(f => [f, gzKb('data/pyq/' + f)]);

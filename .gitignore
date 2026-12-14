@@ -8,6 +8,7 @@ _site/
 # never committed, so the repo stays small and doesn't grow ~40MB per rebuild.
 /data/copies.json
 /data/questions-*.json
+/data/practice-*.json
 /data/interview-list.json
 /data/iv/
 /data/ix/

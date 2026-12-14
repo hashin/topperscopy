@@ -682,7 +682,7 @@ function writeTopics(syl) {
  * ====================================================================== */
 
 function writeCopies(copies, toppers, stats, generated, shards) {
-  const { shardParts, shardV, shardDV, sylN, copyV } = shards;
+  const { shardParts, shardV, shardDV, sylN, copyV, practiceV } = shards;
   const out = {};
   for (const name of Object.keys(toppers).sort((a, b) => a.localeCompare(b))) {
     const t = toppers[name], o = {};
@@ -711,7 +711,7 @@ function writeCopies(copies, toppers, stats, generated, shards) {
   const parts = {};
   for (const [name, n] of Object.entries(shardParts || {})) if (n > 1) parts[name] = n;
   const file = path.join(DATA, 'copies.json');
-  fs.writeFileSync(file, JSON.stringify({ generated, attribution: ATTRIBUTION, stats, shardParts: parts, shardV, shardDV, sylN, copyV, toppers: out }));
+  fs.writeFileSync(file, JSON.stringify({ generated, attribution: ATTRIBUTION, stats, shardParts: parts, shardV, shardDV, sylN, copyV, practiceV, toppers: out }));
   console.log(`copies.json  ${copies.length} copies · ${Object.keys(out).length} toppers · ${(fs.statSync(file).size / 1024).toFixed(0)} KB raw`);
 }
 
@@ -814,7 +814,29 @@ function writeShards(byPaper, syl, generated) {
   console.log(`questions-*.json  ${report.join(' · ')}   (lead + deep)`);
   writeSearchIndex(ixRows, ixParts);
   const copyV = writeCopyFiles(shards);
-  return { shardParts, shardV, shardDV, sylN, copyV };
+  const practiceV = writePracticeIndex(shards);
+  return { shardParts, shardV, shardDV, sylN, copyV, practiceV };
+}
+
+// data/practice-<paper>.json = what Practice needs to choose a question without the paper's text (PERF-PLAN-2026-12 R8, DECISION-66):
+// { paper, ids:[copyId], q:[[id (base 36), refs [[index into ids, page]], syllabus ids, marks, words]] }, standalone questions only (Practice never
+// served fragments). `id` is fnv(paper|full text), the id a question has always had in the app (tc-practice.seen), whether or not it is cut. The text is
+// read from one answering copy's data/c/ file, where the app finds the row whose fnv(paper|text) is the id. Sorted by id and without a build date, so a
+// file's bytes change only with its own questions; copies.json.practiceV carries the ?v= hash of each.
+function writePracticeIndex(shards) {
+  for (const f of fs.readdirSync(DATA)) if (/^practice-.*\.json$/.test(f)) fs.unlinkSync(path.join(DATA, f));
+  const out = {};
+  for (const [name, S] of Object.entries(shards)) {
+    const urls = [...new Set(S.questions.flatMap(q => q[1].map(r => r[0])))].sort();
+    const at = new Map(urls.map((u, i) => [u, i]));
+    const rows = S.questions.map(q => [fnv(q[5] + '|' + q[0]).toString(36), q[1].map(r => [at.get(r[0]), r[1]]), q[2], q[3] || '', q[4] || ''])
+      .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : JSON.stringify(a) < JSON.stringify(b) ? -1 : 1));
+    const body = JSON.stringify({ paper: name, ids: urls.map(copyId), q: rows });
+    fs.writeFileSync(path.join(DATA, `practice-${name}.json`), body);
+    out[name] = crypto.createHash('sha1').update(body).digest('hex').slice(0, 8);
+  }
+  console.log(`practice-*.json  ${Object.entries(out).map(([n]) => n + ' ' + (zlib.gzipSync(fs.readFileSync(path.join(DATA, `practice-${n}.json`))).length / 1024).toFixed(0) + ' KB').join(' · ')}   (gzip)`);
+  return out;
 }
 
 // data/c/<copyId>.json = one copy's questions, [[full text, page, marks, words], …] by page. A card shows one copy, so it

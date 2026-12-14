@@ -18,7 +18,7 @@ Line numbers are as of `22ac7e0`. Code moves: find it by the quoted text, and tr
 | R5 | Fill the dropdowns on first use (§7) | — | done (filter options at boot 1,998 → 3; 4× CPU long tasks 327 → 232 ms) | — |
 | R6 | Question pages' "See this question" link searches rare words (§7) | — | done, DECISION-65 (136.9 → 42.0 KB of buckets per click) | Hashin can reverse: one line in `build.js` |
 | R7 | PDF URLs out of the boot file (§7) | — | todo | decided on the same instruction |
-| R8 | Practice reads a practice index (§7) | — | todo | decided on the same instruction |
+| R8 | Practice reads a practice index (§7) | — | done, DECISION-66 (slow 4G, paper → question: GS1 3.8 → 1.8 s, GS4 6.8 → 1.3 s, Optional 3.8 → 1.3 s) | text arrives ~0.2 s after the pick; offline Practice is worse |
 | R9 | Minify at deploy time only (§7) | — | done, DECISION-64 (app.js 30.7 → 18.8 KB gzip served) | watch the first deploy |
 | R10 | `?q=` fetches the search index without waiting for `copies.json` (§7) | — | done (slow 4G `?q=ethics` 4,171 → 3,640 ms) | — |
 | R11 | Smaller items (§7) | — | done (interviews 192.8 → 152.2 KB; largest bucket 51.2 → 29.1 KB; PYQs index in parallel) | — |
@@ -455,6 +455,10 @@ Hashin's question (may the search box show 3 words instead of the sentence?) was
 - **Decide.** An ADR extending DECISION-28/55. Is a question's text allowed to arrive ~0.2 s after the question is chosen (a short skeleton)?
 - **Test.** Time to first question, cold, phone-4g and slow-4g, GS1/GS4/Essay/Optional, before and after (Appendix C's page steps, timed from the first `#practice-next` click to `#practice-body .pq`, with the audit's CDP network profiles and the worker blocked).
   Seen history from before the change must still be honoured.
+
+**Done 2026-12-14.** `build.js` writes `data/practice-<paper>.json` (`copies.json.practiceV`); `app.js` `pqs()`, `needPix()`, `practiceText()`, `showPractice()` (DECISION-66, INV-30, budget `practice index` 230 KB). Index sizes gzip: GS1 206, GS2 70, GS3 56, GS4 152, Essay 24, Optional 177, Other 68 KB (the brief's 145/108/108/17 were low).
+Cold, 200 KB/s, 150 ms RTT, worker blocked, median of 3, paper chosen → question on screen: GS1 **3,837 → 1,811 ms**, GS4 **6,848 → 1,315 ms**, Optional **3,823 → 1,313 ms**, Essay 806 → 814 ms. Bytes in that window: 659 → 211, 1,165 → 154, 635 → 182, 63 → 24 KB.
+Seeded old/new bodies byte-identical (GS1, GS4, Essay, Optional); dropdowns identical; `seen` ids identical; index 404 and copy-file 404 both fall back to the whole paper and show a question; five rapid clicks show one question and record one. Not measured: phone-4g (only the one slow link above); offline Practice is worse (see DECISION-66). `app.js` ceiling 31 → 33 KB (31,910 bytes gzip).
 
 ### R9 — Minify `app.js`, `pyq.js` and `style.css` at deploy time only
 - **Evidence.** With terser `-c -m`, `app.js` goes from 30.6 to 18.7 KB gzip (99 → 53 KB raw). lightningcss takes `style.css` from 9.8 to 6.2 KB; `pyq.js` goes 5.8 → 4.5 KB.
