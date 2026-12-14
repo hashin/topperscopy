@@ -1812,3 +1812,6 @@ R5–R11, F1, F2 not started: R6–R9 and F1 need Hashin's answers first (the br
 **Not done.** R10's `rows_` prefetch (needs bytes), R11, R5, R6–R9, F1.
 
 **F1 (2026-12-14).** `deploy.yml` now also excludes /update-hero.mjs, /find-new-sources.mjs, /docs and /.claude (INV-11 lists them; deploy-inputs INERT too). Grepped index.html, assets, sw.js, build.js and every generated page: nothing served links to them.
+
+## 2026-12-14 (R9)
+**Did.** R9 per DECISION-64: `tools/minify-site.sh` + a line in `deploy.yml`. **Verified.** gzip app.js 18,798, pyq.js 4,494, style.css 6,226; walk of source vs minified site identical (cards, search, rows, Practice, every tab, no errors, tab screenshots 0 px different); fallback with npx missing keeps originals. **Not verified.** A real deploy.

@@ -117,6 +117,8 @@ jobs:
             --exclude='data/submissions.csv' --exclude='data/toppers.overrides.json' \
             --exclude='data/questions.csv' --exclude='data/interviews.json' --exclude='data/syllabus-optionals.json' --exclude='data/pyq.json' \
             ./ _site/
+          # Minify only the staged copies (DECISION-64); a failure keeps the readable file, so this never fails a deploy.
+          tools/minify-site.sh _site
           echo "${{ needs.gate.outputs.hash }}" > _site/build-input.txt
           echo "staged $(du -sh _site | cut -f1)"
 
