@@ -834,9 +834,11 @@
   // visionias.in/_public (DECISION-31; build.js swaps those URLs in), so a copy still on cdn.visionias.in is one it no
   // longer lists. The link stays — the questions are still useful — but says so. Empty this if the old host answers again.
   var DOWN = { 'cdn.visionias.in': 'VisionIAS' };
+  // memo: asked per answer, per Practice click
+  function downOf(c) { if (c.down === undefined) c.down = DOWN[hostOf(c.u)] || ''; return c.down; }
   var DOWN_MSG = ' no longer serves this copy, so the PDF may show “Access Denied”. The questions below are still searchable.';
   function pdfLink(c, page, label, extra) {
-    var down = DOWN[hostOf(c.u)];
+    var down = downOf(c);
     var a = el('a', { class: down ? 'open down' : 'open', title: down ? down + DOWN_MSG : null, href: safeHref(c.u + (page ? '#page=' + page : '')), target: '_blank', rel: 'noopener' }, [label]);
     a.addEventListener('click', function () {
       track('pdf_open', Object.assign({ topper: c.t, paper: c.p, source: c.c || 'unknown', page: page || 0, link_domain: hostOf(c.u), outbound: true, transport_type: 'beacon' }, extra || {}));
@@ -855,7 +857,7 @@
       el('span', { class: 'tags' }, tags)
     ]);
     var ql = el('div', { class: 'qlist' });
-    var downName = DOWN[hostOf(c.u)];
+    var downName = downOf(c);
     function downNote() { if (downName) ql.appendChild(el('div', { class: 'downnote' }, [downName + DOWN_MSG])); }
     var d = el('details', { class: 'copy', 'data-i': c.u, open: openIt ? '' : null }, [summary, ql]);
     if (c.link) {
@@ -978,9 +980,9 @@
   }
   // every copy that answered this question, best rank first
   // Copies whose host no longer serves them (DOWN) go last, and don't count toward "several toppers answered this".
-  function liveRefs(q) { return q.refs.filter(function (r) { return !DOWN[hostOf(r.c.u)]; }); }
+  function liveRefs(q) { return q.refs.filter(function (r) { return !downOf(r.c); }); }
   function answerRows(q, from) {
-    return q.refs.slice().sort(function (a, b) { return (!!DOWN[hostOf(a.c.u)] - !!DOWN[hostOf(b.c.u)]) || (airOf(a.c) || 1e9) - (airOf(b.c) || 1e9); })
+    return q.refs.slice().sort(function (a, b) { return (!!downOf(a.c) - !!downOf(b.c)) || (airOf(a.c) || 1e9) - (airOf(b.c) || 1e9); })
       .map(function (r) {
         var meta = [r.c.t];
         if (airOf(r.c)) meta.push('AIR ' + airOf(r.c));
