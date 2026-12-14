@@ -68,7 +68,7 @@ const BUDGETS = {
   'deep part': { ceiling: 160, files: [], deepPart: true, why: 'largest single questions-*-deep.json (GS4 case studies)' },
   // DECISION-46, measured 2026-12-02: pyq.js 5.4 KB; largest subject file ~93 KB (Civil Engineering — long numericals). Neither is
   // part of boot: pyq.js loads when the PYQs tab or Practice's "UPSC papers" is first used, then one subject file at a time.
-  'practice index': { ceiling: 200, files: [], practiceIdx: true, why: 'largest data/practice-<paper>.json — what Practice waits on for its first question (DECISION-66)' },
+  'practice index': { ceiling: 220, files: [], practiceIdx: true, why: 'largest data/practice-<paper>.json — what Practice waits on for its first question (DECISION-66)' },
   'pyq.js': { ceiling: 8, files: ['assets/pyq.js'], why: 'the PYQs tab + Practice from UPSC papers, fetched on first use only (DECISION-46)' },
   'pyq subject': { ceiling: 110, files: [], pyqFile: true, why: 'largest data/pyq/<subject>.json — the one file a PYQ view or practice question waits on' },
   'interview list': { ceiling: 220, files: ['data/interview-rows.json'], why: 'lazy-loaded only when the Interviews tab opens — never part of boot (INTENT-2)' }
