@@ -1,0 +1,62 @@
+name: Syllabus topics for untagged questions
+
+# DECISION-72: ask Gemini, by question text alone (no images), for the syllabus topic of every question that keyword scoring could not
+# place and that has no topic from its OCR read (DECISION-71). ~12,700 questions at 60 a request ≈ 215 requests, about one day of the
+# Flash-Lite free quota. It shares that quota with the nightly OCR, so it runs only by hand, and in the OCR's concurrency group so the two
+# never run at once. Resumable: answers are merged into data/syllabus-gemini.json after every request; a re-run asks only what is left.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max questions this run (0 = all that fit in the quota and time)"
+        required: false
+        default: "0"
+      models:
+        description: "Comma-separated models"
+        required: false
+        default: "gemini-3.1-flash-lite,gemini-3.5-flash-lite"
+
+permissions:
+  contents: write
+  actions: write        # to dispatch "Build & deploy" — a GITHUB_TOKEN push does NOT trigger it
+
+concurrency:
+  group: ocr-gemini
+  cancel-in-progress: false
+
+jobs:
+  syltext:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+
+      - name: Build (writes data/syllabus-untagged.json)
+        run: MIRROR=off node build.js
+
+      - name: Ask for topics
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LIMIT: ${{ github.event.inputs.limit }}
+        run: |
+          args="--minutes 300 --models ${{ github.event.inputs.models }}"
+          [ -n "$LIMIT" ] && [ "$LIMIT" != "0" ] && args="$args --limit $LIMIT"
+          node ocr-pipeline.mjs syltext $args
+
+      - name: Commit and deploy
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git checkout index.html          # the build rewrote its marker blocks
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -f data/syllabus-gemini.json ]; then git add data/syllabus-gemini.json; fi
+          if git diff --cached --quiet; then echo "no new topics"; exit 0; fi
+          git commit -m "syllabus: $(node -e "const g=require('./data/syllabus-gemini.json');delete g._note;const v=Object.values(g);console.log(v.filter(x=>x.length).length+' tagged, '+v.filter(x=>!x.length).length+' no topic')")"
+          git pull --rebase --autostash
+          git push
+          gh workflow run "Build & deploy" --ref main

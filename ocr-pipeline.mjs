@@ -1081,6 +1081,19 @@ function sylRule(c) {
     SYLLABUS[p].map(n => n.id + ' = ' + n.t).join('; ') + '.';
 }
 
+// data/syllabus-gemini.json: union with what is committed, so a partial run never drops a tag; the new tag wins.
+// [] = asked, and the model placed it in no topic (`syltext` does not ask again). Returns the number of keys.
+function mergeSylGemini(tags) {
+  const sp = path.join(DATA, 'syllabus-gemini.json');
+  let had = {}; try { had = JSON.parse(fs.readFileSync(sp, 'utf8')); } catch {}
+  const all = { ...had, ...tags };
+  delete all._note;
+  const keys = Object.keys(all).sort();
+  const note = 'Written by ocr-pipeline.mjs (emit: the topic named in the OCR request; syltext: a text-only pass over untagged questions), keyed by build.js qKey(); [] = no topic fits. build.js uses it only where keyword scoring finds no topic. Hand pins go in syllabus-overrides.json. DECISION-71/72.';
+  fs.writeFileSync(sp, JSON.stringify(Object.fromEntries([['_note', note], ...keys.map(k => [k, all[k]])])).replace(/\],"/g, '],\n"') + '\n');
+  return keys.length;
+}
+
 /* The instruction sent with every batch of page images — shared by `gemini`
  * (production) and `bench` (model A/B) so the comparison is honest. */
 const GEMINI_PROMPT = [
@@ -1194,6 +1207,55 @@ async function askModel(m, parts, KEY, timeoutMs = 240000) {
 const cmd = process.argv[2];
 const args = process.argv.slice(3);
 const getArg = k => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : undefined; };
+
+if (cmd === 'syltext') {
+  // DECISION-72: the questions read before DECISION-71 carry no topic tag. build.js lists those keyword scoring could not place
+  // (data/syllabus-untagged.json, [[paper, qKey, text]]); this asks Gemini for their topic by text alone, many to a request,
+  // no images, and merges the answers into data/syllabus-gemini.json after every request (a run stopped by quota resumes).
+  const KEY = process.env.GEMINI_API_KEY;
+  if (!KEY) { console.error('GEMINI_API_KEY not set'); process.exit(1); }
+  const per = +(getArg('batch') || 60), limit = +(getArg('limit') || Infinity), until = Date.now() + 60000 * +(getArg('minutes') || 300);
+  const models = (getArg('models') || 'gemini-3.1-flash-lite,gemini-3.5-flash-lite').split(',').map(n => modelPacer(n.trim()));
+  let list; try { list = JSON.parse(fs.readFileSync(path.join(DATA, 'syllabus-untagged.json'), 'utf8')); } catch { console.error('run node build.js first (it writes data/syllabus-untagged.json)'); process.exit(1); }
+  let had = {}; try { had = JSON.parse(fs.readFileSync(path.join(DATA, 'syllabus-gemini.json'), 'utf8')); } catch {}
+  const left = list.filter(([p, k]) => !(k in had) && SYLLABUS[p] && SYLLABUS[p].length), todo = left.slice(0, limit);
+  const byP = new Map();
+  for (const x of todo) (byP.get(x[0]) || byP.set(x[0], []).get(x[0])).push(x);
+  const batches = [];
+  for (const [p, xs] of byP) for (let i = 0; i < xs.length; i += per) batches.push({ p, xs: xs.slice(i, i + per) });
+  console.log(`syltext: ${left.length} untagged question(s) left; asking ${todo.length} in ${batches.length} request(s)`);
+  let tagged = 0, none = 0, asked = 0, failed = 0;
+  for (const b of batches) {
+    if (Date.now() > until) { console.log('out of time — the rest next run'); break; }
+    const ids = new Set(SYLLABUS[b.p].map(n => n.id));
+    const prompt = 'Each numbered line below is a UPSC Mains ' + b.p + ' question. For each, give the id of the ONE syllabus topic it fits best, from this list: ' +
+      SYLLABUS[b.p].map(n => n.id + ' = ' + n.t).join('; ') + '. If none fits, use exactly NONE. ' +
+      'Output ONLY a raw JSON array of strings, one id per question, in order (' + b.xs.length + ' entries). No markdown, no commentary.\n\n' +
+      b.xs.map((x, i) => (i + 1) + '. ' + x[2].replace(/\s+/g, ' ').slice(0, 600)).join('\n');
+    let res = null;
+    for (let attempt = 0; attempt < 8 && !res; attempt++) {
+      const m = models.filter(m => !m.dead).sort((a, c) => a.next - c.next)[0];
+      if (!m) break;
+      const wait = reserveSlot(m); if (wait) await new Promise(r => setTimeout(r, wait));
+      try {
+        const r = await askModel(m, [{ text: prompt }], KEY, 120000);
+        if (r.status === 429 && r.perDay) { m.dead = true; console.log(`  ${m.name}: daily quota spent`); continue; }
+        if (r.status === 429) { m.next = Date.now() + r.wait * 1000; continue; }
+        if (r.status) { console.log(`  ${m.name} HTTP ${r.status}`); await new Promise(x => setTimeout(x, 3000)); continue; }
+        if (r.arr.length !== b.xs.length) { console.log(`  ${m.name}: ${r.arr.length} answers for ${b.xs.length}, asking again`); continue; }
+        res = r.arr; m.used++;
+      } catch (e) { console.log('  request failed: ' + e.message); }
+    }
+    if (!models.some(m => !m.dead)) { console.log('every model\'s daily quota is spent — the rest next run'); break; }
+    if (!res) { failed += b.xs.length; continue; }
+    const tags = {};
+    b.xs.forEach((x, i) => { const id = String(res[i] || '').trim(); if (ids.has(id)) { tags[x[1]] = [id]; tagged++; } else { tags[x[1]] = []; none++; } });
+    mergeSylGemini(tags); asked++;
+    if (asked % 20 === 0) console.log(`  ${asked}/${batches.length} requests · ${tagged} tagged · ${none} no topic`);
+  }
+  console.log(`syltext done: ${tagged} tagged, ${none} no topic, ${failed} not answered (asked again next run)`);
+  process.exit(0);
+}
 
 if (cmd === 'plan') {
   const corpus = loadCorpus();
@@ -2377,14 +2439,7 @@ if (cmd === 'emit') {
   console.log(`wrote data/ocr-questions.csv · ${finalRows.length} rows (${rows.length} fresh from ${units} units, ${skippedFlagged} held back` + (salvagedRows ? `, ${salvagedRows} salvaged` : '') + `)`);
   if (debris) console.log(`cleaned model debris (a raw reply, NONE, <<CUT>>) out of ${debris} copies' questions`);
   // data/syllabus-gemini.json: union with what is committed, so a partial cache never drops a tag; a new read wins
-  {
-    const sp = path.join(DATA, 'syllabus-gemini.json');
-    let had = {}; try { had = JSON.parse(fs.readFileSync(sp, 'utf8')); } catch {}
-    const all = { ...had, ...sylTags, _note: 'Written by `ocr-pipeline.mjs emit`: the syllabus topic Gemini gave each OCR-read question, keyed by build.js qKey(). build.js uses it only where keyword scoring finds no topic. Hand pins go in syllabus-overrides.json.' };
-    const keys = Object.keys(all).filter(k => k !== '_note').sort();
-    fs.writeFileSync(sp, JSON.stringify(Object.fromEntries([['_note', all._note], ...keys.map(k => [k, all[k]])]), null, 0).replace(/\],"/g, '],\n"') + '\n');
-    console.log(`syllabus-gemini.json · ${Object.keys(sylTags).length} tags from this cache, ${keys.length} in all`);
-  }
+  console.log(`syllabus-gemini.json · ${Object.keys(sylTags).length} tags from this cache, ${mergeSylGemini(sylTags)} in all`);
   console.log(`optionals.json · folded questions into ${optMerged} entries from ${optUnits} OCR'd units` + (optOrphans ? ` (${optOrphans} not in optionals.json → CSV)` : ''));
 
   // Sweep the redo queue: an entry is honoured once its unit has actually been
@@ -2754,5 +2809,6 @@ console.error(`usage: node ocr-pipeline.mjs <command> [options]
   yield [--floor N --frac F]    per-booklet question count + low-yield outliers → .ocr/yield.json
   gaps  [--out FILE]            every OCR-dependent copy whose read is incomplete, and why → ocr-gaps.json (docs/OCR-GAPS.md)
   redo  --below N [--paper GS4] queue low-yield booklets for a re-OCR (or --source X / --urls / --list / --gaps R / --clear)
-  status                        progress + remaining work`);
+  status                        progress + remaining work
+  syltext [--batch 60 --limit N --minutes N --models a,b]   syllabus topic for untagged questions, text only (needs build.js first)`);
 process.exit(1);
