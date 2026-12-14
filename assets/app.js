@@ -196,7 +196,7 @@
   /* ---------- the search index (DECISION-33) ---------- */
   function ensureIx() {
     if (IX || IX_ERR || LOADS[IX_HEAD]) return;
-    load(IX_HEAD, IX_RETRIED).then(function (d) { IX = d; terms().forEach(function (t) { if (d.keys.indexOf(ixKey(t)) >= 0) ixFile(ixKey(t)); }); rerenderSoon(); }, ixFail);   // ?q= link: buckets start before copies.json lands (R10)
+    load(IX_HEAD, IX_RETRIED).then(function (d) { IX = d; terms().forEach(function (t) { ixKeys(t).forEach(ixFile); }); rerenderSoon(); }, ixFail);   // ?q= link: buckets start before copies.json lands (R10)
   }
   function ixFail(e) {
     IX_ERR = true; track('data_error', { message: 'index ' + String(e && e.message || e).slice(0, 100) }); rerender();
@@ -208,7 +208,12 @@
     for (var u in LOADS) if (!u.indexOf('data/ix')) delete LOADS[u];
     ensureIx();
   }
-  function ixKey(t) { return t.slice(0, 2).replace(/[^a-z0-9]/g, function (ch) { return '_' + ch.charCodeAt(0).toString(16); }); }
+  function ixKey(t, n) { return t.slice(0, n || 2).replace(/[^a-z0-9]/g, function (ch) { return '_' + ch.charCodeAt(0).toString(16); }); }
+  // The bucket files a term reads; a big two-letter bucket is cut by three letters (R11). Unknown words cost no 404.
+  function ixKeys(t) {
+    var k = ixKey(t), sp = IX.split && IX.split[k], r = !sp ? [k] : t.length > 2 ? [ixKey(t, 3)] : [k].concat(sp);
+    return r.filter(function (x) { return IX.keys.indexOf(x) >= 0; });
+  }
   // A file of data/ix/ (a bucket, or a paper's table: DECISION-57), or null while it downloads.
   function ixFile(key) {
     if (IX_T[key]) return IX_T[key];
@@ -218,7 +223,8 @@
       if (!IX || IX.b !== b) return;
       if (d.b !== b) return ixStale(new Error('build ' + d.b + ' vs ' + b));
       for (var tok in d.t) { var n = 0; d.t[tok] = d.t[tok].map(function (gap) { return n += gap; }); }
-      IX_T[key] = d.t || d; rerenderSoon();
+      IX_T[key] = d.t || d; if (!DB && key.indexOf('rows_') && terms().length) textHits(terms(), 1);
+      rerenderSoon();
     }, function (e) { if (IX && IX.b === b) { if (/^HTTP 404/.test(e && e.message)) ixStale(e); else ixFail(e); } });
     return null;
   }
@@ -678,17 +684,16 @@
 
   // Copy url -> numbers of its questions holding every term, from the index alone. Exact phrase has to read the text,
   // so it waits for the parts holding those questions and keeps the copies that really match.
-  function textHits(ts) {
+  function textHits(ts, warm) {   // warm: only start the matched papers' tables (a ?q= link, before copies.json is in)
     ensureIx();
     if (IX_ERR) return { hits: {}, failed: true };
     if (!IX) return { hits: {}, loading: true };
-    var buckets = ts.map(function (t) { var k = ixKey(t); return IX.keys.indexOf(k) < 0 ? {} : ixFile(k); });   // an unknown word costs no 404
-    if (buckets.indexOf(null) >= 0) return { hits: {}, loading: true };
-    var seen = new Uint8Array(IX.n), hits = {}, all = [], waiting = false, p = 0, byId = copyById();
+    var buckets = ts.map(function (t) { return ixKeys(t).map(ixFile); });
+    if (buckets.some(function (bs) { return bs.indexOf(null) >= 0; })) return { hits: {}, loading: true };
+    var seen = new Uint8Array(IX.n), hits = {}, all = [], waiting = false, p = 0, byId = warm ? {} : copyById();
     var only = state.paper !== 'all' && shardOf(state.paper);   // a paper chip needs only its own table
     ts.forEach(function (t, k) {
-      var b = buckets[k];
-      for (var tok in b) if (t.length > 1 ? tok.lastIndexOf(t, 0) === 0 : tok === t) b[tok].forEach(function (n) { if (seen[n] === k) seen[n] = k + 1; });
+      buckets[k].forEach(function (b) { for (var tok in b) if (t.length > 1 ? tok.lastIndexOf(t, 0) === 0 : tok === t) b[tok].forEach(function (n) { if (seen[n] === k) seen[n] = k + 1; }); });
     });
     for (var n = 0; n < IX.n; n++) {
       if (seen[n] !== ts.length) continue;
@@ -697,6 +702,7 @@
       if (only && name !== only) continue;
       var f = ixFile('rows_' + name);
       if (!f) { waiting = true; continue; }
+      if (warm) continue;
       all.push(n);
       f.rows[n - f.first].forEach(function (ci) { var c = byId[f.ids[ci]]; if (c) (hits[c.id] = hits[c.id] || []).push(n); });
     }
@@ -1112,6 +1118,7 @@
       self.TC.app = { el: el, track: track, load: load, copyById: copyById, answerRows: answerRows, pStore: pStore, pSave: pSave,
         pBumpStreak: pBumpStreak, renderPractice: renderPractice, openPracticeDialog: openPracticeDialog, setPSrc: setPSrc };
       PYQ_JS = inject('assets/pyq.js');
+      load('data/pyq/index.json').catch(function () {});   // in parallel with the script, not after it (R11); pyq.js reads the same memoised fetch
     }
     return PYQ_JS.then(function () { return fn(self.TC.pyq); }, function () { PYQ_JS = null; });
   }
@@ -1429,7 +1436,8 @@
         var txtNode = el('div', { class: 'txt' });
         txtNode.innerHTML = txt ? highlight(txt, ts) : 'Transcript unavailable — reload the page to retry.';
         var row = [txtNode];
-        if (iv.u) row.push(pdfLink({ u: iv.u, t: iv.n || iv.b, p: 'Interview' }, 0, 'Open source ↗'));
+        var tu = iv.u || (/-\d+$/.test(iv.i) ? 'https://t.me/' + iv.i.replace(/-(\d+)$/, '/$1') : '');
+        if (tu) row.push(pdfLink({ u: tu, t: iv.n || iv.b, p: 'Interview' }, 0, 'Open source ↗'));
         body.appendChild(el('div', { class: 'q' }, row));
       });
     }
