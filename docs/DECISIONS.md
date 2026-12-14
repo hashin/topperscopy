@@ -64,6 +64,8 @@ than accumulated. The September 2026 audit found the real costs were payload and
 **no framework would have prevented a single measured problem.**
 
 **Enforced by.** `INV-5`, `BUDGET-app_js`.
+**Note 2026-12-14 (PERF-AUDIT-2026-12-14 §3; history above left as written).** "Minifying buys maybe 4 KB" was wrong by 2026-12: terser `-c -m` takes `app.js` from 30.6 to 18.7 KB gzip (99 → 53 KB raw), i.e. 12 KB. See DECISION-64, which
+supersedes the "no minifier" half of this decision for the *deployed copy only*.
 
 ---
 

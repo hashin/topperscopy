@@ -373,9 +373,9 @@ check('INV-10', 'DECISION-4', 'Every generated path is gitignored and untracked'
   catch { return { ok: true, detail: `${GENERATED.length} paths ignored (git unavailable — tracking not checked)` }; }
   return { ok: !tracked, detail: tracked ? 'TRACKED: ' + tracked.split('\n').join(' ') : `${GENERATED.length} paths ignored, none tracked` };
 });
-check('INV-11', 'DECISION-8', 'tools/ and the source-only data files are excluded from the deployed site', () => {
+check('INV-11', 'DECISION-8', 'tools/, the maintainer scripts, docs/, .claude/ and the source-only data files are excluded from the deployed site', () => {
   const dep = read('.github/workflows/deploy.yml');
-  const missing = ['/tools', 'data/questions.csv', 'data/optionals.json', 'data/link-copies.json', 'data/interviews.json', 'data/syllabus-optionals.json'].filter(p => !dep.includes(`--exclude='${p}'`));
+  const missing = ['/tools', '/update-hero.mjs', '/find-new-sources.mjs', '/docs', '/.claude', 'data/questions.csv', 'data/optionals.json', 'data/link-copies.json', 'data/interviews.json', 'data/syllabus-optionals.json'].filter(p => !dep.includes(`--exclude='${p}'`));
   return { ok: !missing.length, detail: missing.length ? 'deploy.yml would publish: ' + missing.join(', ') : 'excluded' };
 });
 check('INV-12', 'INTENT-3', '#resultmeta is a live region', () => {

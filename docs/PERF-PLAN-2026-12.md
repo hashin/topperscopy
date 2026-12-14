@@ -16,7 +16,7 @@ Line numbers are as of `22ac7e0`. Code moves: find it by the quoted text, and tr
 | R3 | Inter cut to weights 400–700, under a new file name | 30 min | done (48.4 → 36.0 KB; boot 434.3 → 422.1 KB) | look at the page before merge |
 | R4 | Practice: check "is this copy's host dead" once per copy | 30 min | done (4× CPU, GS1: 171 → 13 ms; GS4: 129 → 8 ms) | — |
 | R5–R11 | Briefs (§7) | — | not specified | the questions under each |
-| F1–F2 | Not performance (§8) | 15 min each | todo | F1: say yes |
+| F1–F2 | Not performance (§8) | 15 min each | done (F1 on Hashin's blanket "implement everything"; F2 dated notes) | — |
 
 Whoever finishes an item updates its row in the same commit.
 
