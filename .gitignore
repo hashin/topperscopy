@@ -12,7 +12,9 @@ _site/
 /data/iv/
 /data/ix/
 /data/ix-head.json
-/data/c/
+/data/cu/
+/data/boot.json
+/data/urls.json
 /toppers.html
 /toppers-*.html
 /sitemap.xml

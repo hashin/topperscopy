@@ -26,7 +26,7 @@ an ADR to `docs/DECISIONS.md` for any non-obvious choice, and `npm run check` mu
 
 ## Do not open these with a file reader — large, generated, gitignored
 
-`data/copies.json`, `data/questions-*.json`, `data/topics.json`, `data/ix-head.json`, `data/ix/`, `data/c/`, `data/interview-list.json`, `data/iv/`,
+`data/copies.json`, `data/questions-*.json`, `data/topics.json`, `data/ix-head.json`, `data/ix/`, `data/cu/`, `data/interview-list.json`, `data/iv/`,
 `toppers*.html`, `topper/`, `question/`, `paper/`, `optional/`, `sitemap*.xml`, `llms.txt`, `robots.txt`,
 `data/pyq/`, `pyq/`, `dataset/` (all written by `build.js`), and the big source files `data/questions.csv` (9 MB), `data/pyq.json` (8.8 MB),
 `data/link-copies.json` (2.4 MB), `data/optionals.json`, `data/interviews.json` (11.5 MB). Inspect them
@@ -71,8 +71,9 @@ never typos); the merged wordings stay on the kept question as `aka` (syllabus o
 `question/`). Rows that are not standalone questions (GS4 "(a)/(b)" sub-parts, orphan sub-parts, stray
 fragments) are deduped separately as `fragments` (containment only). 5. **Syllabus mapping.** 6. **Write**:
 
+- `data/boot.json` — `copies.json` with each copy row's URL replaced by its cid and a dead-host flag (`[paper, source, cid, n, linkOnly, note, dead]`) + `urlsV`: **the only file the app boots from** (DECISION-65). `data/urls.json` = `{cid: url}`, fetched `?v=<urlsV>` when a link has no URL yet. `copies.json` below stays whole for the tools and the public data link.
 - `data/copies.json` — `{generated, attribution, stats, toppers:{"<name>":{air?,year?,verified?,marks?,telegram?,sources?,
-  copies:[[paper, source, url, nQuestions, linkOnly, note?], …]}}}`. Every copy. The only file the app boots from.
+  copies:[[paper, source, url, nQuestions, linkOnly, note?], …]}}}`. Every copy, with URLs.
 - `data/questions-<gs1|gs2|gs3|gs4|essay|other|optional>[-N].json` — `{paper, ids:[…], questions:[[text,
   [[idIndex,page],…], [syllabusNodeIds], marks, words, key?], …], fragments:[same]}`. A question over 500 chars keeps
   only its first ~250 and `key` = `fnv(paper|full text)` base36 (its practice id); the rest is in
@@ -83,7 +84,7 @@ fragments) are deduped separately as `fragments` (containment only). 5. **Syllab
   position, and a part carries no date, so one changed question changes one part (DECISION-27). `copies.json` carries
   `shardParts` (N per paper), `shardV` (a content hash per part), `shardDV` (per part, the `-deep` file's hash or
   `''`) and `sylN` (questions per syllabus node, for the filter's counts): the app requests `…-N.json?v=<hash>` and the service worker serves that URL cache-first for good. `node tools/perf/sizes.mjs` prints the payload by stage.
-- `data/c/<copyId>.json` — one copy's questions, `[[text, page, marks, words], …]`, full text; what a card reads (DECISION-55, INV-28). `copies.json.copyV` stamps the
+- `data/cu/<copyId>.json` — `[url, [[text, page, marks, words], …]]` (every copy has one; link-only: `[url, []]`), full text; what a card reads (DECISION-55, INV-28). `copies.json.copyV` stamps the
   whole set (`?v=`, cache-first in the service worker).
 - `data/ix-head.json` — `{b, n, parts:[[paper, part, first number]], keys:[bucket]}`; question numbers run part by part in each part's file order
   (questions, then fragments). `data/ix/rows_<paper>.json` — `{b, first, ids:[copyId], rows:[[index into ids, once per answer]]}`, row `i` = question
@@ -118,10 +119,10 @@ Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with �
 
 ## The app — `index.html` + `assets/app.js` + `assets/style.css` + `sw.js`, vanilla, no build step
 
-- **Boot:** `load('data/copies.json')` → `COPIES` (flat, each with its topper `T` attached), `COPYBYURL`, facets,
+- **Boot:** `load('data/boot.json')` → `COPIES` (flat, each with its topper `T` attached), `COPYBYURL`, facets,
   first 25 cards. Question text is not prefetched (only `topics.json` on idle): browsing costs no text. Parts join their paper's shard one by one. Every download goes
   through one queue (`need()` = whole papers, smallest first; `needParts()` = the parts on screen, ahead of everything), 4 at a time, `-deep` files after parts. A card reads its copy's own
-  `data/c/` file unless its whole paper is already loaded (DECISION-55); nothing trickles in after a search.
+  `data/cu/` file unless its whole paper is already loaded (DECISION-55); nothing trickles in after a search.
   Shard arrivals within 150 ms share one re-render, and a plain browse list is not re-rendered at all. Shard requests wait for `copies.json` (it names the parts); a stale or
   404 shard heals the page once or says "Search is unavailable" (DECISION-26). `load(url)` memoises one fetch per URL.
 - **Search (DECISION-33):** `terms()` = lowercase words, punctuation dropped; the same tokens the index was built from. A topper-name hit comes from `COPIES` (always ready). A

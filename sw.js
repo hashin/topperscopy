@@ -1,5 +1,5 @@
 /* Offline cache. Every same-origin GET is stale-while-revalidate: serve what is cached, refresh
-   it in the background. The shell and data/copies.json are precached on install. A question
+   it in the background. The shell and data/boot.json (copies.json without the URLs, DECISION-65) are precached on install. A question
    shard refers to copies by cid(url) — a hash of the URL — so a copies.json and a shard from different
    builds still agree; a ref to a copy the cached copies.json does not know is simply skipped.
    Exception (DECISION-27): a question-shard part — and its -deep companion (DECISION-28) — is requested as
@@ -12,7 +12,7 @@
    the same cache-first rule. data/ix-head.json, which names the build, is stale-while-revalidate like the rest: an old head
    and old files still agree with each other. When a file
    from a newer build shows up, the app asks for the head with cache:'reload', and that one must reach the network.
-   Per-copy questions (DECISION-55): data/c/<id>.json?v=<set hash> is cache-first. The hash names the whole set, so when a
+   Per-copy questions (DECISION-55): data/cu/<id>.json?v=<set hash> is cache-first. The hash names the whole set, so when a
    new one is fetched every file of an older set is dropped — most would never be asked for by the same name again.
    UPSC PYQs (DECISION-46): data/pyq/<subject>.json?v=<hash> is cache-first too — the hash comes from data/pyq/index.json,
    which is stale-while-revalidate like the rest. assets/pyq.js is not precached: most visitors never load it.
@@ -23,7 +23,7 @@ var SHELL = [
   './assets/style.css', './assets/app.js',
   './assets/fonts/inter-latin-400-700.woff2',
   './manifest.webmanifest', './assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png',
-  './data/copies.json'
+  './data/boot.json'
 ];
 
 self.addEventListener('install', function (e) {
@@ -57,7 +57,7 @@ self.addEventListener('fetch', function (e) {
     }).catch(function () { return caches.match(url.pathname); }));
     return;
   }
-  if (/\/data\/(questions-[a-z0-9-]+|ix\/[a-z0-9_]+|c\/[a-z0-9]+|pyq\/[a-z0-9-]+)\.json$/.test(url.pathname) && /^\?v=[0-9a-f]+$/.test(url.search)) {
+  if (/\/data\/(questions-[a-z0-9-]+|ix\/[a-z0-9_]+|cu\/[a-z0-9]+|urls|pyq\/[a-z0-9-]+)\.json$/.test(url.pathname) && /^\?v=[0-9a-f]+$/.test(url.search)) {
     e.respondWith(caches.open(VERSION).then(function (c) {
       return c.match(e.request).then(function (hit) {
         // A forced re-fetch of a search file skips the copy held here: it may be the other build's file (DECISION-57).
@@ -66,9 +66,9 @@ self.addEventListener('fetch', function (e) {
           if (res && res.ok) {
             c.put(e.request, res.clone());
             c.keys().then(function (ks) {
-              var set = url.pathname.indexOf('/data/c/') >= 0;   // one hash for all of data/c/
+              var set = url.pathname.indexOf('/data/cu/') >= 0;   // one hash for all of data/cu/
               ks.forEach(function (k) {
-                var u = new URL(k.url), same = set ? u.pathname.indexOf('/data/c/') >= 0 : u.pathname === url.pathname;
+                var u = new URL(k.url), same = set ? u.pathname.indexOf('/data/cu/') >= 0 : u.pathname === url.pathname;
                 if (same && u.search !== url.search) c.delete(k);
               });
             });

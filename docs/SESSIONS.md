@@ -1815,3 +1815,6 @@ R5–R11, F1, F2 not started: R6–R9 and F1 need Hashin's answers first (the br
 
 ## 2026-12-14 (R9)
 **Did.** R9 per DECISION-64: `tools/minify-site.sh` + a line in `deploy.yml`. **Verified.** gzip app.js 18,798, pyq.js 4,494, style.css 6,226; walk of source vs minified site identical (cards, search, rows, Practice, every tab, no errors, tab screenshots 0 px different); fallback with npx missing keeps originals. **Not verified.** A real deploy.
+
+## 2026-12-14 (R7)
+**Did.** R7 per DECISION-65; size limit now source 36 KB + minified 21 KB (Hashin chose). In review I moved the per-copy files to `data/cu/` so an old cached app.js cannot read the new shape. **Verified.** boot.json 158.7 KB gzip vs copies.json 295.0; cold load requests only boot.json; link cards, Practice links, down cards, report links checked in Chromium; walk identical to before; check 50/50. **Not verified.** Phone-throttled timings; a real deploy.

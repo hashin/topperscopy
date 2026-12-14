@@ -17,7 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // headroom, so nothing regresses quietly. When the corpus grows past a ceiling (OCR adds
 // questions), raise it deliberately in the same commit and say why.
 const BUDGETS = {
-  boot: { ceiling: 450, files: ['index.html', 'assets/style.css', 'assets/app.js', 'assets/fonts/inter-latin-400-700.woff2', 'assets/fonts/fraunces-latin.woff2', 'data/copies.json'], why: 'everything before the first 25 cards paint — and every topper name is searchable (INTENT-2)' },
+  boot: { ceiling: 450, files: ['index.html', 'assets/style.css', 'assets/app.js', 'assets/fonts/inter-latin-400-700.woff2', 'assets/fonts/fraunces-latin.woff2', 'data/boot.json'], why: 'everything before the first 25 cards paint — and every topper name is searchable (INTENT-2)' },
   // Raised 23 -> 24 KB 2026-09-19 for the shard-splitting logic (DECISION-23) — real feature
   // code, not a dependency, so it's a deliberate raise, not the "machinery crept back" DECISION-2 warns about.
   // Raised 24 -> 25 KB 2026-10-03 for the stale-shard self-heal (DECISION-26, ~0.8 KB) after trimming it to the bone —
@@ -30,7 +30,11 @@ const BUDGETS = {
   // view (~0.9 KB) — feature code Hashin asked for ("choose the topic … and compare between toppers").
   // Raised 28 -> 29 KB 2026-11-05 for DECISION-33: the search index reader, per-part loading and the post-search trickle
   // (~1.3 KB net of what they replaced) — feature code that took a browse-only visit from 1,963 to 197 KB of data.
-  'app.js': { ceiling: 30, files: ['assets/app.js'], why: 'DECISION-2: no framework, no bundler; growth here means machinery crept back' },
+  // DECISION-64/65 (2026-12-14, Hashin): deploys minify app.js, so the limit that matters is the minified wire size. The readable source
+  // gets a loose cap (30 -> 36 KB) and the minified copy a real one (21 KB; 18.8 KB when measured). Raising the 30 KB source cap to fit R7
+  // is this, not a second-guess of DECISION-2: the shipped bytes still have a ceiling.
+  'app.js': { ceiling: 36, files: ['assets/app.js'], why: 'DECISION-2: no framework, no bundler; growth here means machinery crept back' },
+  'app.js minified': { ceiling: 21, files: ['assets/app.js'], minify: true, why: 'what visitors download (terser -c -m, as tools/minify-site.sh); skipped where terser cannot be fetched' },
   topics: { ceiling: 13, files: ['data/topics.json'], why: 'every topic picker\'s titles, GS and every optional subject — fetched on idle or when a picker first needs it (DECISION-40)' },
   'shard gs1': { ceiling: 200, shard: 'gs1', why: 'the largest single download a GS1 text query waits on (INTENT-2) — split into parts once it outgrows one file, DECISION-23' },
   'shard gs2': { ceiling: 180, shard: 'gs2', why: '' },
@@ -59,8 +63,8 @@ const BUDGETS = {
   'index rows': { ceiling: 80, files: [], ixRows: true, why: 'largest data/ix/rows_<paper>.json — one per paper a search matches in' },
   'index bucket': { ceiling: 60, files: [], ixBucket: true, why: 'largest data/ix/<two letters>.json — one per query term' },
   // A -deep file is fetched on its own (two papers at a time), so the ceiling is per file, like the part budgets.
-  // data/c/<copy>.json (DECISION-55): what one card waits for. Median ~1.7 KB; the ceiling is for the longest booklet.
-  'copy file': { ceiling: 60, files: [], copyFile: true, why: 'largest data/c/<copyId>.json — one per card shown' },
+  // data/cu/<copy>.json (DECISION-55): what one card waits for. Median ~1.7 KB; the ceiling is for the longest booklet.
+  'copy file': { ceiling: 60, files: [], copyFile: true, why: 'largest data/cu/<copyId>.json — one per card shown' },
   'deep part': { ceiling: 160, files: [], deepPart: true, why: 'largest single questions-*-deep.json (GS4 case studies)' },
   // DECISION-46, measured 2026-12-02: pyq.js 5.4 KB; largest subject file ~93 KB (Civil Engineering — long numericals). Neither is
   // part of boot: pyq.js loads when the PYQs tab or Practice's "UPSC papers" is first used, then one subject file at a time.
@@ -69,7 +73,7 @@ const BUDGETS = {
   'interview list': { ceiling: 220, files: ['data/interview-list.json'], why: 'lazy-loaded only when the Interviews tab opens — never part of boot (INTENT-2)' }
 };
 // Every path build.js writes. Must be gitignored and never tracked (DECISION-4).
-const GENERATED = ['/data/copies.json', '/data/questions-*.json', '/data/topics.json', '/data/interview-list.json', '/data/iv/', '/data/ix/', '/data/ix-head.json', '/data/c/',
+const GENERATED = ['/data/copies.json', '/data/boot.json', '/data/urls.json', '/data/questions-*.json', '/data/topics.json', '/data/interview-list.json', '/data/iv/', '/data/ix/', '/data/ix-head.json', '/data/cu/',
   '/toppers.html', '/toppers-*.html', '/sitemap.xml',
   '/sitemap-main.xml', '/sitemap-toppers.xml', '/sitemap-questions.xml', '/sitemap-hubs.xml', '/sitemap-interviews.xml', '/llms.txt', '/robots.txt',
   '/topper/', '/question/', '/paper/', '/optional/', '/interview/', '/interviews/', '/dataset/', '/data/pyq/', '/pyq/', '/sitemap-pyq.xml'];
@@ -326,7 +330,7 @@ check('INV-27', 'DECISION-52', 'No page lives on the sitemap alone: every questi
   return { ok: !bad.length, detail: bad.length ? bad.join('; ') : `${loc('sitemap-questions.xml').length} question pages all reachable from a hub; hubs linked from index.html` };
 });
 
-check('INV-28', 'DECISION-55', 'data/c/<copy>.json holds exactly that copy\'s rows in the shards, full text, under the hash copies.json names', () => {
+check('INV-28', 'DECISION-55', 'data/cu/<copy>.json holds exactly that copy\'s rows in the shards, full text, under the hash copies.json names', () => {
   const want = new Map();
   for (const f of SHARDS.flatMap(shardFiles)) {
     const d = JSON.parse(read(f)), tails = new Map(deepFile(f) ? JSON.parse(read(deepFile(f))).tails : []);
@@ -335,10 +339,30 @@ check('INV-28', 'DECISION-55', 'data/c/<copy>.json holds exactly that copy\'s ro
       (want.get(id) || want.set(id, []).get(id)).push(JSON.stringify([q[0] + (tails.get(q[5]) || ''), page, q[3] || '', q[4] || '']));
     }
   }
-  const files = fs.readdirSync(path.join(ROOT, 'data/c')).map(f => f.replace(/\.json$/, ''));
-  if (files.length !== want.size) return { ok: false, detail: `${files.length} files in data/c/, ${want.size} copies with questions` };
-  const bad = files.filter(id => !want.has(id) || JSON.parse(read(`data/c/${id}.json`)).map(r => JSON.stringify(r)).sort().join('\n') !== want.get(id).sort().join('\n'));
+  const files = fs.readdirSync(path.join(ROOT, 'data/cu')).map(f => f.replace(/\.json$/, ''));
+  if (files.length !== copies.length) return { ok: false, detail: `${files.length} files in data/cu/, ${copies.length} copies` };
+  const bad = files.filter(id => JSON.parse(read(`data/cu/${id}.json`))[1].map(r => JSON.stringify(r)).sort().join('\n') !== (want.get(id) || []).sort().join('\n'));
   return { ok: !bad.length && /^[0-9a-f]{8}$/.test(DB.copyV || ''), detail: bad.length ? `${bad.length} files differ from the shards, e.g. ${bad[0]}` : `${files.length} files match, copyV ${DB.copyV}` };
+});
+
+check('INV-30', 'DECISION-65', 'boot.json is copies.json with each URL replaced by its cid; urls.json and every data/cu/ file give back the same URL', () => {
+  const B = JSON.parse(read('data/boot.json')), U = JSON.parse(read('data/urls.json'));
+  const names = Object.keys(DB.toppers);
+  if (names.length !== Object.keys(B.toppers).length) return { ok: false, detail: 'boot.json and copies.json list different toppers' };
+  let n = 0;
+  for (const name of names) {
+    const a = DB.toppers[name], b = B.toppers[name];
+    if (!b || a.copies.length !== b.copies.length) return { ok: false, detail: `${name}: copy counts differ` };
+    for (let i = 0; i < a.copies.length; i++) {
+      const [p, src, url, q, link, note] = a.copies[i], r = b.copies[i], id = cid(url), dead = /^https?:\/\/cdn\.visionias\.in\//.test(url) ? 1 : 0;
+      if (r[0] !== p || r[1] !== src || r[2] !== id || r[3] !== q || r[4] !== link || (r[5] || '') !== (note || '') || r[6] !== dead) return { ok: false, detail: `${name} copy ${i}: boot row ${JSON.stringify(r)} does not match ${url}` };
+      if (U[id] !== url) return { ok: false, detail: `urls.json[${id}] is not ${url}` };
+      if (exists(`data/cu/${id}.json`) && JSON.parse(read(`data/cu/${id}.json`))[0] !== url) return { ok: false, detail: `data/cu/${id}.json names another URL` };
+      n++;
+    }
+  }
+  const ok = Object.keys(U).length === n && B.copyV === DB.copyV && /^[0-9a-f]{8}$/.test(B.urlsV || '');
+  return { ok, detail: ok ? `${n} copies, urlsV ${B.urlsV}` : `${Object.keys(U).length} urls for ${n} copies, urlsV ${B.urlsV}` };
 });
 
 /* ---- architecture ---- */
@@ -451,7 +475,7 @@ for (const [name, b] of Object.entries(BUDGETS)) {
       return { ok: max[1] <= b.ceiling, detail: `${sizes.length} files, largest ${max[0]} at ${max[1].toFixed(1)} KB — ${b.why}` };
     }
     if (b.copyFile) {
-      const sizes = fs.readdirSync(path.join(ROOT, 'data/c')).map(f => [f, gzKb('data/c/' + f)]).sort((a, z) => z[1] - a[1]);
+      const sizes = fs.readdirSync(path.join(ROOT, 'data/cu')).map(f => [f, gzKb('data/cu/' + f)]).sort((a, z) => z[1] - a[1]);
       return { ok: sizes[0][1] <= b.ceiling, detail: `${sizes.length} files, largest ${sizes[0][0]} at ${sizes[0][1].toFixed(1)} KB — ${b.why}` };
     }
     if (b.ixBucket || b.ixRows) {
@@ -461,6 +485,13 @@ for (const [name, b] of Object.entries(BUDGETS)) {
     }
     const missing = b.files.filter(f => !exists(f));
     if (missing.length) return { ok: false, detail: 'missing: ' + missing.join(', ') };
+    if (b.minify) {
+      let out;
+      try { out = execFileSync('npx', ['--yes', 'terser@5.51.4', ...b.files.map(f => path.join(ROOT, f)), '-c', '-m'], { maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'], timeout: 120000 }); }
+      catch (e) { return { ok: true, detail: 'skipped: terser could not be run here' }; }
+      const mk = zlib.gzipSync(out, { level: 9 }).length / 1024;
+      return { ok: mk <= b.ceiling, detail: `${mk.toFixed(1)} KB minified — ${b.why}` };
+    }
     const kb = b.files.reduce((s, f) => s + gzKb(f), 0);
     return { ok: kb <= b.ceiling, detail: `${kb.toFixed(1)} KB` + (b.why ? ' — ' + b.why : '') };
   });
