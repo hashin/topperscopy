@@ -2422,3 +2422,20 @@ forumias.com) + `emit` restored 28/28/28/27 with none of the junk rows. Restored
 - *Skipping Gemini for any booklet that has a paper read.* A paper read has a different failure mode (it only exists where the PDF carries a text layer); the protection belongs where the old list is replaced.
 - *Keying on the booklet's URL in a list.* The flag travels with the data, so a new typed-paper booklet is protected without a code change.
 **Reverse if.** A booklet's paper read is wrong (a PDF re-uploaded with another paper): remove its rows' `paper` flag, or run `emit --force` for it.
+
+## DECISION-63 — `deploy.yml` stops before building when nothing the site is built from changed
+*2026-12-14 · active · cites INTENT-2, DECISION-27, `docs/PERF-AUDIT-2026-12-14.md` §3, `docs/PERF-PLAN-2026-12.md` R1*
+**What.** A `gate` job runs `tools/deploy-inputs.mjs` (a hash of every tracked file except a short list `build.js` never reads and the deploy never copies, with `data/pdf-mirror.json` reduced to the links it yields
+for a file whose `origin` is `down`) and compares it with the hash the live site serves at `/build-input.txt`. Equal: `build`, `deploy` and `indexnow` are skipped and the run is green, with a line in its summary.
+A real deploy writes its hash into `_site/build-input.txt`. Workflow inputs `force` and `indexnow_all` always deploy. A missing or unreachable `build-input.txt` deploys.
+**Why.** 42 of the 96 deploys between 2026-11-30 and 2026-12-14 changed no input. Each gave every file a new ETag (GitHub Pages stamps its unpack time, audit §1), so returning visitors re-downloaded ~0.46 MB and the
+CDN started cold. 24 of the 42 were `workflow_dispatch` runs started by other workflows, and a `paths` filter on `push` would have caught only about 14. The build is deterministic in the source files and the UTC date
+(two skipped neighbours, `004e388` and `58a41ad`, built the same 26,236 files byte for byte), so a site built from equal inputs differs only by the date stamp.
+**Consequence, intended.** "updated <date>" on `toppers.html`, JSON-LD `dateModified`, `llms.txt` and `dataset/` stay at the day the data last changed.
+**Tested.** T1: the four commit pairs of the plan came out equal / equal / different / different as expected. T2: replaying the 96 successful deploy pairs of 2026-11-30 → 2026-12-14: **skip 42, deploy 54**; none of
+the 42 touches `assets/`, `index.html`, `sw.js`, `build.js`, a source under `data/` that `build.js` reads, or a `.csv`. T3: `deploy.yml` parses as YAML; `gate` has the two outputs, `build` has `needs: gate` and the `if:`.
+**Not tested.** T4, which only runs on GitHub after merge: (1) the merge's own run deploys, then `curl -s https://topperscopy.hashin.me/build-input.txt` equals `node tools/deploy-inputs.mjs origin/main`;
+(2) the next run that changes no input stops at `gate`; (3) the next data change deploys; (4) `gh workflow run "Build & deploy" -f force=true` deploys (a real deploy: only with Hashin's yes).
+**Rejected.** *A `paths:` filter on `push`* (above). *Hashing `_site`* (the date stamp changes it daily, and the build would still run). *Stable mtimes* (Pages ignores them, audit §3).
+**Reverse if.** A change ever fails to deploy because a file was wrongly inert: remove that pattern from `INERT`, or deploy with `force`. When in doubt leave a file out of `INERT`: the worst case is a wasted deploy, as before.
+`docs/candidates/*.json` and `.claude/launch.json` are deliberately not inert while the deploy still serves them (F1).

@@ -21,7 +21,7 @@ an ADR to `docs/DECISIONS.md` for any non-obvious choice, and `npm run check` mu
 
 | Command | Does |
 |---|---|
-| `node build.js` | Regenerates everything below (~3 s, zero deps). Precondition for the check. |
+| `node build.js` | Regenerates everything below (~65 s on a Mac, ~80 s in a cloud container; zero deps). Precondition for the check. |
 | `npm run check` | `tools/check.mjs` — every invariant + gzip budget, ~2 s, no browser. |
 
 ## Do not open these with a file reader — large, generated, gitignored
@@ -160,7 +160,7 @@ generated files are gitignored. 4. Push; `deploy.yml` rebuilds and redeploys in 
 
 **Deploy:** `.github/workflows/deploy.yml` — checkout → `node build.js` → rsync the servable subset into
 `_site/` (excludes `.git`, `.github`, `tools/`, docs, the maintainer scripts and the big source files) →
-GitHub Pages (`build_type: workflow`). **Moderation:** `moderate.yml` — a collaborator adds `approved` to a
+GitHub Pages (`build_type: workflow`). A `gate` job stops the run when nothing the site is built from changed (`tools/deploy-inputs.mjs`, DECISION-63); `-f force=true` overrides. **Moderation:** `moderate.yml` — a collaborator adds `approved` to a
 submission issue → `.github/scripts/apply-submission.mjs` writes to the source files → `node build.js`
 validates → commits only the source diff. `ocr.yml` / `ocr-gemini.yml` do the same for OCR output.
 **OCR gaps:** `ocr-gemini.yml` also commits `ocr-gaps.json` (`node ocr-pipeline.mjs gaps`): every copy whose OCR read is incomplete, with a
