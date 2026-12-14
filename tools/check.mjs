@@ -61,7 +61,7 @@ const BUDGETS = {
   // largest table 43 KB (gs1). A table past its ceiling is split further, by parts of its paper; the ceiling is not raised.
   'index head': { ceiling: 12, files: ['data/ix-head.json'], why: 'part table and bucket names, fetched once when someone starts to search (DECISION-33)' },
   'index rows': { ceiling: 80, files: [], ixRows: true, why: 'largest data/ix/rows_<paper>.json — one per paper a search matches in' },
-  'index bucket': { ceiling: 60, files: [], ixBucket: true, why: 'largest data/ix/<two letters>.json — one per query term' },
+  'index bucket': { ceiling: 36, files: [], ixBucket: true, why: 'largest data/ix/<two or three letters>.json — one per query term; build.js cuts a two-letter bucket over 30 KB (R11)' },
   // A -deep file is fetched on its own (two papers at a time), so the ceiling is per file, like the part budgets.
   // data/cu/<copy>.json (DECISION-55): what one card waits for. Median ~1.7 KB; the ceiling is for the longest booklet.
   'copy file': { ceiling: 60, files: [], copyFile: true, why: 'largest data/cu/<copyId>.json — one per card shown' },
@@ -460,11 +460,15 @@ check('INV-24', 'DECISION-33', 'the search index holds exactly the words of ever
   }
   const inTables = [...tables.values()].reduce((a, t) => a + t.rows.length, 0);
   if (n !== head.n || n !== inTables) return { ok: false, detail: `${n} questions in parts, ${inTables} in the tables, ${head.n} in the head` };
+  const key2 = (t, n) => t.slice(0, n || 2).replace(/[^a-z0-9]/g, ch => '_' + ch.charCodeAt(0).toString(16));
   let postings = 0, nToks = 0;
   for (const key of head.keys) {
     const b = JSON.parse(read(`data/ix/${key}.json`));
     if (b.b !== head.b) return { ok: false, detail: `ix/${key}.json is build ${b.b}, head is ${head.b}` };
     for (const [t, gaps] of Object.entries(b.t)) {
+      // the rule app.js looks a word up by: its three letters if its two-letter bucket was split and it has three, else its two
+      const k2 = key2(t), home = head.split[k2] && t.length > 2 ? key2(t, 3) : k2;
+      if (home !== key) return { ok: false, detail: `"${t}" is in ix/${key}.json, a lookup reads ix/${home}.json` };
       if (want.get(t) !== gaps.length) return { ok: false, detail: `"${t}": ${gaps.length} in the index, ${want.get(t) || 0} in the text` };
       postings += gaps.length; nToks++;
     }

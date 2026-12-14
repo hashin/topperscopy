@@ -891,7 +891,8 @@ function writePracticeIndex(shards, rowsBy) {
 // the files are one set rather than byte-stable like the shard parts.
 // "e.g." and "i.e." are not words: without this, the "e" of a search for e-governance matched nearly every question.
 function ixTokens(text) { return String(text).toLowerCase().replace(/(^|[^\p{L}\p{M}\p{N}])\p{L}\.(?=\p{L}\.|\s)/gu, '$1 ').match(/[\p{L}\p{M}\p{N}]+/gu) || []; }
-function ixKey(token) { return token.slice(0, 2).replace(/[^a-z0-9]/g, ch => '_' + ch.charCodeAt(0).toString(16)); }
+function ixKey(token, n) { return token.slice(0, n || 2).replace(/[^a-z0-9]/g, ch => '_' + ch.charCodeAt(0).toString(16)); }
+const IX_SPLIT_KB = 30;
 function writeSearchIndex(rows, parts) {
   const postings = new Map();
   rows.forEach((q, n) => {
@@ -903,13 +904,31 @@ function writeSearchIndex(rows, parts) {
     if (!buckets.has(key)) buckets.set(key, {});
     buckets.get(key)[tok] = list.map((n, i) => (i ? n - list[i - 1] : n));
   }
+  // A two-letter bucket over IX_SPLIT_KB gzip is split by three letters (R11): a search for "constitution" then reads
+  // co-n, not all of co. Tokens under three letters stay in the two-letter file; ix-head.json `split` names the cut buckets.
+  const split = {};
+  for (const [key, t] of [...buckets]) {
+    if (zlib.gzipSync(JSON.stringify({ t })).length <= IX_SPLIT_KB * 1024) continue;
+    const subs = new Map();
+    for (const tok of Object.keys(t)) {
+      if (tok.length < 3) continue;
+      const k3 = ixKey(tok, 3);
+      if (!subs.has(k3)) subs.set(k3, {});
+      subs.get(k3)[tok] = t[tok]; delete t[tok];
+    }
+    for (const [k3, sub] of subs) {
+      if (buckets.has(k3)) throw new Error(`search index: file key ${k3} used twice`);
+      buckets.set(k3, sub);
+    }
+    split[key] = [...subs.keys()];
+  }
   const starts = parts.filter((p, i) => !i || p[0] !== parts[i - 1][0]);   // each paper's first part; a paper's numbers are one run
   const tables = starts.map(([name, , first], i) => {
     const slice = rows.slice(first, i + 1 < starts.length ? starts[i + 1][2] : rows.length);
     const urls = [...new Set(slice.flatMap(q => q[1].map(r => r[0])))].sort(), at = new Map(urls.map((u, j) => [u, j]));
     return [name, { first, ids: urls.map(copyId), rows: slice.map(q => q[1].map(r => at.get(r[0])).sort((a, z) => a - z)) }];
   });
-  const head = { n: rows.length, parts, keys: [...buckets.keys()] };
+  const head = { n: rows.length, parts, keys: [...buckets.keys()], split };
   const b = crypto.createHash('sha1').update(JSON.stringify([head, tables, [...buckets]])).digest('hex').slice(0, 8);
   const dir = path.join(DATA, 'ix');
   fs.rmSync(dir, { recursive: true, force: true });
@@ -1027,7 +1046,9 @@ function writeInterviews(docs, generated) {
   const interviews = docs.map(d => ({
     i: d.i, b: d.b, n: d.n || null, d: d.d || null, y: d.y, s: d.s || null,
     o: d.o || [], st: d.st || [], k: d.k || null, h: d.h || null, e: d.e || null, mk: d.mk || null,
-    marks: d.pt != null ? d.pt : null, q: d.q || 0, w: d.w || 0, v: d.v || null, u: d.u || null
+    marks: d.pt != null ? d.pt : null, q: d.q || 0, w: d.w || 0,
+    // v (Telegram views) is never read by the app; u is https://t.me/<channel>/<n> for the id <channel>-<n> and is rebuilt there (PERF-PLAN R11) — only an exception keeps its own
+    u: d.u && d.u !== 'https://t.me/' + d.i.replace(/-(\d+)$/, '/$1') ? d.u : undefined
   }));
   const list = {
     generated, total: interviews.length,

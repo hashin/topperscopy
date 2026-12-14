@@ -2466,3 +2466,10 @@ For GS1–4, Essay, Other and "Any", Practice loads that index and the one quest
 **Tested.** INV-31: every row of every index points at a `cu/` row whose text hashes to its id, counts equal the shards' questions, `practiceV` equals the file hash — so history in `tc-practice.seen` stays valid. Browser: GS1, GS4, Essay, Any, Optional and a GS2 topic filter each show a question with its answers, tags and links; no shard request for GS/Essay/Any; no page errors; the site walk matches.
 **Not tested.** Optional (unchanged path); a real deploy; the question text arriving after the question is picked (about one small request; not separately timed). **Rejected.** *A single index for every paper* (a visitor pays for papers they do not practise); *dropping the shard path* (Optional and failures need it).
 **Reverse if.** Practice ever shows a question whose answers do not match it: delete `practiceV` from `boot.json` and the app uses the shards again.
+
+## DECISION-67 — Search-index buckets over 30 KB gzip are cut by three letters (R11)
+**Context.** One bucket per two-letter prefix: `co.json` was 51 KB gzip for a search of one word, against a 60 KB budget.
+**Decided.** `build.js` `writeSearchIndex` splits any bucket over `IX_SPLIT_KB` (30) by three letters; a token under three letters stays in the two-letter file. `ix-head.json` gets `split:{<two>:[<three>,…]}`, `keys` lists every file. `app.js` `ixKeys(t)` names the files a term reads: its three-letter file if it has three letters and its bucket is split, else the two-letter file plus all its parts (a two-letter prefix matches them all). The `index bucket` budget drops 60 → 36 KB (largest now `pr.json`, 29.1 KB). INV-24 checks each token sits in the file the lookup rule names.
+**Cost.** Typing a two-letter prefix of a split bucket (`co`, `in`, `re`) fetches 1 + ~23 small files; a three-letter word reads one. About +250 bytes of `app.js`.
+**Rejected.** Splitting every bucket (many more files for no gain); cutting by size inside a prefix (the lookup rule would need a table).
+**Reverse if.** Two-letter searches feel slow: raise `IX_SPLIT_KB` — `split` is read from the head, so no app change.

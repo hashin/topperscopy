@@ -1824,3 +1824,8 @@ R5–R11, F1, F2 not started: R6–R9 and F1 need Hashin's answers first (the br
 
 ## 2026-12-14 (R8)
 **Did.** R8 per DECISION-66 (index files, INV-31, practice-index budget, sw.js regex). **Verified.** shaped local link (200 KB/s, 150 ms): GS4 6.9 -> 1.4 s, GS1 3.9 -> 1.9 s, Essay 0.9 s; GS1/GS4/Essay/Any/Optional/GS2-topic in Chromium; walk identical; check 52/52. **Not verified.** Real deploy; Optional (unchanged).
+
+## 2026-12-14 (R10 rest + R11)
+**Did.** R10: `textHits(ts, 1)` starts the matched papers' `rows_` tables from the bucket callback, before `boot.json`. R11: interview list drops `v` and the derivable Telegram `u` (192.7 → 165.0 KB gzip; app derives the link); big search buckets split by three letters (DECISION-67; largest 51.4 → 29.1 KB); `withPyq()` starts `pyq/index.json` with `pyq.js`.
+**Verified.** `npm run check` 52/52; `?q=ethics` on a 200 KB/s, 150 ms link: `rows_*` done ~2.8 s (before `boot.json` at 2.64 s; was 3.3–4.1 s); searches `constitution`, `co`, `in`, `ethics` return results, no page errors; PYQs tab requests `index.json` before `pyq.js`; the interview card shows its Telegram link.
+**Not verified.** A real deploy; typing `co` fetches ~24 small files (by design, see DECISION-67).
