@@ -1411,6 +1411,11 @@ raising N).
 worker's cache-first/prune logic was unit-tested against a mock `caches`/`fetch` (hit → no network; new version → fetch + prune
 old; copies.json still revalidates). Single-row stability was measured by deleting rows from `ocr-questions.csv` and diffing `shardV`.
 
+**Amendment 2026-12-14 (PERF-PLAN-2026-12 R2).** Fonts (`assets/fonts/*.woff2`) and icons (`assets/icon*.svg|png`, `favicon.ico`) are cache-first in `sw.js` too, by name: they change about once a year, and after any
+deploy the stale-while-revalidate worker downloaded both fonts and the icon again in the background (~95 KB, because every deploy changes every ETag). A changed font or icon must therefore get a new file name; `og.jpg` is not covered
+(`update-hero.yml` rewrites it in place). No `VERSION` bump: nothing cached is wrong. Measured with `tools/perf/redeploy.cjs` (two simulated deploys, each followed by a return visit with the HTTP cache cleared): **452 → 404 KB** after
+the first deploy (Inter and the icon gone; Fraunces, not in `SHELL`, is still fetched once) and **452 → 358 KB** after every later one. `claim.cjs check`: no duplicates, no page errors; an offline reload still renders Inter.
+
 ## DECISION-28 — Near-duplicate OCR wordings merge at build time; long questions ship their first 250 characters, the rest on demand
 *2026-10-04 · active · supersedes DECISION-27's "Rejected" bullets on F4.1 / F4.4 and DECISION-26's `cache:'reload'` precache ·
 cites INTENT-2, INTENT-3, DECISION-17, DECISION-23, DECISION-27, `docs/PERF-AUDIT-2026-10-04.md` G1–G5*

@@ -137,7 +137,7 @@ Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with �
   questions, each opening to the toppers who answered it; its search box also matches question text once the `optional` shard is in), **Submit tab** (lazy `assets/extract.js` + `assets/analyse.js`; pdf.js /
   Tesseract from CDN only on click), URL sync (`?q=` `?paper=` `?syl=`; one `pushState` on empty→non-empty),
   theme toggle (`localStorage tc-theme`), GA4 `G-VTL4V9JQBH` events.
-- **`sw.js`:** stale-while-revalidate for every same-origin GET, except `data/questions-*.json?v=<hash>` and `data/ix/*.json?v=<build>`, which are
+- **`sw.js`:** stale-while-revalidate for every same-origin GET, except fonts and icons (cache-first by name — rename on change, PERF-AUDIT-2026-12-14 R2) and `data/questions-*.json?v=<hash>` and `data/ix/*.json?v=<build>`, which are
   cache-first and pruned when the hash changes (DECISION-27; `-deep` files too), and a `cache:'reload'` of `ix-head.json`, which goes to the network (DECISION-33, 57); shell + `copies.json` precached with
   `cache:'no-cache'` — revalidated, so a first visit gets 304s instead of downloading them twice (DECISION-28). On
   `controllerchange` app.js re-requests its loaded `?v=` files through the worker so it keeps the ones fetched before it took
