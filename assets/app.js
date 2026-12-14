@@ -199,7 +199,7 @@
   /* ---------- the search index (DECISION-33) ---------- */
   function ensureIx() {
     if (IX || IX_ERR || LOADS[IX_HEAD]) return;
-    load(IX_HEAD, IX_RETRIED).then(function (d) { IX = d; rerenderSoon(); }, ixFail);
+    load(IX_HEAD, IX_RETRIED).then(function (d) { IX = d; ixAhead(); rerenderSoon(); }, ixFail);
   }
   function ixFail(e) {
     IX_ERR = true; track('data_error', { message: 'index ' + String(e && e.message || e).slice(0, 100) }); rerender();
@@ -221,7 +221,7 @@
       if (!IX || IX.b !== b) return;
       if (d.b !== b) return ixStale(new Error('build ' + d.b + ' vs ' + b));
       for (var tok in d.t) { var n = 0; d.t[tok] = d.t[tok].map(function (gap) { return n += gap; }); }
-      IX_T[key] = d.t || d; rerenderSoon();
+      IX_T[key] = d.t || d; ixAhead(); rerenderSoon();
     }, function (e) { if (IX && IX.b === b) { if (/^HTTP 404/.test(e && e.message)) ixStale(e); else ixFail(e); } });
     return null;
   }
@@ -669,30 +669,42 @@
   var airOf = function (c) { return c.T.air || 0; };
   var paperOk = function (c) { return state.paper === 'all' || c.p === state.paper || (state.paper === 'Optional' && isOptional(c.p)); };
 
+  // Numbers of the questions holding every term, from the buckets alone (null while one downloads). A bucket needs only the head, not copies.json.
+  function ixQs(ts) {
+    var buckets = ts.map(function (t) { var k = ixKey(t); return IX.keys.indexOf(k) < 0 ? {} : ixFile(k); });   // an unknown word costs no 404
+    if (buckets.indexOf(null) >= 0) return null;
+    var seen = new Uint8Array(IX.n), qs = [];
+    ts.forEach(function (t, k) {
+      var b = buckets[k];
+      for (var tok in b) if (t.length > 1 ? tok.lastIndexOf(t, 0) === 0 : tok === t) b[tok].forEach(function (n) { if (seen[n] === k) seen[n] = k + 1; });
+    });
+    for (var n = 0; n < IX.n; n++) if (seen[n] === ts.length) qs.push(n);
+    return qs;
+  }
+  // R10: on a ?q= link start the buckets, then the matched papers' tables, while copies.json is still downloading (the same ixFile memo, so nothing is fetched twice).
+  function ixAhead() {
+    var ts = terms(), qs = !DB && IX && ts.length && ixQs(ts), p = 0, only = state.paper !== 'all' && shardOf(state.paper);
+    if (qs) qs.forEach(function (n) { while (IX.parts[p + 1] && n >= IX.parts[p + 1][2]) p++; if (!only || IX.parts[p][0] === only) ixFile('rows_' + IX.parts[p][0]); });
+  }
   // Copy url -> numbers of its questions holding every term, from the index alone. Exact phrase has to read the text,
   // so it waits for the parts holding those questions and keeps the copies that really match.
   function textHits(ts) {
     ensureIx();
     if (IX_ERR) return { hits: {}, failed: true };
     if (!IX) return { hits: {}, loading: true };
-    var buckets = ts.map(function (t) { var k = ixKey(t); return IX.keys.indexOf(k) < 0 ? {} : ixFile(k); });   // an unknown word costs no 404
-    if (buckets.indexOf(null) >= 0) return { hits: {}, loading: true };
-    var seen = new Uint8Array(IX.n), hits = {}, all = [], waiting = false, p = 0, byId = copyById();
+    var qs = ixQs(ts);
+    if (!qs) return { hits: {}, loading: true };
+    var hits = {}, all = [], waiting = false, p = 0, byId = copyById();
     var only = state.paper !== 'all' && shardOf(state.paper);   // a paper chip needs only its own table
-    ts.forEach(function (t, k) {
-      var b = buckets[k];
-      for (var tok in b) if (t.length > 1 ? tok.lastIndexOf(t, 0) === 0 : tok === t) b[tok].forEach(function (n) { if (seen[n] === k) seen[n] = k + 1; });
-    });
-    for (var n = 0; n < IX.n; n++) {
-      if (seen[n] !== ts.length) continue;
+    qs.forEach(function (n) {
       while (IX.parts[p + 1] && n >= IX.parts[p + 1][2]) p++;
       var name = IX.parts[p][0];
-      if (only && name !== only) continue;
+      if (only && name !== only) return;
       var f = ixFile('rows_' + name);
-      if (!f) { waiting = true; continue; }
+      if (!f) { waiting = true; return; }
       all.push(n);
       f.rows[n - f.first].forEach(function (ci) { var c = byId[f.ids[ci]]; if (c) (hits[c.u] = hits[c.u] || []).push(n); });
-    }
+    });
     if (waiting) return { hits: {}, loading: true };
     if (state.mode !== 'exact') return { hits: hits };
     var parts = partsOfQs(all);

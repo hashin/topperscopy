@@ -30,7 +30,9 @@ const BUDGETS = {
   // view (~0.9 KB) — feature code Hashin asked for ("choose the topic … and compare between toppers").
   // Raised 28 -> 29 KB 2026-11-05 for DECISION-33: the search index reader, per-part loading and the post-search trickle
   // (~1.3 KB net of what they replaced) — feature code that took a browse-only visit from 1,963 to 197 KB of data.
-  'app.js': { ceiling: 30, files: ['assets/app.js'], why: 'DECISION-2: no framework, no bundler; growth here means machinery crept back' },
+  // Raised 30 -> 31 KB 2026-12-14 for PERF-PLAN-2026-12 R10 (~0.2 KB net): a ?q= link now starts its buckets and tables before copies.json lands (-0.55 s on slow 4G).
+  // The deployed copy is minified (DECISION-64) and is 18.8 KB, so this ceiling now bounds the readable source, not what a visitor downloads.
+  'app.js': { ceiling: 31, files: ['assets/app.js'], why: 'DECISION-2: no framework, no bundler; growth here means machinery crept back' },
   topics: { ceiling: 13, files: ['data/topics.json'], why: 'every topic picker\'s titles, GS and every optional subject — fetched on idle or when a picker first needs it (DECISION-40)' },
   'shard gs1': { ceiling: 200, shard: 'gs1', why: 'the largest single download a GS1 text query waits on (INTENT-2) — split into parts once it outgrows one file, DECISION-23' },
   'shard gs2': { ceiling: 180, shard: 'gs2', why: '' },

@@ -20,7 +20,7 @@ Line numbers are as of `22ac7e0`. Code moves: find it by the quoted text, and tr
 | R7 | PDF URLs out of the boot file (§7) | — | todo | decided on the same instruction |
 | R8 | Practice reads a practice index (§7) | — | todo | decided on the same instruction |
 | R9 | Minify at deploy time only (§7) | — | done, DECISION-64 (app.js 30.7 → 18.8 KB gzip served) | watch the first deploy |
-| R10 | `?q=` fetches the search index without waiting for `copies.json` (§7) | — | todo | — |
+| R10 | `?q=` fetches the search index without waiting for `copies.json` (§7) | — | done (slow 4G `?q=ethics` 4,171 → 3,640 ms) | — |
 | R11 | Smaller items (§7) | — | todo | — |
 | F1–F2 | Not performance (§8) | 15 min each | done (F1 on Hashin's blanket "implement everything"; F2 dated notes) | — |
 
@@ -467,6 +467,12 @@ Each brief gives the problem, the evidence (from the audit), a proposed shape, w
 - **Decide.** Nothing beyond the code review. It is a pure prefetch.
 - **Test.** The audit's slow-4G waterfall (`?q=ethics`, `?q=federalism`): the bucket request should start right after the head. Complete time is estimated 0.5–1 s sooner.
   No file may be requested twice.
+
+**Done 2026-12-14.** `ixQs(ts)` (new) returns the question numbers holding every term from the buckets alone, and `textHits` now uses it; `ixAhead()` (new) calls it with the whole query on every arrival of the head or a bucket
+while `DB` is still null, and requests each matched paper's `rows_` table (only the `?paper=` one when a paper chip is set). It reuses `ixFile`'s memo, so nothing is fetched twice. Terms a topper's name covers are fetched too, because the names are not
+known before `copies.json`: a query like `shakti dubey ethics` fetches two extra small buckets. Measured on `shaped-server.cjs` at 200 KB/s and 150 ms RTT, cold, worker blocked, 3 runs each (median): `?q=ethics` **4,171 → 3,640 ms**,
+`?q=federalism` **4,156 → 3,597 ms**; the bucket is requested 0.3 s after the head instead of after `copies.json` (2,679 → 1,496 ms); no file twice. Ten `?q=` links (plain, two-word with a name, with `paper=`, exact mode, a miss, `??`, `e.g.`) gave the
+same result text and card count before and after. Cost: `app.js` +193 bytes gzip, so the ceiling went 30 → 31 KB (comment in `tools/check.mjs`).
 
 ### R11 — Smaller items
 - **Interviews list** (195 → 156 KB gzip). `v` (views) is never read by `app.js`; `u` is `https://t.me/` + `i` for all 3,863 rows; rows-with-a-header drops the
