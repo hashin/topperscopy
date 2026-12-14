@@ -2565,3 +2565,17 @@ A tag inside each string leaves all of that working.
 number or `gsN` no longer keys a group. Vajiram's essay programme without a test number is no longer one group. Essay groups are not compared at all, because
 each candidate writes on topics they chose. With two disagreeing reads, a read under half the other's size is a partial read, and only it is held back.
 Measured on the 2026-12-14 cache: 9 disagreeing groups (22 reads held) → 3 groups (5 reads).
+
+## DECISION-72 — A text-only Gemini pass names the topic of questions read before DECISION-71
+
+*2026-12-14 · accepted · completes DECISION-71*
+
+DECISION-71's tag reaches only questions read from now on. 12,737 of 34,069 questions had no topic on 2026-12-14 (GS1 5,387, GS4 2,477, GS2 1,556,
+GS3 1,453, Essay 749, optionals 1,115; "Other" has no syllabus and is left out). `build.js` now writes them to `data/syllabus-untagged.json`
+(`[paper, qKey, text]`; gitignored, not deployed), and `ocr-pipeline.mjs syltext` asks Gemini for their topic by text alone, 60 questions of one
+paper per request, with the paper's topic list. It accepts an answer only when there is one id per question; an id outside the list, or NONE,
+is stored as `[]`, so it is not asked again. Answers merge into `data/syllabus-gemini.json` after every request (`mergeSylGemini()`, shared with `emit`),
+so a run stopped by quota resumes. About 215 requests, one day of Flash-Lite.
+`syllabus-text.yml` runs it **by hand only**, in the `ocr-gemini` concurrency group: it spends the same free quota as the nightly OCR.
+*Rejected:* re-reading the booklets with the DECISION-71 prompt (thousands of image requests for a tag the text alone gives); putting the topic into
+`syllabus-overrides.json` (that file is for hand pins and wins over keywords; a model's guess should not).

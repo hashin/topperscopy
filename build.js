@@ -2389,6 +2389,12 @@ function build() {
     for (const q of P.fragments) { q.p = paper; }
     refs += P.questions.concat(P.fragments).reduce((n, q) => n + q.refs.length, 0);
   }
+  // the questions no topic was found for, for `ocr-pipeline.mjs syltext` (DECISION-72); not deployed, not committed
+  const untagged = [];
+  for (const [paper, P] of Object.entries(byPaper)) if (syl && (syl.byPaper[paper] || []).length) for (const q of P.questions) if (!q.s.length) {
+    const k = qKey(q.text); if (!(k in syl.gemini)) untagged.push([paper, k, q.text]);
+  }
+  fs.writeFileSync(path.join(DATA, 'syllabus-untagged.json'), JSON.stringify(untagged));
   console.log(`questions    ${total} distinct (+${Object.values(byPaper).reduce((n, P) => n + P.fragments.length, 0)} fragments) from ${refs} refs · ${mapped} syllabus-mapped`);
   const optCover = Object.entries(byPaper).filter(([p]) => syl && syl.min[p] && syl.min[p] !== 8 && byPaper[p].questions.length)
     .map(([p, P]) => `${p} ${Math.round(100 * P.questions.filter(q => q.s.length).length / P.questions.length)}%`);
