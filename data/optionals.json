@@ -147284,25 +147284,156 @@
       "verified": true,
       "questions": [
         {
-          "page": 15,
-          "question": "Q-3(b): Discuss in brief the role of National Commission of Scheduled Caste. Do you agree to the view that it is a 'toothless' organisation?",
-          "marks": "",
+          "page": 1,
+          "question": "\"The role of Prime Minister in India is wide & varied.\"",
+          "marks": "10",
           "words": "",
-          "salvaged": false
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 3,
+          "question": "The causes of internal migration.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 5,
+          "question": "Economic reforms & working class.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 7,
+          "question": "Language & politics in India.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 9,
+          "question": "Role of civil society in Indian democracy.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 11,
+          "question": "Non-cooperation movement has been a turning point in Indian National Movement. Elucidate. Critically evaluate achievements & failures of the movement.",
+          "marks": "20",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 15,
+          "question": "Discuss in brief the role of National Commission of Scheduled Caste. Do you agree to the view that it is a 'toothless' organisation?",
+          "marks": "15",
+          "words": "",
+          "salvaged": false,
+          "manual": true
         },
         {
           "page": 18,
-          "question": "Q-3(c): India's federal experience already has a chequered history, the pandemic has added new stress & strains to it. Comment.",
-          "marks": "",
+          "question": "India's federal experience already has a chequered history, the pandemic has added new stress & strains to it. Comment.",
+          "marks": "15",
           "words": "",
-          "salvaged": false
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 21,
+          "question": "The role of media in democracy.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 23,
+          "question": "Gandhian principles in Indian constitution.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 25,
+          "question": "Different theoretical perspectives on regionalism in India.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 27,
+          "question": "Interaction of ethnicity & politics in India.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 29,
+          "question": "Pressure groups politics in post-liberalisation era.",
+          "marks": "10",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 31,
+          "question": "\"Over the time, SC of India has evolved from being a court of law to a major institutional actor in political arena.\" Comment. Suggest changes in the functioning of the Court.",
+          "marks": "20",
+          "words": "",
+          "salvaged": false,
+          "manual": true
         },
         {
           "page": 35,
-          "question": "Q-6(b) What historical forces shaped the vision of the constitution? Give a critical assessment of features of Indian Constitution.",
-          "marks": "",
+          "question": "What historical forces shaped the vision of the constitution? Give a critical assessment of features of Indian Constitution.",
+          "marks": "15",
           "words": "",
-          "salvaged": false
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 38,
+          "question": "It may be stated that Const'l & procedural norms to ensure executive's accountability to Parliament have been adequately provided for in India. However, over the period of time there is substantial erosion in the powers of the Parliament. Discuss.",
+          "marks": "15",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 41,
+          "question": "\"The idea of secularism is ever present in public debates & discussions, yet there is something quite perplexing about the state & secularism in India.\" Comment. Mention some of the recent controversies related to the secularism debate.",
+          "marks": "20",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 45,
+          "question": "\"The actions of governors in recent time & rising tussle with the elected state governments has resurrected the debate on the role of the governors in the scheme of constitutional governance.\" Elaborate.",
+          "marks": "15",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 48,
+          "question": "Discuss the evolution of Indian democracy since independence. How socio-economic inequality has played the role in shaping Indian democracy?",
+          "marks": "15",
+          "words": "",
+          "salvaged": false,
+          "manual": true
         }
       ]
     },
@@ -147318,39 +147449,156 @@
       "verified": true,
       "questions": [
         {
-          "page": 25,
-          "question": "Q-5(b) What are the weaknesses of traditional approach to comparative politics ?",
+          "page": 3,
+          "question": "Differences in Pressure Group politics in developed & developing countries.",
           "marks": "",
           "words": "",
-          "salvaged": false
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 5,
+          "question": "Limitations of Systems Approach to international politics.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 7,
+          "question": "Democratic Peace Theory.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 9,
+          "question": "India's prospects in APEC.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 11,
+          "question": "Strengths of Political Sociology approach.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 13,
+          "question": "Critically evaluate the role of UNHRC towards protection of Human Rights. Do you think China's election to UNHRC reveal UNHRC's shaky global status?",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 17,
+          "question": "What is gender justice? Do you think gender justice in law as well as in practice is the key to achieve SDGs?",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 20,
+          "question": "The debate on ASEAN's centrality gained momentum with China's growing regional clout. Do you think the debate is likely to get sharpened with consolidation of Quad?",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 23,
+          "question": "Relevance of NAM in 21st century.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 25,
+          "question": "What are the weaknesses of traditional approach to comparative politics?",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
         },
         {
           "page": 27,
-          "question": "Q-5(c) Discuss the impact of pandemic on nature of state in advanced industrial societies.",
+          "question": "Discuss the impact of pandemic on nature of state in advanced industrial societies.",
           "marks": "",
           "words": "",
-          "salvaged": false
+          "salvaged": false,
+          "manual": true
         },
         {
           "page": 29,
-          "question": "Q-5(d) Give your views on national interest as a 'Pseudo Theory'.",
+          "question": "Give your views on national interest as a 'Pseudo Theory'.",
           "marks": "",
           "words": "",
-          "salvaged": true
+          "salvaged": false,
+          "manual": true
         },
         {
           "page": 31,
-          "question": "Q-5(e) What are the salient features of NAFTA 2.0 ?",
+          "question": "What are the salient features of NAFTA 2.0?",
           "marks": "",
           "words": "",
-          "salvaged": false
+          "salvaged": false,
+          "manual": true
         },
         {
           "page": 33,
-          "question": "Feminist theory of IR explores gender as a site of the power & social interaction. Do you subscribe to the view that the neglect of feminist perspective is a real challenge to in conceptualizing the notion of security in IR ?",
+          "question": "Feminist theory of IR explores gender as a site of the power & social interaction. Do you subscribe to the view that the neglect of feminist perspective is a real challenge to in conceptualizing the notion of security in IR?",
           "marks": "",
           "words": "",
-          "salvaged": false
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 37,
+          "question": "Post-Covid 19 world needs globalization based on fairness, equality & humanity. Discuss.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 40,
+          "question": "Do you think the world is witnessing the end of Pax Americana & the beginning of Pax Sinica?",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 43,
+          "question": "Discuss the salient arguments of structural realists. Highlight the post-modernist critique of structuralists.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 47,
+          "question": "Do you think that the balance of power is an ambiguous concept? Examine the relevance of Balance of Power in 20th century.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 50,
+          "question": "Do you think nuclear deterrence is a myth & there is no realistic way to protect ourselves against deliberate or inadvertent use of nuclear weapons?",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
         }
       ]
     },
@@ -147393,11 +147641,156 @@
       "verified": true,
       "questions": [
         {
+          "page": 3,
+          "question": "Hobbes' Theory of Political Obligation.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 5,
+          "question": "Deliberative democracy.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 7,
+          "question": "Saptang Theory of Kautilya.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 9,
+          "question": "Aristotle's Theory of Citizenship.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 11,
+          "question": "Marxist perspective of politics as class struggle.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 13,
+          "question": "Do you agree with the view that 'Personal is Political'? Explain with reference to debates in political theory.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 17,
+          "question": "Describe the Marxist concept of Alienation & its relevance to contemporary world.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 20,
+          "question": "Discuss Ambedkar's idea of democracy & what are the necessary pre-conditions for success of democracy?",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 23,
+          "question": "Rawls' theory of justice returned political philosophy to many of its foundational questions since the times of Plato & Aristotle. Discuss.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 27,
+          "question": "Critically analyse the relevance of multicultural perspective on HR.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 30,
+          "question": "Define social inclusion. Suggest the role of affirmative action policies in addressing the social exclusion.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 33,
+          "question": "Judicial activism.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 35,
+          "question": "Basic structure doctrine.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 37,
+          "question": "74th Amendment Act.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 39,
+          "question": "Article 32.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 41,
+          "question": "Unorganized labour in India.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 43,
+          "question": "What features set Indian elections apart? What have been the main shifts & patterns in Indian elections in last two decades?",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
+        },
+        {
           "page": 47,
           "question": "Critically examine the role of governors in India's federal politics.",
           "marks": "",
           "words": "",
-          "salvaged": false
+          "salvaged": false,
+          "manual": true
+        },
+        {
+          "page": 50,
+          "question": "\"The status of India as a nation is fatally flawed owing to divisions of religion, caste & ethnicity.\" Comment.",
+          "marks": "",
+          "words": "",
+          "salvaged": false,
+          "manual": true
         }
       ]
     },
