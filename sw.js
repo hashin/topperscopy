@@ -21,7 +21,7 @@ var VERSION = 'tc-v31';
 var SHELL = [
   './', './index.html',
   './assets/style.css', './assets/app.js',
-  './assets/fonts/inter-latin.woff2',
+  './assets/fonts/inter-latin-400-700.woff2',
   './manifest.webmanifest', './assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png',
   './data/copies.json'
 ];

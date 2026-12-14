@@ -13,7 +13,7 @@ Line numbers are as of `22ac7e0`. Code moves: find it by the quoted text, and tr
 | R0 | Keep perf test runs out of Google Analytics | 15 min | done (2026-12-14) | — |
 | R1 | Skip deploys whose inputs did not change | ~1 h | done, DECISION-63 (T4 only after merge) | watch the first runs after merge |
 | R2 | Fonts and icons cache-first in `sw.js` | 30 min | done (452 → 404 → 358 KB per return visit) | — |
-| R3 | Inter cut to weights 400–700, under a new file name | 30 min | todo | look at the page before merge |
+| R3 | Inter cut to weights 400–700, under a new file name | 30 min | done (48.4 → 36.0 KB; boot 434.3 → 422.1 KB) | look at the page before merge |
 | R4 | Practice: check "is this copy's host dead" once per copy | 30 min | todo (prototyped: 98 → 6 ms per click at 4× CPU) | — |
 | R5–R11 | Briefs (§7) | — | not specified | the questions under each |
 | F1–F2 | Not performance (§8) | 15 min each | todo | F1: say yes |

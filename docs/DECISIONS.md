@@ -1415,6 +1415,10 @@ old; copies.json still revalidates). Single-row stability was measured by deleti
 deploy the stale-while-revalidate worker downloaded both fonts and the icon again in the background (~95 KB, because every deploy changes every ETag). A changed font or icon must therefore get a new file name; `og.jpg` is not covered
 (`update-hero.yml` rewrites it in place). No `VERSION` bump: nothing cached is wrong. Measured with `tools/perf/redeploy.cjs` (two simulated deploys, each followed by a return visit with the HTTP cache cleared): **452 → 404 KB** after
 the first deploy (Inter and the icon gone; Fraunces, not in `SHELL`, is still fetched once) and **452 → 358 KB** after every later one. `claim.cjs check`: no duplicates, no page errors; an offline reload still renders Inter.
+**Inter, same amendment (R3).** `inter-latin.woff2` (`wght` 100–900, 48,432 bytes) was instanced to `wght` 400–700 with `fontTools.varLib.instancer` (fontTools 4.69.1) and renamed **`inter-latin-400-700.woff2`** (35,960 bytes, the same 518 glyphs,
+`fvar` 400–700): the CSS declares and uses nothing outside 400–700, and a cache-first file needs a new name for new bytes. `boot` budget 434.3 → **422.1 KB**. Rendering check: at weight 400 the old and new fonts rasterise
+identically; at 500–700 and the in-between weights glyph outlines differ by under one font unit (of 2,048) and a 100-character line is at most 0.023 % (≈0.6 px per 2,800 px) narrower, so pixels shift by sub-pixel
+amounts and text does not look different. A cached old `index.html` that still preloads the old name finds it in the worker's cache (cache-first), or 404s once and falls back to the local face until it revalidates.
 
 ## DECISION-28 — Near-duplicate OCR wordings merge at build time; long questions ship their first 250 characters, the rest on demand
 *2026-10-04 · active · supersedes DECISION-27's "Rejected" bullets on F4.1 / F4.4 and DECISION-26's `cache:'reload'` precache ·
