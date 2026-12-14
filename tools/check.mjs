@@ -237,7 +237,10 @@ check('INV-18', 'DECISION-28', 'Merging questions never loses an answer: shard r
 /* ---- credit and honesty ---- */
 check('INV-14', 'DECISION-17', 'cid(url) — the browser\'s copy id — is collision-free over every copy', () => {
   const seen = new Map();
-  for (const c of copies) { const id = cid(c.u); if (seen.has(id) && seen.get(id) !== c.u) return { ok: false, detail: `${id} is both ${seen.get(id)} and ${c.u}` }; seen.set(id, c.u); }
+  // tools/blank-pages.mjs names a copy's question file with the same id
+  const tool = new Function(read('tools/blank-pages.mjs').match(/function cid\(u\) \{[\s\S]*?\n\}\n/)[0] + '; return cid;')();
+  for (const c of copies) { if (tool(c.u) !== cid(c.u)) return { ok: false, detail: 'tools/blank-pages.mjs cid() disagrees on ' + c.u };
+    const id = cid(c.u); if (seen.has(id) && seen.get(id) !== c.u) return { ok: false, detail: `${id} is both ${seen.get(id)} and ${c.u}` }; seen.set(id, c.u); }
   return { ok: true, detail: `${seen.size} distinct ids over ${copies.length} copies` };
 });
 check('INV-15', 'DECISION-27', 'copies.json\'s shardV / shardDV name every part and -deep file and match their bytes — the ?v= the service worker caches by', () => {
@@ -366,15 +369,17 @@ check('INV-30', 'DECISION-65', 'boot.json is copies.json with each URL replaced 
   return { ok, detail: ok ? `${n} copies, urlsV ${B.urlsV}` : `${Object.keys(U).length} urls for ${n} copies, urlsV ${B.urlsV}` };
 });
 
-check('INV-31', 'DECISION-66', 'Every data/practice-<paper>.json question points at a data/cu/ row whose text hashes to its practice id, and lists exactly the shard\'s questions', () => {
+check('INV-31', 'DECISION-66', 'Every data/practice-<paper>.json question points at a data/cu/ row whose text hashes to its practice id, and lists exactly the shard\'s answered questions and answering copies', () => {
   const byId = new Map(copies.map(c => [cid(c.u), c])), V = DB.practiceV || {};
   let n = 0;
   for (const name of SHARDS) {
     if (!exists(`data/practice-${name}.json`)) return { ok: false, detail: `data/practice-${name}.json missing` };
     const P = JSON.parse(read(`data/practice-${name}.json`));
     if (crypto.createHash('sha1').update(read(`data/practice-${name}.json`)).digest('hex').slice(0, 8) !== V[name]) return { ok: false, detail: `practiceV[${name}] is not the file's hash` };
-    let want = 0; for (const f of shardFiles(name)) want += JSON.parse(read(f)).questions.length;
-    if (P.q.length !== want) return { ok: false, detail: `${name}: ${P.q.length} practice rows, ${want} questions in the shard` };
+    // flagged refs (third element 1) are not answers, so they and the questions with nothing else stay out (DECISION-68, 69)
+    const want = shardFiles(name).flatMap(f => { const d = JSON.parse(read(f)); return d.questions.map(q => q[1].filter(r => r[2] !== 1).map(r => d.ids[r[0]] + '|' + r[1]).sort().join()); }).filter(Boolean).sort();
+    const got = P.q.map(q => q[1].map(r => P.ids[r[0]] + '|' + r[1]).sort().join()).sort();
+    if (JSON.stringify(got) !== JSON.stringify(want)) return { ok: false, detail: `${name}: ${got.length} practice rows against ${want.length} answered questions in the shard, or their copies differ` };
     const cache = new Map();
     for (const [id, refs, , , , row] of P.q) {
       const c = byId.get(P.ids[refs[0][0]]); if (!c) return { ok: false, detail: `${name}: unknown copy` };
@@ -410,6 +415,26 @@ check('INV-29', 'DECISION-58', 'Static pages carry the Analytics tag and send a 
   });
   return { ok: !bad.length, detail: bad.length ? 'tag or live-host guard missing: ' + bad.join(', ') : 'both templates tagged; localhost loads nothing' };
 });
+check('INV-32', 'DECISION-69', 'A ref on a question-paper or blank page is flagged, so Practice does not count it as an answer', () => {
+  let flagged = 0, seenBlank = 0; const bad = [];
+  // the pages data/blank-pages.json calls blank, under every id the copy can be served as
+  const blank = new Set(), mirror = exists('data/pdf-mirror.json') ? JSON.parse(read('data/pdf-mirror.json')) : {};
+  const base = String((mirror._meta || {}).base || '').replace(/\/$/, '');
+  for (const [u, e] of Object.entries(exists('data/blank-pages.json') ? JSON.parse(read('data/blank-pages.json')) : {})) {
+    const f = (mirror.files || {})[u] || {};
+    const served = [u, f.key && base + '/' + f.key, f.wb && 'https://web.archive.org/web/' + f.wb + 'id_/' + u].filter(Boolean);
+    if (u !== '_note') for (const p of e.blank || []) for (const s of served) blank.add(cid(s) + '|' + p);
+  }
+  for (const name of SHARDS) {
+    const limit = name === 'essay' ? 2 : 3, on = new Map();
+    const all = shardFiles(name).flatMap(f => { const d = JSON.parse(read(f)); return d.questions.map(q => q[1].map(r => ({ k: d.ids[r[0]] + '|' + r[1], page: r[1], flag: r[2] === 1 }))); });
+    // the optional shard mixes subjects, but a copy has one subject, so (copy, page) is still unique
+    for (const refs of all) for (const k of new Set(refs.map(r => r.k))) on.set(k, (on.get(k) || 0) + 1);
+    for (const refs of all) for (const r of refs) { if (r.flag) flagged++; if (blank.has(r.k)) seenBlank++; if (r.flag !== (r.page > 0 && (on.get(r.k) >= limit || blank.has(r.k)))) bad.push(name + ' ' + r.k); }
+  }
+  const app = read('assets/app.js').includes('return !r.listed;');
+  return { ok: !bad.length && app && flagged > 0 && (!blank.size || seenBlank > 0), detail: bad.length ? `${bad.length} refs flagged wrongly, e.g. ${bad[0]}` : !app ? 'Practice no longer skips flagged refs' : `${flagged} refs flagged, ${seenBlank} of them on blank pages` };
+});
 check('INV-10', 'DECISION-4', 'Every generated path is gitignored and untracked', () => {
   const ig = read('.gitignore');
   const notIgnored = GENERATED.filter(g => !ig.split('\n').includes(g));
@@ -421,7 +446,7 @@ check('INV-10', 'DECISION-4', 'Every generated path is gitignored and untracked'
 });
 check('INV-11', 'DECISION-8', 'tools/ and the source-only data files are excluded from the deployed site', () => {
   const dep = read('.github/workflows/deploy.yml');
-  const missing = ['/tools', 'data/questions.csv', 'data/optionals.json', 'data/link-copies.json', 'data/interviews.json', 'data/syllabus-optionals.json', '/update-hero.mjs', '/find-new-sources.mjs', '/docs', '/.claude'].filter(p => !dep.includes(`--exclude='${p}'`));
+  const missing = ['/tools', 'data/questions.csv', 'data/optionals.json', 'data/link-copies.json', 'data/interviews.json', 'data/syllabus-optionals.json', '/update-hero.mjs', '/find-new-sources.mjs', '/docs', '/.claude', 'data/blank-pages.json'].filter(p => !dep.includes(`--exclude='${p}'`));
   return { ok: !missing.length, detail: missing.length ? 'deploy.yml would publish: ' + missing.join(', ') : 'excluded' };
 });
 check('INV-12', 'INTENT-3', '#resultmeta is a live region', () => {

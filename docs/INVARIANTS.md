@@ -38,6 +38,7 @@ npm run check        # ~2 seconds, plain Node, no browser
 |---|---|---|
 | `INV-8` | No framework, module or bundler syntax reaches `assets/app.js` | DECISION-2 |
 | `INV-9` | No external `<script>` in `<head>`; `gtag.js` is injected after `load` + idle | DECISION-3, DECISION-27 |
+| `INV-32` | A ref on a question-paper page, or on a page `data/blank-pages.json` calls blank, is flagged in the shards, and Practice leaves flagged refs out | DECISION-68, 69 |
 | `INV-29` | Static pages carry the Analytics tag and send a `page_view`; `gtag.js` loads only on `topperscopy.hashin.me` | DECISION-58 |
 | `INV-10` | Every path `build.js` writes is gitignored and untracked | DECISION-4 |
 | `INV-11` | `tools/` and the source-only data files are excluded from the deployed site | DECISION-8 |
@@ -49,7 +50,7 @@ npm run check        # ~2 seconds, plain Node, no browser
 | `INV-24` | The search index holds exactly the words of every question (rebuilt from the shard text and compared bucket by bucket), every file carries one build stamp, and each question number's copies match its row in its part | DECISION-33 |
 | `INV-25` | Every optional subject with questions has a syllabus in `syllabus-optionals.json`, every topic id in a shard exists in `topics.json`, and each subject with 40+ questions gives ≥ 75 % of them a topic | DECISION-40 |
 | `INV-30` | `boot.json` rows, `urls.json` and every `data/cu/` file agree with `copies.json` (cid, URL, dead flag, `copyV`) | DECISION-65 |
-| `INV-31` | every `data/practice-<paper>.json` row hashes (via its `cu/` row) to its practice id and lists exactly the shard's questions | DECISION-66 |
+| `INV-31` | every `data/practice-<paper>.json` row hashes (via its `cu/` row) to its practice id and lists exactly the shard's answered questions and answering copies | DECISION-66 |
 | `INV-28` | `data/cu/<copy>.json` holds exactly that copy's rows in the shards, full text, under the `copyV` hash `copies.json` names | DECISION-55 |
 | `INV-27` | No page lives on the sitemap alone: every question page is on a `paper/` hub, every topper, interview and optional-topic page is linked from another page, and `index.html` links every paper and optional hub | DECISION-52, DECISION-53 |
 | `INV-18` | Merging questions never loses an answer: refs across all shards = question rows counted per copy in `copies.json` | DECISION-28 |

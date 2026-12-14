@@ -381,3 +381,14 @@ sibling's questions): Hashin chose "read cluster members too" — DECISION-50.
 
 - **A search-only backend (2026-12-01).** Hashin asked whether "a server backed model is better for us" and to prototype it, checking first whether it is
   necessary. It is not: per-copy question files, static, gave nearly all the gain (DECISION-55).
+
+## INTENT-26 — Page links must land on the page, and Practice must only show questions a topper answered
+*2026-12-14 · Hashin, in chat*
+
+> "when you are directly linking … to a certain page, it is not loading properly in the Google Drive files … Fix it. Also, in certain questions, the practice
+> [a] question is showing questions for which no answer has been written by the topper. So, in the next step, we are thinking about adding the reading of the
+> handwriting answers … So please see how we can include it so that the questions without no answers written are [not] showing up in the practice a question segment."
+
+Wants: a page link that opens that page; Practice limited to questions with a written answer, with handwriting reading as the next step. Partly done as
+DECISION-68: Drive cannot be made to jump from a URL; question-paper pages no longer count. DECISION-69: blank answer pages are found by their ink and no
+longer count either (built; the pass over all copies has not run). Still open: essay copies, and reading what was written.

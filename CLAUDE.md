@@ -44,6 +44,7 @@ with `node -e` / `head` / `wc`. This file is the source of truth for their shape
 | `data/toppers.overrides.json` | maintainer AIR/year/marks corrections | `{"<name>":{air,year,verified,marks:{},sources:[]}}` — `_`-keys ignored |
 | `data/telegram.json` | topper Telegram channels, matched by name tokens | `{entries:{"<informal name>": url}}` |
 | `data/visionias-urls.json` | old `cdn.visionias.in` booklet URL → VisionIAS's new `visionias.in/_public/assets/<sha256>.pdf`; written by `node tools/visionias-urls.mjs --exact <file>` from exact file-name pairs (DECISION-38; `tools/visionias-exact.js` saves them in a logged-in browser), applied by `build.js` at load (DECISION-31); sources keep the old URL | `{"<old>": "<new>"}`, `_note` ignored |
+| `data/blank-pages.json` | answer pages with nothing written under the question, so Practice does not count them; written by `node tools/blank-pages.mjs` / `blank-pages.yml` (DECISION-69), read by `build.js`; not deployed | `{"<copy url>":{seen:"3,5-9", blank?:[page], err?, on?}}`, `_note` ignored |
 | `data/pdf-mirror.json` | record of every copy URL and its R2 mirror (status, key, sha256, bytes, `was` = old VisionIAS URL); written by `tools/mirror-pdfs.mjs` / `mirror-pdfs.yml`; per mirrored file `origin` up/down — the site serves R2 **only where `origin` is `down`** (DECISION-32 amendment); `status:archived` = released from R2 because the Internet Archive holds the identical bytes (`wb` = capture time; served via web.archive.org while `origin` is `down`, DECISION-37) | `{_meta:{base}, files:{"<origin url>":{status,key?,sha256?,bytes?,origin?,miss?,checked?,topper,paper,source,was?}}}` |
 | `data/syllabus.json` | hand-authored UPSC syllabus, GS1–4 + Essay, 2 levels; `nodes[].kw` = lowercase phrases scored against each question | `{version, papers:{GS1:{name, nodes:[{id,t,kw:[]}]}, …}}` |
 | `data/syllabus-optionals.json` | hand-authored syllabus per optional subject (key = subject as `optionals.json` spells it), Paper I/II groups `g`; scored with `min` 3 and word-start keyword matching; IFS reuses GS via `same`; not deployed (DECISION-40) | `{version, min, papers:{Sociology:{name, nodes:[{id,g,t,kw:[]}]}, "Forest Service (IFS)":{same:[…]}}}` |
@@ -75,7 +76,7 @@ fragments) are deduped separately as `fragments` (containment only). 5. **Syllab
 - `data/copies.json` — `{generated, attribution, stats, toppers:{"<name>":{air?,year?,verified?,marks?,telegram?,sources?,
   copies:[[paper, source, url, nQuestions, linkOnly, note?], …]}}}`. Every copy, with URLs.
 - `data/questions-<gs1|gs2|gs3|gs4|essay|other|optional>[-N].json` — `{paper, ids:[…], questions:[[text,
-  [[idIndex,page],…], [syllabusNodeIds], marks, words, key?], …], fragments:[same]}`. A question over 500 chars keeps
+  [[idIndex,page] (a third element 1 = not an answer: the page is the copy's question paper, DECISION-68, or is blank, DECISION-69),…], [syllabusNodeIds], marks, words, key?], …], fragments:[same]}`. A question over 500 chars keeps
   only its first ~250 and `key` = `fnv(paper|full text)` base36 (its practice id); the rest is in
   `…[-N]-deep.json` = `{paper, tails:[[key, rest],…]}`, fetched only on search / card / Practice (DECISION-28, INV-17). Refs index the shard's own
   `ids` table of `copyId(url)` values (48-bit hash of the PDF URL, base36; `cid()` in app.js is the same
@@ -90,7 +91,7 @@ fragments) are deduped separately as `fragments` (containment only). 5. **Syllab
   (questions, then fragments). `data/ix/rows_<paper>.json` — `{b, first, ids:[copyId], rows:[[index into ids, once per answer]]}`, row `i` = question
   `first + i`; a search fetches the papers it matches in (DECISION-57). `data/ix/<key>.json` — `{b, t:{token:[gaps between question numbers]}}`,
   key = the token's first two letters (non `a-z0-9` as `_hex`); a bucket over 30 KB gzip is cut by three letters (`ix-head.json` `split:{co:[con,…]}`; tokens under 3 letters stay; DECISION-67). `b` stamps a build: numbers only mean something between files with one stamp (DECISION-33, INV-24).
-- `data/practice-<paper>.json` — `{ids:[copyId], q:[[practice id, refs, syllabus ids, marks, words, row]]}`, no text: what Practice picks from (`boot.json.practiceV`); the picked question's text is `data/cu/<cid>.json` row `row` (DECISION-66, INV-31).
+- `data/practice-<paper>.json` — `{ids:[copyId], q:[[practice id, refs, syllabus ids, marks, words, row]]}` (refs = only copies that answer it; a question with none is left out, DECISION-68/69), no text: what Practice picks from (`boot.json.practiceV`); the picked question's text is `data/cu/<cid>.json` row `row` (DECISION-66, INV-31).
 - `data/topics.json` — `{version, papers:{<paper or optional subject>:{name, nodes:[{id,t,g?}]} | {name, same:[…]}}}`: the syllabus without keywords,
   the only syllabus file the app reads (pickers, tags). Mathematics/Statistics question text is LaTeX in the source and `mathText()`'d at load (DECISION-40).
 - `stats` = GS/Essay searchable index (JSON-LD, llms.txt, noscript); `stats.all` = the homepage headline.
@@ -170,6 +171,8 @@ validates → commits only the source diff. `ocr.yml` / `ocr-gemini.yml` do the 
 reason code and the pages involved (question-paper layout, batches marked read with no answer, …). Read `docs/OCR-GAPS.md` before changing the OCR
 (DECISION-48); `redo --gaps <reason>` queues a class. A typed question paper in the text layer (`Q.1) … a. … b. …`, ForumIAS) is read whole by the free pass (`paperQuestions()`, DECISION-60; `ocr-pipeline.mjs textpaper <pdf>` shows it); `docs/OCR-GAPS.md` lists the 33 low-yield optional booklets by cause. A booklet whose questions are *handwritten* at the head of each answer is queued with `redo --handwritten` (workflow input `redo_handwritten`, `HEAD_PROMPT`, DECISION-61; untested on the real API) or typed in (`manual`). Since DECISION-49 `gemini` repairs finished reads by itself (failed requests
 re-read once, question-paper/cut pages read whole) and never marks an unanswered page read.
+**Blank answer pages:** `blank-pages.yml` (nightly 09:00 UTC, off until variable `BLANK_PAGES_ENABLED=true`; a manual run works without it) runs
+`tools/blank-pages.mjs`: each question page is rendered at 50 dpi and the ink below the printed question is measured. No API. Essay copies are not looked at (DECISION-69).
 **IndexNow:** after each deploy the `indexnow` job sends the URLs that build added or removed (`tools/indexnow.mjs`; the public key is the
 `<32 hex>.txt` file at the root; `-f indexnow_all=true` on the workflow sends everything; DECISION-54).
 **Hero image:** `update-hero.yml` — on the 1st/11th/21st (and `workflow_dispatch`) runs `node build.js` → `update-hero.mjs` →
@@ -245,6 +248,9 @@ whole; there is no per-transcript scraping in this repo. See DECISION-19.
 - **Before debugging a failing Actions run with no jobs:** `curl -s https://www.githubstatus.com/api/v2/summary.json` — it may be a GitHub outage.
 
 ## Open items
+
+- **Blank-page backfill (2026-12-14, DECISION-69):** only the 21 sample booklets are in `data/blank-pages.json`. The rest (~8,200 copies, ~128,000 question pages)
+  waits for `blank-pages.yml`; try a limited manual run and open some flagged pages by eye first. Essay copies need the answer's start page found first.
 
 - **Performance (2026-12-14):** audit in `docs/PERF-AUDIT-2026-12-14.md`, work plan in `docs/PERF-PLAN-2026-12.md`. R0–R4 are specified to the line,
   with tests; R5–R11 are briefs to spec before coding. Read the plan's §0 before any browser run against the live site: GA4 counts it unless blocked.
