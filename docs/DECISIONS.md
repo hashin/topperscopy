@@ -2530,3 +2530,23 @@ in the sample could test it.
 **Cost.** The first pass downloads each copy once: about 120 GB on GitHub's runners and the publishers' servers (estimate).
 **Reverse if.** Spot-checks of a real run find written pages flagged: raise nothing, lower `BLANK_AT_MOST`, delete the ledger entries and let the run redo them.
 **Enforced by.** INV-32, INV-14 (the tool's copy id), INV-11.
+
+## DECISION-70 — The OCR request also names each question's syllabus topic; validate groups only real tests
+
+*2026-12-14 · accepted · settles INTENT's "How far to push Gemini" open question*
+
+**Syllabus.** 44 % of questions had no syllabus topic: `mapSyllabus()` keyword scoring finds none. Hashin chose to have Gemini name the topic in
+the same request that reads the question, so it costs no extra call. Each prompt (strip, whole-page, handwritten-heading) gets `sylRule()`: the copy's paper's
+topic ids and titles (GS1–4 and Essay from `syllabus.json`, an optional by its subject from `syllabus-optionals.json`), and the model ends each question with `[[id]]`.
+`questionsFromOcr()` takes the tag off the text and keeps it as `q.syl` only if the id is in that paper's list. `emit` writes `data/syllabus-gemini.json`
+(`build.js` `qKey()` → `[id]`, union with the committed file). `build.js` uses it **only when keyword scoring returns nothing**, so no existing mapping changes;
+`syllabus-overrides.json` still wins over both. Tags reach only questions read from now on. The 44 % already read would need a re-read or a separate text-only
+classification pass (questions only, no images, many per request); that pass is not built.
+*Rejected:* a JSON object per image (`{q, topic}`). It would change the reply contract that the split-and-retry, `<<CUT>>` stitching, salvage and raw cache all rely on.
+A tag inside each string leaves all of that working.
+
+**Validate.** `read-not-published` (23) came from `testKey()`, not from empty reads. NextIAS's last file-name segment is often the paper (`…_tc077-test-07-gs-03`
+→ `NextIAS:03`, `air-13-…_test-4_gs4` → `NextIAS:GS4`), which put different tests in one group. The `tcNNN` code is used when present, and a bare paper
+number or `gsN` no longer keys a group. Vajiram's essay programme without a test number is no longer one group. Essay groups are not compared at all, because
+each candidate writes on topics they chose. With two disagreeing reads, a read under half the other's size is a partial read, and only it is held back.
+Measured on the 2026-12-14 cache: 9 disagreeing groups (22 reads held) → 3 groups (5 reads).

@@ -655,7 +655,9 @@ function loadSyllabus() {
     min[paper] = paper in opt.papers ? opt.min : 8;
   }
   const overrides = readJson(path.join(DATA, 'syllabus-overrides.json'), {});
-  return { version: gs.version + '+' + opt.version, papers, byPaper, label, min, overrides };
+  // the topic Gemini named while reading the question (ocr-pipeline.mjs SYL_RULE); used only where keywords find none
+  const gemini = readJson(path.join(DATA, 'syllabus-gemini.json'), {});
+  return { version: gs.version + '+' + opt.version, papers, byPaper, label, min, overrides, gemini };
 }
 
 // Score a question against its own paper's syllabus nodes by keyword hits (a longer phrase is a
@@ -679,7 +681,11 @@ function mapSyllabus(text, paper, syl, aka) {
     if (s) scored.push([n.id, s]);
   }
   scored.sort((a, b) => b[1] - a[1]);
-  return scored.slice(0, 2).filter(x => x[1] >= (syl.min[paper] || 8)).map(x => x[0]);
+  const kw = scored.slice(0, 2).filter(x => x[1] >= (syl.min[paper] || 8)).map(x => x[0]);
+  if (kw.length) return kw;
+  const ids = new Set((syl.byPaper[paper] || []).map(n => n.id));     // a tag from another paper's list is not this one's
+  const g = [text].concat(aka || []).map(k => syl.gemini[qKey(k)]).find(Boolean);
+  return g ? g.filter(id => ids.has(id)) : [];
 }
 
 // data/topics.json — what the app needs of the syllabus: each paper's topic ids, titles and Paper I/II group, no keywords.
