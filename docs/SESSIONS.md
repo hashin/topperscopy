@@ -1863,3 +1863,9 @@ GS4 question whose first copy is flagged shows its own text and its 13 answering
 ## 2026-12-14 — First blank-page run on GitHub; limit lowered (DECISION-69 amended)
 **Did.** Ran `blank-pages.yml` with limit 25: 283 pages read, 7 flagged, 4 copies unreadable (two VisionIAS 403, two "not a PDF"). Looked at all 7: 4 blank, 2 with only
 the given data copied, 1 with a started answer (all three in one Mathematics booklet). Lowered `BLANK_AT_MOST` from 0.012 to 0.001 and took those three off the ledger.
+
+## 2026-12-14 — Blank flags checked; next page must be empty too (DECISION-69 amended)
+**Did.** Ran `blank-pages.yml` on 25 and then 200 copies (30 flags, live). Looked at all 57 live flags: 52 right, 5 wrong, each because the stored question page is one
+early. A page is now flagged only when the next page has no writing either; the 5 taken off the ledger.
+**Verified.** The new rule on the 57: 45 kept, the 5 wrong and 7 right dropped. Command test on sample booklets: flags, records a 404, asks for nothing the second time.
+**Not done.** The page numbers that are one early (separate session). Nightly run still off. The rule has not run on GitHub yet.

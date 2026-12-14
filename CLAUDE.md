@@ -172,7 +172,7 @@ reason code and the pages involved (question-paper layout, batches marked read w
 (DECISION-48); `redo --gaps <reason>` queues a class. A typed question paper in the text layer (`Q.1) … a. … b. …`, ForumIAS) is read whole by the free pass (`paperQuestions()`, DECISION-60; `ocr-pipeline.mjs textpaper <pdf>` shows it); `docs/OCR-GAPS.md` lists the 33 low-yield optional booklets by cause. A booklet whose questions are *handwritten* at the head of each answer is queued with `redo --handwritten` (workflow input `redo_handwritten`, `HEAD_PROMPT`, DECISION-61; untested on the real API) or typed in (`manual`). Since DECISION-49 `gemini` repairs finished reads by itself (failed requests
 re-read once, question-paper/cut pages read whole) and never marks an unanswered page read.
 **Blank answer pages:** `blank-pages.yml` (nightly 09:00 UTC, off until variable `BLANK_PAGES_ENABLED=true`; a manual run works without it) runs
-`tools/blank-pages.mjs`: each question page is rendered at 50 dpi and the ink below the printed question is measured. No API. Essay copies are not looked at (DECISION-69).
+`tools/blank-pages.mjs`: each question page is rendered at 50 dpi and the ink below the printed question is measured; a page is blank only if the next one has no writing either (stored pages can be one early). No API. Essay copies are not looked at (DECISION-69).
 **IndexNow:** after each deploy the `indexnow` job sends the URLs that build added or removed (`tools/indexnow.mjs`; the public key is the
 `<32 hex>.txt` file at the root; `-f indexnow_all=true` on the workflow sends everything; DECISION-54).
 **Hero image:** `update-hero.yml` — on the 1st/11th/21st (and `workflow_dispatch`) runs `node build.js` → `update-hero.mjs` →
