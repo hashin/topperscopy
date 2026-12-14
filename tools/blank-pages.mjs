@@ -79,15 +79,24 @@ function render(pdf, page, prefix) {
   });
 }
 
-// -> the pages of `pages` that are blank; a page that will not render is not called blank
+// what ink() says of page n, null when it will not render
+async function inkOf(pdf, n, tmp) {
+  const prefix = path.join(tmp, 'p' + n);
+  if (!await render(pdf, n, prefix)) return null;
+  const found = ink(fs.readFileSync(prefix + '.pgm'));
+  fs.rmSync(prefix + '.pgm');
+  return found;
+}
+
+// -> the pages of `pages` that are blank; a page that will not render is not called blank. A question's stored page can be one early, so that
+// the empty page measured is the one before it: nothing is called blank while the next page has writing (DECISION-69).
 export async function blankPagesOf(pdf, pages, tmp) {
   const blank = [];
   for (const n of pages) {
-    const prefix = path.join(tmp, 'p' + n);
-    if (!await render(pdf, n, prefix)) continue;
-    const { answer, page } = ink(fs.readFileSync(prefix + '.pgm'));
-    if (answer <= BLANK_AT_MOST && page >= RENDERED_AT_LEAST) blank.push(n);
-    fs.rmSync(prefix + '.pgm');
+    const here = await inkOf(pdf, n, tmp);
+    if (!here || here.answer > BLANK_AT_MOST || here.page < RENDERED_AT_LEAST) continue;
+    const next = await inkOf(pdf, n + 1, tmp);   // none after the last page
+    if (!next || next.answer <= BLANK_AT_MOST) blank.push(n);
   }
   return blank;
 }
