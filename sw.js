@@ -7,6 +7,7 @@
    hash comes from copies.json. The URL changes iff the bytes do, so those are cache-first — an unchanged part is never
    fetched again, not even to revalidate (GitHub Pages' ETag changes on every deploy, so revalidating re-downloads it).
    When a part's hash changes, the superseded copy is deleted from the cache.
+   Fonts and icons are cache-first by name (a changed one gets a new name; PERF-AUDIT-2026-12-14 R2).
    Search index (DECISION-33): data/ix/<key>.json?v=<build> — word buckets and, per paper, rows_<paper> (DECISION-57) — follows
    the same cache-first rule. data/ix-head.json, which names the build, is stale-while-revalidate like the rest: an old head
    and old files still agree with each other. When a file
@@ -20,7 +21,7 @@ var VERSION = 'tc-v31';
 var SHELL = [
   './', './index.html',
   './assets/style.css', './assets/app.js',
-  './assets/fonts/inter-latin.woff2',
+  './assets/fonts/inter-latin-400-700.woff2',
   './manifest.webmanifest', './assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png',
   './data/copies.json'
 ];
@@ -74,6 +75,17 @@ self.addEventListener('fetch', function (e) {
           }
           return res;
         }).catch(function (err) { if (hit) return hit; throw err; });   // offline
+      });
+    }));
+    return;
+  }
+  // Fonts and icons change about once a year, but every deploy gives every file a new ETag, so revalidating them downloaded ~95 KB again
+  // after each one (PERF-AUDIT-2026-12-14 R2). Cache-first by name: a font or icon that changes gets a new file name.
+  if (/\/assets\/(fonts\/[\w.-]+\.woff2|icon[\w-]*\.(svg|png))$|\/favicon\.ico$/.test(url.pathname)) {
+    e.respondWith(caches.match(e.request).then(function (hit) {
+      return hit || fetch(e.request).then(function (res) {
+        if (res && res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(e.request, copy); }); }
+        return res;
       });
     }));
     return;

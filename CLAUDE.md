@@ -21,7 +21,7 @@ an ADR to `docs/DECISIONS.md` for any non-obvious choice, and `npm run check` mu
 
 | Command | Does |
 |---|---|
-| `node build.js` | Regenerates everything below (~3 s, zero deps). Precondition for the check. |
+| `node build.js` | Regenerates everything below (~65 s, zero deps). Precondition for the check. |
 | `npm run check` | `tools/check.mjs` — every invariant + gzip budget, ~2 s, no browser. |
 
 ## Do not open these with a file reader — large, generated, gitignored
@@ -137,7 +137,7 @@ Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with �
   questions, each opening to the toppers who answered it; its search box also matches question text once the `optional` shard is in), **Submit tab** (lazy `assets/extract.js` + `assets/analyse.js`; pdf.js /
   Tesseract from CDN only on click), URL sync (`?q=` `?paper=` `?syl=`; one `pushState` on empty→non-empty),
   theme toggle (`localStorage tc-theme`), GA4 `G-VTL4V9JQBH` events.
-- **`sw.js`:** stale-while-revalidate for every same-origin GET, except `data/questions-*.json?v=<hash>` and `data/ix/*.json?v=<build>`, which are
+- **`sw.js`:** stale-while-revalidate for every same-origin GET, except fonts and icons (cache-first by name — rename on change, PERF-AUDIT-2026-12-14 R2) and `data/questions-*.json?v=<hash>` and `data/ix/*.json?v=<build>`, which are
   cache-first and pruned when the hash changes (DECISION-27; `-deep` files too), and a `cache:'reload'` of `ix-head.json`, which goes to the network (DECISION-33, 57); shell + `copies.json` precached with
   `cache:'no-cache'` — revalidated, so a first visit gets 304s instead of downloading them twice (DECISION-28). On
   `controllerchange` app.js re-requests its loaded `?v=` files through the worker so it keeps the ones fetched before it took
@@ -158,7 +158,7 @@ Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with �
 1. Edit a source file (table above). 2. `node build.js && npm run check`. 3. Commit only the source file(s) —
 generated files are gitignored. 4. Push; `deploy.yml` rebuilds and redeploys in ~1–2 min.
 
-**Deploy:** `.github/workflows/deploy.yml` — checkout → `node build.js` → rsync the servable subset into
+**Deploy:** `.github/workflows/deploy.yml` — a `gate` job stops the run when nothing the site is built from changed (`tools/deploy-inputs.mjs`, DECISION-63); `-f force=true` overrides. `tools/minify-site.sh` minifies `app.js`/`pyq.js`/`style.css` in `_site/` only (DECISION-64; falls back to the readable file). Then checkout → `node build.js` → rsync the servable subset into
 `_site/` (excludes `.git`, `.github`, `tools/`, docs, the maintainer scripts and the big source files) →
 GitHub Pages (`build_type: workflow`). **Moderation:** `moderate.yml` — a collaborator adds `approved` to a
 submission issue → `.github/scripts/apply-submission.mjs` writes to the source files → `node build.js`

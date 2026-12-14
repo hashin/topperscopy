@@ -4,7 +4,7 @@ name: Build & deploy
 # pages, sitemaps, dataset/ backup — fresh, every time — and deploys the result to
 # GitHub Pages. None of that generated output is committed to the repo (see
 # .gitignore + CLAUDE.md): this workflow is the only place it's produced. Runs on
-# every push to main, so a moderator approval (moderate.yml) or an OCR pass
+# every push to main, and stops early when nothing it is built from changed, so a moderator approval (moderate.yml) or an OCR pass
 # (ocr.yml / ocr-gemini.yml) — both of which now only commit *source* files —
 # goes live automatically.
 
@@ -15,6 +15,10 @@ on:
     inputs:
       indexnow_all:
         description: Send every URL to IndexNow, not just the changed ones
+        type: boolean
+        default: false
+      force:
+        description: Build and deploy even if nothing the site is built from changed
         type: boolean
         default: false
 
@@ -28,7 +32,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # About half the runs rebuilt a site identical to the live one (PERF-AUDIT-2026-12-14 R1, DECISION-63). Every deploy gives every file
+  # a new ETag and empties the CDN, so returning visitors re-downloaded ~0.46 MB for nothing. Stop when nothing build.js reads or the
+  # rsync below copies has changed since the live deploy; tools/deploy-inputs.mjs says what counts.
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      hash: ${{ steps.inputs.outputs.hash }}
+      skip: ${{ steps.inputs.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - id: inputs
+        name: Compare the inputs with the live deploy's
+        run: |
+          hash=$(node tools/deploy-inputs.mjs)
+          live=$(curl -fsS --max-time 20 "https://topperscopy.hashin.me/build-input.txt?run=$GITHUB_RUN_ID" || true)
+          echo "hash=$hash" >> "$GITHUB_OUTPUT"
+          if [ "$hash" = "$live" ] && [ "${{ inputs.force }}" != "true" ] && [ "${{ inputs.indexnow_all }}" != "true" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Nothing the site is built from changed since the live deploy (inputs $hash): not deploying." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   build:
+    needs: gate
+    if: needs.gate.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -81,11 +111,15 @@ jobs:
             --exclude='/build.js' --exclude='/extract.js' --exclude='/ocr-pipeline.mjs' \
             --exclude='/setup-ocr-vm.sh' --exclude='.gitignore' --exclude='.gitattributes' \
             --exclude='/ocr-yield.json' --exclude='/ocr-gaps.json' --exclude='/tools' \
+            --exclude='/update-hero.mjs' --exclude='/find-new-sources.mjs' --exclude='/docs' --exclude='/.claude' \
             --exclude='data/link-copies.json' --exclude='data/ocr-questions.csv' --exclude='data/optionals.json' \
             --exclude='data/telegram.json' --exclude='data/questions.exclude.json' --exclude='data/visionias-urls.json' --exclude='data/pdf-mirror.json' --exclude='data/wayback.json' \
             --exclude='data/submissions.csv' --exclude='data/toppers.overrides.json' \
             --exclude='data/questions.csv' --exclude='data/interviews.json' --exclude='data/syllabus-optionals.json' --exclude='data/pyq.json' \
             ./ _site/
+          # Minify only the staged copies (DECISION-64); a failure keeps the readable file, so this never fails a deploy.
+          tools/minify-site.sh _site
+          echo "${{ needs.gate.outputs.hash }}" > _site/build-input.txt
           echo "staged $(du -sh _site | cut -f1)"
 
       - uses: actions/upload-pages-artifact@v5

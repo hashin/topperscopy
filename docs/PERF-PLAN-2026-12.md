@@ -10,13 +10,15 @@ Line numbers are as of `22ac7e0`. Code moves: find it by the quoted text, and tr
 
 | Item | What | Effort | Status | Needs Hashin |
 |---|---|---|---|---|
-| R0 | Keep perf test runs out of Google Analytics | 15 min | todo | — |
-| R1 | Skip deploys whose inputs did not change | ~1 h | todo | the new ADR; watch the first runs after merge |
-| R2 | Fonts and icons cache-first in `sw.js` | 30 min | todo (prototyped: −93 KB per return visit) | — |
-| R3 | Inter cut to weights 400–700, under a new file name | 30 min | todo | look at the page before merge |
-| R4 | Practice: check "is this copy's host dead" once per copy | 30 min | todo (prototyped: 98 → 6 ms per click at 4× CPU) | — |
+| R0 | Keep perf test runs out of Google Analytics | 15 min | done (not run against the live host: this container has no Chrome channel) | — |
+| R1 | Skip deploys whose inputs did not change | ~1 h | done (DECISION-63; T4 only after merge) | watch the first runs after merge |
+| R2 | Fonts and icons cache-first in `sw.js` | 30 min | done (return visit 455 → 404 → 358 KB) | — |
+| R3 | Inter cut to weights 400–700, under a new file name | 30 min | done (48.4 → 36.1 KB; before/after screenshots in the PR) | look at the page before merge |
+| R4 | Practice: check "is this copy's host dead" once per copy | 30 min | done (GS1 click at 4×: 188 → 8 ms on this machine) | — |
 | R5–R11 | Briefs (§7) | — | not specified | the questions under each |
-| F1–F2 | Not performance (§8) | 15 min each | todo | F1: say yes |
+| R9 | Minify `app.js`, `pyq.js`, `style.css` at deploy time | — | done (DECISION-64; app.js gzip 30.6 → 18.8 KB, no source map) | — |
+| R10 | `?q=` link: buckets before `copies.json` | — | done in part: buckets only; `rows_` tables still wait for `copies.json` (app.js bytes) | — |
+| F1–F2 | Not performance (§8) | 15 min each | F2 done; F1 done (excludes added, INV-11 extended, R1 INERT updated) | — |
 
 Whoever finishes an item updates its row in the same commit.
 

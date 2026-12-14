@@ -56,7 +56,7 @@ bundler also adds a build step between "edit a file" and "see it work", which ma
 maintained in occasional sessions.
 
 **Rejected.** React/Preact (bundle cost, no benefit — this UI is a list and a dialog). A bundler for
-minification alone (`app.js` is 23.8 KB gzipped as-is; minifying buys maybe 4 KB and costs
+minification alone (`app.js` is 23.8 KB gzipped as-is; minifying buys maybe 4 KB [2026-12-14 note: measured 12 KB gzip, 30.6 → 18.7 KB with terser; see PERF-PLAN R9] and costs
 readability in a file that future sessions must read to understand).
 
 **Reverse if.** `app.js` passes ~40 KB gzipped and the complexity is genuinely structural rather
@@ -1411,6 +1411,10 @@ raising N).
 worker's cache-first/prune logic was unit-tested against a mock `caches`/`fetch` (hit → no network; new version → fetch + prune
 old; copies.json still revalidates). Single-row stability was measured by deleting rows from `ocr-questions.csv` and diffing `shardV`.
 
+**Amendment (2026-12-14, PERF-AUDIT-2026-12-14 R2/R3).** Fonts and icons (`assets/fonts/*.woff2`, `assets/icon*.svg|png`, `favicon.ico`) are cache-first by name in `sw.js`: a changed one gets a new file name (`og.jpg` is excluded, `update-hero.yml` rewrites it in place).
+Inter was instanced to `wght` 400–700 (48.4 → 36.1 KB, same 518 glyphs) and renamed `inter-latin-400-700.woff2` so the cache-first worker fetches it. **Tested.** A return visit after a simulated deploy (HTTP cache cleared) went 455 KB → 404 KB (deploy 1) and 358 KB (deploy 2 onward);
+no font or icon in the list, Inter usable, no page errors. Home page at 412 and 1280 px, Inter vs the cut: 59 and 1 pixels differ by more than 24/255; `document.fonts` shows Inter `loaded 400 700`. No `VERSION` bump.
+
 ## DECISION-28 — Near-duplicate OCR wordings merge at build time; long questions ship their first 250 characters, the rest on demand
 *2026-10-04 · active · supersedes DECISION-27's "Rejected" bullets on F4.1 / F4.4 and DECISION-26's `cache:'reload'` precache ·
 cites INTENT-2, INTENT-3, DECISION-17, DECISION-23, DECISION-27, `docs/PERF-AUDIT-2026-10-04.md` G1–G5*
@@ -2422,3 +2426,22 @@ forumias.com) + `emit` restored 28/28/28/27 with none of the junk rows. Restored
 - *Skipping Gemini for any booklet that has a paper read.* A paper read has a different failure mode (it only exists where the PDF carries a text layer); the protection belongs where the old list is replaced.
 - *Keying on the booklet's URL in a list.* The flag travels with the data, so a new typed-paper booklet is protected without a code change.
 **Reverse if.** A booklet's paper read is wrong (a PDF re-uploaded with another paper): remove its rows' `paper` flag, or run `emit --force` for it.
+
+## DECISION-63 — `deploy.yml` stops before building when nothing the site is built from changed (PERF-AUDIT-2026-12-14 R1)
+**What.** `deploy.yml` stops before building when `tools/deploy-inputs.mjs` (a hash of every tracked file except a short list `build.js` never reads and the deploy never copies, with `pdf-mirror.json` reduced to the links it yields)
+equals the hash the live site serves at `/build-input.txt`. Inputs `force` and `indexnow_all` always deploy. **Why.** 42 of 95 deploys (2026-11-30 → 12-14) changed no input; each gave every file a new ETag (GitHub Pages stamps unpack time),
+so returning visitors re-downloaded ~0.46 MB and the CDN went cold. Of the 42, 24 were dispatched by other workflows, and a `paths` filter on `push` would have caught about 14.
+**Tested.** T1: `004e388`/`58a41ad` and `cfe12ca`/`92893d7` hash equal, `4472c5a`/`004e388` and `e0628ec`/`cfe12ca` differ. T2: replay over the 99 successful runs listed on 2026-12-14 (history unshallowed): **skip 45, deploy 54**;
+no skipped example touches `assets/`, `index.html`, `sw.js`, `build.js` or a source `data/` file. T3: the YAML parses. **Not tested.** T4 (needs GitHub, after merge): the merge's own run must deploy (no `build-input.txt` live yet), the live file must then equal
+`node tools/deploy-inputs.mjs origin/main`, the next no-input run must stop at `gate` with "not deploying", and `-f force=true` must deploy. **Rejected.** *`paths` filter* (above); *hashing `_site`* (the date stamp changes it daily, and the build would still run);
+*stable mtimes* (Pages ignores them, audit §3). **Reverse if.** A change ever fails to deploy because a file was wrongly inert: remove that pattern, or deploy with `force`.
+Consequence, intended: "updated <date>" on `toppers.html`, JSON-LD `dateModified`, `llms.txt` and `dataset/` stay at the day the data last changed.
+
+## DECISION-64 — `app.js`, `pyq.js` and `style.css` are minified at deploy time only (PERF-AUDIT-2026-12-14 R9; supersedes DECISION-2's "no minifier" for the deployed copy)
+**What.** `tools/minify-site.sh`, run by `deploy.yml`'s "Stage the servable site" step on the `_site/` copies, minifies `assets/app.js` and `assets/pyq.js` with `terser@5.51.4 -c -m` and `assets/style.css` with `lightningcss-cli@1.33.0 --minify`. The repository keeps the readable source; `tools/check.mjs` (INV-14's `cid`/`fnv` extraction, the 30 KB `app.js` ceiling) still reads it.
+A file is replaced only if the tool succeeded, the output is smaller and (for JS) passes `node --check`; otherwise the original ships and the run prints a warning, so npm being down never fails a deploy. No source map (Hashin, 2026-12-14): GA `data_error` stack traces get short names.
+**Why.** Measured: `app.js` 99,064 → 53,394 bytes (gzip 30.6 → 18.8 KB), `pyq.js` 4.5 KB gzip, `style.css` 37,183 → 26,128 (gzip 9.8 → 6.2 KB): ~12 KB less gzip on a first visit, and byte room for R7/R8/R10. DECISION-2 had estimated "maybe 4 KB".
+**Tested.** A walk of the minified site on a local shaped server against the source site (service worker allowed): same 25 cards, same search result ("750 copies for “federalism” · 848 matching questions", 62 rows in an opened card), Practice GS1, and PYQs, Optionals, Interviews, Submit, About with identical page-text lengths; no page or console errors in either; tab screenshots pixel-identical (0 px over 24/255). The fallback was exercised with `npx` missing: all three files kept, three warnings.
+**Not tested.** A real deploy (GitHub only); the minified site on a phone-class browser other than Chromium.
+**Not done.** The `app.js` ceiling still counts the readable source (30,720); the wire size is ~18.8 KB. **Rejected.** *A source map* (publishes the readable source and adds a file); *a bundler* (DECISION-2's other half stands).
+**Reverse if.** A bug appears only in the minified build and cannot be fixed in source: delete the `tools/minify-site.sh` line in `deploy.yml`.

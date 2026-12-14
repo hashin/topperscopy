@@ -14,7 +14,11 @@ const PROFILES = {
   'phone-slow4g': { cpu: 4, net: { latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 0.75e6 / 8 } },
 };
 
+// GA4 posts to www.google.com/g/collect: a perf run against the live host would count as a visit unless it is blocked (PERF-PLAN R0).
+let gaHits = 0; const counted = new WeakSet();
+const GA_BLOCK = '--host-resolver-rules=MAP www.google.com ~NOTFOUND, MAP *.google-analytics.com ~NOTFOUND, MAP *.analytics.google.com ~NOTFOUND';
 const INIT = `
+  window['ga-disable-G-VTL4V9JQBH']=true;  // GA's own opt-out: nothing is queued to send (PERF-PLAN R0)
   window.__p = { lt: [], ev: [], lcp: 0, fcp: 0, cards: 0, final: 0, firstMeta: '' };
   new PerformanceObserver(l => l.getEntries().forEach(e => __p.lt.push([Math.round(e.startTime), Math.round(e.duration)]))).observe({ type: 'longtask', buffered: true });
   new PerformanceObserver(l => l.getEntries().forEach(e => __p.lcp = Math.round(e.startTime))).observe({ type: 'largest-contentful-paint', buffered: true });
@@ -34,6 +38,7 @@ const INIT = `
 async function run(browser, profName, path, opts = {}) {
   const prof = PROFILES[profName];
   const ctx = opts.ctx || await browser.newContext({ viewport: { width: 412, height: 900 }, serviceWorkers: process.env.SW ? 'allow' : 'block' });
+  if (!counted.has(ctx)) { counted.add(ctx); ctx.on('request', r => { if (/\/g\/collect|google-analytics\.com\/.*collect/.test(r.url())) gaHits++; }); }
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('Network.enable');
@@ -92,7 +97,7 @@ async function run(browser, profName, path, opts = {}) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome' });
+  const browser = await chromium.launch({ channel: 'chrome', args: [GA_BLOCK] });
   const results = [];
   await run(browser, 'desktop', '');  // warm Chrome itself, discarded
   const only = process.env.ONLY;
@@ -113,5 +118,6 @@ async function run(browser, profName, path, opts = {}) {
     }
   }
   console.log(JSON.stringify(results, null, 1));
+  console.error('GA hits: ' + gaHits);
   await browser.close();
 })();

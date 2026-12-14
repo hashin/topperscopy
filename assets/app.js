@@ -31,9 +31,7 @@
 
   var REPO = 'hashin/topperscopy';
   var VOLUNTEER_EMAIL = 'mail@hashin.me';
-  // Free, no-server delivery for the "Be a volunteer" form via a Google Form: make a form with 4
-  // short-answer questions in this order — Name, Phone, Email, Note — then ⋮ → "Get pre-filled
-  // link" and paste it here. Leave blank and the form falls back to the visitor's email app.
+  // "Be a volunteer" form -> a Google Form (Name, Phone, Email, Note); blank = the visitor's email app.
   var VOLUNTEER_GFORM_PREFILL = 'https://docs.google.com/forms/d/e/1FAIpQLSdQuclzAeXv2NwFOY-a69lizKH0Z2RPvI7UZnX6YSTSfShBbA/viewform?usp=pp_url&entry.315186582=Name&entry.11599235=Phone&entry.1379505232=Email&entry.960606364=Note';
   var PAPERS = ['GS1', 'GS2', 'GS3', 'GS4', 'Essay', 'Other'];   // any other paper is an optional subject
   var OPTIONALS = ['Sociology', 'Anthropology', 'History', 'PSIR', 'Geography',
@@ -199,7 +197,7 @@
   /* ---------- the search index (DECISION-33) ---------- */
   function ensureIx() {
     if (IX || IX_ERR || LOADS[IX_HEAD]) return;
-    load(IX_HEAD, IX_RETRIED).then(function (d) { IX = d; rerenderSoon(); }, ixFail);
+    load(IX_HEAD, IX_RETRIED).then(function (d) { IX = d; terms().forEach(function (t) { if (d.keys.indexOf(ixKey(t)) >= 0) ixFile(ixKey(t)); }); rerenderSoon(); }, ixFail);   // ?q= link: buckets start before copies.json lands (R10)
   }
   function ixFail(e) {
     IX_ERR = true; track('data_error', { message: 'index ' + String(e && e.message || e).slice(0, 100) }); rerender();
@@ -834,9 +832,11 @@
   // visionias.in/_public (DECISION-31; build.js swaps those URLs in), so a copy still on cdn.visionias.in is one it no
   // longer lists. The link stays — the questions are still useful — but says so. Empty this if the old host answers again.
   var DOWN = { 'cdn.visionias.in': 'VisionIAS' };
+  // memoised: new URL() per answer per Practice click was most of the click
+  function downOf(c) { return c.down == null ? (c.down = DOWN[hostOf(c.u)] || '') : c.down; }
   var DOWN_MSG = ' no longer serves this copy, so the PDF may show “Access Denied”. The questions below are still searchable.';
   function pdfLink(c, page, label, extra) {
-    var down = DOWN[hostOf(c.u)];
+    var down = downOf(c);
     var a = el('a', { class: down ? 'open down' : 'open', title: down ? down + DOWN_MSG : null, href: safeHref(c.u + (page ? '#page=' + page : '')), target: '_blank', rel: 'noopener' }, [label]);
     a.addEventListener('click', function () {
       track('pdf_open', Object.assign({ topper: c.t, paper: c.p, source: c.c || 'unknown', page: page || 0, link_domain: hostOf(c.u), outbound: true, transport_type: 'beacon' }, extra || {}));
@@ -855,7 +855,7 @@
       el('span', { class: 'tags' }, tags)
     ]);
     var ql = el('div', { class: 'qlist' });
-    var downName = DOWN[hostOf(c.u)];
+    var downName = downOf(c);
     function downNote() { if (downName) ql.appendChild(el('div', { class: 'downnote' }, [downName + DOWN_MSG])); }
     var d = el('details', { class: 'copy', 'data-i': c.u, open: openIt ? '' : null }, [summary, ql]);
     if (c.link) {
@@ -978,9 +978,9 @@
   }
   // every copy that answered this question, best rank first
   // Copies whose host no longer serves them (DOWN) go last, and don't count toward "several toppers answered this".
-  function liveRefs(q) { return q.refs.filter(function (r) { return !DOWN[hostOf(r.c.u)]; }); }
+  function liveRefs(q) { return q.refs.filter(function (r) { return !downOf(r.c); }); }
   function answerRows(q, from) {
-    return q.refs.slice().sort(function (a, b) { return (!!DOWN[hostOf(a.c.u)] - !!DOWN[hostOf(b.c.u)]) || (airOf(a.c) || 1e9) - (airOf(b.c) || 1e9); })
+    return q.refs.slice().sort(function (a, b) { return (!!downOf(a.c) - !!downOf(b.c)) || (airOf(a.c) || 1e9) - (airOf(b.c) || 1e9); })
       .map(function (r) {
         var meta = [r.c.t];
         if (airOf(r.c)) meta.push('AIR ' + airOf(r.c));
