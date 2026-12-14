@@ -1795,3 +1795,14 @@ Added a CLAUDE.md "Open items" pointer. No site code changed; R2 and R4 were pro
 **Not done / not verified.** No recommendation is implemented. R1 can only be proven on GitHub after merge (plan T4).
 The audit's return-visit timings are optimistic, because CDP throttling skips worker fetches.
 F1 (public maintainer files, including `.claude/launch.json`) needs a yes from Hashin.
+
+## 2026-12-14 — Implemented R0–R4 of the December performance plan
+**Asked.** "Implement every item in docs/PERF-PLAN-2026-12.md, starting from R0." Work is on the session's branch `claude/project-thread-800c86` (the brief said `perf-plan`); not merged, no PR.
+**Found.** Baseline green (48/48, build 75 s). `app.js` was 30,667 gzip at start, not the plan's 30,614, so R4's +80 bytes did not fit (30,747); I replaced the stale Google Form setup comment with one line and used a shorter `downOf`: now 30,625 / 30,720.
+The repo was a shallow clone; `git fetch --unshallow` was needed for R1's replay.
+**Did.** R0 (`browser.cjs` blocks GA hosts, sets the opt-out, prints `GA hits`), R1 (`tools/deploy-inputs.mjs`, `gate` job in `deploy.yml`, DECISION-63), R2 (fonts/icons cache-first in `sw.js`), R3 (Inter 400–700, `inter-latin-400-700.woff2`, 48,432 → 36,072 bytes, 518 glyphs), R4 (`downOf`). `shaped-server.cjs` got `/__redeploy` and `stats.sent`. DECISION-27 amendment; CLAUDE.md updated (65 s, gate, sw.js).
+**Verified.** R1 T1: all four pairs as the plan expects; T2 replay over 99 runs: skip 45, deploy 54, no skipped example touches site inputs; T3 YAML parses. R2: return visit 404 KB after deploy 1, 358 KB after deploy 2, Inter usable, no page errors.
+R3: home page at 412 and 1280 px before/after differ in 59 and 1 pixels (>24/255); Inter `loaded 400 700`; screenshots in `/mnt/project-files/perf/r3/`. R4: GS1 click at 4× CPU 188 → 8 ms (median of 21), GS4 8 ms; a VisionIAS copy still shows `open down` and its note. `npm run check` 48/48.
+**Not done / not verified.** R0 not run against the live host (no Chrome channel here, and it would count in GA). R1's T4 needs GitHub after merge. R2's `claim.cjs` check and an offline reload not run. R4's Practice dead-answer ordering was not compared before/after by eye.
+R5–R11, F1, F2 not started: R6–R9 and F1 need Hashin's answers first (the briefs say so), and R10 needs bytes in `app.js` that only R9 or trimming can free.
+
