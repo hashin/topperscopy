@@ -218,7 +218,8 @@
       if (!IX || IX.b !== b) return;
       if (d.b !== b) return ixStale(new Error('build ' + d.b + ' vs ' + b));
       for (var tok in d.t) { var n = 0; d.t[tok] = d.t[tok].map(function (gap) { return n += gap; }); }
-      IX_T[key] = d.t || d; rerenderSoon();
+      IX_T[key] = d.t || d; if (!DB && key.indexOf('rows_') && terms().length) textHits(terms(), 1);
+      rerenderSoon();
     }, function (e) { if (IX && IX.b === b) { if (/^HTTP 404/.test(e && e.message)) ixStale(e); else ixFail(e); } });
     return null;
   }
@@ -678,13 +679,13 @@
 
   // Copy url -> numbers of its questions holding every term, from the index alone. Exact phrase has to read the text,
   // so it waits for the parts holding those questions and keeps the copies that really match.
-  function textHits(ts) {
+  function textHits(ts, warm) {   // warm: only start the matched papers' tables (a ?q= link, before copies.json is in)
     ensureIx();
     if (IX_ERR) return { hits: {}, failed: true };
     if (!IX) return { hits: {}, loading: true };
     var buckets = ts.map(function (t) { var k = ixKey(t); return IX.keys.indexOf(k) < 0 ? {} : ixFile(k); });   // an unknown word costs no 404
     if (buckets.indexOf(null) >= 0) return { hits: {}, loading: true };
-    var seen = new Uint8Array(IX.n), hits = {}, all = [], waiting = false, p = 0, byId = copyById();
+    var seen = new Uint8Array(IX.n), hits = {}, all = [], waiting = false, p = 0, byId = warm ? {} : copyById();
     var only = state.paper !== 'all' && shardOf(state.paper);   // a paper chip needs only its own table
     ts.forEach(function (t, k) {
       var b = buckets[k];
@@ -697,6 +698,7 @@
       if (only && name !== only) continue;
       var f = ixFile('rows_' + name);
       if (!f) { waiting = true; continue; }
+      if (warm) continue;
       all.push(n);
       f.rows[n - f.first].forEach(function (ci) { var c = byId[f.ids[ci]]; if (c) (hits[c.id] = hits[c.id] || []).push(n); });
     }
