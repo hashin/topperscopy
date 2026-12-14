@@ -1891,7 +1891,14 @@ Build fallback: a question with no keyword topic took the tagged topic. `node bu
 **Not done / not verified.** No real Gemini request with the new prompt (no key here): whether the model follows the tag rule, and whether the longer prompt changes read quality, shows only after a nightly run.
 The already-read questions (the 44 %) get no tag; a text-only classification pass over them is not built.
 
-## 2026-12-14 — Questions stored a page early: cause found, fix built (DECISION-72)
+## 2026-12-14 — Text-only syllabus pass for already-read questions (DECISION-72)
+**Asked.** "Build the text-only syllabus pass for already-read questions."
+**Did** (branch `syllabus-text-pass`). `build.js` writes `data/syllabus-untagged.json`; `ocr-pipeline.mjs syltext`; `mergeSylGemini()` shared with `emit`; `syllabus-text.yml` (manual, `ocr-gemini` concurrency group).
+**Verified.** 12,737 untagged questions listed. Against a mock Gemini (a per-minute 429, a short reply, NONE and unknown ids): 2 × 150 questions asked, short reply re-asked, 102 tagged per run, NONE/unknown stored as `[]`;
+the second run took the next 150. A build then mapped 17,121 (was 16,917) and listed 12,434 untagged. `npm run check` 53/53. YAML parses.
+**Not verified.** A real Gemini run: how well Flash-Lite picks topics. Spot-check some tags after the first run before running it all.
+
+## 2026-12-14 — Questions stored a page early: cause found, fix built (DECISION-73)
 **Did.** Traced the early page links to short OCR replies (and, less often, a repeated question kept at the earlier page). Added `tools/page-check.mjs`,
 `page-check.yml`, `data/page-fixes.json` (797 suspect copies, 38 moves from 36 of them already on disk), the apply step in `build.js`, INV-33.
 **Verified.** 61 local booklets: 38 moves, none outside the suspect pages; 12 looked at by eye, all right; the reported examples now open on their pages.

@@ -1,7 +1,7 @@
 name: Fix early question pages
 
 # Manual: look at the suspect pages listed in data/page-fixes.json and move each question to the page that prints it (tools/page-check.mjs,
-# DECISION-72). No API and no secrets: it downloads each listed copy's PDF, renders pages with poppler and reads them with Tesseract.
+# DECISION-73). No API and no secrets: it downloads each listed copy's PDF, renders pages with poppler and reads them with Tesseract.
 # Resumable; try it with a small limit first and open a few of the "p.N -> M <url>" lines in the log.
 on:
   workflow_dispatch:

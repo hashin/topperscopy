@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Some questions the OCR read carry a page before the one that prints them: a model reply one entry short slides the later answers back
-// (DECISION-72). No API: the top of each suspect page is read with Tesseract, and where the question is not there but is on one of the next
+// (DECISION-73). No API: the top of each suspect page is read with Tesseract, and where the question is not there but is on one of the next
 // three pages, the move goes in data/page-fixes.json, which build.js applies. The source files are left alone, so the next OCR `emit` cannot
 // undo it. Needs pdftoppm and tesseract; no npm packages.
 //
@@ -16,7 +16,7 @@ import { source, download, pack, unpack, union, readLedger, writeLedger } from '
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LEDGER = path.join(ROOT, 'data', 'page-fixes.json');
-const NOTE = 'Written by tools/page-check.mjs (DECISION-72). Per source URL (no #page): check = suspect pages, seen = looked at, moves = [stored page, page that prints it, question key]; err/on = could not read.';
+const NOTE = 'Written by tools/page-check.mjs (DECISION-73). Per source URL (no #page): check = suspect pages, seen = looked at, moves = [stored page, page that prints it, question key]; err/on = could not read.';
 
 const HOLDS = 0.6;       // share of the question's words a page must print to hold it
 const BETTER = 0.25;     // and by this much more than the stored page

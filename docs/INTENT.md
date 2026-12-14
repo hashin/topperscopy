@@ -391,5 +391,5 @@ sibling's questions): Hashin chose "read cluster members too" — DECISION-50.
 
 Wants: a page link that opens that page; Practice limited to questions with a written answer, with handwriting reading as the next step. Partly done as
 DECISION-68: Drive cannot be made to jump from a URL; question-paper pages no longer count. DECISION-69: blank answer pages are found by their ink and no
-longer count either (built; the pass over all copies has not run). Still open: essay copies, and reading what was written. DECISION-72: page links that
+longer count either (built; the pass over all copies has not run). Still open: essay copies, and reading what was written. DECISION-73: page links that
 opened the page before the question are being corrected from a ledger (the pass over the suspect copies has not run).

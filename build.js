@@ -262,7 +262,7 @@ function loadSources() {
   for (const o of optionals) if (Array.isArray(o.questions)) o.questions = o.questions.filter(q => !exUrls.has((o.url || '').split('#')[0] + '#page=' + q.page));
   const links = readJson(path.join(DATA, 'link-copies.json'), { entries: [] }).entries || [];
 
-  // Questions the OCR stored before the page that prints them (tools/page-check.mjs, DECISION-72), found by source URL, stored page and
+  // Questions the OCR stored before the page that prints them (tools/page-check.mjs, DECISION-73), found by source URL, stored page and
   // qKey. After the exclude list, which names the stored page; a later re-read that changes the page leaves the entry matching nothing.
   const fixes = new Map();
   for (const [u, e] of Object.entries(readJson(path.join(DATA, 'page-fixes.json'), {})))
@@ -2401,6 +2401,12 @@ function build() {
     for (const q of P.fragments) { q.p = paper; }
     refs += P.questions.concat(P.fragments).reduce((n, q) => n + q.refs.length, 0);
   }
+  // the questions no topic was found for, for `ocr-pipeline.mjs syltext` (DECISION-72); not deployed, not committed
+  const untagged = [];
+  for (const [paper, P] of Object.entries(byPaper)) if (syl && (syl.byPaper[paper] || []).length) for (const q of P.questions) if (!q.s.length) {
+    const k = qKey(q.text); if (!(k in syl.gemini)) untagged.push([paper, k, q.text]);
+  }
+  fs.writeFileSync(path.join(DATA, 'syllabus-untagged.json'), JSON.stringify(untagged));
   console.log(`questions    ${total} distinct (+${Object.values(byPaper).reduce((n, P) => n + P.fragments.length, 0)} fragments) from ${refs} refs · ${mapped} syllabus-mapped`);
   const optCover = Object.entries(byPaper).filter(([p]) => syl && syl.min[p] && syl.min[p] !== 8 && byPaper[p].questions.length)
     .map(([p, P]) => `${p} ${Math.round(100 * P.questions.filter(q => q.s.length).length / P.questions.length)}%`);

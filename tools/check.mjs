@@ -435,7 +435,7 @@ check('INV-32', 'DECISION-69', 'A ref on a question-paper or blank page is flagg
   const app = read('assets/app.js').includes('return !r.listed;');
   return { ok: !bad.length && app && flagged > 0 && (!blank.size || seenBlank > 0), detail: bad.length ? `${bad.length} refs flagged wrongly, e.g. ${bad[0]}` : !app ? 'Practice no longer skips flagged refs' : `${flagged} refs flagged, ${seenBlank} of them on blank pages` };
 });
-check('INV-33', 'DECISION-72', 'A page fix only moves a question forward (up to 3 pages), and the built copy shows it on the new page', () => {
+check('INV-33', 'DECISION-73', 'A page fix only moves a question forward (up to 3 pages), and the built copy shows it on the new page', () => {
   const ledger = exists('data/page-fixes.json') ? JSON.parse(read('data/page-fixes.json')) : {};
   const keyOf = new Function(read('build.js').match(/function qKey\([\s\S]*?\n\}\n/)[0] + 'return qKey;')();
   const moved = exists('data/visionias-urls.json') ? JSON.parse(read('data/visionias-urls.json')) : {}, mirror = exists('data/pdf-mirror.json') ? JSON.parse(read('data/pdf-mirror.json')) : {};
