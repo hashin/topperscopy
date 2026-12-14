@@ -1859,3 +1859,7 @@ my entries became DECISION-68/69 and INV-32.
 Rebased again after #82–#84: Practice now picks from `data/practice-<paper>.json`, so flagged refs are left out when that file is written (not in the app,
 whose `row` belongs to the first ref's file), and INV-31 compares it with the shard's answering refs. Verified: 53/53; the tool test as above; in a local preview a
 GS4 question whose first copy is flagged shows its own text and its 13 answering toppers of 34, no console errors.
+
+## 2026-12-14 — First blank-page run on GitHub; limit lowered (DECISION-69 amended)
+**Did.** Ran `blank-pages.yml` with limit 25: 283 pages read, 7 flagged, 4 copies unreadable (two VisionIAS 403, two "not a PDF"). Looked at all 7: 4 blank, 2 with only
+the given data copied, 1 with a started answer (all three in one Mathematics booklet). Lowered `BLANK_AT_MOST` from 0.012 to 0.001 and took those three off the ledger.

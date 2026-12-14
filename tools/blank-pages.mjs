@@ -18,9 +18,9 @@ const LEDGER = path.join(ROOT, 'data', 'blank-pages.json');
 const NOTE = 'Written by tools/blank-pages.mjs (DECISION-69). Per copy URL: seen = question pages looked at, blank = those with nothing written under the question; err/on = could not read.';
 
 const DPI = 50;
-// Share of dark pixels between 35 % and 93 % of the page height, ruled lines removed. On 398 hand-labelled question pages of 21 booklets the
-// highest unanswered one read 0.008 and the lowest written one 0.022.
-export const BLANK_AT_MOST = 0.012;
+// Share of dark pixels between 35 % and 93 % of the page height, ruled lines removed. Low on purpose: a wrong flag hides a real answer, a miss
+// only leaves the page as it was. 0.012 flagged three Mathematics pages with a line or a small working on them (0.0014-0.0031, DECISION-69).
+export const BLANK_AT_MOST = 0.001;
 // A blank answer page still shows its printed question (0.011 or more over the whole page on the 23 sample blanks). Under this the page
 // came out white, which is a render that failed, not a blank answer.
 const RENDERED_AT_LEAST = 0.002;

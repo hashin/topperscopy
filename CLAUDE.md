@@ -249,8 +249,8 @@ whole; there is no per-transcript scraping in this repo. See DECISION-19.
 
 ## Open items
 
-- **Blank-page backfill (2026-12-14, DECISION-69):** only the 21 sample booklets are in `data/blank-pages.json`. The rest (~8,200 copies, ~128,000 question pages)
-  waits for `blank-pages.yml`; try a limited manual run and open some flagged pages by eye first. Essay copies need the answer's start page found first.
+- **Blank-page backfill (2026-12-14, DECISION-69):** only the 21 sample booklets and a 25-copy trial are in `data/blank-pages.json` (the trial cut the limit to 0.1 %, DECISION-69). The rest (~8,200 copies, ~128,000 question pages)
+  waits for `blank-pages.yml`; try another limited manual run and open some flagged pages by eye first. Essay copies need the answer's start page found first.
 
 - **Performance (2026-12-14):** audit in `docs/PERF-AUDIT-2026-12-14.md`, work plan in `docs/PERF-PLAN-2026-12.md`. R0–R4 are specified to the line,
   with tests; R5–R11 are briefs to spec before coding. Read the plan's §0 before any browser run against the live site: GA4 counts it unless blocked.

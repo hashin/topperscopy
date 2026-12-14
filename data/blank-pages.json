@@ -1,6 +1,6 @@
 {
 "_note":"Written by tools/blank-pages.mjs (DECISION-69). Per copy URL: seen = question pages looked at, blank = those with nothing written under the question; err/on = could not read.",
-"http://successclap.in/wp-content/uploads/Avinash-AIR-540-FLT1-SuccessClap.pdf":{"seen":"2-3,5,13-15,17,19,21-22,24,38","blank":[2,13,21]},
+"http://successclap.in/wp-content/uploads/Avinash-AIR-540-FLT1-SuccessClap.pdf":{"seen":"2-3,5,13-15,17,19,21-22,24,38"},
 "https://academy.forumias.com/optional-test-series/slider%20Image/ADITYA-ACHARYA.pdf":{"seen":"2-3,5,7,9,11,19,21,23,26,29,32,35,44,47,50"},
 "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/AAKRITI_AIR%20_93_2025/Test%2012,%20GS%20Sectional.pdf":{"seen":"2,4,6,8,10,12,14,16,22,26"},
 "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/KIRAN_KAMATE_AIR%20_53_2025/Test%205,%20PSIR%20Crash%20Course.pdf":{"seen":"5,7,9,11,15,19,22,25,32,35,39,42,45,47,49,51,53,55,59,62,65,69,72,75,79,82","blank":[15,19,22,25,32,65,69,72]},

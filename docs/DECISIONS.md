@@ -2502,12 +2502,17 @@ low dpi and measure ink — no API; threshold untested. (b) Essays and typed pap
 ## DECISION-69 — A blank answer page is found by its ink, and Practice does not count it
 *2026-12-14 · accepted · cites INTENT-26; closes the gap DECISION-68 left*
 **Decision.** `tools/blank-pages.mjs` renders each page a question is anchored to at 50 dpi, binarises it against the local paper shade, removes long ruled lines,
-and measures dark pixels between 35 % and 93 % of the height. At most 1.2 % is blank. Results go to `data/blank-pages.json` (committed; one line per copy);
+and measures dark pixels between 35 % and 93 % of the height. At most 0.1 % is blank (1.2 % until the first run on GitHub, see **Amended**). Results go to `data/blank-pages.json` (committed; one line per copy);
 `build.js` gives those refs the same third element `1` as question-paper refs, so Practice and the PYQ answers skip them and `app.js` does not change.
 DECISION-68's count rule stays: a printed question paper is full of ink, so this measure cannot replace it. `blank-pages.yml` runs the tool, off until a variable is set.
 **Measured.** 21 GS and optional booklets, labelled by eye before looking at the numbers: 394 question pages. All 23 with no answer at all were flagged, none of the
 others. Highest flagged ink 0.008, lowest written 0.022. 12 pages that are a full printed case study, answered on a later page, read as written (right for that question).
 The threshold was chosen on the same sample, so these numbers are optimistic.
+**Amended 2026-12-14, after a 25-copy run on GitHub.** It flagged 7 pages; by eye, 4 are blank, 2 only copy out the question's given data (0.0014, 0.0025) and 1
+holds a started answer, a diagram and two equations (0.0031). The last three are one Mathematics booklet, a subject the sample did not have. The limit went from
+1.2 % to 0.1 % and those three were taken off the ledger. At 0.1 % no page seen with writing on it is flagged, and 22 of the 27 pages seen truly blank are: the other
+5 (ink or show-through, up to 0.8 %) would now be missed. Ledger entries already made for them stay, having been checked by eye. Skipping Mathematics was
+rejected: a short answer in any subject would still have been called blank. The new limit is fitted to few pages.
 **Guards.** A page almost white all over (< 0.2 % of the whole page; a sample blank shows ≥ 1.1 %, its printed question) is a failed render, not a blank answer.
 A page that will not render is never flagged.
 **Not caught / limits.** An unanswered printed case-study page always reads written. A blank page struck through with a diagonal line or carrying a heavy watermark can read
