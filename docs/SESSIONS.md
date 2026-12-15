@@ -1948,3 +1948,9 @@ The real `gemini` command against a mock replaying the cached replies of 4 bookl
 ## 2026-12-15 — syltext skipped questions that had changed paper
 **Found.** The run after the split-test merge asked 342 of 1,621: 289 tagged, 53 no topic; 1,279 were skipped on a bare `[]`, 484 of them since moved to another paper.
 Spot-check of 24 tags: 18 good, 5 loose or forced (GS1 society questions in mixed tests), 1 wrong. **Did** (branch `syltext-bare`). A bare `[]` no longer counts as asked.
+
+## 2026-12-15 — R2 releases run; fresh Archive captures for files that do not match (DECISION-75)
+**Asked.** "Run the release" (twice), then "set up fresh snapshots for the 57 and 20". **Did** (branch `wayback-resave`). Releases freed 1,233 + 404 files: 45.70 → 23.01 GB.
+`release` now marks a mismatch (`nomatch`), `wayback-save.mjs` captures it again first, twice at most.
+**Verified.** 16 released files open on the Archive; all 91 logged-but-unreleased files are byte-identical at the publisher; both scripts run end to end against a mock R2 + Archive
+(marking, order, one save per verdict, the cap, nothing deleted without a match, `--dry` writes nothing). **Not verified.** A fresh capture on the real Archive.

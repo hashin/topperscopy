@@ -2655,3 +2655,17 @@ Filing each question on its own, rather than the whole copy, would fix the rest;
 
 *Amendment to DECISION-72, 2026-12-15 (old "no topic" answers).* `syltext` no longer counts a bare `[]` as asked. Those answers do not name a paper, and 484 of the 1,279
 still in use belonged to questions that have since moved to another GS paper (DECISION-74). All 1,279 are asked once more and get a `none:<paper>` marker or a topic.
+
+## DECISION-75 — A file the Archive holds wrongly gets up to two fresh captures (extends DECISION-36, 47 and 70)
+
+**Context.** After two releases on 2026-12-15, 77 files stayed in R2 although the ledger called them saved: 57 whose Archive captures have other bytes, 20 with
+no capture in the index. All the publishers' live files were downloaded and hashed: each is byte-identical to ours. 40 of the 77 have only captures from before
+November, 32 of those cut off near 5 MB; Save Page Now answered "already saved" because we send `if_not_archived_within` = one year, so it never captured them again.
+
+**Decision.** `release` writes `nomatch` (the number of fresh saves it has judged) on a manifest entry that fails the hash match. `wayback-save.mjs` puts those files first
+and asks without `if_not_archived_within`; a success adds 1 to the ledger's `fresh`. One verdict asks for one capture, two at most per file. A capture we made
+ourselves is judged only after 3 days, because the index lags. Deletion is unchanged: only identical bytes release a file.
+
+**Known limit.** Some files already have a capture from November or December that differs (mostly vishnuias.com); a fresh one may differ again, and after two they stay in R2.
+
+**Rejected.** Dropping `if_not_archived_within` for everything: it would spend the Archive's daily bandwidth on files it already holds correctly.

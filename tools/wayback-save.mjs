@@ -20,6 +20,7 @@ const LEDGER = process.env.WAYBACK_LEDGER || 'data/wayback.json';
 const BASE = process.env.WAYBACK_BASE || 'https://web.archive.org';
 const SKIP_HOSTS = ['cdn.visionias.in'];      // 403 to everyone — nothing to snapshot (DECISION-30)
 const RETRY_DAYS = 7;
+const MAX_FRESH = 2;                          // fresh captures asked for one file before giving up (DECISION-75)
 const args = process.argv.slice(2);
 const num = f => +(args[args.indexOf(f) + 1] || 0) || 0;
 const limit = num('--limit') || Infinity;
@@ -56,15 +57,20 @@ const tierOf = (u, h) => {
   if (KEEP_HOSTS.includes(h) || st === 'skip' || st === 'gone' || st === 'dead') return 2;
   return st === 'ok' ? 0 : 1;
 };
-const tiers = [{}, {}, {}];
+// Saved, but release found no capture with our file's bytes (an old one cut off at ~5 MB, or one that never reached the index): `nomatch` in the manifest
+// counts the fresh saves that verdict saw. Equal to the ledger's count = not acted on yet. These go first, and ask for a new capture (DECISION-75).
+const stale = u => mirror[u]?.status === 'ok' && mirror[u].nomatch !== undefined;
+const resave = u => stale(u) && mirror[u].nomatch === (ledger[u].fresh || 0) && mirror[u].nomatch < MAX_FRESH;
+const tiers = [{}, {}, {}, {}];
 let saved = 0;
 for (const t of Object.values(copies.toppers)) for (const c of t.copies) {
   const u = c[2].split('#')[0];
   let h; try { h = new URL(u).host; } catch { continue; }
   if (SKIP_HOSTS.includes(h)) continue;
-  if (ledger[u]?.ok) { saved++; continue; }
+  const again = ledger[u]?.ok && resave(u);
+  if (ledger[u]?.ok && !again) { saved++; continue; }
   if (recentFail(ledger[u])) continue;
-  const by = tiers[tierOf(u, h)];
+  const by = tiers[again ? 0 : 1 + tierOf(u, h)];
   (by[h] = by[h] || new Set()).add(u);
 }
 // Within a tier, round-robin over hosts so a limited run covers all of them, and no host is hit back to back.
@@ -75,7 +81,7 @@ for (const by of tiers) {
     for (const l of lists) if (i < l.length && todo.length < limit) todo.push(l[i]);
   sizes.push(todo.length - before);
 }
-console.log(`${saved} already saved, ${todo.length} URLs to try${keyed ? '' : ' (anonymous endpoint)'} — in R2 and releasable ${sizes[0]}, other ${sizes[1]}, frees nothing ${sizes[2]}`);
+console.log(`${saved} already saved, ${todo.length} URLs to try${keyed ? '' : ' (anonymous endpoint)'} — fresh capture needed ${sizes[0]}, in R2 and releasable ${sizes[1]}, other ${sizes[2]}, frees nothing ${sizes[3]}`);
 
 async function snapshot(u) {
   const t0 = Date.now();
@@ -84,7 +90,8 @@ async function snapshot(u) {
     const auth = { Authorization: `LOW ${process.env.IA_ACCESS}:${process.env.IA_SECRET}`, Accept: 'application/json' };
     const r = await fetch(BASE + '/save', {
       method: 'POST', signal: sig, headers: { ...auth, 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ url: u, if_not_archived_within: '31536000', skip_first_archive: '1' }),
+      // without if_not_archived_within the Archive captures again even though it holds a (bad) capture from the last year
+      body: new URLSearchParams({ url: u, ...(stale(u) ? {} : { if_not_archived_within: '31536000' }), skip_first_archive: '1' }),
     });
     const j = await r.json().catch(() => ({}));
     if (!j.job_id) return { ok: false, err: j.message || 'HTTP ' + r.status };
@@ -134,7 +141,8 @@ async function worker() {
     const u = todo[i++];
     const r = await attempt(u);
     if (r.skipLedger) { console.log(`archive.org: ${r.err} — stopping; the next run carries on`); break; }
-    ledger[u] = { ...r, at: new Date().toISOString().slice(0, 10) };
+    const fresh = (ledger[u]?.fresh || 0) + (r.ok && stale(u) ? 1 : 0);
+    ledger[u] = { ...r, ...(fresh ? { fresh } : {}), at: new Date().toISOString().slice(0, 10) };
     tried.push(u);
     if (++done % 10 === 0) { save(); console.log(`${done}/${todo.length}`); }
     await sleep(GAP);                             // stay well under IA's per-IP rate limit
