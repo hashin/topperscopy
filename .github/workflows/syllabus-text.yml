@@ -1,9 +1,11 @@
-name: Syllabus topics for untagged questions
+name: GS paper and syllabus topic, by question text
 
 # DECISION-72: ask Gemini, by question text alone (no images), for the syllabus topic of every question that keyword scoring could not
 # place and that has no topic from its OCR read (DECISION-71). ~12,700 questions at 60 a request ≈ 215 requests, about one day of the
 # Flash-Lite free quota. It shares that quota with the nightly OCR, so it runs only by hand, and in the OCR's concurrency group so the two
 # never run at once. Resumable: answers are merged into data/syllabus-gemini.json after every request; a re-run asks only what is left.
+# First `qpaper` (DECISION-76): the GS paper of each question its copy does not settle (data/question-papers.json). The rebuild then files
+# the questions there, and `syltext` asks for the topics still missing.
 on:
   workflow_dispatch:
     inputs:
@@ -45,6 +47,8 @@ jobs:
         run: |
           args="--minutes 300 --models ${{ github.event.inputs.models }}"
           [ -n "$LIMIT" ] && [ "$LIMIT" != "0" ] && args="$args --limit $LIMIT"
+          node ocr-pipeline.mjs qpaper $args
+          MIRROR=off node build.js
           node ocr-pipeline.mjs syltext $args
 
       - name: Commit and deploy
@@ -55,8 +59,8 @@ jobs:
           git checkout index.html          # the build rewrote its marker blocks
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -f data/syllabus-gemini.json ]; then git add data/syllabus-gemini.json; fi
-          if git diff --cached --quiet; then echo "no new topics"; exit 0; fi
+          for f in data/syllabus-gemini.json data/question-papers.json; do if [ -f $f ]; then git add $f; fi; done
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "syllabus: $(node -e "const g=require('./data/syllabus-gemini.json');delete g._note;const v=Object.values(g);console.log(v.filter(x=>x.length).length+' tagged, '+v.filter(x=>!x.length).length+' no topic')")"
           git pull --rebase --autostash
           git push

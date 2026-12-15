@@ -2669,3 +2669,24 @@ ourselves is judged only after 3 days, because the index lags. Deletion is uncha
 **Known limit.** Some files already have a capture from November or December that differs (mostly vishnuias.com); a fresh one may differ again, and after two they stay in R2.
 
 **Rejected.** Dropping `if_not_archived_within` for everything: it would spend the Archive's daily bandwidth on files it already holds correctly.
+
+## DECISION-76 — A GS question is filed by what it asks, not by its copy
+
+*2026-12-15 · accepted · Hashin: "give each question its own paper" · completes DECISION-74*
+
+Some booklets mix GS papers, and VisionIAS does not say which paper 1,890 of its booklets are, so one label per copy left questions in the wrong paper (a BRICS question under GS3,
+"joint family" under GS2) and Gemini was forced to the nearest topic there. Now `movePapers()` in `build.js` may file a question under another GS paper than its copy's. The copy keeps
+one label (chips, cards and marks read it), and the source files are untouched. A question moves only on evidence about that question:
+1. **Gemini.** `data/question-papers.json`, written by `ocr-pipeline.mjs qpaper`: the model sees the topics of all four GS papers and the paper the question is filed under, and
+   picks one topic. Asked only about questions found solely in booklets without a stated paper, and questions marked `none:<paper>`. NONE keeps the copy's paper. `syllabus-text.yml` runs it before `syltext`.
+2. **Twin**, until Gemini is asked. Every copy holding it names no paper, and the same question (`qKey()`) sits under exactly one other paper in copies that do name one. 56 questions
+   today, all read by eye: about 50 right; the wrong ones ("volcanic winter" to GS3) come from named tests that mix papers themselves, which is why Gemini outranks a twin.
+
+Found on the way: four UnlockIAS copies labelled GS1 are re-uploads of VisionIAS tests 1326, 1068, 1524 and 876 (every question matches); relabelled GS3 as DECISION-74 does.
+
+Moved questions are deduped again in their new paper, so they merge with their twins. Their old page URL redirects. A row in `data/cu/` names the question's paper when it is not the
+copy's, and the card says "a GS2 question". A paper chip filters a text search by the question's paper, and a name search by the copy's.
+**Rejected.** *Keywords as the judge*: on copies whose publisher names the paper, the plain rule (another paper scores twice as high) would have moved 707 of 10,967 questions, and even
+the strict one (no topic fits + another paper's keywords) sent "Vienna Convention" to GS4. *Asking about every question*: a publisher's own label beats a model's guess.
+**Limits.** Fragments stay with their copy. Essay, Other and optional questions never move. The dataset export still lists a question under its copy's paper.
+**Enforced by.** INV-34; INV-28 (the `data/cu/` rows), INV-32 (a question-paper page is counted over all papers).

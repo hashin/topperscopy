@@ -1217,32 +1217,17 @@ const cmd = process.argv[2];
 const args = process.argv.slice(3);
 const getArg = k => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : undefined; };
 
-if (cmd === 'syltext') {
-  // DECISION-72: the questions read before DECISION-71 carry no topic tag. build.js lists those keyword scoring could not place
-  // (data/syllabus-untagged.json, [[paper, qKey, text]]); this asks Gemini for their topic by text alone, many to a request,
-  // no images, and merges the answers into data/syllabus-gemini.json after every request (a run stopped by quota resumes).
+// Many question texts to a request, one short answer each (syltext, qpaper). batches: [{ p, xs:[[paper, qKey, text]] }]; onAnswer gets a
+// batch and its answers after every request, so a run stopped by quota keeps what it has.
+async function askTexts(batches, promptOf, onAnswer) {
   const KEY = process.env.GEMINI_API_KEY;
   if (!KEY) { console.error('GEMINI_API_KEY not set'); process.exit(1); }
-  const per = +(getArg('batch') || 60), limit = +(getArg('limit') || Infinity), until = Date.now() + 60000 * +(getArg('minutes') || 300);
+  const until = Date.now() + 60000 * +(getArg('minutes') || 300);
   const models = (getArg('models') || 'gemini-3.1-flash-lite,gemini-3.5-flash-lite').split(',').map(n => modelPacer(n.trim()));
-  let list; try { list = JSON.parse(fs.readFileSync(path.join(DATA, 'syllabus-untagged.json'), 'utf8')); } catch { console.error('run node build.js first (it writes data/syllabus-untagged.json)'); process.exit(1); }
-  let had = {}; try { had = JSON.parse(fs.readFileSync(path.join(DATA, 'syllabus-gemini.json'), 'utf8')); } catch {}
-  // asked for this paper: an id of its list, or its none marker. A bare [] (before 2026-12-14) does not say which paper it was
-  // asked for, and the copy may have moved since (DECISION-74), so it does not count.
-  const wasAsked = (p, k) => (had[k] || []).some(x => x === 'none:' + p || SYLLABUS[p].some(n => n.id === x));
-  const left = list.filter(([p, k]) => SYLLABUS[p] && SYLLABUS[p].length && !wasAsked(p, k)), todo = left.slice(0, limit);
-  const byP = new Map();
-  for (const x of todo) (byP.get(x[0]) || byP.set(x[0], []).get(x[0])).push(x);
-  const batches = [];
-  for (const [p, xs] of byP) for (let i = 0; i < xs.length; i += per) batches.push({ p, xs: xs.slice(i, i + per) });
-  console.log(`syltext: ${left.length} untagged question(s) left; asking ${todo.length} in ${batches.length} request(s)`);
-  let tagged = 0, none = 0, asked = 0, failed = 0;
+  let failed = 0, asked = 0;
   for (const b of batches) {
     if (Date.now() > until) { console.log('out of time — the rest next run'); break; }
-    const ids = new Set(SYLLABUS[b.p].map(n => n.id));
-    const prompt = 'Each numbered line below is a UPSC Mains ' + b.p + ' question. For each, give the id of the ONE syllabus topic it fits best, from this list: ' +
-      SYLLABUS[b.p].map(n => n.id + ' = ' + n.t).join('; ') + '. If none fits, use exactly NONE. ' +
-      'Output ONLY a raw JSON array of strings, one id per question, in order (' + b.xs.length + ' entries). No markdown, no commentary.\n\n' +
+    const prompt = promptOf(b) + 'Output ONLY a raw JSON array of strings, one id per question, in order (' + b.xs.length + ' entries). No markdown, no commentary.\n\n' +
       b.xs.map((x, i) => (i + 1) + '. ' + x[2].replace(/\s+/g, ' ').slice(0, 600)).join('\n');
     let res = null;
     for (let attempt = 0; attempt < 8 && !res; attempt++) {
@@ -1260,12 +1245,68 @@ if (cmd === 'syltext') {
     }
     if (!models.some(m => !m.dead)) { console.log('every model\'s daily quota is spent — the rest next run'); break; }
     if (!res) { failed += b.xs.length; continue; }
-    const tags = {};
-    b.xs.forEach((x, i) => { const id = String(res[i] || '').trim(); if (ids.has(id)) { tags[x[1]] = [id]; tagged++; } else { tags[x[1]] = ['none:' + b.p]; none++; } });
-    mergeSylGemini(tags); asked++;
-    if (asked % 20 === 0) console.log(`  ${asked}/${batches.length} requests · ${tagged} tagged · ${none} no topic`);
+    onAnswer(b, res.map(x => String(x || '').trim())); asked++;
+    if (asked % 20 === 0) console.log(`  ${asked}/${batches.length} requests`);
   }
+  return failed;
+}
+const batchesOf = (list, per) => {
+  const byP = new Map(), out = [];
+  for (const x of list) (byP.get(x[0]) || byP.set(x[0], []).get(x[0])).push(x);
+  for (const [p, xs] of byP) for (let i = 0; i < xs.length; i += per) out.push({ p, xs: xs.slice(i, i + per) });
+  return out;
+};
+const topicList = p => SYLLABUS[p].map(n => n.id + ' = ' + n.t).join('; ');
+function readAskList(f) {
+  try { return JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')); } catch { console.error('run node build.js first (it writes data/' + f + ')'); process.exit(1); }
+}
+
+if (cmd === 'syltext') {
+  // DECISION-72: the questions read before DECISION-71 carry no topic tag. build.js lists those keyword scoring could not place
+  // (data/syllabus-untagged.json, [[paper, qKey, text]]); this asks Gemini for their topic by text alone, many to a request,
+  // no images, and merges the answers into data/syllabus-gemini.json after every request (a run stopped by quota resumes).
+  const per = +(getArg('batch') || 60), limit = +(getArg('limit') || Infinity), list = readAskList('syllabus-untagged.json');
+  let had = {}; try { had = JSON.parse(fs.readFileSync(path.join(DATA, 'syllabus-gemini.json'), 'utf8')); } catch {}
+  // asked for this paper: an id of its list, or its none marker. A bare [] (before 2026-12-14) does not say which paper it was
+  // asked for, and the copy may have moved since (DECISION-74), so it does not count.
+  const wasAsked = (p, k) => (had[k] || []).some(x => x === 'none:' + p || SYLLABUS[p].some(n => n.id === x));
+  const left = list.filter(([p, k]) => SYLLABUS[p] && SYLLABUS[p].length && !wasAsked(p, k)), batches = batchesOf(left.slice(0, limit), per);
+  console.log(`syltext: ${left.length} untagged question(s) left; asking ${Math.min(left.length, limit)} in ${batches.length} request(s)`);
+  let tagged = 0, none = 0;
+  const failed = await askTexts(batches, b => 'Each numbered line below is a UPSC Mains ' + b.p + ' question. For each, give the id of the ONE syllabus topic it fits best, from this list: ' +
+    topicList(b.p) + '. If none fits, use exactly NONE. ', (b, res) => {
+    const ids = new Set(SYLLABUS[b.p].map(n => n.id)), tags = {};
+    b.xs.forEach((x, i) => { if (ids.has(res[i])) { tags[x[1]] = [res[i]]; tagged++; } else { tags[x[1]] = ['none:' + b.p]; none++; } });
+    mergeSylGemini(tags);
+  });
   console.log(`syltext done: ${tagged} tagged, ${none} no topic, ${failed} not answered (asked again next run)`);
+  process.exit(0);
+}
+
+if (cmd === 'qpaper') {
+  // DECISION-76: which GS paper a question belongs to, for the questions build.js cannot tell (data/question-papers-ask.json): those only
+  // in booklets whose publisher names no paper, and those no topic of their copy's paper fits. The answer is a topic of any GS paper;
+  // its paper goes to data/question-papers.json, the topic to data/syllabus-gemini.json. NONE keeps the copy's paper.
+  const GS = ['GS1', 'GS2', 'GS3', 'GS4'], file = path.join(DATA, 'question-papers.json');
+  const per = +(getArg('batch') || 60), limit = +(getArg('limit') || Infinity), list = readAskList('question-papers-ask.json');
+  const batches = batchesOf(list.slice(0, limit), per);
+  console.log(`qpaper: ${list.length} question(s) to place; asking ${Math.min(list.length, limit)} in ${batches.length} request(s)`);
+  let same = 0, moved = 0, none = 0;
+  const failed = await askTexts(batches, b => 'Each numbered line below is a question from a UPSC Mains General Studies test. Decide which GS paper UPSC would set it in, then give the id of the ONE topic of that paper it fits best. The topics: ' +
+    GS.map(p => p + ': ' + topicList(p)).join('. ') + '. These questions are filed under ' + b.p + ' now, which may be wrong: keep a ' + b.p + ' topic when one covers the question squarely, and do not force one when a topic of another paper fits better. ' +
+    'GS4 is only for ethics, values and ethical case studies. If it is not a question or fits no topic, use exactly NONE. ', (b, res) => {
+    const tags = {}; let all = {}; try { all = JSON.parse(fs.readFileSync(file, 'utf8')); } catch {}
+    delete all._note;
+    b.xs.forEach((x, i) => {
+      const to = GS.find(p => SYLLABUS[p].some(n => n.id === res[i]));
+      all[x[1]] = to || b.p;
+      if (to) { tags[x[1]] = [res[i]]; to === b.p ? same++ : moved++; } else none++;
+    });
+    const note = 'The GS paper of a question whose copy does not settle it, keyed by build.js qKey(); written by ocr-pipeline.mjs qpaper, read by build.js movePapers() (DECISION-76). A value may be corrected by hand: a question with an entry is not asked again.';
+    fs.writeFileSync(file, JSON.stringify(Object.fromEntries([['_note', note], ...Object.keys(all).sort().map(k => [k, all[k]])]), null, 0).replace(/","/g, '",\n"') + '\n');
+    mergeSylGemini(tags);
+  });
+  console.log(`qpaper done: ${same} keep their paper, ${moved} move, ${none} fit no topic (kept), ${failed} not answered (asked again next run)`);
   process.exit(0);
 }
 
@@ -2846,5 +2887,6 @@ console.error(`usage: node ocr-pipeline.mjs <command> [options]
   gaps  [--out FILE]            every OCR-dependent copy whose read is incomplete, and why → ocr-gaps.json (docs/OCR-GAPS.md)
   redo  --below N [--paper GS4] queue low-yield booklets for a re-OCR (or --source X / --urls / --list / --gaps R / --clear)
   status                        progress + remaining work
-  syltext [--batch 60 --limit N --minutes N --models a,b]   syllabus topic for untagged questions, text only (needs build.js first)`);
+  syltext [--batch 60 --limit N --minutes N --models a,b]   syllabus topic for untagged questions, text only (needs build.js first)
+  qpaper  [--batch 60 --limit N --minutes N --models a,b]   the GS paper of questions their copy does not settle, text only (needs build.js first)`);
 process.exit(1);

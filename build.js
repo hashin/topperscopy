@@ -408,6 +408,7 @@ function buildCopies({ rows, optionals, links, was = new Map() }) {
     // OCR rows carry none. Kept as `sa`/`sy`, a fallback only — they never replace an AIR the person already has (DECISION-45).
     const s = searchable.get(base);
     if (s) {
+      s.unsep = /not separated/.test(e.note || '');           // the publisher does not say which GS paper this is (DECISION-76)
       if (s.t === e.topper) {
         if (e.air >= 1 && e.air <= 1100) s.sa = e.air;          // a few VisionIAS entries carry the file number (4513) as the AIR
         if (e.year >= 2013 && e.year <= 2030) s.sy = e.year;
@@ -528,12 +529,13 @@ function dedupe(rows) {
     const bk = n.slice(0, 60);
     let b = buckets.get(bk); if (!b) buckets.set(bk, b = new Map());
     let e = b.get(n);
-    if (!e) b.set(n, e = { n, text: r.text, refs: [], m: '', w: '', yrs: new Set() });
+    if (!e) b.set(n, e = { n, text: r.text, refs: [], m: '', w: '', yrs: new Set(), rows: [] });
     if (r.text.length > e.text.length) e.text = r.text;   // longest raw spelling of the same normalised text
     if (r.m && !e.m) e.m = r.m;
     if (r.w && !e.w) e.w = r.w;
     if (r.year) e.yrs.add(r.year);
     e.refs.push([r.url, r.page || 0]);
+    e.rows.push(r);
   }
   const out = [];
   for (const b of buckets.values()) {
@@ -542,6 +544,7 @@ function dedupe(rows) {
       const host = kept.find(k => { const at = k.n.indexOf(e.n); return at >= 0 && !continuesWithAnotherQuestion(k.n.slice(at + e.n.length)); });
       if (!host) { kept.push(e); continue; }
       host.refs.push(...e.refs);
+      host.rows.push(...e.rows);
       if (e.m && !host.m) host.m = e.m;
       if (e.w && !host.w) host.w = e.w;
       e.yrs.forEach(y => host.yrs.add(y));
@@ -613,6 +616,7 @@ function mergeNearDuplicates(list) {   // list: dedupe() output, most-answered f
       continue;
     }
     host.refs.push(...e.refs);
+    host.rows.push(...e.rows);
     host.aka.push(e.text);
     if (e.m && !host.m) host.m = e.m;
     if (e.w && !host.w) host.w = e.w;
@@ -623,8 +627,8 @@ function mergeNearDuplicates(list) {   // list: dedupe() output, most-answered f
 }
 
 // -> { <paper>: { questions: [...], fragments: [...] } } for every paper/subject with text
-function dedupeAll(copies, blank) {
-  const byPaper = {};
+function dedupeAll(copies, blank, paperTags) {
+  const byPaper = {}, merge = P => mergeNearDuplicates(dedupe(P.questions));
   for (const c of copies) {
     if (!c.q.length) continue;
     const P = byPaper[c.p] || (byPaper[c.p] = { questions: [], fragments: [] });
@@ -632,20 +636,62 @@ function dedupeAll(copies, blank) {
       (isStandalone(text, c.p) ? P.questions : P.fragments).push({ text, url: c.u, page, m, w, year: c.y });
     }
   }
-  for (const p of Object.keys(byPaper)) {
-    byPaper[p] = { questions: mergeNearDuplicates(dedupe(byPaper[p].questions)), fragments: dedupe(byPaper[p].fragments) };
-    markUnanswered(p, byPaper[p].questions, blank);
+  const out = {};
+  for (const p of Object.keys(byPaper)) out[p] = { questions: merge(byPaper[p]), fragments: dedupe(byPaper[p].fragments) };
+  for (const p of movePapers(copies, byPaper, out, paperTags)) out[p].questions = merge(byPaper[p]);
+  for (const P of Object.values(out)) for (const q of P.questions.concat(P.fragments)) {
+    const was = new Map(q.rows.filter(r => r.was).map(r => [r.was.join('|'), r.was]));
+    if (was.size) q.was = [...was.values()];   // [old paper, old wording]: its page there redirects (writeQuestionAliases)
+    delete q.rows;
   }
-  return byPaper;
+  markUnanswered(out, blank);
+  return out;
+}
+
+// A question is filed by what it asks, not by its copy (DECISION-76): one booklet can mix GS papers, and VisionIAS does not say which paper
+// 1,890 of its booklets are. A copy keeps one label; a question leaves its copy's paper only on evidence about that question:
+// 1. the paper Gemini chose for it (data/question-papers.json, `ocr-pipeline.mjs qpaper`), asked only about the questions in `ask` below;
+// 2. until it is asked: every copy holding it is one whose publisher names no paper, and a copy that names one has it under one other paper.
+// Keywords do not decide: on copies with a known paper they would have moved 1 question in 15. Fragments stay with their copy.
+const GS_PAPERS = ['GS1', 'GS2', 'GS3', 'GS4'];
+function movePapers(copies, rowsOf, merged, { chosen, gemini }) {
+  const unsep = new Set(copies.filter(c => c.unsep).map(c => c.u)), changed = new Set(), ask = [];
+  const keysOf = q => [q.text].concat(q.aka).map(qKey), n = { twin: 0, chosen: 0 };
+  const named = new Map();   // qKey -> the papers it has in copies whose publisher names the paper
+  for (const p of GS_PAPERS) for (const q of (merged[p] || { questions: [] }).questions)
+    if (q.refs.some(r => !unsep.has(r[0]))) for (const k of keysOf(q)) (named.get(k) || named.set(k, new Set()).get(k)).add(p);
+  for (const p of GS_PAPERS) for (const q of (merged[p] || { questions: [] }).questions) {
+    const keys = keysOf(q), only = q.refs.every(r => unsep.has(r[0]));
+    const key = keys.find(k => chosen[k]);
+    let to = key && chosen[key];
+    if (to) { if (to !== p) n.chosen++; } else {
+      const twins = only ? new Set(keys.flatMap(k => [...(named.get(k) || [])])) : new Set();
+      if (twins.size === 1) to = [...twins][0];
+      if (to && to !== p) n.twin++;
+      if ((only && p !== 'GS4') || keys.some(k => (gemini[k] || []).includes('none:' + p))) ask.push([p, keys[0], q.text]);
+    }
+    if (!to || to === p || GS_PAPERS.indexOf(to) < 0) continue;
+    const go = new Set(q.rows);
+    for (const r of go) r.was = [p, q.text];
+    rowsOf[p].questions = rowsOf[p].questions.filter(r => !go.has(r));
+    if (!rowsOf[to]) { rowsOf[to] = { questions: [], fragments: [] }; merged[to] = { questions: [], fragments: [] }; }
+    rowsOf[to].questions.push(...go);
+    changed.add(p).add(to);
+  }
+  fs.writeFileSync(path.join(DATA, 'question-papers-ask.json'), JSON.stringify(ask));   // what `qpaper` asks next; not committed, not deployed
+  console.log(`papers       ${n.twin + n.chosen} questions filed under another paper than their copy (${n.twin} by a twin, ${n.chosen} by Gemini) · ${ask.length} to ask`);
+  return changed;
 }
 
 // A ref that is not an answer gets a third element, 1: Practice does not count it. Either its page holds several of one copy's
 // questions, so it is the question paper (an essay answer has one topic at its head; a GS page may carry two sub-parts; DECISION-68),
 // or nothing is written on it (DECISION-69).
-function markUnanswered(paper, questions, blank) {
-  const limit = paper === 'Essay' ? 2 : 3, on = new Map(), key = r => r[0] + '|' + r[1];
-  for (const q of questions) for (const r of new Set(q.refs.map(key))) on.set(r, (on.get(r) || 0) + 1);
-  for (const q of questions) for (const r of q.refs) if (r[1] && (on.get(key(r)) >= limit || blank.has(key(r)))) r[2] = 1;
+// Counted over every paper: one page's questions may be filed under different ones (DECISION-76).
+function markUnanswered(byPaper, blank) {
+  const on = new Map(), key = r => r[0] + '|' + r[1], all = Object.entries(byPaper);
+  for (const [, P] of all) for (const q of P.questions) for (const r of new Set(q.refs.map(key))) on.set(r, (on.get(r) || 0) + 1);
+  for (const [paper, P] of all) for (const q of P.questions) for (const r of q.refs)
+    if (r[1] && (on.get(key(r)) >= (paper === 'Essay' ? 2 : 3) || blank.has(key(r)))) r[2] = 1;
 }
 
 /* ======================================================================
@@ -778,7 +824,7 @@ function copyId(u) {
   for (let i = 0; i < u.length; i++) { const c = u.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = (Math.imul(b, 33) ^ c) >>> 0; }
   return ((a >>> 0) * 65536 + (b >>> 16)).toString(36);
 }
-// A copy belongs to one paper, so its id appears in exactly one shard's table, and refs are small ints.
+// A copy's id is in the table of every part that holds one of its questions, and refs are small ints.
 // A part is a pure function of the questions assigned to it: no build date, rows sorted by text, ids sorted by URL.
 // So a part's bytes — and the ?v= hash copies.json publishes for it — change only when one of ITS questions does, and a
 // returning visitor's service worker keeps every untouched part across deploys (DECISION-27).
@@ -871,13 +917,14 @@ function writeShards(byPaper, syl, generated, copies) {
   return { shardParts, shardV, shardDV, sylN, copyV: cf.copyV, practiceV };
 }
 
-// data/cu/<copyId>.json = one copy's questions, [[full text, page, marks, words], …] by page. A card shows one copy, so it
+// data/cu/<copyId>.json = one copy's questions, [[full text, page, marks, words, paper?], …] by page (paper: only where it is not the copy's, DECISION-76). A card shows one copy, so it
 // reads ~2 KB here instead of the ~100 KB parts its questions sit in (DECISION-55). One stamp for
 // the set: any change re-names them all, which costs little because each is fetched only when its card is shown.
 function writeCopyFiles(shards, copies) {
   const by = new Map();
+  const paperOf = new Map(copies.map(c => [c.u, c.p]));
   for (const S of Object.values(shards)) for (const q of S.questions.concat(S.fragments))
-    for (const [u, page] of q[1]) (by.get(u) || by.set(u, []).get(u)).push([q[0], page, q[3] || '', q[4] || '']);
+    for (const [u, page] of q[1]) (by.get(u) || by.set(u, []).get(u)).push([q[0], page, q[3] || '', q[4] || ''].concat(q[5] === paperOf.get(u) ? [] : q[5]));
   for (const c of copies) if (!by.has(c.u)) by.set(c.u, []);   // a link-only copy gets a file too: it carries the URL (DECISION-65)
   const dir = path.join(DATA, 'cu');
   fs.rmSync(dir, { recursive: true, force: true });
@@ -1664,8 +1711,8 @@ ${rows}
 function writeQuestionAliases(qList, usedSlugs) {
   const dir = path.join(ROOT, 'question');
   let n = 0;
-  for (const q of qList) for (const t of q.aka || []) {
-    const s = slug(q.p + '-' + dispQ(t).slice(0, 70)) || 'x';
+  for (const q of qList) for (const [p, t] of (q.aka || []).map(t => [q.p, t]).concat(q.was || [])) {   // was: its page under its copy's paper
+    const s = slug(p + '-' + dispQ(t).slice(0, 70)) || 'x';
     if (usedSlugs.has(s)) continue;
     usedSlugs.add(s);
     const to = `${SITE}/question/${q.slug}/`;
@@ -2392,8 +2439,8 @@ function build() {
     linkOnly: copies.filter(c => c.link || c.optional).length
   };
 
-  const byPaper = dedupeAll(copies, src.blank);
   const syl = loadSyllabus();
+  const byPaper = dedupeAll(copies, src.blank, { chosen: readJson(path.join(DATA, 'question-papers.json'), {}), gemini: (syl || {}).gemini || {} });
   writeTopics(syl);
   let mapped = 0, total = 0, refs = 0;
   for (const [paper, P] of Object.entries(byPaper)) {

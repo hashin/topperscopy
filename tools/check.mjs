@@ -335,12 +335,13 @@ check('INV-27', 'DECISION-52', 'No page lives on the sitemap alone: every questi
 });
 
 check('INV-28', 'DECISION-55', 'data/cu/<copy>.json holds exactly that copy\'s rows in the shards, full text, under the hash copies.json names', () => {
-  const want = new Map();
+  const want = new Map(), paperOf = new Map(copies.map(c => [cid(c.u), c.p]));
+  const shardPaper = n => ({ essay: 'Essay', other: 'Other' })[n] || n.toUpperCase();
   for (const f of SHARDS.flatMap(shardFiles)) {
     const d = JSON.parse(read(f)), tails = new Map(deepFile(f) ? JSON.parse(read(deepFile(f))).tails : []);
     for (const q of d.questions.concat(d.fragments)) for (const [i, page] of q[1]) {
-      const id = d.ids[i];
-      (want.get(id) || want.set(id, []).get(id)).push(JSON.stringify([q[0] + (tails.get(q[5]) || ''), page, q[3] || '', q[4] || '']));
+      const id = d.ids[i], own = paperOf.get(id);   // DECISION-76: a row names its paper when it is not the copy's
+      (want.get(id) || want.set(id, []).get(id)).push(JSON.stringify([q[0] + (tails.get(q[5]) || ''), page, q[3] || '', q[4] || ''].concat(/^questions-optional/.test(f.split('/').pop()) || shardPaper(d.paper) === own ? [] : shardPaper(d.paper))));
     }
   }
   const files = fs.readdirSync(path.join(ROOT, 'data/cu')).map(f => f.replace(/\.json$/, ''));
@@ -425,15 +426,29 @@ check('INV-32', 'DECISION-69', 'A ref on a question-paper or blank page is flagg
     const served = [u, f.key && base + '/' + f.key, f.wb && 'https://web.archive.org/web/' + f.wb + 'id_/' + u].filter(Boolean);
     if (u !== '_note') for (const p of e.blank || []) for (const s of served) blank.add(cid(s) + '|' + p);
   }
+  const on = new Map(), per = [];   // counted over every paper: one page's questions may be filed under different ones (DECISION-76)
   for (const name of SHARDS) {
-    const limit = name === 'essay' ? 2 : 3, on = new Map();
     const all = shardFiles(name).flatMap(f => { const d = JSON.parse(read(f)); return d.questions.map(q => q[1].map(r => ({ k: d.ids[r[0]] + '|' + r[1], page: r[1], flag: r[2] === 1 }))); });
     // the optional shard mixes subjects, but a copy has one subject, so (copy, page) is still unique
     for (const refs of all) for (const k of new Set(refs.map(r => r.k))) on.set(k, (on.get(k) || 0) + 1);
+    per.push([name, all]);
+  }
+  for (const [name, all] of per) {
+    const limit = name === 'essay' ? 2 : 3;
     for (const refs of all) for (const r of refs) { if (r.flag) flagged++; if (blank.has(r.k)) seenBlank++; if (r.flag !== (r.page > 0 && (on.get(r.k) >= limit || blank.has(r.k)))) bad.push(name + ' ' + r.k); }
   }
   const app = read('assets/app.js').includes('return !r.listed;');
   return { ok: !bad.length && app && flagged > 0 && (!blank.size || seenBlank > 0), detail: bad.length ? `${bad.length} refs flagged wrongly, e.g. ${bad[0]}` : !app ? 'Practice no longer skips flagged refs' : `${flagged} refs flagged, ${seenBlank} of them on blank pages` };
+});
+check('INV-34', 'DECISION-76', 'Only a GS copy holds a question of another paper, that paper is a GS one, and the ledger names GS papers only', () => {
+  const GS = ['GS1', 'GS2', 'GS3', 'GS4'], led = exists('data/question-papers.json') ? JSON.parse(read('data/question-papers.json')) : {};
+  const bad = Object.entries(led).filter(([k, p]) => k !== '_note' && !GS.includes(p)).map(([k, p]) => `ledger: ${k} = ${p}`);
+  let rows = 0; const held = new Set();
+  for (const c of copies) for (const r of JSON.parse(read(`data/cu/${cid(c.u)}.json`))[1]) if (r[4]) {
+    rows++; held.add(c.u);
+    if (!GS.includes(c.p) || !GS.includes(r[4]) || r[4] === c.p) bad.push(`${c.p} copy ${c.u} holds a ${r[4]} question`);
+  }
+  return { ok: !bad.length, detail: bad.length ? `${bad.length} wrong, e.g. ${bad[0]}` : `${rows} answers in ${held.size} copies are filed under another paper than the copy` };
 });
 check('INV-33', 'DECISION-73', 'A page fix only moves a question forward (up to 3 pages), and the built copy shows it on the new page', () => {
   const ledger = exists('data/page-fixes.json') ? JSON.parse(read('data/page-fixes.json')) : {};

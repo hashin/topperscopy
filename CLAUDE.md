@@ -51,6 +51,7 @@ with `node -e` / `head` / `wc`. This file is the source of truth for their shape
 | `data/syllabus-optionals.json` | hand-authored syllabus per optional subject (key = subject as `optionals.json` spells it), Paper I/II groups `g`; scored with `min` 3 and word-start keyword matching; IFS reuses GS via `same`; not deployed (DECISION-40) | `{version, min, papers:{Sociology:{name, nodes:[{id,g,t,kw:[]}]}, "Forest Service (IFS)":{same:[…]}}}` |
 | `data/syllabus-overrides.json` | pin a question to node(s); key = `qKey()` of the text | `{"<qKey>": ["gs2.federalism"]}` |
 | `data/syllabus-gemini.json` | the topic Gemini named for each OCR-read question (written by `emit`, DECISION-71, and by `ocr-pipeline.mjs syltext` from `data/syllabus-untagged.json` via the manual `syllabus-text.yml`, DECISION-72; `[]` = no topic fits); `build.js` uses it only where keyword scoring finds none; not deployed | `{"<qKey>": ["gs2.federalism"]}`, `_note` ignored |
+| `data/question-papers.json` | the GS paper of a question whose copy does not settle it; written by `ocr-pipeline.mjs qpaper` (`syllabus-text.yml`), read by `movePapers()` in `build.js` (DECISION-76); a value may be corrected by hand; not deployed | `{"<qKey>": "GS2"}`, `_note` ignored |
 | `data/questions.exclude.json` | denylist for junk rows in the mirror, by URL (incl. `#page=N`) or `qKey()`; `urls` also drops an optional copy's OCR'd question at `<pdf url>#page=N` (`build.js` and `emit` both read it, so the nightly OCR cannot bring it back) | `{urls:[…], keys:[…]}` — `_`-prefixed ignored |
 | `data/pyq.json` | every UPSC Mains question 2016–2026 (CSE GS1–4, Essay, 26 optionals; IFoS 14 optionals), typed from UPSC's papers by upsckata.com; `tools/pyq-fetch.mjs` re-downloads it whole; DECISION-46 | `{fetched, source, subjects:[{key,exam,name,papers:[{y,n,url,pages}],stems:{<id>:text},questions:[{id,y,n,q,p?,s?,t,m?,w?,pg?,tp?,sy?,st?}]}]}` — `y`=year, `n`=paper no., `q`/`p`=question no./sub-part, `s`=section, `t`=text (LaTeX for maths), `tp`/`sy`=syllabus section/topic, `st`=stem id |
 | `data/interviews.json` | mirror of upsckata's Personality Test interview transcripts — re-fetch by re-downloading `upsckata.com/data/interviews.json` whole; not credited to upsckata (Hashin, 2026-09-15 — see DECISION-19) | `{meta, docs:[{i,c,u,b,d,y,s,o,st,k,h,e,n,mk,pt,q,w,v,t}]}` — `i`=id, `b`=board, `d`=date, `y`=year, `s`=slot, `o`=optionals, `st`=states, `k`=DAF topics, `h`=hobbies, `e`=education, `n`=candidate name, `mk`=mocks attended, `pt`=personality-test marks/275, `q`/`w`=question/word count, `v`=Telegram views, `t`=full transcript text |
@@ -72,7 +73,8 @@ continues with another numbered question. Then `mergeNearDuplicates()` (DECISION
 question (word-set overlap ≥ 60 % counting typos, ≤ 1 word of its own, ≥ 5 words, never two from one copy, numbers
 never typos); the merged wordings stay on the kept question as `aka` (syllabus overrides, redirect pages under
 `question/`). Rows that are not standalone questions (GS4 "(a)/(b)" sub-parts, orphan sub-parts, stray
-fragments) are deduped separately as `fragments` (containment only). 5. **Syllabus mapping.** 6. **Write**:
+fragments) are deduped separately as `fragments` (containment only). **A question has its own paper** (`movePapers()`, DECISION-76): it can leave its copy's GS paper for another, so
+a copy can appear in several GS shards; the copy's own label never changes. 5. **Syllabus mapping.** 6. **Write**:
 
 - `data/boot.json` — `copies.json` with each copy row's URL replaced by its cid and a dead-host flag (`[paper, source, cid, n, linkOnly, note, dead]`) + `urlsV`: **the only file the app boots from** (DECISION-65). `data/urls.json` = `{cid: url}`, fetched `?v=<urlsV>` when a link has no URL yet. `copies.json` below stays whole for the tools and the public data link.
 - `data/copies.json` — `{generated, attribution, stats, toppers:{"<name>":{air?,year?,verified?,marks?,telegram?,sources?,
@@ -82,12 +84,12 @@ fragments) are deduped separately as `fragments` (containment only). 5. **Syllab
   only its first ~250 and `key` = `fnv(paper|full text)` base36 (its practice id); the rest is in
   `…[-N]-deep.json` = `{paper, tails:[[key, rest],…]}`, fetched only on search / card / Practice (DECISION-28, INV-17). Refs index the shard's own
   `ids` table of `copyId(url)` values (48-bit hash of the PDF URL, base36; `cid()` in app.js is the same
-  function, INV-14 proves they agree); a copy appears in exactly one shard. `optional` holds every optional subject.
+  function, INV-14 proves they agree); a GS copy appears in every shard that holds one of its questions (DECISION-76). `optional` holds every optional subject.
   A paper is split into N parts by `partOf(anchor(question))` — a hash of the question's smallest copy URL — never by
   position, and a part carries no date, so one changed question changes one part (DECISION-27). `copies.json` carries
   `shardParts` (N per paper), `shardV` (a content hash per part), `shardDV` (per part, the `-deep` file's hash or
   `''`) and `sylN` (questions per syllabus node, for the filter's counts): the app requests `…-N.json?v=<hash>` and the service worker serves that URL cache-first for good. `node tools/perf/sizes.mjs` prints the payload by stage.
-- `data/cu/<copyId>.json` — `[url, [[text, page, marks, words], …]]` (every copy has one; link-only: `[url, []]`), full text; what a card reads (DECISION-55, INV-28). `copies.json.copyV` stamps the
+- `data/cu/<copyId>.json` — `[url, [[text, page, marks, words, paper?], …]]` (`paper` only where the question's is not the copy's; every copy has one; link-only: `[url, []]`), full text; what a card reads (DECISION-55, INV-28). `copies.json.copyV` stamps the
   whole set (`?v=`, cache-first in the service worker).
 - `data/ix-head.json` — `{b, n, parts:[[paper, part, first number]], keys:[bucket]}`; question numbers run part by part in each part's file order
   (questions, then fragments). `data/ix/rows_<paper>.json` — `{b, first, ids:[copyId], rows:[[index into ids, once per answer]]}`, row `i` = question
