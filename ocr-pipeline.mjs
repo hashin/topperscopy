@@ -40,6 +40,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import extractMod from './assets/extract.js';
+import { checkCopy } from './tools/page-check.mjs';
 const { extractQuestions, toCsvRows } = extractMod;
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -1969,6 +1970,28 @@ if (cmd === 'gemini') {
   let cursor = 0;
   const nextJob = () => (allDead || timeUp() || !live().length || cursor >= jobs.length) ? null : jobs[cursor++];
 
+  // A reply with one answer per image can still give the next page's question on the page before (seen through the paper, or past the
+  // edge of the photo), and addQ() keeps the first page. So each question read since the last check is looked for with Tesseract
+  // before the booklet is done, and moved forward to the page that prints it (DECISION-73 amendment). Not a handwritten heading: Tesseract cannot read it.
+  const canCheck = !spawnSync('tesseract', ['-v']).error;
+  if (!canCheck) console.log('tesseract not found: question pages are saved unchecked');
+  let pagesMoved = 0;
+  async function checkPages(job, pdfPath) {
+    const todo = job.rec.questions.filter(q => q.unchecked);
+    if (!todo.length || !canCheck) return;
+    at(job, 'checking question pages');
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pages-'));
+    try {
+      const moves = job.rec.hand ? [] : await checkCopy(pdfPath, todo, tmp);
+      for (const q of todo) {
+        const m = moves.find(([from, , key]) => from === q.page && key === buildQKey(q.question));
+        if (m) { console.log(`  page ${q.page} -> ${m[1]}  ${job.c.representative}`); q.page = m[1]; pagesMoved++; }
+        delete q.unchecked;
+      }
+    } catch (e) { console.log(`  page check failed: ${e.message}`); }   // still marked unchecked; the read itself is kept
+    finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  }
+
   async function runJob(job) {
     const { fetchUrl } = resolve(job.c.representative);
     if (!fetchUrl) return;
@@ -2001,7 +2024,7 @@ if (cmd === 'gemini') {
           job.rec.questions = job.rec.questions.filter(o => { const on = o.question.toLowerCase().replace(/[^a-z0-9]/g, ''); return !(o.page === page && on.length >= 20 && on.length < n.length && n.startsWith(on.slice(0, 40))); });
         }
         seenQ.add(k);
-        job.rec.questions.push({ ...q, page, via, model: jm.name });
+        job.rec.questions.push({ ...q, page, via, model: jm.name, unchecked: true });
       }
     };
     let cut = '', cutPage = 0;                                       // a question that ran off the bottom of the page before
@@ -2110,6 +2133,7 @@ if (cmd === 'gemini') {
       fs.writeFileSync(job.outPath, JSON.stringify(job.rec));       // checkpoint after every request
     }
     flushCut();
+    await checkPages(job, pdfPath);
     if (job.rec.wholePages && !job.rec.wholeDone && job.rec.wholePages.every(p => (job.rec.wholeRead || []).includes(p))) job.rec.wholeDone = true;
     if (unanswered) console.log(`  ${unanswered} page(s) got no answer — left unread for a later run`);
     busy.delete(job);
@@ -2132,6 +2156,7 @@ if (cmd === 'gemini') {
       console.log(`  timing ${m.name}: ${t.length} answered · median ${q(0.5)} · p90 ${q(0.9)} · slot waits ${min(m.waitMs)} (all workers)` +
         (Object.keys(m.fails).length ? ' · failed ' + Object.entries(m.fails).map(([k, v]) => k + ' ' + v).join(', ') : ''));
     }
+    if (pagesMoved) console.log(`  page check: ${pagesMoved} question(s) moved to the page that prints them`);
     console.log(`  timing workers (${CONCURRENCY}): downloading ${min(stage.download)} · rendering ${min(stage.render)} (summed over workers)`);
     if (leftover.length && cursor < jobs.length) console.log(`NOTE: stopped with work and quota left — ${leftover.join(', ')}. The next run picks it up.`);
   };

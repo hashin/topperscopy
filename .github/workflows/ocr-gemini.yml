@@ -86,8 +86,9 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 26 }
 
-      - name: Install poppler
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      # Tesseract checks that each question is stored on the page that prints it (DECISION-73 amendment)
+      - name: Install poppler and Tesseract
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr
 
       - run: npm install --omit=dev --silent
 
