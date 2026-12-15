@@ -2635,3 +2635,13 @@ file name, votes and first three questions. 392 relabelled: 335 in `link-copies.
 their rows in `ocr-questions.csv`. Most are ForumIAS MGP 2023 copies whose file name says "GS-Paper-2" while the test is GS1 or GS3: the publisher's
 number is the test's number, not the paper. Three votes were overridden (one GS2→GS4, two GS3→GS2). 18 left alone: three real Ethics copies, two
 mixed ones, and 13 that share VisionIAS tests 1436/1326, which mix GS2 international relations with GS3. A re-fetch of `questions.csv` from upsckata would undo the 57.
+
+*Amendment to DECISION-74, 2026-12-15 (split tests).* The VisionIAS tests whose votes split, plus those left with two labels by the single-copy pass: 111 tests, 655 copies.
+Judged test by test from their question lists. **Rule: every copy of a test takes the paper most of its questions belong to**, counted by hand, not by keyword score.
+65 tests settled on a new or single label, 375 copies relabelled (GS1→GS3 286, GS1→GS2 84, GS1→GS4 3, GS2→GS3 2); 46 tests kept theirs. Some tests really do cover two papers,
+so part of their questions still sits in the wrong one:
+- international relations + security + science (1436, 1326, 1025, 1065, 1751, 2902, 2210, 1991, 1698, 756, 844, 1150, 1103) → GS3; about a third to a half is GS2. 1150 and 1103 are an even split and follow the others.
+  This replaces the "left alone" for 1436/1326 above.
+- society + governance (1397, 1818, 2069 and similar) → GS2; society + social justice (1237, 1504, 1989, 2080) stay GS1.
+- geography + environment + disaster management: GS1 where geography leads or is level (845, 1022, 1330, 1403, 1986 and similar), GS3 where environment or disaster does (1396, 1404, 1693, 1701, 1817, 2068).
+Filing each question on its own, rather than the whole copy, would fix the rest; it is not built: a copy has one paper everywhere on the site.
