@@ -1994,3 +1994,8 @@ the pages of Sandesh, Harsita, Khushboo, Krishna Joshi, Garima. **Found.** The r
 each time. The extra read added three lines of answer text to Aayushi Bansal's test 2218 (now denied by page) and lost essay topics in two booklets (Animesh Verma 2488 p20, Aayushi Bansal
 2123 `1fc21` p13). **Fixed** (branch `redo-queue`). `redo --sweep` runs first; an entry goes only once its booklet was read after it was queued. **Next.** Queue those two again and see the run take 2.
 Also: Gudelli Srujana's GS1 booklet was listed twice (upsckata's data has it); our link entry and its 20 OCR rows are removed.
+
+## 2026-12-15 — 17 booklets listed every question twice (DECISION-78)
+**Did.** Queue fix confirmed: run 49522857547 cleared 47 entries and read 2 booklets with 11 requests (was 424); Animesh Verma's and Aayushi Bansal's essay topics are back. Then the 17 booklets
+read by both upsckata and our OCR: one wording kept (243 rows dropped), five corrected by hand from the pages. Compared before and after: 17 booklets changed plus the 3 essay ones, no
+other copy. **Open.** Name variants split one person: "Zinnia" / "Zinnia Aurora" / "Zinnia Arora", "G Srujana" / "G T Srujana" / "Srujana Gudelli". Not merged; needs Hashin's word.

@@ -2716,3 +2716,16 @@ partly white booklet does not show.
 - *Pages missed by the repair.* It cut newline bytes off the end of a stream, but packed data can itself end in byte 10 or 13 (about 1 page in 128). 70 pages of the 121 files stayed white; now 0.
 
 An optional's questions are only ever added to by `emit`, so a wrong one must be deleted from `data/optionals.json` by hand as well as re-read.
+
+## DECISION-78 — A booklet read by both upsckata and our OCR keeps one wording of each question
+
+*2026-12-15 · accepted · Hashin: "Yes, fix them"*
+
+**Why.** 17 VisionIAS booklets are in `questions.csv` under the old URL and in `ocr-questions.csv` under the new one. `visionias-urls.json` makes them one copy, so each listed its
+questions twice ("1. (a) Persuasion…" and "Persuasion…"): the near-duplicate merge never joins two questions of one copy.
+**Decision.** `loadSources()` in `build.js` compares the two sets per booklet (words over 3 letters, 60 % of the smaller set shared). The typed question stays, unless at least 15 %
+of the OCR's words (and 4) are nowhere in the typed set: then the OCR's stays and the typed one goes. upsckata often holds only the (a)/(b) of a GS4 case study.
+**By hand.** Read off the pages: Zinnia Arora's and Simrandeep Kaur's essay booklets list the two topics each wrote on (`submissions.csv`; the other reads denied in `questions.exclude.json`).
+Rupal Jaiswal's keeps the OCR's two. Mansi Singh's GS4 test 2359 prints no question, and both sources had answer text or guesses: link-only. Hrishikesh Alase's test 1512 is GS4, not GS2.
+**Rejected.** *Deleting the OCR rows*: `emit` can write them again. *Always preferring the typed set*: it dropped the text of about ten case studies.
+**Enforced by.** Nothing automatic; the build prints "read twice: N row(s) dropped".
