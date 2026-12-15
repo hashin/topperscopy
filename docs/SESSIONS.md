@@ -1921,3 +1921,9 @@ Hashin chose to raise the practice-index budget to 220 KB (tools/check.mjs). **N
 274 moved copies so the workflow looks at them again. **Verified.** By eye: 3 moves from the 25-copy trial right; 5 doubtful ones, 4 right and 1 wrong (a bilingual case
 study). With the new rule that one is dropped and the other moves on disk are unchanged. **Not checked.** 9 other long-question moves, except through the re-run.
 **Found, not fixed.** The OCR stored the second half of that case study (Drive 16E244aRhBp_…, p.15) as a question of its own.
+
+## 2026-12-15 — Single copies filed under the wrong GS paper (DECISION-74 amendment)
+**Asked.** "Review the 378 single-copy suspects" (410 after the VisionIAS move). **Did** (branch `copy-papers`). 392 relabelled, 18 left; see the amendment.
+**Verified.** Every label matches its rows (0 mismatches, 0 copies with rows under two papers); 1,108 rows in `questions.csv`, 5,834 in `ocr-questions.csv`, only the subject field.
+Build: 31,717 distinct questions (33,720 before: twins merged), 25,420 mapped (80 %, was 77 %); check 54/54.
+**Not verified.** The 207 strong ones were not read one by one; the 203 were judged from three questions each, no PDF opened.
