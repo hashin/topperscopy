@@ -1,20 +1,111 @@
 {
-  "generated": "2026-12-15T05:30:59.176Z",
+  "generated": "2026-12-15T09:14:40.209Z",
   "floor": 8,
   "frac": 0.6,
   "booklets": [
     {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/47b0a-409325_2088_kowsalya_murugasamy_rank_57.pdf",
-      "topper": "KOWSALYA MURUGASAMY",
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/42931-1045416_2252_vidushi-singh_13.pdf",
+      "topper": "Vidushi Singh",
       "coaching": "VisionIAS",
-      "subject": "GS4",
+      "subject": "Essay",
       "count": 1,
       "optional": false,
-      "pages": 51,
-      "model": "gemma-4-26b-a4b-it",
-      "geminiPages": 51,
+      "pages": 26,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 16,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/da31a-1356950_2121_kashmira-sankhe_rank-25.pdf",
+      "topper": "Sankhe Kashmira Kishor",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 1,
+      "optional": false,
+      "pages": 22,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 22,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/1714f-657129_1752_ashutosh-kumar_rank_77.pdf",
+      "topper": "Ashutosh Kumar",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 1,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/94c16-1554476_2320_krishna-joshi_rank_73.pdf",
+      "topper": "KRISHNA JOSHI",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 1,
+      "optional": false,
+      "pages": 23,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 23,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/91e05-887006_1754_khushboo_rank-139.pdf",
+      "topper": "Khushboo",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 1,
+      "optional": false,
+      "pages": 25,
+      "model": "gemini-3-flash-preview",
+      "geminiPages": 25,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 2,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
       "low": true
     },
     {
@@ -183,20 +274,6 @@
       "geminiPages": 34,
       "salvaged": 1,
       "groupMedian": 1,
-      "low": true
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/48b9a-714260_1505_jayasimha_reddy_ravula_rank_46.pdf",
-      "topper": "Jayasimha Reddy Ravula",
-      "coaching": "VisionIAS",
-      "subject": "GS1",
-      "count": 1,
-      "optional": false,
-      "pages": 57,
-      "model": "gemma-4-31b-it",
-      "geminiPages": 57,
-      "salvaged": 0,
-      "groupMedian": 19,
       "low": true
     },
     {
@@ -2206,20 +2283,6 @@
       "low": true
     },
     {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/05c36-1014160_2220_gautam-vivekanandan_rank-211.pdf",
-      "topper": "Gautam Vivekanandan",
-      "coaching": "VisionIAS",
-      "subject": "GS4",
-      "count": 1,
-      "optional": false,
-      "pages": 64,
-      "model": "gemini-3.1-flash-lite",
-      "geminiPages": 6,
-      "salvaged": 0,
-      "groupMedian": 16,
-      "low": true
-    },
-    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/0af52-1237341_2218_sri-sai-ashrith-shakhamuri_40.pdf",
       "topper": "Sri Sai Ashrith Shakhamuri",
       "coaching": "VisionIAS",
@@ -2640,20 +2703,6 @@
       "low": true
     },
     {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/5dd0c-289567_2423_abhijnan_hazarika_rank_172.pdf",
-      "topper": "ABHIJNAN HAZARIKA",
-      "coaching": "VisionIAS",
-      "subject": "GS2",
-      "count": 1,
-      "optional": false,
-      "pages": 56,
-      "model": "gemini-flash-lite-latest",
-      "geminiPages": 6,
-      "salvaged": 0,
-      "groupMedian": 20,
-      "low": true
-    },
-    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/9ab84-1146808_2930_sanskriti_trivedy_rank_17.pdf",
       "topper": "Sanskriti Trivedy",
       "coaching": "VisionIAS",
@@ -2833,20 +2882,6 @@
       "geminiPages": 32,
       "salvaged": 0,
       "groupMedian": 3.5,
-      "low": true
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/cfd12-1195934_2218_aayushi_bansal_rank_97.pdf",
-      "topper": "AAYUSHI BANSAL",
-      "coaching": "VisionIAS",
-      "subject": "GS2",
-      "count": 1,
-      "optional": false,
-      "pages": 56,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 6,
-      "salvaged": 0,
-      "groupMedian": 20,
       "low": true
     },
     {
@@ -3743,7 +3778,7 @@
       "count": 1,
       "optional": true,
       "pages": 52,
-      "model": "gemma-4-31b-it",
+      "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
       "redoHistory": [
@@ -3752,6 +3787,11 @@
           "model": "gemini-3.5-flash-lite",
           "at": "2026-12-12",
           "why": "every strip NONE → whole page"
+        },
+        {
+          "was": 1,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
         }
       ],
       "groupMedian": 14,
@@ -4157,6 +4197,48 @@
       "count": 1,
       "optional": true,
       "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/1020d-1554476_2321_krishna-joshi_rank_73.pdf",
+      "topper": "KRISHNA JOSHI",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 2,
+      "optional": false,
+      "pages": 21,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 21,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/f2948-154350_2123_pooja-maeena_rank-467.pdf",
+      "topper": "Pooja Maeena",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 2,
+      "optional": false,
+      "pages": 32,
+      "model": "gemini-3.6-flash",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemini-3.1-flash-lite-preview",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
       "low": true
     },
     {
@@ -7033,9 +7115,16 @@
       "count": 2,
       "optional": false,
       "pages": 53,
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.1-flash-lite",
       "geminiPages": 53,
       "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 2,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
       "groupMedian": 16,
       "low": true
     },
@@ -7093,20 +7182,6 @@
       "geminiPages": 50,
       "salvaged": 2,
       "groupMedian": 20,
-      "low": true
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/91e05-887006_1754_khushboo_rank-139.pdf",
-      "topper": "Khushboo",
-      "coaching": "VisionIAS",
-      "subject": "Essay",
-      "count": 2,
-      "optional": false,
-      "pages": 29,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 29,
-      "salvaged": 0,
-      "groupMedian": 3.5,
       "low": true
     },
     {
@@ -7245,20 +7320,6 @@
       "geminiPages": 38,
       "salvaged": 0,
       "groupMedian": 18,
-      "low": true
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/a5bd5-1217831_4528_bhavika_chopra_rank_25.pdf",
-      "topper": "Bhavika Chopra",
-      "coaching": "VisionIAS",
-      "subject": "Sociology",
-      "count": 2,
-      "optional": true,
-      "pages": 87,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 87,
-      "salvaged": 0,
-      "groupMedian": 14,
       "low": true
     },
     {
@@ -7899,6 +7960,48 @@
         }
       ],
       "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/1fc21-1195934_2123_aayushi-bansal_rank-188.pdf",
+      "topper": "Aayushi Bansal",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 3,
+      "optional": false,
+      "pages": 25,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 25,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/2e275-1195934_2123_aayushi_bansal_rank_97.pdf",
+      "topper": "AAYUSHI BANSAL",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 3,
+      "optional": false,
+      "pages": 25,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 25,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
       "low": true
     },
     {
@@ -9141,20 +9244,6 @@
       "pages": 32,
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 6,
-      "salvaged": 0,
-      "groupMedian": 3.5,
-      "low": true
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/23797-780881_3128_banna_venkatesh_rank_15.pdf",
-      "topper": "Banna Venkatesh",
-      "coaching": "VisionIAS",
-      "subject": "Essay",
-      "count": 3,
-      "optional": false,
-      "pages": 32,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 12,
       "salvaged": 0,
       "groupMedian": 3.5,
       "low": true
@@ -12533,6 +12622,27 @@
         }
       ],
       "groupMedian": 5,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/23797-780881_3128_banna_venkatesh_rank_15.pdf",
+      "topper": "Banna Venkatesh",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 5,
+      "optional": false,
+      "pages": 31,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 31,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 3,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
       "low": true
     },
     {
@@ -18234,20 +18344,6 @@
       "low": true
     },
     {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/237af-780881_2930_banna_venkatesh_rank_15.pdf",
-      "topper": "Banna Venkatesh",
-      "coaching": "VisionIAS",
-      "subject": "GS3",
-      "count": 7,
-      "optional": false,
-      "pages": 56,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 18,
-      "salvaged": 0,
-      "groupMedian": 19,
-      "low": true
-    },
-    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/dfd0c-1297803_2424_anupriya_sakya_rank_120.pdf",
       "topper": "Anupriya Sakya",
       "coaching": "VisionIAS",
@@ -19582,6 +19678,132 @@
       "salvaged": 0,
       "groupMedian": 7,
       "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/55d8c-444569_2488_akanksha_patahak_rank_85.pdf",
+      "topper": "AKANKSHA PATAHAK",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 32,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/aad9f-548353_2488_annapurna_singh_rank_99_.pdf",
+      "topper": "ANNAPURNA SINGH",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 32,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/3ab97-1260744_2488_anant_dhanraj_singh_rank_146.pdf",
+      "topper": "ANANT DHANRAJ SINGH",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 32,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/aa796-570255_2488_yogesh_dilhor_rank_55.pdf",
+      "topper": "YOGESH DILHOR",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 32,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/1f0bc-1278123_2488_animesh_verma_rank_38.pdf",
+      "topper": "ANIMESH VERMA",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 34,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 34,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/a24f1-1471535_2488_vishnu_sasikumar_rank_31.pdf",
+      "topper": "VISHNU SASIKUMAR",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 8,
+      "optional": false,
+      "pages": 32,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 32,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3.5,
+      "low": false
     },
     {
       "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/ee21bf4c91767f03906ea17bc7230b10/16/air-13-medha-anand_test-1_gs1.pdf",
@@ -24222,20 +24444,6 @@
       "salvaged": 0,
       "groupMedian": 3.5,
       "low": false
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/2b204-551604_2422_mrinalika_rathore_rank_125.pdf",
-      "topper": "MRINALIKA RATHORE",
-      "coaching": "VisionIAS",
-      "subject": "GS1",
-      "count": 8,
-      "optional": false,
-      "pages": 54,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 54,
-      "salvaged": 0,
-      "groupMedian": 19,
-      "low": true
     },
     {
       "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/17ef4fb3aefb378e39a7d318fca39819/46/pttp220310_tc062.pdf",
@@ -33956,20 +34164,6 @@
       "low": true
     },
     {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/5d768-35567_1414_vipin-kumar-dwivedi_rank_557.pdf",
-      "topper": "Vipin Kumar Dwivedi",
-      "coaching": "VisionIAS",
-      "subject": "GS2",
-      "count": 11,
-      "optional": false,
-      "pages": 52,
-      "model": "gemini-flash-lite-latest",
-      "geminiPages": 24,
-      "salvaged": 0,
-      "groupMedian": 20,
-      "low": true
-    },
-    {
       "url": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/strapi/ANSHUL_SINGH_SS_GS_4_AIR_873_c47492502f.pdf",
       "topper": "Anshul Singh",
       "coaching": "Vajiram & Ravi",
@@ -35221,6 +35415,27 @@
       "geminiPages": 52,
       "salvaged": 3,
       "groupMedian": 13,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/47b0a-409325_2088_kowsalya_murugasamy_rank_57.pdf",
+      "topper": "KOWSALYA MURUGASAMY",
+      "coaching": "VisionIAS",
+      "subject": "GS4",
+      "count": 12,
+      "optional": false,
+      "pages": 51,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 51,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 1,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -36823,14 +37038,14 @@
       "url": "https://drive.google.com/file/d/1p53x_m_q1AThk3EmQHs8B5TQtlOQe37V/view",
       "topper": "Junaid Ahmad",
       "coaching": "UnlockIAS",
-      "subject": "GS1",
+      "subject": "GS3",
       "count": 12,
       "optional": false,
       "pages": 62,
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 62,
       "salvaged": 0,
-      "groupMedian": 18,
+      "groupMedian": 18.5,
       "low": false
     },
     {
@@ -48620,6 +48835,27 @@
       "low": false
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/d055f-632803_1837_siddharth-shukla_rank-18.pdf",
+      "topper": "Siddharth Shukla",
+      "coaching": "VisionIAS",
+      "subject": "GS4",
+      "count": 16,
+      "optional": false,
+      "pages": 58,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 58,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 16,
+      "low": false
+    },
+    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/817c7-483769_1516_shruti-rajlakshmi_rank_25.pdf",
       "topper": "Shruti Rajlakshmi",
       "coaching": "VisionIAS",
@@ -57373,14 +57609,14 @@
       "url": "https://drive.google.com/file/d/1SkYvfiUzO6pKp1AbWpXshAc1dRNAJjhX/view",
       "topper": "Jagrati Awasthi",
       "coaching": "UnlockIAS",
-      "subject": "GS1",
+      "subject": "GS3",
       "count": 17,
       "optional": false,
       "pages": 52,
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18,
+      "groupMedian": 18.5,
       "low": false
     },
     {
@@ -61059,6 +61295,153 @@
       "geminiPages": 84,
       "salvaged": 1,
       "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/70b8c-1278123_2078_animesh_verma_rank_38.pdf",
+      "topper": "ANIMESH VERMA",
+      "coaching": "VisionIAS",
+      "subject": "GS4",
+      "count": 18,
+      "optional": false,
+      "pages": 58,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 58,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/05c36-1014160_2220_gautam-vivekanandan_rank-211.pdf",
+      "topper": "Gautam Vivekanandan",
+      "coaching": "VisionIAS",
+      "subject": "GS4",
+      "count": 18,
+      "optional": false,
+      "pages": 64,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 64,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 1,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/e3909-1060011_2211_abhay_rajendra_daga_rank_185.pdf",
+      "topper": "ABHAY RAJENDRA DAGA",
+      "coaching": "VisionIAS",
+      "subject": "GS1",
+      "count": 18,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/ab6bb-1175138_1837_pourush-sood_rank-29.pdf",
+      "topper": "Pourush Sood",
+      "coaching": "VisionIAS",
+      "subject": "GS4",
+      "count": 18,
+      "optional": false,
+      "pages": 60,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 60,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/4cbe1-1195934_2211_aayushi_bansal_rank_07.pdf",
+      "topper": "Aayushi Bansal",
+      "coaching": "VisionIAS",
+      "subject": "GS1",
+      "count": 18,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/32417-1195934_2211_aayushi-bansal_rank-188.pdf",
+      "topper": "Aayushi Bansal",
+      "coaching": "VisionIAS",
+      "subject": "GS1",
+      "count": 18,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/0d436-1195934_2211_aayushi_bansal_rank_97.pdf",
+      "topper": "AAYUSHI BANSAL",
+      "coaching": "VisionIAS",
+      "subject": "GS1",
+      "count": 18,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -71082,6 +71465,27 @@
       "low": false
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/2b204-551604_2422_mrinalika_rathore_rank_125.pdf",
+      "topper": "MRINALIKA RATHORE",
+      "coaching": "VisionIAS",
+      "subject": "GS1",
+      "count": 19,
+      "optional": false,
+      "pages": 55,
+      "model": "gemini-3.6-flash",
+      "geminiPages": 55,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 8,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 19,
+      "low": false
+    },
+    {
       "url": "https://forumias.com/blog/wp-content/uploads/2024/04/ARAVIND-KUMAR-T-UPSC-2023-Rank-348-MGP-Answer-Copy-GS-Paper-2.pdf",
       "topper": "Aravind Kumar T",
       "coaching": "ForumIAS",
@@ -71089,7 +71493,7 @@
       "count": 19,
       "optional": false,
       "pages": 50,
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.1-flash-lite",
       "geminiPages": 50,
       "salvaged": 0,
       "redoHistory": [
@@ -71097,9 +71501,119 @@
           "was": 18,
           "model": "gemini-flash-lite-latest",
           "at": "2026-12-15"
+        },
+        {
+          "was": 19,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
         }
       ],
       "groupMedian": 18,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/48b9a-714260_1505_jayasimha_reddy_ravula_rank_46.pdf",
+      "topper": "Jayasimha Reddy Ravula",
+      "coaching": "VisionIAS",
+      "subject": "GS1",
+      "count": 19,
+      "optional": false,
+      "pages": 57,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 57,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 1,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/48455-768303_2078_chaitanya_giri_rank_117.pdf",
+      "topper": "CHAITANYA GIRI",
+      "coaching": "VisionIAS",
+      "subject": "GS4",
+      "count": 19,
+      "optional": false,
+      "pages": 58,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 58,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/ec82c-409325_2086_kowsalya_murugasamy_rank_57.pdf",
+      "topper": "KOWSALYA MURUGASAMY",
+      "coaching": "VisionIAS",
+      "subject": "GS2",
+      "count": 19,
+      "optional": false,
+      "pages": 49,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 49,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 20,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/5d768-35567_1414_vipin-kumar-dwivedi_rank_557.pdf",
+      "topper": "Vipin Kumar Dwivedi",
+      "coaching": "VisionIAS",
+      "subject": "GS2",
+      "count": 19,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 51,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 11,
+          "model": "gemini-flash-lite-latest",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 20,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/c776a-149946_2085_ritwik-_mehta_rank_115.pdf",
+      "topper": "Ritwik Mehta",
+      "coaching": "VisionIAS",
+      "subject": "GS1",
+      "count": 19,
+      "optional": false,
+      "pages": 54,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 54,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -84936,6 +85450,111 @@
       "geminiPages": 84,
       "salvaged": 0,
       "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/ec720-1175138_2213_pourush-sood_rank-29.pdf",
+      "topper": "Pourush Sood",
+      "coaching": "VisionIAS",
+      "subject": "GS3",
+      "count": 20,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/75b98-1153563_2420_shivansh_singh_rank_164.pdf",
+      "topper": "SHIVANSH SINGH",
+      "coaching": "VisionIAS",
+      "subject": "GS3",
+      "count": 20,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/cfd12-1195934_2218_aayushi_bansal_rank_97.pdf",
+      "topper": "AAYUSHI BANSAL",
+      "coaching": "VisionIAS",
+      "subject": "GS2",
+      "count": 20,
+      "optional": false,
+      "pages": 56,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 56,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 1,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 20,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/5dd0c-289567_2423_abhijnan_hazarika_rank_172.pdf",
+      "topper": "ABHIJNAN HAZARIKA",
+      "coaching": "VisionIAS",
+      "subject": "GS2",
+      "count": 20,
+      "optional": false,
+      "pages": 55,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 55,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 1,
+          "model": "gemini-flash-lite-latest",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 20,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/237af-780881_2930_banna_venkatesh_rank_15.pdf",
+      "topper": "Banna Venkatesh",
+      "coaching": "VisionIAS",
+      "subject": "GS3",
+      "count": 20,
+      "optional": false,
+      "pages": 56,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 56,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 7,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -99876,14 +100495,14 @@
       "url": "https://drive.google.com/file/d/1typP8NGko0NhdtZTWPbByI5Gfxhtp7yS/view",
       "topper": "Kanishak Kataria",
       "coaching": "UnlockIAS",
-      "subject": "GS1",
+      "subject": "GS3",
       "count": 20,
       "optional": false,
       "pages": 52,
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18,
+      "groupMedian": 18.5,
       "low": false
     },
     {
@@ -99904,14 +100523,14 @@
       "url": "https://drive.google.com/file/d/11osBWxH4EywaQB0_WkNW-F8nFy8ZHZwj/view",
       "topper": "Shubham Kumar",
       "coaching": "UnlockIAS",
-      "subject": "GS1",
+      "subject": "GS3",
       "count": 20,
       "optional": false,
       "pages": 52,
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
-      "groupMedian": 18,
+      "groupMedian": 18.5,
       "low": false
     },
     {
@@ -112591,6 +113210,27 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 82,
       "salvaged": 1,
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/a5bd5-1217831_4528_bhavika_chopra_rank_25.pdf",
+      "topper": "Bhavika Chopra",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 25,
+      "optional": true,
+      "pages": 87,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 87,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 2,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
       "groupMedian": 14,
       "low": false
     },
