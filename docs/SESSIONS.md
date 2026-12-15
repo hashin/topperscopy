@@ -1915,3 +1915,9 @@ Hashin chose to raise the practice-index budget to 220 KB (tools/check.mjs). **N
 **Asked.** "Fix the questions filed under the wrong GS paper." **Found.** 1,018 GS copies' questions mostly fit another paper; 714 were VisionIAS booklets labelled GS1 because the import could not tell GS papers apart.
 **Did** (branch `visionias-papers`). Test-level vote; 818 copies relabelled in `link-copies.json` and `ocr-questions.csv` (only the paper field). **Verified.** Diff touches 818 × 2 JSON lines and 14,124 CSV rows; 8 low-margin tests read by eye; build 33,720 distinct (349 merged), 25,781 mapped; check 54/54.
 **Not done.** 103 split tests; ~378 per-copy flags in other sources (false positives among them). Re-run `syllabus-text.yml` after merge: 2,464 questions are untagged in their new paper.
+
+## 2026-12-15 — Single copies filed under the wrong GS paper (DECISION-74 amendment)
+**Asked.** "Review the 378 single-copy suspects" (410 after the VisionIAS move). **Did** (branch `copy-papers`). 392 relabelled, 18 left; see the amendment.
+**Verified.** Every label matches its rows (0 mismatches, 0 copies with rows under two papers); 1,108 rows in `questions.csv`, 5,834 in `ocr-questions.csv`, only the subject field.
+Build: 31,717 distinct questions (33,720 before: twins merged), 25,420 mapped (80 %, was 77 %); check 54/54.
+**Not verified.** The 207 strong ones were not read one by one; the 203 were judged from three questions each, no PDF opened.

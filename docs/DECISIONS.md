@@ -2623,3 +2623,10 @@ read or not. 169 tests were clear: 818 copies moved (GS2 528, GS3 281, GS4 9), 4
 syllabus-mapped 25,577 → 25,781.
 **Left as they are.** 103 tests whose votes split (mostly GS1/GS3, where geography and environment keywords overlap), 8 tests with < 5 votes, and per-copy
 mislabels in other sources (the detector flags 378 copies, but it also flags real Ethics copies as GS2), which need a person to read them.
+
+*Amendment to DECISION-74, 2026-12-15 (single copies).* The same vote, per copy (≥ 3 questions, ≥ 60 % to another paper, ≤ 20 % to its own), flagged 410 copies.
+207 were strong (≥ 8 votes, ≥ 75 %, ≤ 10 % own, no "ethics" in the file name) and were taken as a class; the other 203 were judged one by one from
+file name, votes and first three questions. 392 relabelled: 335 in `link-copies.json`, 57 upsckata copies in `questions.csv` (the sanctioned subject edit), and
+their rows in `ocr-questions.csv`. Most are ForumIAS MGP 2023 copies whose file name says "GS-Paper-2" while the test is GS1 or GS3: the publisher's
+number is the test's number, not the paper. Three votes were overridden (one GS2→GS4, two GS3→GS2). 18 left alone: three real Ethics copies, two
+mixed ones, and 13 that share VisionIAS tests 1436/1326, which mix GS2 international relations with GS3. A re-fetch of `questions.csv` from upsckata would undo the 57.
