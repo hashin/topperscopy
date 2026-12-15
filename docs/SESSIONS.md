@@ -1944,3 +1944,7 @@ no reviewed test has two labels any more; build + check 54/54.
 `checkCopy()` from `tools/page-check.mjs`); Tesseract added to `ocr-gemini.yml`. **Verified.** 60 booklets on disk: 3 of 939 questions from full-length replies moved, all right by eye.
 The real `gemini` command against a mock replaying the cached replies of 4 booklets: the same 3 moved, a printed case-study copy unchanged, `salvage` did not bring the old pages back.
 **Not verified.** The workflow on GitHub. **Found, not fixed.** When a sliver of the next page is returned as `<<CUT>>`, the stitched text starts with the sliver ("China v... Despite... China views …").
+
+## 2026-12-15 — syltext skipped questions that had changed paper
+**Found.** The run after the split-test merge asked 342 of 1,621: 289 tagged, 53 no topic; 1,279 were skipped on a bare `[]`, 484 of them since moved to another paper.
+Spot-check of 24 tags: 18 good, 5 loose or forced (GS1 society questions in mixed tests), 1 wrong. **Did** (branch `syltext-bare`). A bare `[]` no longer counts as asked.
