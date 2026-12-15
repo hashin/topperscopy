@@ -1964,3 +1964,8 @@ search, exact phrase, paper chips, Questions view. Real data without the pass: 5
 ## 2026-12-15 — qpaper trial: 300 questions (DECISION-76)
 **Did.** 74 of 300 moved; all 74 read: ~61 right, ~8 arguable, 5 wrong (GS1 history/geography sent to GS2/GS3 by subject word). The five set to GS1 by hand in `data/question-papers.json`;
 a line on what GS1 covers added to the prompt. **Next.** The other 3,663, then read a sample of GS2 and GS3 moves.
+
+## 2026-12-15 — qpaper: full run and corrections (DECISION-76)
+**Did.** All 3,683 left were asked: 1,129 moved, 2,444 kept. Read 167 moves: 2 clearly wrong. Then listed every move naming an industry, resource or 20th-century event (~95) in full and corrected 17
+in `data/question-papers.json` (industry location and history back to GS1; PIO entrepreneurship GS3; the Census GS2), with their GS1 topics in `data/syllabus-gemini.json`.
+**Now.** 1,236 questions are filed under another paper than their copy; 110 new ones wait for the next manual `syllabus-text.yml`. **Not verified.** The other ~870 moves were not read.
