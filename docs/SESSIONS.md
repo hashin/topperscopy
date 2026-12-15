@@ -1987,3 +1987,10 @@ Agrawal 6, Shivani Panchal 1, all Sociology; Gudelli Srujana GS1 8). 102 of the 
 Jayasimha's booklet relabelled and its broken p.48 row dropped; five blank-page ledger entries made on white pages cleared. INV-35 covers the new cases.
 **Next.** After merge, run `ocr-gemini.yml` with `redo` = Kartikeya, Sandesh, Ishan, Harsita, Gudelli, Jayasimha (1505), and five re-read before the repair was complete: Siddharth Shukla (1837), Vidushi
 Singh (1827), Ashutosh Kumar (1752), Krishna Joshi (2321), Kashmira Sankhe (2121). Until then the first four show no questions.
+
+## 2026-12-15 — White-page booklets re-read; the redo queue never emptied
+**Did.** PR 109 merged, 11 booklets queued (run 49514402470). Kartikeya 20 questions, Gudelli 20, Ishan 25, Sandesh 18, Harsita 18, Jayasimha 19; checked against other copies of each test and
+the pages of Sandesh, Harsita, Khushboo, Krishna Joshi, Garima. **Found.** The run read 47 booklets, not 11: `ocr-gemini.yml` saves `.ocr` before `emit` sweeps the queue, so it came back full
+each time. The extra read added three lines of answer text to Aayushi Bansal's test 2218 (now denied by page) and lost essay topics in two booklets (Animesh Verma 2488 p20, Aayushi Bansal
+2123 `1fc21` p13). **Fixed** (branch `redo-queue`). `redo --sweep` runs first; an entry goes only once its booklet was read after it was queued. **Next.** Queue those two again and see the run take 2.
+Also: Gudelli Srujana's GS1 booklet was listed twice (upsckata's data has it); our link entry and its 20 OCR rows are removed.
