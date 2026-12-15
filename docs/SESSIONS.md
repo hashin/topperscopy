@@ -1938,3 +1938,9 @@ moves by hand (ForumIAS: Phuloria GS2, Samixa GS4, Agrawal Ethics; Shankar: Thej
 question list; 375 copies relabelled in 65 tests, 46 tests kept. **Verified.** 6,269 rows changed in `ocr-questions.csv`, only the subject field; labels match rows (0 mismatches);
 no reviewed test has two labels any more; build + check 54/54.
 **Not verified.** No PDF opened; question starts were read, not full texts. Mixed tests keep a minority of questions in the wrong paper. Re-run `syllabus-text.yml` after merge.
+
+## 2026-12-15 — New OCR reads: each question's page is checked before it is saved (DECISION-73 amendment)
+**Asked.** Stop new questions being stored before the page that prints them, measured first, published data untouched. **Did.** `checkPages()` in `ocr-pipeline.mjs` (reuses
+`checkCopy()` from `tools/page-check.mjs`); Tesseract added to `ocr-gemini.yml`. **Verified.** 60 booklets on disk: 3 of 939 questions from full-length replies moved, all right by eye.
+The real `gemini` command against a mock replaying the cached replies of 4 booklets: the same 3 moved, a printed case-study copy unchanged, `salvage` did not bring the old pages back.
+**Not verified.** The workflow on GitHub. **Found, not fixed.** When a sliver of the next page is returned as `<<CUT>>`, the stitched text starts with the sliver ("China v... Despite... China views …").

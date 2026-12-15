@@ -177,6 +177,7 @@ re-read once, question-paper/cut pages read whole) and never marks an unanswered
 `tools/blank-pages.mjs`: each question page is rendered at 50 dpi and the ink below the printed question is measured; a page is blank only if the next one has no writing either (stored pages can be one early). No API. Essay copies are not looked at (DECISION-69).
 **Early page numbers:** `page-check.yml` (manual only) runs `tools/page-check.mjs`: Tesseract reads the top of each page listed in `data/page-fixes.json`; a question
 found on one of the next three pages instead is moved there by `build.js`. No API. When hand-checking a page number, remember the source file still holds the old one (DECISION-73).
+New reads are checked the same way inside `ocr-pipeline.mjs gemini` before a booklet is marked done (`checkPages()`, needs Tesseract).
 **IndexNow:** after each deploy the `indexnow` job sends the URLs that build added or removed (`tools/indexnow.mjs`; the public key is the
 `<32 hex>.txt` file at the root; `-f indexnow_all=true` on the workflow sends everything; DECISION-54).
 **Hero image:** `update-hero.yml` — on the 1st/11th/21st (and `workflow_dispatch`) runs `node build.js` → `update-hero.mjs` →
