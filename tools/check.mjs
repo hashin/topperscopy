@@ -10,6 +10,7 @@ import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { fixNumbers } from './fix-pdf.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -439,6 +440,15 @@ check('INV-32', 'DECISION-69', 'A ref on a question-paper or blank page is flagg
   }
   const app = read('assets/app.js').includes('return !r.listed;');
   return { ok: !bad.length && app && flagged > 0 && (!blank.size || seenBlank > 0), detail: bad.length ? `${bad.length} refs flagged wrongly, e.g. ${bad[0]}` : !app ? 'Practice no longer skips flagged refs' : `${flagged} refs flagged, ${seenBlank} of them on blank pages` };
+});
+check('INV-35', 'DECISION-77', 'A downloaded PDF gets its split numbers joined before it is rendered, and nothing else in it changes', () => {
+  const pdf = t => { const z = zlib.deflateSync(Buffer.from(t)); return Buffer.concat([Buffer.from(`%PDF-1.3\n1 0 obj\n<< /Length ${z.length} >>\nstream\n`), z, Buffer.from('\nendstream\nendobj\n')]); };
+  const bad = pdf('q\n595 0 0 840 0 -4.324046 e-05\ncm\n/Im1 Do\nQ\n'), good = pdf('q\n595 0 0 840 0 -4.324046e-05\ncm\n/Im1 Do\nQ\n');
+  const size = bad.length, before = Buffer.from(good);
+  const joined = fixNumbers(bad) === 1 && bad.length === size && zlib.inflateSync(bad.subarray(bad.indexOf('stream\n') + 7)).toString() === 'q\n595 0 0 840 0 0\ncm\n/Im1 Do\nQ\n';
+  const kept = fixNumbers(good) === 0 && good.equals(before);
+  const used = ['ocr-pipeline.mjs', 'tools/blank-pages.mjs'].filter(f => !/fixNumbers\(/.test(read(f).replace(/import[^\n]*/g, '')));
+  return { ok: joined && kept && !used.length, detail: !joined ? 'the split number is not repaired' : !kept ? 'a sound file was changed' : used.length ? used.join(', ') + ' renders without it' : 'repaired in place; a sound file stays byte-identical' };
 });
 check('INV-34', 'DECISION-76', 'Only a GS copy holds a question of another paper, that paper is a GS one, and the ledger names GS papers only', () => {
   const GS = ['GS1', 'GS2', 'GS3', 'GS4'], led = exists('data/question-papers.json') ? JSON.parse(read('data/question-papers.json')) : {};

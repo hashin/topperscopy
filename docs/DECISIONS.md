@@ -2690,3 +2690,21 @@ copy's, and the card says "a GS2 question". A paper chip filters a text search b
 the strict one (no topic fits + another paper's keywords) sent "Vienna Convention" to GS4. *Asking about every question*: a publisher's own label beats a model's guess.
 **Limits.** Fragments stay with their copy. Essay, Other and optional questions never move. The dataset export still lists a question under its copy's paper.
 **Enforced by.** INV-34; INV-28 (the `data/cu/` rows), INV-32 (a question-paper page is counted over all papers).
+
+## DECISION-77 — A downloaded PDF's split numbers are joined before poppler renders it
+
+*2026-12-15 · accepted · Hashin: "Yes, build it"*
+
+**Why.** Kowsalya Murugasamy's GS4 booklet (VisionIAS, 51 pages) showed one question. VisionIAS's re-hosting tool (producer "VisionIAS verified topper recovery") wrote
+`-4.324046 e-05` for `-4.324046e-05`, so poppler drops the instruction that places the page's scan and draws it white; browsers show it. The OCR got white pages and
+answered NONE. Re-reading could not help.
+**Decision.** `fixNumbers()` in `tools/fix-pdf.mjs` joins the number inside the small stream, in memory, without moving an offset. Called after the download in
+`ocr-pipeline.mjs` (`getPdf()`) and `tools/blank-pages.mjs` (`download()`, which `page-check.mjs` uses too). Links, the mirror and the published file are untouched.
+`scan-pdfs.yml` (manual, read-only) lists the faulty files among the ~1,520 on VisionIAS's new host.
+**Measured.** 105 PDFs on disk: the 3 faulty ones (50, 58 and 52 white pages) render in full, the other 102 stay byte-identical. 2 of 6 sampled VisionIAS booklets that had read
+NONE throughout have the fault. The other 4, and 6 from other publishers, are answers on plain sheets with no printed question: NONE was right.
+**Not done.** The scan over every file, and re-reading the faulty booklets. In the blank-page ledger their pages may be listed in `seen` although they rendered white (never
+flagged blank: `RENDERED_AT_LEAST`); clear those entries when the list is known.
+**Rejected.** *Another renderer (mupdf, pdf.js)*: a second dependency and slower, for one publisher's fault. *Reading the cache for the list*: NONE throughout has two causes, and a
+partly white booklet does not show.
+**Enforced by.** INV-35.

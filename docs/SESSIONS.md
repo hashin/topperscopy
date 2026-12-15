@@ -1960,3 +1960,10 @@ Spot-check of 24 tags: 18 good, 5 loose or forced (GS1 society questions in mixe
 changes in app.js, INV-34. Twins alone move 58 questions; ~3,960 wait for the Gemini pass. Four UnlockIAS re-uploads relabelled GS1→GS3. **Verified.** Mock API answering at random (2,326 questions moved): build, 55/55, and in the browser
 search, exact phrase, paper chips, Questions view. Real data without the pass: 55/55.
 **Not done.** The Gemini pass itself: run `syllabus-text.yml` with a small limit first and read the moves.
+
+## 2026-12-15 — VisionIAS booklets the OCR saw as white pages (DECISION-77)
+**Asked.** Check two copies published by the last run; then why one showed a single question, how many are like it, and build the fix. **Found.** All 21 questions on the right page.
+Split numbers in some re-hosted VisionIAS PDFs make poppler draw white pages. **Did** (branch `pdf-number-fix`). `tools/fix-pdf.mjs`, hooked into the OCR and the blank-page/page-check
+downloads; `scan-pdfs.yml`; INV-35. **Verified.** 105 PDFs on disk (see the decision). The real `gemini` command on the faulty booklet against a mock: 51 page images sent,
+none white (smallest 911 KB, a white one is 9 KB). The scan against a local server: finds the faulty file, reports a 404, passes the sound one.
+**Not verified.** The scan on GitHub; how many files are faulty. **Next.** Run the scan (25 first, then 0), then `redo` the listed booklets.

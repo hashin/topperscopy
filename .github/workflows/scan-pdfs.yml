@@ -1,0 +1,38 @@
+name: Find VisionIAS PDFs that render white
+
+# Manual: download every VisionIAS file on its new host and list the ones with the split-number fault (tools/fix-pdf.mjs, DECISION-77).
+# Read-only: no API, no secrets, no commit. The list is in the log and in the run's `faulty-pdfs` artifact, ready for
+# `ocr-pipeline.mjs redo --list`. About 1,520 files, 15 GB (estimate).
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max files this run (0 = all)"
+        required: false
+        default: "25"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scan-pdfs
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+      - name: Scan
+        env:
+          LIMIT: ${{ github.event.inputs.limit }}
+        run: node tools/fix-pdf.mjs scan --minutes 320 --limit "${LIMIT:-0}"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: faulty-pdfs
+          path: faulty-pdfs.txt
+          if-no-files-found: ignore
