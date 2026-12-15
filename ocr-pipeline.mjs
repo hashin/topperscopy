@@ -1225,12 +1225,14 @@ async function askTexts(batches, promptOf, onAnswer) {
   const until = Date.now() + 60000 * +(getArg('minutes') || 300);
   const models = (getArg('models') || 'gemini-3.1-flash-lite,gemini-3.5-flash-lite').split(',').map(n => modelPacer(n.trim()));
   let failed = 0, asked = 0;
-  for (const b of batches) {
+  const queue = batches.slice();
+  while (queue.length) {
+    const b = queue.shift();
     if (Date.now() > until) { console.log('out of time — the rest next run'); break; }
     const prompt = promptOf(b) + 'Output ONLY a raw JSON array of strings, one id per question, in order (' + b.xs.length + ' entries). No markdown, no commentary.\n\n' +
       b.xs.map((x, i) => (i + 1) + '. ' + x[2].replace(/\s+/g, ' ').slice(0, 600)).join('\n');
-    let res = null;
-    for (let attempt = 0; attempt < 8 && !res; attempt++) {
+    let res = null, off = 0;   // off = replies with the wrong number of answers
+    for (let attempt = 0; attempt < 8 && !res && off < 2; attempt++) {
       const m = models.filter(m => !m.dead).sort((a, c) => a.next - c.next)[0];
       if (!m) break;
       const wait = reserveSlot(m); if (wait) await new Promise(r => setTimeout(r, wait));
@@ -1239,14 +1241,16 @@ async function askTexts(batches, promptOf, onAnswer) {
         if (r.status === 429 && r.perDay) { m.dead = true; console.log(`  ${m.name}: daily quota spent`); continue; }
         if (r.status === 429) { m.next = Date.now() + r.wait * 1000; continue; }
         if (r.status) { console.log(`  ${m.name} HTTP ${r.status}`); await new Promise(x => setTimeout(x, 3000)); continue; }
-        if (r.arr.length !== b.xs.length) { console.log(`  ${m.name}: ${r.arr.length} answers for ${b.xs.length}, asking again`); continue; }
+        if (r.arr.length !== b.xs.length) { console.log(`  ${m.name}: ${r.arr.length} answers for ${b.xs.length}, asking again`); off++; continue; }
         res = r.arr; m.used++;
       } catch (e) { console.log('  request failed: ' + e.message); }
     }
     if (!models.some(m => !m.dead)) { console.log('every model\'s daily quota is spent — the rest next run'); break; }
+    // the same text gets the same miscount again (a line holding two questions reads as two), so ask it in halves
+    if (!res && off >= 2 && b.xs.length > 1) { const h = b.xs.length >> 1; queue.unshift({ ...b, xs: b.xs.slice(0, h) }, { ...b, xs: b.xs.slice(h) }); continue; }
     if (!res) { failed += b.xs.length; continue; }
     onAnswer(b, res.map(x => String(x || '').trim())); asked++;
-    if (asked % 20 === 0) console.log(`  ${asked}/${batches.length} requests`);
+    if (asked % 20 === 0) console.log(`  ${asked} requests answered, ${queue.length} to go`);
   }
   return failed;
 }
