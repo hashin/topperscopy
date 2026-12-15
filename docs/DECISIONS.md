@@ -2708,3 +2708,11 @@ flagged blank: `RENDERED_AT_LEAST`); clear those entries when the list is known.
 **Rejected.** *Another renderer (mupdf, pdf.js)*: a second dependency and slower, for one publisher's fault. *Reading the cache for the list*: NONE throughout has two causes, and a
 partly white booklet does not show.
 **Enforced by.** INV-35.
+
+**Amendment, 2026-12-15 (the 121 faulty files checked; Hashin: "Yes, fix them").** The first re-read took 41 booklets from 41 to 464 questions. Two faults were left:
+- *Invented questions.* Asked for the question on a white page, Gemini wrote one from memory ("What do you understand by 'probity' in governance?"): 49 in 6 booklets read before the
+  repair existed. Found by comparing each question with the other copies of the same test, confirmed on the pages. They are deleted, and a white page is no longer sent: `isWhite()`
+  in `tools/fix-pdf.mjs` goes by the PNG's packed size (white 4.1-4.2 bytes per 1,000 pixels at any size, one short printed line 5.4 or more).
+- *Pages missed by the repair.* It cut newline bytes off the end of a stream, but packed data can itself end in byte 10 or 13 (about 1 page in 128). 70 pages of the 121 files stayed white; now 0.
+
+An optional's questions are only ever added to by `emit`, so a wrong one must be deleted from `data/optionals.json` by hand as well as re-read.

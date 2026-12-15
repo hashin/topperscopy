@@ -1979,3 +1979,11 @@ in `data/question-papers.json` (industry location and history back to GS1; PIO e
 
 ## 2026-12-15 — qpaper: the last 110 (DECISION-76)
 **Did.** All 110 answered once batches were halved: 41 moved, all read; one wrong (National AYUSH Mission, GS3 → GS2), corrected by hand with its topic. None left to ask.
+
+## 2026-12-15 — The 121 white-page booklets checked (DECISION-77 amendment)
+**Asked.** "Check the 121 white-page booklets", then "Yes, fix them". **Found.** 49 invented questions in 6 booklets (Kartikeya Jaiswal GS4 16; Sandesh Jain 10, Ishan Bhatnagar 8, Harsita
+Agrawal 6, Shivani Panchal 1, all Sociology; Gudelli Srujana GS1 8). 102 of the 119 booklets with questions match other copies of their test in full. Jayasimha Reddy Ravula's test 1505 is GS4, not GS1.
+**Did.** The 49 deleted (Shivani's cover page also denied in `questions.exclude.json`); white pages kept from Gemini; the repair finds 70 more pages; a topic tag closed with one bracket is taken off;
+Jayasimha's booklet relabelled and its broken p.48 row dropped; five blank-page ledger entries made on white pages cleared. INV-35 covers the new cases.
+**Next.** After merge, run `ocr-gemini.yml` with `redo` = Kartikeya, Sandesh, Ishan, Harsita, Gudelli, Jayasimha (1505), and five re-read before the repair was complete: Siddharth Shukla (1837), Vidushi
+Singh (1827), Ashutosh Kumar (1752), Krishna Joshi (2321), Kashmira Sankhe (2121). Until then the first four show no questions.

@@ -10,7 +10,7 @@ import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { fixNumbers } from './fix-pdf.mjs';
+import { fixNumbers, isWhite } from './fix-pdf.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -441,14 +441,20 @@ check('INV-32', 'DECISION-69', 'A ref on a question-paper or blank page is flagg
   const app = read('assets/app.js').includes('return !r.listed;');
   return { ok: !bad.length && app && flagged > 0 && (!blank.size || seenBlank > 0), detail: bad.length ? `${bad.length} refs flagged wrongly, e.g. ${bad[0]}` : !app ? 'Practice no longer skips flagged refs' : `${flagged} refs flagged, ${seenBlank} of them on blank pages` };
 });
-check('INV-35', 'DECISION-77', 'A downloaded PDF gets its split numbers joined before it is rendered, and nothing else in it changes', () => {
+check('INV-35', 'DECISION-77', 'A downloaded PDF gets its split numbers joined before it is rendered, nothing else in it changes, and a white page never goes to Gemini', () => {
   const pdf = t => { const z = zlib.deflateSync(Buffer.from(t)); return Buffer.concat([Buffer.from(`%PDF-1.3\n1 0 obj\n<< /Length ${z.length} >>\nstream\n`), z, Buffer.from('\nendstream\nendobj\n')]); };
   const bad = pdf('q\n595 0 0 840 0 -4.324046 e-05\ncm\n/Im1 Do\nQ\n'), good = pdf('q\n595 0 0 840 0 -4.324046e-05\ncm\n/Im1 Do\nQ\n');
   const size = bad.length, before = Buffer.from(good);
   const joined = fixNumbers(bad) === 1 && bad.length === size && zlib.inflateSync(bad.subarray(bad.indexOf('stream\n') + 7)).toString() === 'q\n595 0 0 840 0 0\ncm\n/Im1 Do\nQ\n';
   const kept = fixNumbers(good) === 0 && good.equals(before);
+  // packed data may itself end in a newline byte, which is not the line break before "endstream" (70 pages were missed that way)
+  let odd = null;
+  for (let i = 1; i < 5000 && !odd; i++) { const t = `q\n595 0 0 840 0 -4.324046 e-05\ncm\n/Im${i} Do\nQ\n${' '.repeat(i % 8)}`, z = zlib.deflateSync(Buffer.from(t)); if (z[z.length - 1] === 10 || z[z.length - 1] === 13) odd = pdf(t); }
+  const tail = !!odd && fixNumbers(odd) === 1;
+  const png = (w, h, bytes) => { const b = Buffer.alloc(bytes); b.writeUInt32BE(w, 16); b.writeUInt32BE(h, 20); return b; };   // sizes measured with pdftoppm
+  const white = isWhite(png(1240, 667, 3430)) && isWhite(png(1819, 2573, 19244)) && !isWhite(png(1240, 667, 8704)) && !isWhite(png(1819, 2573, 25383)) && /isWhite\(/.test(read('ocr-pipeline.mjs').replace(/import[^\n]*/g, ''));
   const used = ['ocr-pipeline.mjs', 'tools/blank-pages.mjs'].filter(f => !/fixNumbers\(/.test(read(f).replace(/import[^\n]*/g, '')));
-  return { ok: joined && kept && !used.length, detail: !joined ? 'the split number is not repaired' : !kept ? 'a sound file was changed' : used.length ? used.join(', ') + ' renders without it' : 'repaired in place; a sound file stays byte-identical' };
+  return { ok: joined && kept && tail && white && !used.length, detail: !tail ? 'a stream whose packed data ends in a newline byte is not repaired' : !white ? 'a white page can reach Gemini' : !joined ? 'the split number is not repaired' : !kept ? 'a sound file was changed' : used.length ? used.join(', ') + ' renders without it' : 'repaired in place; a sound file stays byte-identical' };
 });
 check('INV-34', 'DECISION-76', 'Only a GS copy holds a question of another paper, that paper is a GS one, and the ledger names GS papers only', () => {
   const GS = ['GS1', 'GS2', 'GS3', 'GS4'], led = exists('data/question-papers.json') ? JSON.parse(read('data/question-papers.json')) : {};
