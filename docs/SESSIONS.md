@@ -1932,3 +1932,9 @@ Build: 31,717 distinct questions (33,720 before: twins merged), 25,420 mapped (8
 **Did.** PR 96 merged and the 274 copies looked at again: 427 moves (the case study stays; one Insights on India link was not a PDF and waits 30 days). Added four
 moves by hand (ForumIAS: Phuloria GS2, Samixa GS4, Agrawal Ethics; Shankar: Thejas GS3), each two pages early. **Verified.** All four target pages looked at by eye;
 `npm run check` passes. **Not caught.** Tesseract scored those four pages 33-56 %, under the 60 % limit, so hard-to-read print stays early; how many more is unknown.
+
+## 2026-12-15 — Split VisionIAS tests reviewed (DECISION-74 amendment)
+**Asked.** "Review the 103 split VisionIAS tests" (111 with the ones the single-copy pass had left with two labels). **Did** (branch `split-tests`). Each test judged from its
+question list; 375 copies relabelled in 65 tests, 46 tests kept. **Verified.** 6,269 rows changed in `ocr-questions.csv`, only the subject field; labels match rows (0 mismatches);
+no reviewed test has two labels any more; build + check 54/54.
+**Not verified.** No PDF opened; question starts were read, not full texts. Mixed tests keep a minority of questions in the wrong paper. Re-run `syllabus-text.yml` after merge.
