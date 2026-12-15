@@ -12,6 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fixNumbers } from './fix-pdf.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LEDGER = path.join(ROOT, 'data', 'blank-pages.json');
@@ -161,6 +162,7 @@ export async function download(url, file) {
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const buf = Buffer.from(await r.arrayBuffer());
   if (buf.subarray(0, 1024).indexOf('%PDF-') < 0) throw new Error('not a PDF');
+  fixNumbers(buf);   // or poppler draws some VisionIAS pages white (DECISION-77)
   fs.writeFileSync(file, buf);
   return buf.length;
 }

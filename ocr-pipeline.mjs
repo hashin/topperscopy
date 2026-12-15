@@ -41,6 +41,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import extractMod from './assets/extract.js';
 import { checkCopy } from './tools/page-check.mjs';
+import { fixNumbers } from './tools/fix-pdf.mjs';
 const { extractQuestions, toCsvRows } = extractMod;
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -236,6 +237,7 @@ async function getPdf(url, opts = {}) {
     }
     meta.sizeKB = Math.round(buf.length / 1024);
     if (meta.sizeKB < 4) { meta.error = 'not-a-pdf'; fs.writeFileSync(metaPath, JSON.stringify(meta)); return meta; }
+    fixNumbers(Buffer.from(buf.buffer, buf.byteOffset, buf.length));   // in place: poppler draws some VisionIAS pages white without it (DECISION-77)
     fs.writeFileSync(pdfPath, buf);
     const pj = await loadPdfjs();
     const doc = await pj.getDocument({
