@@ -1916,6 +1916,12 @@ Hashin chose to raise the practice-index budget to 220 KB (tools/check.mjs). **N
 **Did** (branch `visionias-papers`). Test-level vote; 818 copies relabelled in `link-copies.json` and `ocr-questions.csv` (only the paper field). **Verified.** Diff touches 818 × 2 JSON lines and 14,124 CSV rows; 8 low-margin tests read by eye; build 33,720 distinct (349 merged), 25,781 mapped; check 54/54.
 **Not done.** 103 split tests; ~378 per-copy flags in other sources (false positives among them). Re-run `syllabus-text.yml` after merge: 2,464 questions are untagged in their new paper.
 
+## 2026-12-14 — Page fix: full run, one wrong move, stricter rule (DECISION-73 amendment)
+**Did.** PR 90 merged; `page-check.yml` run on everything: 429 moves in 274 copies, 192 unreadable. Added the first-words rule to `tools/page-check.mjs` and reset the
+274 moved copies so the workflow looks at them again. **Verified.** By eye: 3 moves from the 25-copy trial right; 5 doubtful ones, 4 right and 1 wrong (a bilingual case
+study). With the new rule that one is dropped and the other moves on disk are unchanged. **Not checked.** 9 other long-question moves, except through the re-run.
+**Found, not fixed.** The OCR stored the second half of that case study (Drive 16E244aRhBp_…, p.15) as a question of its own.
+
 ## 2026-12-15 — Single copies filed under the wrong GS paper (DECISION-74 amendment)
 **Asked.** "Review the 378 single-copy suspects" (410 after the VisionIAS move). **Did** (branch `copy-papers`). 392 relabelled, 18 left; see the amendment.
 **Verified.** Every label matches its rows (0 mismatches, 0 copies with rows under two papers); 1,108 rows in `questions.csv`, 5,834 in `ocr-questions.csv`, only the subject field.

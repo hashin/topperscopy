@@ -22,6 +22,7 @@ const HOLDS = 0.6;       // share of the question's words a page must print to h
 const BETTER = 0.25;     // and by this much more than the stored page
 const AHEAD = 3;         // a reply can be two or three entries short
 const FULL_PAGE = 150;   // recognised words: more than this and the stored page is print, where a long case study starts (seen 215+, early pages at most 61)
+const OPENING = 12;      // nor if the stored page prints these first words: on a bilingual page the case study starts low and reads as few words
 
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const json = f => { try { return JSON.parse(read(f)); } catch (e) { if (e.code === 'ENOENT') return {}; throw e; } };
@@ -58,13 +59,14 @@ export async function checkCopy(pdf, rows, tmp) {
   for (const { page, question } of rows) {
     const want = wanted(question);
     if (want.length < 4) continue;   // nothing to know it by: Hindi, or a formula
-    const score = set => (set ? want.filter(w => set.has(w)).length / want.length : 0);
+    const score = (set, list = want) => (set ? list.filter(w => set.has(w)).length / list.length : 0);
     const here = await top(page);
     if (!here || score(here) >= HOLDS) continue;
     for (let to = page + 1; to <= page + AHEAD; to++) {
       const there = score(await top(to));
       if (there < HOLDS || there <= score(here) + BETTER) continue;
-      if ((await pageWords(pdf, page, false, tmp) || []).length <= FULL_PAGE) moves.push([page, to, qKey(question)]);
+      const full = await pageWords(pdf, page, false, tmp) || [];
+      if (full.length <= FULL_PAGE && score(new Set(full), want.slice(0, OPENING)) < HOLDS) moves.push([page, to, qKey(question)]);
       break;
     }
   }
