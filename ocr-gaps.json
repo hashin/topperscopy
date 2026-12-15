@@ -18,7 +18,7 @@
     "low-yield": "Fewer questions than copies of the same source and paper usually give (under 60% of their median, or under a per-paper floor)."
   },
   "counts": {
-    "ocrCopies": 10106,
+    "ocrCopies": 10105,
     "incomplete": 5475,
     "noQuestions": 1852,
     "never-read": 30,
@@ -2859,7 +2859,6 @@
     {"url":"https://forumias.com/blog/wp-content/uploads/2024/04/Harishankar-Ganesan-UPSC-2023-Rank-107-MGP-Answer-Copy-Ethics-Paper.pdf","topper":"Harishankar Ganesan","source":"ForumIAS","paper":"GS4","optional":false,"shown":7,"reasons":["short-reply","low-yield"],"pages":56,"read":56,"shortPages":[5,6],"groupMedian":11},
     {"url":"https://www.insightsonindia.com/wp-content/uploads/2025/07/kumud-mishra-upsc-rank-69-ethics-topper-copy-2.pdf","topper":"Kumud Mishra","source":"Insights IAS","paper":"GS4","optional":false,"shown":7,"reasons":["short-reply","cut-at-strip","low-yield"],"pages":53,"read":53,"shortPages":[16,17,18,28,29,30],"cutPages":4,"groupMedian":16},
     {"url":"https://cdn.visionias.in/toppersanswerbooklet/1c8f0-1238934_3128_trilok_singh_rank_20.pdf","topper":"Trilok Singh","source":"VisionIAS","paper":"Essay","optional":false,"shown":7,"reasons":["question-paper-page","cut-at-strip"],"pages":32,"read":32,"qpPages":[5,6,18],"cutPages":1,"groupMedian":3},
-    {"url":"https://cdn.visionias.in/toppersanswerbooklet/1f0bc-1278123_2488_animesh_verma_rank_38.pdf","topper":"ANIMESH VERMA","source":"VisionIAS","paper":"Essay","optional":false,"shown":7,"reasons":["question-paper-page"],"pages":34,"read":34,"redone":2,"qpPages":[8],"groupMedian":3},
     {"url":"https://cdn.visionias.in/toppersanswerbooklet/22448-962917_1525_nisha_rank_51.pdf","topper":"Nisha","source":"VisionIAS","paper":"GS4","optional":false,"shown":7,"reasons":["question-paper-page","low-yield"],"pages":58,"read":58,"qpPages":[29],"groupMedian":16},
     {"url":"https://cdn.visionias.in/toppersanswerbooklet/2ad49-916209_3128_vivek_yadav_rank_487.pdf","topper":"Vivek Yadav","source":"VisionIAS","paper":"Essay","optional":false,"shown":7,"reasons":["question-paper-page","cut-at-strip"],"pages":32,"read":32,"qpPages":[5,6,18],"cutPages":1,"groupMedian":3},
     {"url":"https://cdn.visionias.in/toppersanswerbooklet/2e57b-1248985_3128_ashi_sharma_rank_12.pdf","topper":"Ashi Sharma","source":"VisionIAS","paper":"Essay","optional":false,"shown":7,"reasons":["question-paper-page"],"pages":32,"read":32,"qpPages":[5,6,18],"groupMedian":3},
@@ -3060,6 +3059,7 @@
     {"url":"https://cdn.visionias.in/toppersanswerbooklet/06a09-1447625_2488_neeraj_songara_rank_964.pdf","topper":"NEERAJ SONGARA","source":"VisionIAS","paper":"Essay","optional":false,"shown":8,"reasons":["question-paper-page"],"pages":32,"read":32,"qpPages":[5,6,18],"groupMedian":3},
     {"url":"https://cdn.visionias.in/toppersanswerbooklet/11207-46118793_4514_akshat-baldwa_rank_173.pdf","topper":"Akshat Baldwa","source":"VisionIAS","paper":"Essay","optional":false,"shown":8,"reasons":["question-paper-page"],"pages":32,"read":32,"qpPages":[5,6,18],"groupMedian":3},
     {"url":"https://cdn.visionias.in/toppersanswerbooklet/1d624-368701_2488_swati_sharma_17.pdf","topper":"SWATI SHARMA","source":"VisionIAS","paper":"Essay","optional":false,"shown":8,"reasons":["question-paper-page"],"pages":32,"read":32,"qpPages":[5,6,18],"groupMedian":3},
+    {"url":"https://cdn.visionias.in/toppersanswerbooklet/1f0bc-1278123_2488_animesh_verma_rank_38.pdf","topper":"ANIMESH VERMA","source":"VisionIAS","paper":"Essay","optional":false,"shown":8,"reasons":["question-paper-page"],"pages":34,"read":34,"redone":3,"qpPages":[7,8,20],"groupMedian":3},
     {"url":"https://cdn.visionias.in/toppersanswerbooklet/3a780-1122829_2488_sayem_raza_rank_188.pdf","topper":"SAYEM RAZA","source":"VisionIAS","paper":"Essay","optional":false,"shown":8,"reasons":["question-paper-page"],"pages":32,"read":32,"qpPages":[5,6,18],"groupMedian":3},
     {"url":"https://cdn.visionias.in/toppersanswerbooklet/3ab97-1260744_2488_anant_dhanraj_singh_rank_146.pdf","topper":"ANANT DHANRAJ SINGH","source":"VisionIAS","paper":"Essay","optional":false,"shown":8,"reasons":["question-paper-page"],"pages":32,"read":32,"redone":2,"qpPages":[5,6,18],"groupMedian":3},
     {"url":"https://cdn.visionias.in/toppersanswerbooklet/3f901-356415_2488_mohan_lal_rank_53.pdf","topper":"MOHAN LAL","source":"VisionIAS","paper":"Essay","optional":false,"shown":8,"reasons":["question-paper-page"],"pages":32,"read":32,"qpPages":[5,6,18],"groupMedian":3},
