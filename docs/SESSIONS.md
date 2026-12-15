@@ -1938,3 +1938,9 @@ moves by hand (ForumIAS: Phuloria GS2, Samixa GS4, Agrawal Ethics; Shankar: Thej
 question list; 375 copies relabelled in 65 tests, 46 tests kept. **Verified.** 6,269 rows changed in `ocr-questions.csv`, only the subject field; labels match rows (0 mismatches);
 no reviewed test has two labels any more; build + check 54/54.
 **Not verified.** No PDF opened; question starts were read, not full texts. Mixed tests keep a minority of questions in the wrong paper. Re-run `syllabus-text.yml` after merge.
+
+## 2026-12-15 — R2 releases run; fresh Archive captures for files that do not match (DECISION-75)
+**Asked.** "Run the release" (twice), then "set up fresh snapshots for the 57 and 20". **Did** (branch `wayback-resave`). Releases freed 1,233 + 404 files: 45.70 → 23.01 GB.
+`release` now marks a mismatch (`nomatch`), `wayback-save.mjs` captures it again first, twice at most.
+**Verified.** 16 released files open on the Archive; all 91 logged-but-unreleased files are byte-identical at the publisher; both scripts run end to end against a mock R2 + Archive
+(marking, order, one save per verdict, the cap, nothing deleted without a match, `--dry` writes nothing). **Not verified.** A fresh capture on the real Archive.

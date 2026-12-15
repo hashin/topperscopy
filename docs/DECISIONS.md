@@ -2645,3 +2645,17 @@ so part of their questions still sits in the wrong one:
 - society + governance (1397, 1818, 2069 and similar) → GS2; society + social justice (1237, 1504, 1989, 2080) stay GS1.
 - geography + environment + disaster management: GS1 where geography leads or is level (845, 1022, 1330, 1403, 1986 and similar), GS3 where environment or disaster does (1396, 1404, 1693, 1701, 1817, 2068).
 Filing each question on its own, rather than the whole copy, would fix the rest; it is not built: a copy has one paper everywhere on the site.
+
+## DECISION-75 — A file the Archive holds wrongly gets up to two fresh captures (extends DECISION-36, 47 and 70)
+
+**Context.** After two releases on 2026-12-15, 77 files stayed in R2 although the ledger called them saved: 57 whose Archive captures have other bytes, 20 with
+no capture in the index. All the publishers' live files were downloaded and hashed: each is byte-identical to ours. 40 of the 77 have only captures from before
+November, 32 of those cut off near 5 MB; Save Page Now answered "already saved" because we send `if_not_archived_within` = one year, so it never captured them again.
+
+**Decision.** `release` writes `nomatch` (the number of fresh saves it has judged) on a manifest entry that fails the hash match. `wayback-save.mjs` puts those files first
+and asks without `if_not_archived_within`; a success adds 1 to the ledger's `fresh`. One verdict asks for one capture, two at most per file. A capture we made
+ourselves is judged only after 3 days, because the index lags. Deletion is unchanged: only identical bytes release a file.
+
+**Known limit.** Some files already have a capture from November or December that differs (mostly vishnuias.com); a fresh one may differ again, and after two they stay in R2.
+
+**Rejected.** Dropping `if_not_archived_within` for everything: it would spend the Archive's daily bandwidth on files it already holds correctly.

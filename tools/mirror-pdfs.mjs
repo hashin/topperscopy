@@ -377,7 +377,7 @@ if (cmd === 'release') {
     const buf = Buffer.from(await o.arrayBuffer());
     if (sha256(buf) !== e.sha256) return { no: 'R2 object does not match its recorded sha256' };
     const c = await capture(u, b32(crypto.createHash('sha1').update(buf).digest()));
-    if (!c.ts) return { no: c.any ? 'the Archive holds a different version of the file' : 'no 200 capture in the Archive index' };
+    if (!c.ts) return { nomatch: true, no: c.any ? 'the Archive holds a different version of the file' : 'no 200 capture in the Archive index' };
     // The CDX digest is the SHA-1 of the archived bytes: a match with our R2 copy's SHA-1 proves the Archive holds this exact file. archive.org
     // refuses the playback fetch from GitHub's runners (HTTP 429, 2026-12-14), so it is skipped unless IA_PLAYBACK=1 (DECISION-70).
     if (process.env.IA_PLAYBACK !== '1') return { ts: c.ts };
@@ -386,7 +386,7 @@ if (cmd === 'release') {
     return p.up ? { ts: c.ts } : { no: 'capture does not play back (' + p.why + ')', busy: /HTTP (429|5\d\d)|timeout/.test(p.why) };
   }
 
-  let next = 0, freed = 0, n = 0;
+  let next = 0, freed = 0, n = 0, marked = 0;
   const batch = [];
   const flush = async () => {                                              // manifest first, then the objects it no longer needs
     if (!batch.length) return;
@@ -411,7 +411,15 @@ if (cmd === 'release') {
         continue;
       }
       busyRun = 0;
-      if (!r.ts) { no(r.no); continue; }
+      if (!r.ts) {
+        no(r.no);
+        // Tell wayback-save.mjs to ask for a fresh capture (DECISION-75): `nomatch` = how many fresh saves this verdict has seen, so one verdict asks for one
+        // save. A capture takes days to reach the index, so a save under 3 days old is not judged — unless the Archive only said "already saved".
+        const l = ledger[u], made = !(l.already && !l.fresh);
+        if (r.nomatch && !dry && e.nomatch !== (l.fresh || 0) && !(made && Date.now() - Date.parse(l.at) < 3 * 864e5)) { e.nomatch = l.fresh || 0; marked++; }
+        continue;
+      }
+      delete e.nomatch;
       n++; freed += e.bytes;
       if (dry) continue;
       Object.assign(e, { status: 'archived', wb: r.ts, released: new Date().toISOString().slice(0, 10) });
@@ -420,6 +428,7 @@ if (cmd === 'release') {
     }
   }));
   await flush();
+  if (marked) { save(m); console.log(`${marked} files marked for a fresh Archive capture`); }
   console.log(`${dry ? 'would release' : 'released'} ${n} files (${(freed / 1e9).toFixed(2)} GB)` + (next < todo.length ? ` · ${todo.length - next} left for the next run` : ''));
   console.log('not released:', JSON.stringify(why));
   process.exit(0);
