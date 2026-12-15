@@ -120,6 +120,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          node ocr-pipeline.mjs redo --sweep      # the cache was saved before the last run's `emit` emptied the queue
           REDO='${{ github.event.inputs.redo }}'
           REDO_PAPER='${{ github.event.inputs.redo_paper }}'
           [ -n "$REDO" ] && node ocr-pipeline.mjs redo --urls "$REDO"

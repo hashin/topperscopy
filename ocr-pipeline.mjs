@@ -323,6 +323,24 @@ for (const d of [PAGEDIR, OCRDIR, RAWDIR]) fs.mkdirSync(d, { recursive: true });
 // record and re-reads, emit drops each one from the queue once re-read.
 const REDO_PATH = path.join(CACHE, 'redo.json');
 const readRedo = () => { try { return JSON.parse(fs.readFileSync(REDO_PATH, 'utf8')); } catch { return { entries: [] }; } };
+/** Drop the queue entries whose booklet has been read again since it was queued: `gemini` notes the date in redoHistory when it wipes the old
+ *  read, and that reaches the disk only with the first new answer. What a re-read yields is what it yields; if still low, queue it again.
+ *  Runs in `emit` and, as `redo --sweep`, before anything is queued: the workflow saves .ocr before `emit`, so the queue came back full every
+ *  night and the same booklets were read again (47 of them on 2026-12-15, ~400 requests, with some questions lost to the new read). */
+function sweepRedo() {
+  const doc = readRedo();
+  if (!doc.entries.length) return;
+  const left = doc.entries.filter(e => {
+    let r; try { r = JSON.parse(fs.readFileSync(path.join(OCRDIR, sha1(norm(e.url)) + '.json'), 'utf8')); } catch { return true; }
+    const last = (r.redoHistory || []).at(-1);
+    if (!r.geminiDone || !last || last.at < e.added) return true;   // not reached yet (quota), or only part read
+    const now = (r.questions || []).length;
+    console.log(`  redo done · ${e.url.slice(-54)} · ${e.was ?? '?'} → ${now}${e.want ? ` (wanted ${e.want})` : ''}${now < (e.want || 0) ? ' — still low' : ''}`);
+    return false;
+  });
+  fs.writeFileSync(REDO_PATH, JSON.stringify({ entries: left }, null, 2) + '\n');
+  console.log(`redo queue: ${doc.entries.length - left.length} cleared, ${left.length} still pending`);
+}
 const redoUrlSet = () => new Set(readRedo().entries.map(e => norm(e.url)));
 
 function sh(cmd, argv, opts = {}) {
@@ -2535,25 +2553,7 @@ if (cmd === 'emit') {
   console.log(`syllabus-gemini.json · ${Object.keys(sylTags).length} tags from this cache, ${mergeSylGemini(sylTags)} in all`);
   console.log(`optionals.json · folded questions into ${optMerged} entries from ${optUnits} OCR'd units` + (optOrphans ? ` (${optOrphans} not in optionals.json → CSV)` : ''));
 
-  // Sweep the redo queue: an entry is honoured once its unit has actually been
-  // re-read this cycle (record exists, geminiDone, no redoHistory pending). What
-  // it yields is what it yields — if still low, re-queue with `redo` + a note.
-  const redoDoc = readRedo();
-  if (redoDoc.entries.length) {
-    const stillQueued = redoDoc.entries.filter(e => {
-      const hit = memberOf.get(norm(e.url));
-      const sha = hit ? sha1(hit.c.representative) : sha1(norm(e.url));
-      const rp = path.join(OCRDIR, sha + '.json');
-      if (!fs.existsSync(rp)) return true;                       // not reached yet (quota) — keep
-      const r = JSON.parse(fs.readFileSync(rp, 'utf8'));
-      if (!r.geminiDone) return true;
-      const now = (r.questions || []).length;
-      console.log(`  redo done · ${e.url.slice(-54)} · ${e.was ?? '?'} → ${now}${e.want ? ` (wanted ${e.want})` : ''}${now < (e.want || 0) ? ' — still low' : ''}`);
-      return false;
-    });
-    fs.writeFileSync(REDO_PATH, JSON.stringify({ entries: stillQueued }, null, 2) + '\n');
-    console.log(`redo queue: ${redoDoc.entries.length - stillQueued.length} cleared, ${stillQueued.length} still pending`);
-  }
+  sweepRedo();
   console.log('next: node build.js');
   process.exit(0);
 }
@@ -2835,7 +2835,9 @@ if (cmd === 'redo') {
   //   --urls "u1,u2"   |   --list FILE          queue specific urls
   //   --gaps R1,R2      every copy ocr-gaps.json lists with one of those reasons (see `gaps`)
   //   --want N          annotate the target count (shown in emit's sweep log)
+  //   --sweep          drop what has been read again already
   //   --clear          empty the queue          --dry   show, write nothing
+  if (args.includes('--sweep')) { sweepRedo(); process.exit(0); }
   const doc = readRedo();
   const have = new Set(doc.entries.map(e => norm(e.url)));
   const want = getArg('want') ? +getArg('want') : null;
