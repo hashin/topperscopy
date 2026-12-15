@@ -1960,3 +1960,7 @@ Spot-check of 24 tags: 18 good, 5 loose or forced (GS1 society questions in mixe
 changes in app.js, INV-34. Twins alone move 58 questions; ~3,960 wait for the Gemini pass. Four UnlockIAS re-uploads relabelled GS1→GS3. **Verified.** Mock API answering at random (2,326 questions moved): build, 55/55, and in the browser
 search, exact phrase, paper chips, Questions view. Real data without the pass: 55/55.
 **Not done.** The Gemini pass itself: run `syllabus-text.yml` with a small limit first and read the moves.
+
+## 2026-12-15 — qpaper trial: 300 questions (DECISION-76)
+**Did.** 74 of 300 moved; all 74 read: ~61 right, ~8 arguable, 5 wrong (GS1 history/geography sent to GS2/GS3 by subject word). The five set to GS1 by hand in `data/question-papers.json`;
+a line on what GS1 covers added to the prompt. **Next.** The other 3,663, then read a sample of GS2 and GS3 moves.
