@@ -1226,10 +1226,9 @@ if (cmd === 'syltext') {
   const models = (getArg('models') || 'gemini-3.1-flash-lite,gemini-3.5-flash-lite').split(',').map(n => modelPacer(n.trim()));
   let list; try { list = JSON.parse(fs.readFileSync(path.join(DATA, 'syllabus-untagged.json'), 'utf8')); } catch { console.error('run node build.js first (it writes data/syllabus-untagged.json)'); process.exit(1); }
   let had = {}; try { had = JSON.parse(fs.readFileSync(path.join(DATA, 'syllabus-gemini.json'), 'utf8')); } catch {}
-  // asked for this paper: an id of its list, or its none marker; a bare [] counts only for a text filed under one paper
-  const papersOf = new Map(); for (const [p, k] of list) (papersOf.get(k) || papersOf.set(k, new Set()).get(k)).add(p);
-  const wasAsked = (p, k) => { const v = had[k]; if (!v) return false; if (!v.length) return papersOf.get(k).size === 1;
-    return v.some(x => x === 'none:' + p || SYLLABUS[p].some(n => n.id === x)); };
+  // asked for this paper: an id of its list, or its none marker. A bare [] (before 2026-12-14) does not say which paper it was
+  // asked for, and the copy may have moved since (DECISION-74), so it does not count.
+  const wasAsked = (p, k) => (had[k] || []).some(x => x === 'none:' + p || SYLLABUS[p].some(n => n.id === x));
   const left = list.filter(([p, k]) => SYLLABUS[p] && SYLLABUS[p].length && !wasAsked(p, k)), todo = left.slice(0, limit);
   const byP = new Map();
   for (const x of todo) (byP.get(x[0]) || byP.set(x[0], []).get(x[0])).push(x);
