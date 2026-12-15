@@ -25,9 +25,10 @@ export function fixNumbers(buf) {
     let to = buf.subarray(from, from + SMALL + 16).indexOf('endstream');
     if (to < 0) continue;
     to += from;
+    const end = to;
     while (to > from && (buf[to - 1] === 10 || buf[to - 1] === 13)) to--;
-    let text;
-    try { text = zlib.inflateSync(buf.subarray(from, to)).toString('latin1'); } catch { continue; }
+    let text;   // unpacked up to `end`, not `to`: the last byte of the packed data can itself be a 10 or 13 (DECISION-77 amendment)
+    try { text = zlib.inflateSync(buf.subarray(from, end)).toString('latin1'); } catch { continue; }
     if (!/\scm\s/.test(text)) continue;
     const right = text.replace(/(-?\d+(?:\.\d+)?) e-(\d+)(?=\s)/g, (_, n, e) => String(+(n * 10 ** -e).toFixed(4) || 0));
     if (right === text) continue;
@@ -39,6 +40,10 @@ export function fixNumbers(buf) {
   }
   return fixed;
 }
+
+// Is this PNG nothing but white? A white page packs to 4.1-4.2 bytes per 1,000 pixels at any size, one short printed line to 5.4 or more.
+// The OCR never sends such a page: asked for the question on it, Gemini wrote one from memory (49 in 6 booklets, DECISION-77 amendment).
+export const isWhite = png => png.length / (png.readUInt32BE(16) * png.readUInt32BE(20)) < 0.0047;
 
 async function scan(argv) {
   const { source, readLedger } = await import('./blank-pages.mjs');

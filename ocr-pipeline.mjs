@@ -41,7 +41,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import extractMod from './assets/extract.js';
 import { checkCopy } from './tools/page-check.mjs';
-import { fixNumbers } from './tools/fix-pdf.mjs';
+import { fixNumbers, isWhite } from './tools/fix-pdf.mjs';
 const { extractQuestions, toCsvRows } = extractMod;
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -905,7 +905,7 @@ function questionsFromOcr(text, pageNo, opts = {}) {
     const out = [];
     for (let chunk of String(text || '').split(/\s*\|\|\s*|\n(?=\s*\d{1,2}[.)]\s)/)) {
       // "… question. [[gs2.federalism]]": the syllabus topic the model picked (SYL_RULE); off the text, onto the question
-      const tag = (chunk.match(SYL_TAG) || [])[1];
+      const tagged = chunk.match(SYL_TAG) || [], tag = tagged[1] || tagged[2];
       chunk = chunk.replace(SYL_TAG_ALL, ' ').trim();
       if (NOTATION_RX.test(opts.paper || '')) {
         const n = cleanNotationQuestion(chunk);
@@ -1067,7 +1067,8 @@ function buildQKey(text) {
     .trim()
     .slice(0, 110);
 }
-const SYL_TAG = /\[\[\s*([a-z0-9._-]+)\s*\]\]/i, SYL_TAG_ALL = /\[\[[^\]]{0,60}\]\]/g;
+// the model sometimes closes the tag with one bracket; that form must look like an id ("gs1.society"), or a matrix "[[1,2],[3,4]]" would lose its first row
+const SYL_TAG = /\[\[\s*([a-z0-9._-]+)\s*\]\]|\[\[\s*([a-z][a-z0-9]*\.[a-z0-9._-]+)\s*\]/i, SYL_TAG_ALL = /\[\[[^\]]{0,60}\]\]|\[\[\s*[a-z][a-z0-9]*\.[a-z0-9._-]+\s*\]/gi;
 const SYLLABUS = (() => {
   const read = f => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')).papers || {}; } catch { return {}; } };
   const all = { ...read('syllabus.json'), ...read('syllabus-optionals.json') };
@@ -2088,6 +2089,7 @@ if (cmd === 'gemini') {
     for (let i = 0; i < wholeTodo.length; i += 3) queue.push({ pages: wholeTodo.slice(i, i + 3), whole: true });
     let stopped = false, jm = null;                                  // out of time: leave the rest for the next run
     let unanswered = 0;
+    const white = [];
     while (queue.length && !allDead) {
       if (timeUp()) { stopped = true; break; }
       const sl = queue.shift(), whole = !!sl.whole;
@@ -2098,7 +2100,13 @@ if (cmd === 'gemini') {
         renderPageAsync(pdfPath, p, heightPts, path.join(PAGEDIR, `g_${job.sha}_${whole ? 'w' : 'p'}${p}`), whole ? Math.max(RENDER_DPI, 220) : RENDER_DPI, whole ? 1 : frac).catch(() => null)));
       sl.pages.forEach((p, k) => {                                   // in page order: the <<CUT>> stitch depends on it
         if (!imgs[k]) return;
-        parts.push({ inline_data: { mime_type: 'image/png', data: fs.readFileSync(imgs[k]).toString('base64') } });
+        const png = fs.readFileSync(imgs[k]);
+        if (isWhite(png)) {                                          // read, and nothing on it
+          try { fs.unlinkSync(imgs[k]); fs.writeFileSync(path.join(GRAW, `${job.sha}_${whole ? 'w' : 'p'}${p}.txt`), 'NONE'); } catch {}
+          if (whole) (job.rec.wholeRead = job.rec.wholeRead || []).push(p); else { job.rec.geminiPages.push(p); white.push(p); }
+          return;
+        }
+        parts.push({ inline_data: { mime_type: 'image/png', data: png.toString('base64') } });
         rendered.push({ p, img: imgs[k] });
       });
       stage.render += Date.now() - t0;
@@ -2183,6 +2191,7 @@ if (cmd === 'gemini') {
     flushCut();
     await checkPages(job, pdfPath);
     if (job.rec.wholePages && !job.rec.wholeDone && job.rec.wholePages.every(p => (job.rec.wholeRead || []).includes(p))) job.rec.wholeDone = true;
+    if (white.length) console.log(`  ${white.length} white page(s), not sent: ${white.join(',')} ${fetchUrl}`);
     if (unanswered) console.log(`  ${unanswered} page(s) got no answer — left unread for a later run`);
     busy.delete(job);
     try { fs.unlinkSync(pdfPath); } catch {}
