@@ -1296,6 +1296,7 @@ if (cmd === 'qpaper') {
   let same = 0, moved = 0, none = 0;
   const failed = await askTexts(batches, b => 'Each numbered line below is a question from a UPSC Mains General Studies test. Decide which GS paper UPSC would set it in, then give the id of the ONE topic of that paper it fits best. The topics: ' +
     GS.map(p => p + ': ' + topicList(p)).join('. ') + '. These questions are filed under ' + b.p + ' now, which may be wrong: keep a ' + b.p + ' topic when one covers the question squarely, and do not force one when a topic of another paper fits better. ' +
+    'Go by what is asked, not by the subject named: GS1 covers history (the freedom struggle and India after 1947 too), art and culture, Indian society, physical and world geography, and where industries, minerals, crops and fishing grounds are found and why; a question on the policy, economics or management of the same subject is GS2 or GS3. ' +
     'GS4 is only for ethics, values and ethical case studies. If it is not a question or fits no topic, use exactly NONE. ', (b, res) => {
     const tags = {}; let all = {}; try { all = JSON.parse(fs.readFileSync(file, 'utf8')); } catch {}
     delete all._note;
