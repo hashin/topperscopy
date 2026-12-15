@@ -1,8 +1,86 @@
 {
-  "generated": "2026-12-15T09:14:40.209Z",
+  "generated": "2026-12-15T10:34:45.271Z",
   "floor": 8,
   "frac": 0.6,
   "booklets": [
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/1714f-657129_1752_ashutosh-kumar_rank_77.pdf",
+      "topper": "Ashutosh Kumar",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 1,
+      "optional": false,
+      "pages": 30,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 30,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 1,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/64c4d-787680_1458_garima-nautiyal_rank_86.pdf",
+      "topper": "Garima Nautiyal",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 1,
+      "optional": false,
+      "pages": 18,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 18,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 0,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/1fc21-1195934_2123_aayushi-bansal_rank-188.pdf",
+      "topper": "Aayushi Bansal",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 1,
+      "optional": false,
+      "pages": 25,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 25,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 3,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3,
+      "low": true
+    },
     {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/42931-1045416_2252_vidushi-singh_13.pdf",
       "topper": "Vidushi Singh",
@@ -11,7 +89,7 @@
       "count": 1,
       "optional": false,
       "pages": 26,
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3-flash-preview",
       "geminiPages": 26,
       "salvaged": 0,
       "redoHistory": [
@@ -19,9 +97,14 @@
           "was": 0,
           "model": "gemini-3.1-flash-lite",
           "at": "2026-12-15"
+        },
+        {
+          "was": 1,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
         }
       ],
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -40,72 +123,14 @@
           "was": 0,
           "model": "gemma-4-31b-it",
           "at": "2026-12-15"
-        }
-      ],
-      "groupMedian": 3.5,
-      "low": true
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/1714f-657129_1752_ashutosh-kumar_rank_77.pdf",
-      "topper": "Ashutosh Kumar",
-      "coaching": "VisionIAS",
-      "subject": "Essay",
-      "count": 1,
-      "optional": false,
-      "pages": 30,
-      "model": "gemini-3.1-flash-lite",
-      "geminiPages": 30,
-      "salvaged": 0,
-      "redoHistory": [
+        },
         {
-          "was": 0,
-          "model": "gemma-4-26b-a4b-it",
-          "at": "2026-12-15"
-        }
-      ],
-      "groupMedian": 3.5,
-      "low": true
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/94c16-1554476_2320_krishna-joshi_rank_73.pdf",
-      "topper": "KRISHNA JOSHI",
-      "coaching": "VisionIAS",
-      "subject": "Essay",
-      "count": 1,
-      "optional": false,
-      "pages": 23,
-      "model": "gemini-3.1-flash-lite",
-      "geminiPages": 23,
-      "salvaged": 0,
-      "redoHistory": [
-        {
-          "was": 0,
-          "model": "gemma-4-31b-it",
-          "at": "2026-12-15"
-        }
-      ],
-      "groupMedian": 3.5,
-      "low": true
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/91e05-887006_1754_khushboo_rank-139.pdf",
-      "topper": "Khushboo",
-      "coaching": "VisionIAS",
-      "subject": "Essay",
-      "count": 1,
-      "optional": false,
-      "pages": 25,
-      "model": "gemini-3-flash-preview",
-      "geminiPages": 25,
-      "salvaged": 0,
-      "redoHistory": [
-        {
-          "was": 2,
+          "was": 1,
           "model": "gemini-3.5-flash-lite",
           "at": "2026-12-15"
         }
       ],
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -119,7 +144,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -133,7 +158,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -175,7 +200,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -189,7 +214,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 27,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -217,7 +242,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 31,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -231,7 +256,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 25,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -245,7 +270,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 35,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -301,7 +326,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 24,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -315,7 +340,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 24,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -329,7 +354,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 25,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -357,7 +382,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -371,7 +396,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 29,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -413,7 +438,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 20,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -427,7 +452,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 40,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -441,7 +466,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -455,7 +480,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -469,7 +494,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -567,7 +592,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 22,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -1859,7 +1884,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -1873,7 +1898,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -1887,7 +1912,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -1943,7 +1968,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 44,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -1957,7 +1982,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -1971,7 +1996,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 36,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -1985,7 +2010,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -1999,7 +2024,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 12,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2013,7 +2038,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2027,7 +2052,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2041,7 +2066,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2055,7 +2080,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2069,7 +2094,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 25,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2083,7 +2108,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2125,7 +2150,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2139,7 +2164,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2153,7 +2178,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 25,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2167,7 +2192,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 35,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2181,7 +2206,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 17,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2601,7 +2626,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2615,7 +2640,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 22,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2657,7 +2682,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 24,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2671,7 +2696,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 29,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2741,7 +2766,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 12,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2755,7 +2780,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 35,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2867,7 +2892,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 31,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2881,7 +2906,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2923,7 +2948,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -2979,7 +3004,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3119,7 +3144,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3147,7 +3172,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3161,7 +3186,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3175,7 +3200,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 22,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3301,7 +3326,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3315,7 +3340,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 16,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3329,7 +3354,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3343,7 +3368,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 25,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3371,7 +3396,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3385,7 +3410,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 21,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3399,7 +3424,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3413,7 +3438,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3427,7 +3452,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3441,7 +3466,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 29,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3455,7 +3480,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 20,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3469,7 +3494,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3525,7 +3550,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3553,7 +3578,7 @@
       "model": null,
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3609,7 +3634,7 @@
       "model": null,
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -3767,33 +3792,6 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 55,
       "salvaged": 0,
-      "groupMedian": 14,
-      "low": true
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/2e441-716902_2529_shivani_panchal_rank_53.pdf",
-      "topper": "Shivani Panchal",
-      "coaching": "VisionIAS",
-      "subject": "Sociology",
-      "count": 1,
-      "optional": true,
-      "pages": 52,
-      "model": "gemini-3.1-flash-lite",
-      "geminiPages": 52,
-      "salvaged": 0,
-      "redoHistory": [
-        {
-          "was": 0,
-          "model": "gemini-3.5-flash-lite",
-          "at": "2026-12-12",
-          "why": "every strip NONE → whole page"
-        },
-        {
-          "was": 1,
-          "model": "gemma-4-31b-it",
-          "at": "2026-12-15"
-        }
-      ],
       "groupMedian": 14,
       "low": true
     },
@@ -4207,7 +4205,7 @@
       "count": 2,
       "optional": false,
       "pages": 21,
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.1-flash-lite",
       "geminiPages": 21,
       "salvaged": 0,
       "redoHistory": [
@@ -4215,9 +4213,66 @@
           "was": 0,
           "model": "gemma-4-31b-it",
           "at": "2026-12-15"
+        },
+        {
+          "was": 2,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
         }
       ],
-      "groupMedian": 3.5,
+      "groupMedian": 3,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/94c16-1554476_2320_krishna-joshi_rank_73.pdf",
+      "topper": "KRISHNA JOSHI",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 2,
+      "optional": false,
+      "pages": 23,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 23,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 1,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/91e05-887006_1754_khushboo_rank-139.pdf",
+      "topper": "Khushboo",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 2,
+      "optional": false,
+      "pages": 25,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 25,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 2,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 1,
+          "model": "gemini-3-flash-preview",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -4228,7 +4283,7 @@
       "count": 2,
       "optional": false,
       "pages": 32,
-      "model": "gemini-3.6-flash",
+      "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
       "redoHistory": [
@@ -4236,9 +4291,14 @@
           "was": 0,
           "model": "gemini-3.1-flash-lite-preview",
           "at": "2026-12-15"
+        },
+        {
+          "was": 2,
+          "model": "gemini-3.6-flash",
+          "at": "2026-12-15"
         }
       ],
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -4560,7 +4620,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 27,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -5620,7 +5680,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 24,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -6292,7 +6352,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -6334,7 +6394,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -6348,7 +6408,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -6376,7 +6436,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -6390,7 +6450,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -6516,7 +6576,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -6558,7 +6618,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -6572,7 +6632,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 24,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -6642,7 +6702,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 23,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -6908,7 +6968,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -6992,7 +7052,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 12,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -7048,7 +7108,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 23,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -7076,7 +7136,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -7090,7 +7150,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -7104,7 +7164,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -7123,6 +7183,11 @@
           "was": 2,
           "model": "gemini-3.5-flash-lite",
           "at": "2026-12-15"
+        },
+        {
+          "was": 0,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
         }
       ],
       "groupMedian": 16,
@@ -7139,7 +7204,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -7153,7 +7218,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 29,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -7167,7 +7232,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 23,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -7195,7 +7260,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 28,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -7963,27 +8028,6 @@
       "low": true
     },
     {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/1fc21-1195934_2123_aayushi-bansal_rank-188.pdf",
-      "topper": "Aayushi Bansal",
-      "coaching": "VisionIAS",
-      "subject": "Essay",
-      "count": 3,
-      "optional": false,
-      "pages": 25,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 25,
-      "salvaged": 0,
-      "redoHistory": [
-        {
-          "was": 0,
-          "model": "gemma-4-26b-a4b-it",
-          "at": "2026-12-15"
-        }
-      ],
-      "groupMedian": 3.5,
-      "low": true
-    },
-    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/2e275-1195934_2123_aayushi_bansal_rank_97.pdf",
       "topper": "AAYUSHI BANSAL",
       "coaching": "VisionIAS",
@@ -7999,9 +8043,14 @@
           "was": 0,
           "model": "gemma-4-31b-it",
           "at": "2026-12-15"
+        },
+        {
+          "was": 3,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
         }
       ],
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -8183,7 +8232,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -9063,7 +9112,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -9077,7 +9126,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 35,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -9147,7 +9196,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -9189,7 +9238,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -9203,7 +9252,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 21,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -9217,7 +9266,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -9245,7 +9294,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -9259,7 +9308,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 12,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -9273,7 +9322,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 18,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -9287,7 +9336,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -11453,7 +11502,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 27,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -11481,7 +11530,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -11537,7 +11586,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -11985,7 +12034,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 6,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -11999,7 +12048,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -12195,7 +12244,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 23,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -12237,7 +12286,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -12279,7 +12328,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 19,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -12377,7 +12426,7 @@
       "model": null,
       "geminiPages": 17,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -12632,7 +12681,7 @@
       "count": 5,
       "optional": false,
       "pages": 31,
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash-lite",
       "geminiPages": 31,
       "salvaged": 0,
       "redoHistory": [
@@ -12640,9 +12689,14 @@
           "was": 3,
           "model": "gemini-3.5-flash-lite",
           "at": "2026-12-15"
+        },
+        {
+          "was": 5,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
         }
       ],
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -13188,7 +13242,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 30,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -14030,7 +14084,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -14100,7 +14154,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -14128,7 +14182,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -14142,7 +14196,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -14198,7 +14252,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -14212,7 +14266,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 12,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -15564,7 +15618,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 39,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -15802,7 +15856,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -15844,7 +15898,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -15886,7 +15940,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -15900,7 +15954,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -15914,7 +15968,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -15928,7 +15982,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -15942,7 +15996,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -15956,7 +16010,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -15984,7 +16038,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -15998,7 +16052,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -16012,7 +16066,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -16040,7 +16094,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -16068,7 +16122,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 24,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -16110,7 +16164,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -16124,7 +16178,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -16138,7 +16192,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -16152,7 +16206,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -16166,7 +16220,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -16194,7 +16248,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -16208,7 +16262,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -16236,7 +16290,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -16292,7 +16346,7 @@
       "model": null,
       "geminiPages": 31,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -16458,20 +16512,6 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 3,
-      "groupMedian": 14,
-      "low": true
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/cd669-1004873_2530_harsita_agrawal_rank_163.pdf",
-      "topper": "Harsita Agrawal",
-      "coaching": "VisionIAS",
-      "subject": "Sociology",
-      "count": 6,
-      "optional": true,
-      "pages": 52,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 52,
-      "salvaged": 0,
       "groupMedian": 14,
       "low": true
     },
@@ -16735,6 +16775,32 @@
       "geminiPages": 22,
       "salvaged": 0,
       "groupMedian": 20,
+      "low": true
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/1f0bc-1278123_2488_animesh_verma_rank_38.pdf",
+      "topper": "ANIMESH VERMA",
+      "coaching": "VisionIAS",
+      "subject": "Essay",
+      "count": 7,
+      "optional": false,
+      "pages": 34,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 34,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 8,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -17528,7 +17594,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -17962,7 +18028,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -18116,7 +18182,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -18158,7 +18224,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -18312,7 +18378,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -18326,7 +18392,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -18396,7 +18462,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -18424,7 +18490,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -18452,7 +18518,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -18480,7 +18546,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -18508,7 +18574,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -18536,7 +18602,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -18564,7 +18630,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -18662,7 +18728,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -18746,7 +18812,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": true
     },
     {
@@ -19695,9 +19761,14 @@
           "was": 0,
           "model": "gemma-4-26b-a4b-it",
           "at": "2026-12-15"
+        },
+        {
+          "was": 8,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
         }
       ],
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -19716,9 +19787,14 @@
           "was": 0,
           "model": "gemma-4-31b-it",
           "at": "2026-12-15"
+        },
+        {
+          "was": 8,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
         }
       ],
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -19737,9 +19813,14 @@
           "was": 0,
           "model": "gemma-4-26b-a4b-it",
           "at": "2026-12-15"
+        },
+        {
+          "was": 8,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
         }
       ],
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -19750,7 +19831,7 @@
       "count": 8,
       "optional": false,
       "pages": 32,
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
       "redoHistory": [
@@ -19758,30 +19839,14 @@
           "was": 0,
           "model": "gemma-4-31b-it",
           "at": "2026-12-15"
-        }
-      ],
-      "groupMedian": 3.5,
-      "low": false
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/1f0bc-1278123_2488_animesh_verma_rank_38.pdf",
-      "topper": "ANIMESH VERMA",
-      "coaching": "VisionIAS",
-      "subject": "Essay",
-      "count": 8,
-      "optional": false,
-      "pages": 34,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 34,
-      "salvaged": 0,
-      "redoHistory": [
+        },
         {
-          "was": 0,
-          "model": "gemma-4-31b-it",
+          "was": 8,
+          "model": "gemini-3.5-flash-lite",
           "at": "2026-12-15"
         }
       ],
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -19792,7 +19857,7 @@
       "count": 8,
       "optional": false,
       "pages": 32,
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
       "redoHistory": [
@@ -19800,9 +19865,14 @@
           "was": 0,
           "model": "gemma-4-31b-it",
           "at": "2026-12-15"
+        },
+        {
+          "was": 8,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
         }
       ],
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -19970,7 +20040,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 44,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -20012,7 +20082,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 26,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -20096,7 +20166,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 40,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -20124,7 +20194,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -20138,7 +20208,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -20376,7 +20446,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 31,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -20390,7 +20460,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 31,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -20586,7 +20656,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -20600,7 +20670,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -20670,7 +20740,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -20726,7 +20796,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 31,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -20768,7 +20838,7 @@
       "model": "gemma-4-31b-it",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -20810,7 +20880,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -20824,7 +20894,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 31,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -20908,7 +20978,7 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -21076,7 +21146,7 @@
       "model": "gemini-3-flash-preview",
       "geminiPages": 25,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -22486,20 +22556,6 @@
       "low": true
     },
     {
-      "url": "https://visionias.in/_public/assets/f1b69a10bddf9e4c05a072b1cf72598f15b4a263e1848d5dbc014340fd0b692c.pdf",
-      "topper": "Gudelli Srujana",
-      "coaching": "VisionIAS",
-      "subject": "GS1",
-      "count": 8,
-      "optional": false,
-      "pages": 52,
-      "model": "gemini-3.1-flash-lite",
-      "geminiPages": 52,
-      "salvaged": 0,
-      "groupMedian": 19,
-      "low": true
-    },
-    {
       "url": "https://iasgyan.sgp1.digitaloceanspaces.com/pdf/Mr-Prajwal-Chaurasia-AIR-694-GS-34.pdf",
       "topper": "Prajwal Churasia",
       "coaching": "IAS Gyan",
@@ -23784,7 +23840,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -23798,7 +23854,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -24232,7 +24288,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -24260,7 +24316,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -24442,7 +24498,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 18,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -24750,7 +24806,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -24778,7 +24834,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -24876,7 +24932,7 @@
       "model": "gemini-flash-lite-latest",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -24974,7 +25030,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25016,7 +25072,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25044,7 +25100,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25100,7 +25156,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25184,7 +25240,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25240,7 +25296,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25254,7 +25310,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25324,7 +25380,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25338,7 +25394,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25422,7 +25478,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25436,7 +25492,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25450,7 +25506,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25506,7 +25562,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25562,7 +25618,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25576,7 +25632,7 @@
       "model": "gemini-3.1-flash-lite-preview",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25674,7 +25730,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 18,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25730,7 +25786,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25758,7 +25814,7 @@
       "model": "gemini-3.1-flash-lite",
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -25926,7 +25982,7 @@
       "model": null,
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -26010,7 +26066,7 @@
       "model": null,
       "geminiPages": 32,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -26026,20 +26082,6 @@
       "salvaged": 0,
       "groupMedian": 8,
       "low": false
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/daed8-46007892_4527_ishan_bhatnagar_rank_05.pdf",
-      "topper": "Ishan Bhatnagar",
-      "coaching": "VisionIAS",
-      "subject": "Sociology",
-      "count": 8,
-      "optional": true,
-      "pages": 88,
-      "model": "gemini-3.1-flash-lite",
-      "geminiPages": 88,
-      "salvaged": 0,
-      "groupMedian": 14,
-      "low": true
     },
     {
       "url": "https://admin.shubhraviraj.in/storedata/ToppersCopyPDF/Astha_Jain_AIR_9_2025/Test%201,%20PSIR%20Sectional.pdf",
@@ -29008,7 +29050,7 @@
       "model": "gemini-3.5-flash-lite",
       "geminiPages": 18,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -29204,7 +29246,7 @@
       "model": null,
       "geminiPages": 24,
       "salvaged": 0,
-      "groupMedian": 3.5,
+      "groupMedian": 3,
       "low": false
     },
     {
@@ -32378,20 +32420,6 @@
       "low": false
     },
     {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/b0c0a-45876992_3343_sandesh_jain_rank_161.pdf",
-      "topper": "Sandesh Jain",
-      "coaching": "VisionIAS",
-      "subject": "Sociology",
-      "count": 10,
-      "optional": true,
-      "pages": 49,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 49,
-      "salvaged": 0,
-      "groupMedian": 14,
-      "low": false
-    },
-    {
       "url": "https://drive.google.com/file/d/1qwE32TIeED50AwFlaJWfUpgFuF0Ynx1g/view",
       "topper": "Sania Seervi",
       "coaching": "Level Up IAS",
@@ -35415,27 +35443,6 @@
       "geminiPages": 52,
       "salvaged": 3,
       "groupMedian": 13,
-      "low": false
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/47b0a-409325_2088_kowsalya_murugasamy_rank_57.pdf",
-      "topper": "KOWSALYA MURUGASAMY",
-      "coaching": "VisionIAS",
-      "subject": "GS4",
-      "count": 12,
-      "optional": false,
-      "pages": 51,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 51,
-      "salvaged": 0,
-      "redoHistory": [
-        {
-          "was": 1,
-          "model": "gemma-4-26b-a4b-it",
-          "at": "2026-12-15"
-        }
-      ],
-      "groupMedian": 16,
       "low": false
     },
     {
@@ -41708,6 +41715,32 @@
       "geminiPages": 82,
       "salvaged": 0,
       "groupMedian": 15,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/47b0a-409325_2088_kowsalya_murugasamy_rank_57.pdf",
+      "topper": "KOWSALYA MURUGASAMY",
+      "coaching": "VisionIAS",
+      "subject": "GS4",
+      "count": 14,
+      "optional": false,
+      "pages": 51,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 51,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 1,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 12,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -48835,27 +48868,6 @@
       "low": false
     },
     {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/d055f-632803_1837_siddharth-shukla_rank-18.pdf",
-      "topper": "Siddharth Shukla",
-      "coaching": "VisionIAS",
-      "subject": "GS4",
-      "count": 16,
-      "optional": false,
-      "pages": 58,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 58,
-      "salvaged": 0,
-      "redoHistory": [
-        {
-          "was": 0,
-          "model": "gemma-4-31b-it",
-          "at": "2026-12-15"
-        }
-      ],
-      "groupMedian": 16,
-      "low": false
-    },
-    {
       "url": "https://cdn.visionias.in/toppersanswerbooklet/817c7-483769_1516_shruti-rajlakshmi_rank_25.pdf",
       "topper": "Shruti Rajlakshmi",
       "coaching": "VisionIAS",
@@ -49272,20 +49284,6 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 60,
       "salvaged": 2,
-      "groupMedian": 16,
-      "low": false
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/424b9-1031651_1505_kartikeya-jaiswal_rank_35.pdf",
-      "topper": "Kartikeya Jaiswal",
-      "coaching": "VisionIAS",
-      "subject": "GS4",
-      "count": 16,
-      "optional": false,
-      "pages": 58,
-      "model": "gemini-3.6-flash",
-      "geminiPages": 58,
-      "salvaged": 0,
       "groupMedian": 16,
       "low": false
     },
@@ -54228,6 +54226,58 @@
       "model": "gemma-4-26b-a4b-it",
       "geminiPages": 84,
       "salvaged": 0,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/ab6bb-1175138_1837_pourush-sood_rank-29.pdf",
+      "topper": "Pourush Sood",
+      "coaching": "VisionIAS",
+      "subject": "GS4",
+      "count": 17,
+      "optional": false,
+      "pages": 60,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 60,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 18,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/d055f-632803_1837_siddharth-shukla_rank-18.pdf",
+      "topper": "Siddharth Shukla",
+      "coaching": "VisionIAS",
+      "subject": "GS4",
+      "count": 17,
+      "optional": false,
+      "pages": 58,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 58,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 16,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
       "groupMedian": 16,
       "low": false
     },
@@ -61313,6 +61363,11 @@
           "was": 0,
           "model": "gemma-4-31b-it",
           "at": "2026-12-15"
+        },
+        {
+          "was": 18,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
         }
       ],
       "groupMedian": 16,
@@ -61334,6 +61389,11 @@
           "was": 1,
           "model": "gemini-3.1-flash-lite",
           "at": "2026-12-15"
+        },
+        {
+          "was": 18,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
         }
       ],
       "groupMedian": 16,
@@ -61347,7 +61407,7 @@
       "count": 18,
       "optional": false,
       "pages": 52,
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
       "redoHistory": [
@@ -61355,30 +61415,14 @@
           "was": 0,
           "model": "gemma-4-31b-it",
           "at": "2026-12-15"
-        }
-      ],
-      "groupMedian": 19,
-      "low": false
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/ab6bb-1175138_1837_pourush-sood_rank-29.pdf",
-      "topper": "Pourush Sood",
-      "coaching": "VisionIAS",
-      "subject": "GS4",
-      "count": 18,
-      "optional": false,
-      "pages": 60,
-      "model": "gemini-3.1-flash-lite",
-      "geminiPages": 60,
-      "salvaged": 0,
-      "redoHistory": [
+        },
         {
-          "was": 0,
-          "model": "gemma-4-31b-it",
+          "was": 18,
+          "model": "gemini-3.5-flash-lite",
           "at": "2026-12-15"
         }
       ],
-      "groupMedian": 16,
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -61397,6 +61441,11 @@
           "was": 0,
           "model": "gemma-4-31b-it",
           "at": "2026-12-15"
+        },
+        {
+          "was": 18,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
         }
       ],
       "groupMedian": 19,
@@ -61410,13 +61459,18 @@
       "count": 18,
       "optional": false,
       "pages": 52,
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
       "redoHistory": [
         {
           "was": 0,
           "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 18,
+          "model": "gemini-3.1-flash-lite",
           "at": "2026-12-15"
         }
       ],
@@ -61438,6 +61492,11 @@
         {
           "was": 0,
           "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 18,
+          "model": "gemini-3.5-flash-lite",
           "at": "2026-12-15"
         }
       ],
@@ -70527,6 +70586,48 @@
       "low": false
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/b0c0a-45876992_3343_sandesh_jain_rank_161.pdf",
+      "topper": "Sandesh Jain",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 18,
+      "optional": true,
+      "pages": 49,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 49,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 9,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 14,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/cd669-1004873_2530_harsita_agrawal_rank_163.pdf",
+      "topper": "Harsita Agrawal",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 18,
+      "optional": true,
+      "pages": 52,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 6,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 14,
+      "low": false
+    },
+    {
       "url": "https://drive.google.com/file/d/1Iol11sNC72NjqR3IEEvZEgNqYGy53fYh/view",
       "topper": "Anant Dwivedi",
       "coaching": "Lukmaan IAS",
@@ -71472,13 +71573,18 @@
       "count": 19,
       "optional": false,
       "pages": 55,
-      "model": "gemini-3.6-flash",
+      "model": "gemini-3.5-flash-lite",
       "geminiPages": 55,
       "salvaged": 0,
       "redoHistory": [
         {
           "was": 8,
           "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 19,
+          "model": "gemini-3.6-flash",
           "at": "2026-12-15"
         }
       ],
@@ -71493,7 +71599,7 @@
       "count": 19,
       "optional": false,
       "pages": 50,
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash-lite",
       "geminiPages": 50,
       "salvaged": 0,
       "redoHistory": [
@@ -71506,6 +71612,11 @@
           "was": 19,
           "model": "gemini-3.5-flash-lite",
           "at": "2026-12-15"
+        },
+        {
+          "was": 19,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
         }
       ],
       "groupMedian": 18,
@@ -71515,7 +71626,7 @@
       "url": "https://cdn.visionias.in/toppersanswerbooklet/48b9a-714260_1505_jayasimha_reddy_ravula_rank_46.pdf",
       "topper": "Jayasimha Reddy Ravula",
       "coaching": "VisionIAS",
-      "subject": "GS1",
+      "subject": "GS4",
       "count": 19,
       "optional": false,
       "pages": 57,
@@ -71527,9 +71638,14 @@
           "was": 1,
           "model": "gemma-4-31b-it",
           "at": "2026-12-15"
+        },
+        {
+          "was": 19,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
         }
       ],
-      "groupMedian": 19,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -71548,30 +71664,14 @@
           "was": 0,
           "model": "gemma-4-31b-it",
           "at": "2026-12-15"
-        }
-      ],
-      "groupMedian": 16,
-      "low": false
-    },
-    {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/ec82c-409325_2086_kowsalya_murugasamy_rank_57.pdf",
-      "topper": "KOWSALYA MURUGASAMY",
-      "coaching": "VisionIAS",
-      "subject": "GS2",
-      "count": 19,
-      "optional": false,
-      "pages": 49,
-      "model": "gemini-3.5-flash-lite",
-      "geminiPages": 49,
-      "salvaged": 0,
-      "redoHistory": [
+        },
         {
-          "was": 0,
-          "model": "gemma-4-26b-a4b-it",
+          "was": 19,
+          "model": "gemini-3.1-flash-lite",
           "at": "2026-12-15"
         }
       ],
-      "groupMedian": 20,
+      "groupMedian": 16,
       "low": false
     },
     {
@@ -71589,6 +71689,11 @@
         {
           "was": 11,
           "model": "gemini-flash-lite-latest",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 19,
+          "model": "gemini-3.1-flash-lite",
           "at": "2026-12-15"
         }
       ],
@@ -71610,6 +71715,11 @@
         {
           "was": 0,
           "model": "gemma-4-31b-it",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 19,
+          "model": "gemini-3.5-flash-lite",
           "at": "2026-12-15"
         }
       ],
@@ -85468,9 +85578,40 @@
           "was": 0,
           "model": "gemma-4-31b-it",
           "at": "2026-12-15"
+        },
+        {
+          "was": 20,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
         }
       ],
       "groupMedian": 19,
+      "low": false
+    },
+    {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/ec82c-409325_2086_kowsalya_murugasamy_rank_57.pdf",
+      "topper": "KOWSALYA MURUGASAMY",
+      "coaching": "VisionIAS",
+      "subject": "GS2",
+      "count": 20,
+      "optional": false,
+      "pages": 49,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 49,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 0,
+          "model": "gemma-4-26b-a4b-it",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 19,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 20,
       "low": false
     },
     {
@@ -85481,7 +85622,7 @@
       "count": 20,
       "optional": false,
       "pages": 52,
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.1-flash-lite",
       "geminiPages": 52,
       "salvaged": 0,
       "redoHistory": [
@@ -85489,30 +85630,56 @@
           "was": 0,
           "model": "gemma-4-31b-it",
           "at": "2026-12-15"
+        },
+        {
+          "was": 20,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
         }
       ],
       "groupMedian": 19,
       "low": false
     },
     {
-      "url": "https://cdn.visionias.in/toppersanswerbooklet/cfd12-1195934_2218_aayushi_bansal_rank_97.pdf",
-      "topper": "AAYUSHI BANSAL",
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/424b9-1031651_1505_kartikeya-jaiswal_rank_35.pdf",
+      "topper": "Kartikeya Jaiswal",
       "coaching": "VisionIAS",
-      "subject": "GS2",
+      "subject": "GS4",
       "count": 20,
       "optional": false,
-      "pages": 56,
+      "pages": 58,
       "model": "gemini-3.5-flash-lite",
-      "geminiPages": 56,
+      "geminiPages": 58,
       "salvaged": 0,
       "redoHistory": [
         {
-          "was": 1,
-          "model": "gemini-3.5-flash-lite",
+          "was": 15,
+          "model": "gemini-3.6-flash",
           "at": "2026-12-15"
         }
       ],
-      "groupMedian": 20,
+      "groupMedian": 16,
+      "low": false
+    },
+    {
+      "url": "https://visionias.in/_public/assets/f1b69a10bddf9e4c05a072b1cf72598f15b4a263e1848d5dbc014340fd0b692c.pdf",
+      "topper": "Gudelli Srujana",
+      "coaching": "VisionIAS",
+      "subject": "GS1",
+      "count": 20,
+      "optional": false,
+      "pages": 52,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 52,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 8,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 19,
       "low": false
     },
     {
@@ -85523,13 +85690,18 @@
       "count": 20,
       "optional": false,
       "pages": 55,
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash-lite",
       "geminiPages": 55,
       "salvaged": 0,
       "redoHistory": [
         {
           "was": 1,
           "model": "gemini-flash-lite-latest",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 20,
+          "model": "gemini-3.1-flash-lite",
           "at": "2026-12-15"
         }
       ],
@@ -85544,12 +85716,17 @@
       "count": 20,
       "optional": false,
       "pages": 56,
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.1-flash-lite",
       "geminiPages": 56,
       "salvaged": 0,
       "redoHistory": [
         {
           "was": 7,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 20,
           "model": "gemini-3.5-flash-lite",
           "at": "2026-12-15"
         }
@@ -112112,6 +112289,32 @@
       "low": false
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/cfd12-1195934_2218_aayushi_bansal_rank_97.pdf",
+      "topper": "AAYUSHI BANSAL",
+      "coaching": "VisionIAS",
+      "subject": "GS2",
+      "count": 23,
+      "optional": false,
+      "pages": 56,
+      "model": "gemini-3.1-flash-lite",
+      "geminiPages": 56,
+      "salvaged": 2,
+      "redoHistory": [
+        {
+          "was": 1,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 20,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 20,
+      "low": false
+    },
+    {
       "url": "https://cdnstatic.nextias.com/newuploads/Nextias/2025/5/sanchit-sharma-test-1-1747824011171.pdf",
       "topper": "Sanchit Sharma",
       "coaching": "NextIAS",
@@ -113144,6 +113347,27 @@
       "low": false
     },
     {
+      "url": "https://cdn.visionias.in/toppersanswerbooklet/daed8-46007892_4527_ishan_bhatnagar_rank_05.pdf",
+      "topper": "Ishan Bhatnagar",
+      "coaching": "VisionIAS",
+      "subject": "Sociology",
+      "count": 25,
+      "optional": true,
+      "pages": 88,
+      "model": "gemini-3.5-flash-lite",
+      "geminiPages": 88,
+      "salvaged": 0,
+      "redoHistory": [
+        {
+          "was": 8,
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-15"
+        }
+      ],
+      "groupMedian": 14,
+      "low": false
+    },
+    {
       "url": "https://next-ias-appsquadz.s3.ap-south-1.amazonaws.com/file_library/pdf/original/fd619ead15e52439bdc0234c571754e8/4/eco_test-4_ruhani_-pttp220870-_4-8-2023_unchecked.pdf",
       "topper": "RUHANI",
       "coaching": "NextIAS",
@@ -113227,6 +113451,11 @@
       "redoHistory": [
         {
           "was": 2,
+          "model": "gemini-3.5-flash-lite",
+          "at": "2026-12-15"
+        },
+        {
+          "was": 25,
           "model": "gemini-3.5-flash-lite",
           "at": "2026-12-15"
         }
