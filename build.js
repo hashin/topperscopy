@@ -305,6 +305,27 @@ function loadSources() {
   optionals.forEach(o => { o.url = mv(o.url); });
   links.forEach(e => { e.url = mv(e.url); });
 
+  // upsckata and our OCR can both have read one booklet (17 VisionIAS files, listed there by old URL and here by new one). Their wordings differ by a
+  // question number or a word count, so nothing further on merges them. One is kept here (DECISION-78): the typed one, unless the OCR has a good deal of
+  // text the typed source lacks — it often holds only the (a)/(b) of a GS4 case study, not the case.
+  const wordSet = t => new Set(t.toLowerCase().replace(/[^\p{L}\p{M} ]/gu, ' ').split(/\s+/).filter(w => w.length > 3));
+  const shared = (a, b) => [...a].filter(w => b.has(w)).length;
+  const read = new Map();
+  for (const r of rows) { const b = r.url.split('#')[0]; if (!read.has(b)) read.set(b, { ocr: [], typed: [] }); read.get(b)[r.prov === 'ocr' ? 'ocr' : 'typed'].push({ r, w: wordSet(r.question) }); }
+  const drop = new Set();
+  for (const { ocr, typed } of read.values()) {
+    if (!ocr.length || !typed.length) continue;
+    const all = new Set(typed.flatMap(t => [...t.w]));
+    for (const o of ocr) {
+      const same = typed.filter(t => shared(o.w, t.w) >= 0.6 * Math.max(1, Math.min(o.w.size, t.w.size)));
+      if (!same.length) continue;
+      if (o.w.size - shared(o.w, all) < Math.max(4, 0.15 * o.w.size)) drop.add(o.r);
+      else for (const t of same) if (t.w.size < o.w.size) drop.add(t.r);
+    }
+  }
+  if (drop.size) console.log(`read twice: ${drop.size} row(s) dropped, the other source has them`);
+  rows = rows.filter(r => !drop.has(r));
+
   // Answer pages with nothing written under the question (tools/blank-pages.mjs, DECISION-69), as "<url served>|<page>".
   const blank = new Set();
   for (const [u, e] of Object.entries(readJson(path.join(DATA, 'blank-pages.json'), {})))

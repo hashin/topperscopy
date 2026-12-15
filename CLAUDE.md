@@ -59,7 +59,7 @@ with `node -e` / `head` / `wc`. This file is the source of truth for their shape
 **A PDF URL (without `#page`) is a copy's identity, everywhere.** One copy per URL; the same topper may
 appear from several sources. **Topper names** are canonicalised before anything else (`nameKey()` collapses
 case + punctuation; the best-cased, then most common spelling wins), so `ADITYA SRIVASTAVA` and
-`Aditya_Srivastava` are one person. **Answer fragments** upsckata scraped as questions ("Why still
+`Aditya_Srivastava` are one person. A booklet that both upsckata and our OCR have read keeps one wording of each question: the typed one, unless the OCR has much more text (DECISION-78). **Answer fragments** upsckata scraped as questions ("Why still
 untapped?…") are dropped by `isAnswerFragment()`; anything it misses goes in `questions.exclude.json`.
 
 ## build.js — reads top to bottom in the order it runs
@@ -121,7 +121,7 @@ surface), `paper/<gs1…>/` (250 questions per page, `page-N/`, every indexable 
 `index.html`. 8. **Sitemaps, robots.txt, llms.txt.** 9. **`dataset/`** — CC-BY backup (`questions.csv`,
 `copies.csv`, `toppers.csv`, `dataset.json`, `manifest.json`, `README.md`); `copy_id` there is a row number.
 `manifest.json`/`dataset.json` `counts.byProvenance` (schema 3) splits copies by `upsckata`/`ocr`/`submission`/`link`/`mixed`;
-`submission` today means optional-subject copies (`submissions.csv` is empty). Interviews are not part of `dataset/`. They *are* in the SEO static pages since 2026-12-12 (DECISION-53): `interview/<id>/`, `interviews/`, `interviews/<year>/`, `interviews/board/<board>/`, `sitemap-interviews.xml`.
+`submission` today means optional-subject copies (`submissions.csv` holds only four essay topics typed in by hand, DECISION-78). Interviews are not part of `dataset/`. They *are* in the SEO static pages since 2026-12-12 (DECISION-53): `interview/<id>/`, `interviews/`, `interviews/<year>/`, `interviews/board/<board>/`, `sitemap-interviews.xml`.
 Optional-subject topics have `optional/<subject>/<topic>/` pages (topics with ≥ 3 questions).
 
 ## The app — `index.html` + `assets/app.js` + `assets/style.css` + `sw.js`, vanilla, no build step
