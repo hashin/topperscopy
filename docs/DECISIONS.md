@@ -2645,3 +2645,6 @@ so part of their questions still sits in the wrong one:
 - society + governance (1397, 1818, 2069 and similar) → GS2; society + social justice (1237, 1504, 1989, 2080) stay GS1.
 - geography + environment + disaster management: GS1 where geography leads or is level (845, 1022, 1330, 1403, 1986 and similar), GS3 where environment or disaster does (1396, 1404, 1693, 1701, 1817, 2068).
 Filing each question on its own, rather than the whole copy, would fix the rest; it is not built: a copy has one paper everywhere on the site.
+
+*Amendment to DECISION-72, 2026-12-15 (old "no topic" answers).* `syltext` no longer counts a bare `[]` as asked. Those answers do not name a paper, and 484 of the 1,279
+still in use belonged to questions that have since moved to another GS paper (DECISION-74). All 1,279 are asked once more and get a `none:<paper>` marker or a topic.
