@@ -2594,7 +2594,7 @@ page's reply, or that other copies of the same test place one page later. Built 
 (12 of the moves looked at again: all right; all five reported examples are among the 38). Its one wrong move without the 150-word rule, a case study, is kept in place
 with it. Thresholds were chosen on part of this sample.
 **Not caught.** A question in Hindi or mostly formulas (fewer than 4 English words) is skipped; a print Tesseract cannot read stays where it is; a page one *late* (two
-ForumIAS case studies seen) is not moved back. New reads can still slip through the second path: checking each reply at OCR time is not built.
+ForumIAS case studies seen) is not moved back. New reads could still slip through the second path until the 2026-12-15 amendment.
 **Rejected.**
 - *Editing `ocr-questions.csv` / `optionals.json`.* `emit` merges from the CI cache, which still holds the early page, and the optionals union keeps the smaller page.
 - *Re-reading the suspect copies with Gemini.* Costs requests and can slip the same way.
@@ -2607,6 +2607,13 @@ ForumIAS case studies seen) is not moved back. New reads can still slip through 
 case study whose English starts low on the stored page, where the whole page read as 145 words, under the 150 limit. A question is now also left alone when the
 stored page prints 60 % of its first 12 words. On the booklets on disk this drops only that move (38 of the first run and 9 later ones unchanged). The 274 moved
 copies were reset in the ledger and looked at again.
+
+*Amendment 2026-12-15 (checked when read).* The `gemini` command now runs the same `checkCopy()` on every question it has just read, before a booklet is marked done, and
+stores the page that prints it. This covers the second cause, a reply with one answer per image that gives the next page's question on the page before. No API request.
+Measured on the OCR cache and 60 booklets on disk: of 939 questions from full-length replies it moved 3, all right by eye; no wrong move found, and a question it leaves
+early would not show in this count. In the ledger's full run, full-length replies gave 23 of the 407 moves that could be traced to a cached reply. About 2 s of CPU per question.
+Only questions read from now on are checked (`unchecked` in the `.ocr` record until then); published pages stay the ledger's job. Not checked: handwritten headings, and
+questions `salvage` adds later (it has no PDF). `ocr-gemini.yml` installs Tesseract; without it the read goes on and says the pages are unchecked.
 
 *Amendment 2026-12-14 (topic per paper).* The first full run (8,406 tagged, 4,028 no topic) lost 769 tags: one question text sits under two papers, and
 the later answer replaced the earlier one, so build.js dropped it as another paper's id. `mergeSylGemini()` now replaces only the entry of the tag's own
@@ -2645,6 +2652,9 @@ so part of their questions still sits in the wrong one:
 - society + governance (1397, 1818, 2069 and similar) → GS2; society + social justice (1237, 1504, 1989, 2080) stay GS1.
 - geography + environment + disaster management: GS1 where geography leads or is level (845, 1022, 1330, 1403, 1986 and similar), GS3 where environment or disaster does (1396, 1404, 1693, 1701, 1817, 2068).
 Filing each question on its own, rather than the whole copy, would fix the rest; it is not built: a copy has one paper everywhere on the site.
+
+*Amendment to DECISION-72, 2026-12-15 (old "no topic" answers).* `syltext` no longer counts a bare `[]` as asked. Those answers do not name a paper, and 484 of the 1,279
+still in use belonged to questions that have since moved to another GS paper (DECISION-74). All 1,279 are asked once more and get a `none:<paper>` marker or a topic.
 
 ## DECISION-75 — A file the Archive holds wrongly gets up to two fresh captures (extends DECISION-36, 47 and 70)
 
