@@ -1954,3 +1954,9 @@ Spot-check of 24 tags: 18 good, 5 loose or forced (GS1 society questions in mixe
 `release` now marks a mismatch (`nomatch`), `wayback-save.mjs` captures it again first, twice at most.
 **Verified.** 16 released files open on the Archive; all 91 logged-but-unreleased files are byte-identical at the publisher; both scripts run end to end against a mock R2 + Archive
 (marking, order, one save per verdict, the cap, nothing deleted without a match, `--dry` writes nothing). **Not verified.** A fresh capture on the real Archive.
+
+## 2026-12-15 — Each GS question gets its own paper (DECISION-76)
+**Asked.** "Give each question its own paper." **Did** (branch `question-papers`). `movePapers()` in build.js, `qpaper` in ocr-pipeline.mjs (shares its request loop with `syltext`), card/search/filter
+changes in app.js, INV-34. Twins alone move 58 questions; ~3,960 wait for the Gemini pass. Four UnlockIAS re-uploads relabelled GS1→GS3. **Verified.** Mock API answering at random (2,326 questions moved): build, 55/55, and in the browser
+search, exact phrase, paper chips, Questions view. Real data without the pass: 55/55.
+**Not done.** The Gemini pass itself: run `syllabus-text.yml` with a small limit first and read the moves.

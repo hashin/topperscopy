@@ -295,12 +295,16 @@
     if (paper === 'Optional' || isOptional(paper)) return ['optional'];
     return [paper.toLowerCase()];
   }
-  // a copy's question rows, or null while they download: from its paper when that is here, else from its own small file
+  // a copy's question rows, or null while they download: from its own small file, which holds all of them. The shards are the
+  // fallback: a copy's questions may sit in more than one paper's (DECISION-76).
   function copyRows(c) {
-    var name = shardOf(c.p), rows = (SHARDS[name] || { byCopy: {} }).byCopy[c.id] || [];
-    if (loaded(name)) { if (rows.some(isCut)) need([name]); return rows; }
-    return copyFile(c, name);
+    var name = shardOf(c.p), rows = copyFile(c, name);
+    if (rows || CROWS[c.id] !== false || !loaded(name)) return rows;
+    rows = shardRows(c.id);
+    if (rows.some(isCut)) need([name]);
+    return rows;
   }
+  function shardRows(id) { return SHARDS_ALL.reduce(function (a, n) { return a.concat((SHARDS[n] || { byCopy: {} }).byCopy[id] || []); }, []); }
   function isCut(r) { return r.q.cut; }
   // data/cu/<id>.json: one copy's questions, full text (~2 KB) — a card no longer waits for the ~100 KB parts they sit in.
   // If it fails (a deploy renamed the set under an old copies.json), the card falls back to its whole paper.
@@ -310,7 +314,7 @@
     if (CROWS[id]) return CROWS[id];
     if (CROWS[id] === false || !DB.copyV) { if (name) need([name]); return null; }
     if (!LOADS[url]) load(url).then(function (d) {
-      c.u = d[0]; fixLinks(); CROWS[id] = d[1].map(function (r) { return { q: { txt: r[0], lc: r[0].toLowerCase(), m: r[2], w: r[3] }, page: r[1] }; });
+      c.u = d[0]; fixLinks(); CROWS[id] = d[1].map(function (r) { return { q: { txt: r[0], lc: r[0].toLowerCase(), m: r[2], w: r[3], p: r[4] || c.p }, page: r[1] }; });
       rerenderSoon();
     }, function () { CROWS[id] = false; rerenderSoon(); });
     return null;
@@ -320,7 +324,7 @@
   function matchedRows(c, qs) {
     var rows = copyRows(c), name = shardOf(c.p);
     if (!rows) return null;
-    rows = rows.filter(function (r) { return matches(r.q.lc, qs.ts, state.mode); });
+    rows = rows.filter(function (r) { return paperOk(r.q) && matches(r.q.lc, qs.ts, state.mode); });
     return rows.length < qs.length && loaded(name) && !ready(name) ? null : rows;
   }
   var PRACTICE_WANTED = false, practiceIntent = null, ANY_PICK = '';   // Practice "Any": the one paper picked while none is here
@@ -715,7 +719,7 @@
     if (!gotAll(parts)) return { hits: {}, loading: true };
     var kept = {};
     for (var u in hits) {
-      var rows = (SHARDS[shardOf(copyById()[u].p)].byCopy[u] || []).filter(function (r) { return matches(r.q.lc, ts, 'exact'); });
+      var rows = shardRows(u).filter(function (r) { return paperOk(r.q) && matches(r.q.lc, ts, 'exact'); });
       if (rows.length) { hits[u].length = Math.min(hits[u].length, rows.length); kept[u] = hits[u]; }
     }
     return { hits: kept, loading: deepWaiting(parts) };
@@ -737,12 +741,12 @@
       return hitsBy[k].hits;
     }
     COPIES.forEach(function (c) {
-      if (!paperOk(c)) return;
       if (state.topper && c.t !== state.topper) return;
       if (state.source && c.c !== state.source) return;
       if (state.year && String(yearOf(c)) !== state.year) return;
       var rest = ts.filter(function (t) { return !wordAt(c.tlc, t); });   // terms the name doesn't cover
       var nameHit = ts.length > 0 && !rest.length, inName = rest.length < ts.length;
+      if (!rest.length && !paperOk(c)) return;   // a text hit is filtered by its question's paper, in textHits()
       var qs = [], score = nameHit ? NAME_HIT_SCORE : 0;
       if (rest.length) {
         qs = hitsFor(rest)[c.id] || [];
@@ -917,6 +921,7 @@
         var txt = el('div', { class: 'txt' });
         txt.innerHTML = highlight(r.q.txt + (r.q.cut ? '…' : ''), ts);
         var meta = [];
+        if (r.q.p && r.q.p !== c.p) meta.push('a ' + r.q.p + ' question');
         if (r.q.m) meta.push(r.q.m + ' marks');
         if (r.q.w) meta.push(r.q.w + (/\d$/.test(r.q.w) ? ' words' : ''));
         var mspan = el('span', { class: 'qmeta' }, meta.length ? [meta.join('  ·  ')] : []);
