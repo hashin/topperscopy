@@ -2603,6 +2603,11 @@ ForumIAS case studies seen) is not moved back. New reads can still slip through 
 **Reverse if.** Spot-checks of a run find a move onto the wrong page: delete those `moves` entries; nothing else changes.
 **Enforced by.** INV-33, INV-18, INV-11.
 
+*Amendment 2026-12-14 (the question's first words).* The full run made 429 moves; an eye check of five doubtful ones found one wrong: a Hindi-and-English GS4
+case study whose English starts low on the stored page, where the whole page read as 145 words, under the 150 limit. A question is now also left alone when the
+stored page prints 60 % of its first 12 words. On the booklets on disk this drops only that move (38 of the first run and 9 later ones unchanged). The 274 moved
+copies were reset in the ledger and looked at again.
+
 *Amendment 2026-12-14 (topic per paper).* The first full run (8,406 tagged, 4,028 no topic) lost 769 tags: one question text sits under two papers, and
 the later answer replaced the earlier one, so build.js dropped it as another paper's id. `mergeSylGemini()` now replaces only the entry of the tag's own
 paper, and "no topic" is `"none:<paper>"`. `syltext` counts a question as asked for a paper when it holds that paper's id or marker; an old bare `[]`
