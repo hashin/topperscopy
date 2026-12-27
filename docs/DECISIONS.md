@@ -2741,3 +2741,13 @@ to the question that now holds most of them. A match must also share wording wit
 warns when a question URL disappears with no page. Redirect pages no longer carry `noindex`, which told Google to drop the old URL instead of following it.
 **Rejected.** *URLs that never change* (an id in the slug): changes every live URL once, the thing being repaired. *Recording retirements automatically*: deploy cannot commit.
 **Not covered.** A handful have no question left to point at (deleted invented questions) and stay 404.
+
+## DECISION-80 — One page per publisher (2026-12-27)
+
+*accepted · INTENT-23 · Hashin: "Yes, build them"*
+
+**Context.** Searches such as "vision ias toppers copy" and "next ias toppers copy" showed the site and got no clicks: no page was about one publisher.
+**Decision.** `source/<publisher>/` for each publisher with 20 or more copies: its toppers by rank, linking to their topper pages. Linked from every static footer and `index.html`, in `sitemap-hubs.xml` and `llms.txt`.
+Each page says it is not affiliated with the publisher.
+**Rejected.** *Listing every file* (4,096 rows for Vision IAS; the topper pages already do). *Pages for tiny sources*: thin.
+**Reverse if.** Search Console shows them "Crawled – not indexed", or a publisher objects.

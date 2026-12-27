@@ -2007,3 +2007,6 @@ other copy. **Open.** Name variants split one person: "Zinnia" / "Zinnia Aurora"
 **Did.** Ledger of retired slugs built from 15 past builds, `tools/old-urls.mjs`, redirects in `build.js`, deploy warning. `npm run check` 56/56.
 **Performance export (data from 11 December only).** No fall: clicks 1,696 → 2,279 and impressions 24,856 → 37,684 (11–17 vs 18–24 December), average position about 7 throughout; Google's AI-features report also up. Weak spots: publisher queries ("vision ias toppers copy", "next ias toppers copy") and "psir/sociology toppers copy" (position 11–13).
 **Not done / not verified.** Nothing before 11 December to compare. ChatGPT and other assistants not measured. Not deployed yet.
+
+## 2026-12-27 (cont.) — Publisher pages (DECISION-80)
+**Did.** 19 `source/<publisher>/` pages. `npm run check` 56/56. The Bing exports sent the same day were for `blog.hashin.me`, not this site: nothing changed from them.

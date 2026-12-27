@@ -327,6 +327,8 @@ check('INV-27', 'DECISION-52', 'No page lives on the sitemap alone: every questi
     if (e.isDirectory()) walk2(d + '/' + e.name);
     else if (e.name === 'index.html') { const u = '/' + d + '/'; if (!/^(interviews|paper)\//.test(d) && !/^optional\/[^/]+$/.test(d)) all.add(u); for (const m of read(d + '/' + e.name).matchAll(/href="https:\/\/topperscopy\.hashin\.me(\/[^"#?]+)"/g)) if (m[1] !== u) targets.add(m[1]); } } };
   for (const d of ['topper', 'interview', 'interviews', 'optional', 'paper']) walk2(d);
+  const unlinked = fs.readdirSync(path.join(ROOT, 'source')).map(d => '/source/' + d + '/').filter(u => !home.includes('href="' + u + '"'));
+  if (unlinked.length) bad.push('index.html does not link ' + unlinked.join(', '));
   for (const f of fs.readdirSync(ROOT).filter(f => /^toppers(-\d+)?\.html$/.test(f))) for (const m of read(f).matchAll(/href="(\/topper\/[^"]+)"/g)) targets.add(m[1]);
   const lonely = [...all].filter(u => !targets.has(u));
   if (lonely.length) bad.push(lonely.length + ' pages no other page links to (e.g. ' + lonely[0] + ')');

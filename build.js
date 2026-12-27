@@ -1566,11 +1566,21 @@ ${body}
 `;
 }
 
+// source/<publisher>/ pages (DECISION-80): students search "vision ias toppers copy". The name is spelled the way they type it.
+const PUBLISHER_NAME = { VisionIAS: 'Vision IAS', NextIAS: 'Next IAS', ForumIAS: 'Forum IAS' };
+const publisherName = c => PUBLISHER_NAME[c] || c;
+// an institute with a handful of copies would be a thin page; the community sheet is not a publisher
+const publishers = copies => {
+  const n = new Map();
+  for (const c of copies) if (c.c && c.c !== 'Community sheet') n.set(c.c, (n.get(c.c) || 0) + 1);
+  return [...n].filter(([, k]) => k >= 20).sort((a, b) => b[1] - a[1]).map(([c]) => c);
+};
+
 function setSiteNav(copies, ivDocs) {
   const ivYears = [...new Set((ivDocs || []).map(d => d.y))].sort((a, b) => b - a);
   const papers = [...new Set(copies.filter(c => !c.optional).map(c => c.p))].sort();
   const subjects = [...new Set(copies.filter(c => c.optional).map(c => c.p))].sort();
-  SITE_NAV = `<nav aria-label="Browse by paper and subject">Papers: ${papers.map(p => `<a href="/paper/${paperSlug(p)}/">${esc(p)}</a>`).join(' ')}<br>Optional subjects: ${subjects.map(p => `<a href="/optional/${slug(p)}/">${esc(p)}</a>`).join(' ')}${ivYears.length ? `<br>Interview transcripts: <a href="/interviews/">All</a> ${ivYears.map(y => `<a href="/interviews/${y}/">${y}</a>`).join(' ')}` : ''}</nav>`;
+  SITE_NAV = `<nav aria-label="Browse by paper and subject">Papers: ${papers.map(p => `<a href="/paper/${paperSlug(p)}/">${esc(p)}</a>`).join(' ')}<br>Optional subjects: ${subjects.map(p => `<a href="/optional/${slug(p)}/">${esc(p)}</a>`).join(' ')}<br>Copies by publisher: ${publishers(copies).map(c => `<a href="/source/${slug(publisherName(c))}/">${esc(publisherName(c))}</a>`).join(' ')}${ivYears.length ? `<br>Interview transcripts: <a href="/interviews/">All</a> ${ivYears.map(y => `<a href="/interviews/${y}/">${y}</a>`).join(' ')}` : ''}</nav>`;
 }
 
 // topper/<slug>/index.html — one crawlable page per person. Returns name -> slug, which every
@@ -1867,6 +1877,48 @@ ${rows}
   return extra;
 }
 const HUB_PER_PAGE = 250;
+
+// source/<publisher>/ — whose copies one institute published. A list of toppers, not of files: the files are on their pages.
+function writePublisherPages(copies, toppers, nameToSlug) {
+  const dir = path.join(ROOT, 'source');
+  fs.rmSync(dir, { recursive: true, force: true });
+  const urls = [];
+  for (const source of publishers(copies)) {
+    const name = publisherName(source), own = copies.filter(c => c.c === source);
+    const by = new Map();
+    for (const c of own) if (c.t && c.t !== 'Unknown') (by.get(c.t) || by.set(c.t, []).get(c.t)).push(c);
+    const list = [...by].sort((a, b) => ((toppers[a[0]] || {}).air || 1e9) - ((toppers[b[0]] || {}).air || 1e9) || a[0].localeCompare(b[0]));
+    const count = new Map();
+    for (const c of own) count.set(c.p, (count.get(c.p) || 0) + 1);
+    const papers = [...count].sort((a, b) => b[1] - a[1]).map(([p, k]) => `${esc(p)} ${fmt(k)}`).join(' · ');
+    const rows = list.map(([t, cs]) => {
+      const T = toppers[t] || {}, sl = nameToSlug.get(t);
+      return `      <tr><td>${sl ? `<a href="${SITE}/topper/${sl}/">${esc(t)}</a>` : esc(t)}</td><td>${T.air ? 'AIR ' + T.air : '—'}${T.year ? ' · ' + T.year : ''}</td><td>${cs.length}</td><td>${[...new Set(cs.map(c => c.p))].sort().map(esc).join(', ')}</td></tr>`;
+    }).join('\n');
+    const href = `${SITE}/source/${slug(name)}/`;
+    const body = `
+  <h1>${esc(name)} toppers' answer copies — UPSC Mains</h1>
+  <p class="lead">${fmt(own.length)} UPSC Mains answer copies published by ${esc(name)}, written by ${fmt(list.length)} toppers. Open a topper to reach each copy.</p>
+  <p class="meta">Copies by paper: ${papers}</p>
+  <p class="meta">This is an independent index, not affiliated with ${esc(name)}. The PDFs belong to their publisher.</p>
+  <table><thead><tr><th>Topper</th><th>Rank</th><th>Copies</th><th>Papers</th></tr></thead><tbody>
+${rows}
+    </tbody></table>
+  <p><a class="cta" href="${SITE}/">Search these copies by question on Topper's Copy by Hashin →</a></p>`;
+    fs.mkdirSync(path.join(dir, slug(name)), { recursive: true });
+    fs.writeFileSync(path.join(dir, slug(name), 'index.html'), pageShell({
+      title: `${name} toppers copy — UPSC Mains answer copies | Topper's Copy by Hashin`,
+      description: `${fmt(own.length)} ${name} topper answer copies for UPSC Mains from ${fmt(list.length)} rank-holders: GS, Essay and optional subjects, free.`,
+      canonical: href,
+      jsonLd: { '@context': 'https://schema.org', ...crumbLd([["Topper's Copy by Hashin", SITE + '/'], [name + ' toppers copies']]) },
+      crumbs: `<a href="/">Topper's Copy by Hashin</a> / Publishers / ${esc(name)}`,
+      body
+    }));
+    urls.push(href);
+  }
+  console.log(`source/     ${urls.length} publisher pages written`);
+  return urls;
+}
 
 // optional/<subject>/<topic>/ — the questions asked on one syllabus topic of an optional subject, each with the toppers who
 // answered it and the PDF page. Optional questions have no page of their own, so this is their search surface ("sociology
@@ -2287,6 +2339,7 @@ ${L('UPSC Mains previous year questions', SITE + '/pyq/', 'CSE GS1–4, Essay, e
 ${L('Every topper, A–Z', SITE + '/toppers.html', 'complete static index, 200 toppers per page, each linking to a topper page')}
 ${(ex.papers || []).map(p => L(`UPSC Mains ${p}`, `${SITE}/paper/${paperSlug(p)}/`, p === 'Other' ? 'unlabelled booklets' : `every ${p} question answered by two or more toppers, with a page per question`)).join('\n')}
 ${(ex.optionals || []).map(p => L(`${p} optional`, `${SITE}/optional/${slug(p)}/`, 'toppers and copies for this optional subject')).join('\n')}
+${(ex.publishers || []).map(c => L(`${publisherName(c)} toppers' copies`, `${SITE}/source/${slug(publisherName(c))}/`, 'the toppers whose copies this institute published')).join('\n')}
 ${ex.topper ? L('Example topper page', `${SITE}/topper/${ex.topper}/`, 'URL pattern /topper/<name>/ — AIR, year and every copy of one person') : ''}
 ${ex.question ? L('Example question page', `${SITE}/question/${ex.question}/`, 'URL pattern /question/<slug>/ — every topper who answered one question, with the PDF page of each answer') : ''}
 ${L('UPSC interview transcripts', SITE + '/interviews/', `${fmt(interviewCount || 0)} Personality Test transcripts; also by year (/interviews/<year>/) and by board (/interviews/board/<name>/)`)}
@@ -2552,11 +2605,12 @@ function build() {
   for (const { slug: sl } of qPage.values()) if (!indexableQuestionSlugs.has(sl)) throw new Error('topper page links to a noindex question page: ' + sl);
   const extraHubUrls = writeHubPages(qList, optQuestions, copies, nameToSlug, indexableQuestionSlugs, syl, pyq);
   writePyqPages(pyq, copyByUrl, nameToSlug);
+  const publisherUrls = writePublisherPages(copies, toppers, nameToSlug);
   const iv = writeInterviewPages(interviewDocs);
-  writeSitemaps(generated, indexableQuestionSlugs, topperIndexPages, extraHubUrls, iv);
+  writeSitemaps(generated, indexableQuestionSlugs, topperIndexPages, extraHubUrls.concat(publisherUrls), iv);
   const topSlug = nameToSlug.get(Object.keys(toppers).filter(n => toppers[n].air && nameToSlug.has(n)).sort((a, b) => toppers[a].air - toppers[b].air)[0]);
   const topQ = qList.filter(q => indexableQuestionSlugs.has(q.slug)).sort((a, b) => b.refs.length - a.refs.length)[0];
-  writeLlms(stats, generated, interviewDocs.length, { distinct: total, interview: iv.pages[0], topper: topSlug, question: topQ && topQ.slug, papers: [...new Set(gs.map(c => c.p))].sort(), optionals: [...new Set(copies.filter(c => c.optional).map(c => c.p))].sort() });
+  writeLlms(stats, generated, interviewDocs.length, { publishers: publishers(copies), distinct: total, interview: iv.pages[0], topper: topSlug, question: topQ && topQ.slug, papers: [...new Set(gs.map(c => c.p))].sort(), optionals: [...new Set(copies.filter(c => c.optional).map(c => c.p))].sort() });
   writeRobots();
   const ds = writeDataset(copies, toppers, generated);
   console.log(`dataset/     ${ds.copies} copies, ${ds.questions} questions, ${ds.toppers} toppers · ${Object.entries(ds.byProvenance).map(([k, n]) => n + ' ' + k).join(', ')}`);
