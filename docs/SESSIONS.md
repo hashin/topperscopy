@@ -2010,3 +2010,6 @@ other copy. **Open.** Name variants split one person: "Zinnia" / "Zinnia Aurora"
 
 ## 2026-12-27 (cont.) — Publisher pages (DECISION-80)
 **Did.** 19 `source/<publisher>/` pages. `npm run check` 56/56. The Bing exports sent the same day were for `blog.hashin.me`, not this site: nothing changed from them.
+
+## 2026-12-27 (cont.) — Titles (DECISION-81)
+Bing for this site: about 100 impressions and 8 clicks a day, flat; AI citations 19 → 34–80 a day but only 1–5 pages cited. Neither export names pages or queries. Titles shortened and de-duplicated: repeats among question pages 1,903 → 931 (near-identical wordings), interview pages 3,010 → 0.

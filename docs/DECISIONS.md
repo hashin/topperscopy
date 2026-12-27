@@ -2751,3 +2751,12 @@ warns when a question URL disappears with no page. Redirect pages no longer carr
 Each page says it is not affiliated with the publisher.
 **Rejected.** *Listing every file* (4,096 rows for Vision IAS; the topper pages already do). *Pages for tiny sources*: thin.
 **Reverse if.** Search Console shows them "Crawled – not indexed", or a publisher objects.
+
+## DECISION-81 — Shorter, less repeated page titles (2026-12-27)
+
+*accepted · INTENT-23 · Hashin: "fix everything that is lacking" (with a Bing report)*
+
+**Context.** Most titles passed 70 characters, where results cut them, and 4,913 pages shared a title (interview board sittings; quotation and case-study preambles).
+**Decision.** A title over 70 characters drops " | Topper's Copy by Hashin". A question whose first words are shared is titled by its last words. Interview titles end in the transcript's number.
+**Rejected.** *Rewriting descriptions*: none was too short, the fault Bing names.
+**Reverse if.** Clicks on question pages fall against the weeks before 28 December.
