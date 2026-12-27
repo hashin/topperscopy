@@ -2754,9 +2754,17 @@ Each page says it is not affiliated with the publisher.
 
 ## DECISION-81 — Shorter, less repeated page titles (2026-12-27)
 
-*accepted · INTENT-23 · Hashin: "fix everything that is lacking" (with a Bing report)*
+*superseded by DECISION-82 the same day · INTENT-23*
 
 **Context.** Most titles passed 70 characters, where results cut them, and 4,913 pages shared a title (interview board sittings; quotation and case-study preambles).
 **Decision.** A title over 70 characters drops " | Topper's Copy by Hashin". A question whose first words are shared is titled by its last words. Interview titles end in the transcript's number.
 **Rejected.** *Rewriting descriptions*: none was too short, the fault Bing names.
 **Reverse if.** Clicks on question pages fall against the weeks before 28 December.
+
+## DECISION-82 — Page titles go back; DECISION-81 is reversed (2026-12-27)
+
+*accepted · INTENT-23 · Hashin: "is there a risk to google traffic with the changes you made? if so, please reverse it"*
+
+**Context.** DECISION-81 retitled thousands of pages while Google clicks were rising (1,696 → 2,279 week on week). Google may re-evaluate a retitled page, in either direction.
+**Decision.** Titles as before. The redirects (DECISION-79) and publisher pages (DECISION-80) stay: one repairs 404s, the other only adds pages.
+**Reverse if.** Traffic is steady for some weeks and long or repeated titles are worth a trial on one section first.

@@ -1107,8 +1107,7 @@ ${facts.map(([k, v]) => `    <tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).joi
   <p><a href="${SITE}/interviews/">All interview transcripts →</a></p>`;
     const desc = `${dispB} board, ${when(d) || d.y}: ${d.q ? d.q + ' questions asked' : 'interview questions'}${d.o && d.o.length ? '; optional ' + d.o.join(', ') : ''}${d.st && d.st.length ? '; home state ' + d.st.join(', ') : ''}${d.pt != null ? '; Personality Test marks ' + d.pt + '/275' : ''}. Read what the board asked.`;
     write('interview/' + d._slug, pageShell({
-      // the transcript's own number tells apart the dozens a board sits in a year
-      title: `UPSC interview ${d.y}: ${dispB} board${d.o && d.o.length ? ', ' + d.o[0] : ''} (#${String(d.i).split('-').pop()}) | Topper's Copy by Hashin`,
+      title: `UPSC interview ${d.y} — ${dispB} board${d.s ? ', ' + d.s : ''}${d.o && d.o.length ? ' — ' + d.o[0] + ' optional' : ''} | Topper's Copy by Hashin`,
       description: desc,
       canonical: url,
       jsonLd: { '@context': 'https://schema.org', ...crumbLd([home, idx, [`${dispB} board, ${when(d) || d.y}`]]) },
@@ -1530,8 +1529,6 @@ const MINI_CSS = `
 `;
 
 function pageShell({ title, description, canonical, jsonLd, crumbs, body, robots }) {
-  // Search results cut a title at about 70 characters; the site name (also in og:site_name) is what goes first (DECISION-81)
-  if (title.length > 70) title = title.replace(" | Topper's Copy by Hashin", '');
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -1666,14 +1663,6 @@ function writeQuestionPages(qList, copyByUrl, nameToSlug, syl) {
   fs.rmSync(dir, { recursive: true, force: true });
   const indexable = new Set();
   const sylLabel = id => (syl && syl.label[id]) || id;
-  const head = t => (t.length > 68 ? t.slice(0, 68).replace(/\s+\S*$/, '') + '…' : t);
-  const tail = t => '…' + t.replace(/\s*[([][^()[\]]*(?:words|marks)[^()[\]]*[)\]]\s*$/i, '').slice(-66).replace(/^\S*\s+/, '');   // not "(150 words)"
-  // the middle, for questions that share both a preamble and a closing instruction
-  const middle = t => '…' + t.slice(t.length >> 1, (t.length >> 1) + 66).replace(/^\S*\s+|\s+\S*$/g, '') + '…';
-  const forms = [head, tail, middle], seen = forms.map(() => new Map());
-  // only indexable pages compete for a title
-  for (const q of qList) if (q.refs.length > 1) forms.forEach((f, i) => { const k = f(dispQ(q.text)); seen[i].set(k, (seen[i].get(k) || 0) + 1); });
-  const titleOf = t => { const i = t.length > 68 ? forms.findIndex((f, j) => !(seen[j].get(f(t)) > 1)) : 0; return forms[Math.max(i, 0)](t); };
 
   for (const q of qList) {
     const answers = q.refs
@@ -1733,7 +1722,7 @@ ${rows}
     if (isIndexable) indexable.add(q.slug);
     const html = pageShell({
       robots: isIndexable ? undefined : 'noindex,follow',
-      title: `${titleOf(dq)} | Topper's Copy by Hashin`,
+      title: `${dq.slice(0, 78)}${dq.length > 78 ? '…' : ''} | Topper's Copy by Hashin`,
       description: `${dq.slice(0, 140)}${dq.length > 140 ? '…' : ''} — ${answers.length} UPSC Mains topper${answers.length === 1 ? '' : 's'} answered this ${q.p} question${q.pyq ? ` (UPSC Mains ${[...new Set(q.pyq.map(p => p.x.y))].join(', ')})` : ''}, each linking to the source PDF.`,
       canonical: `${SITE}/question/${q.slug}/`,
       jsonLd,
