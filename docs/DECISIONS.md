@@ -2729,3 +2729,15 @@ of the OCR's words (and 4) are nowhere in the typed set: then the OCR's stays an
 Rupal Jaiswal's keeps the OCR's two. Mansi Singh's GS4 test 2359 prints no question, and both sources had answer text or guesses: link-only. Hrishikesh Alase's test 1512 is GS4, not GS2.
 **Rejected.** *Deleting the OCR rows*: `emit` can write them again. *Always preferring the typed set*: it dropped the text of about ten case studies.
 **Enforced by.** Nothing automatic; the build prints "read twice: N row(s) dropped".
+
+## DECISION-79 — A question URL that goes away redirects (2026-12-27)
+
+*accepted · INTENT-23*
+
+**Context.** A question page's URL is made from its paper and wording. DECISION-74/76/78 re-filed thousands, and only wordings the build still knew were redirected:
+about 2,600 URLs that were in the 12 December sitemap returned 404. Search Console (27 December) counted 2,506 "Not found (404)".
+**Decision.** `data/old-question-urls.json` holds, per retired slug, up to three answers its page listed (`<copyId>:<page>`, taken from past builds). `build.js` writes a redirect page
+to the question that now holds most of them. A match must also share wording with the old URL. `tools/old-urls.mjs <commit>...` adds to the ledger; the deploy's IndexNow diff
+warns when a question URL disappears with no page. Redirect pages no longer carry `noindex`, which told Google to drop the old URL instead of following it.
+**Rejected.** *URLs that never change* (an id in the slug): changes every live URL once, the thing being repaired. *Recording retirements automatically*: deploy cannot commit.
+**Not covered.** A handful have no question left to point at (deleted invented questions) and stay 404.

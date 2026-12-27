@@ -58,7 +58,11 @@ try {
     if (!fs.existsSync(a)) console.log('indexnow: no snapshot, nothing to send');
     else {
       const before = new Set(lines(a)), now = builtUrls(), built = new Set(now);
-      changed = [...now.filter(u => !before.has(u)), ...[...before].filter(u => !built.has(u))];
+      const removed = [...before].filter(u => !built.has(u));
+      changed = [...now.filter(u => !before.has(u)), ...removed];
+      // a question URL that leaves the build with no page at all is a 404 in search results (DECISION-79)
+      const dead = removed.filter(u => u.startsWith(SITE + '/question/') && !fs.existsSync(new URL('.' + new URL(u).pathname + 'index.html', ROOT)));
+      if (dead.length) console.log(`::warning::${dead.length} question URLs now 404: run node tools/old-urls.mjs <the live commit> and commit data/old-question-urls.json`);
     }
     fs.writeFileSync(b, changed.join('\n') + '\n');
     console.log(`indexnow: ${changed.length} URLs added or removed by this build`);
