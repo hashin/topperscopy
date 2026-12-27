@@ -393,3 +393,6 @@ Wants: a page link that opens that page; Practice limited to questions with a wr
 DECISION-68: Drive cannot be made to jump from a URL; question-paper pages no longer count. DECISION-69: blank answer pages are found by their ink and no
 longer count either (built; the pass over all copies has not run). Still open: essay copies, and reading what was written. DECISION-73: page links that
 opened the page before the question are being corrected from a ledger (the pass over the suspect copies has not run).
+
+## INTENT-23 — Keep search rankings and AI recommendations (2026-12-27)
+Hashin: "we have gone down in both search rankings and llm recommendation. fix it." A URL that search engines hold must keep working.

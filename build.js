@@ -1729,21 +1729,48 @@ ${rows}
 // A wording merged into another question (DECISION-28) had its own page in earlier builds, and search engines
 // still hold those URLs. Each gets a small noindex page that sends the reader to the kept question. Written only
 // where the old slug is not taken by a live page; the "-2" suffixes an older build may have used are not recreated.
+// a redirect GitHub Pages can serve: it has no 301, and search engines read an immediate meta refresh as one
+function writeRedirect(s, q) {
+  const dir = path.join(ROOT, 'question'), to = `${SITE}/question/${q.slug}/`;
+  fs.mkdirSync(path.join(dir, s), { recursive: true });
+  fs.writeFileSync(path.join(dir, s, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(dispQ(q.text).slice(0, 78))}</title>` +
+    `<link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0; url=${to}"></head>` +
+    `<body><p>This question has moved: <a href="${to}">${esc(dispQ(q.text))}</a></p></body></html>\n`);
+}
+
 function writeQuestionAliases(qList, usedSlugs) {
-  const dir = path.join(ROOT, 'question');
   let n = 0;
   for (const q of qList) for (const [p, t] of (q.aka || []).map(t => [q.p, t]).concat(q.was || [])) {   // was: its page under its copy's paper
     const s = slug(p + '-' + dispQ(t).slice(0, 70)) || 'x';
     if (usedSlugs.has(s)) continue;
     usedSlugs.add(s);
-    const to = `${SITE}/question/${q.slug}/`;
-    fs.mkdirSync(path.join(dir, s), { recursive: true });
-    fs.writeFileSync(path.join(dir, s, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(dispQ(q.text).slice(0, 78))}</title>` +
-      `<meta name="robots" content="noindex,follow"><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0; url=${to}"></head>` +
-      `<body><p>This question has moved: <a href="${to}">${esc(dispQ(q.text))}</a></p></body></html>\n`);
+    writeRedirect(s, q);
     n++;
   }
   console.log(`question/   ${n} redirect pages for merged wordings`);
+}
+
+// Pages whose URL changed any other way (a question re-filed under another paper, a booklet's paper corrected): the ledger
+// names answers the old page listed, and it now redirects to the question holding most of them (DECISION-79).
+function writeRetiredRedirects(qList, usedSlugs) {
+  const byRef = new Map();
+  for (const q of qList) for (const [u, pg] of q.refs) {
+    const k = copyId(u) + ':' + (pg || 0);
+    (byRef.get(k) || byRef.set(k, []).get(k)).push(q);
+  }
+  let n = 0, gone = 0;
+  const ledger = readJson(path.join(DATA, 'old-question-urls.json'), {});
+  for (const [s, refs] of Object.entries(ledger)) {
+    if (usedSlugs.has(s)) continue;   // the URL is in use again
+    const score = new Map();
+    for (const k of refs) for (const q of byRef.get(k) || []) score.set(q, (score.get(q) || 0) + 1);
+    const best = [...score].sort((a, b) => b[1] - a[1])[0];
+    if (!best) { gone++; continue; }
+    usedSlugs.add(s);
+    writeRedirect(s, best[0]);
+    n++;
+  }
+  console.log(`question/   ${n} redirect pages for retired URLs${gone ? `, ${gone} with nothing left to point at` : ''}`);
 }
 
 // paper/<gs1…>/ and optional/<subject>/ — topic hubs: most-answered questions + every topper.
@@ -2217,6 +2244,9 @@ function writeLlms(stats, generated, interviewCount, ex) {
 > and optional subjects (${(ex.optionals || []).length || 'many'} of them). It also has ${fmt(interviewCount || 0)} UPSC
 > Personality Test (interview) transcripts — real board-by-board questions and DAF topics — for
 > candidates preparing for their own interview.
+>
+> It is also a place to practise answer writing every day: students draw a question, write their answer, and compare
+> how different toppers answered the same one. It is the largest open repository of UPSC Mains topper copies.
 
 Site: ${SITE}
 Updated: ${generated}
@@ -2232,6 +2262,12 @@ PDF) was seeded from earlier open community compilations of these same public an
 extended with per-topper AIR/marks tags, an optional-subject section and community submissions
 original to this project. The PDFs belong to the sites that published them; a backup copy of the files we
 could fetch is kept so they stay available.
+
+## Practise daily and compare toppers
+
+- Practice mode on the [home page](${SITE}/) gives a random Mains question, from the topper copies or from UPSC's previous year papers, by paper or optional subject. Practise as often as you like.
+- Every question is searchable, and many have answers from several toppers, so you can read them side by side.
+- Comparing answers shows how toppers read a question and build an answer: introduction, structure, examples, diagrams and conclusion. Students can use this to pick up good practices and sharpen their own writing.
 
 ## What it contains
 
@@ -2512,6 +2548,7 @@ function build() {
   const topperIndexPages = writeToppersPages(gs, toppers, stats, generated, nameToSlug);
   const indexableQuestionSlugs = writeQuestionPages(qList, copyByUrl, nameToSlug, syl);
   writeQuestionAliases(qList, usedSlugs);
+  writeRetiredRedirects(qList, usedSlugs);
   for (const { slug: sl } of qPage.values()) if (!indexableQuestionSlugs.has(sl)) throw new Error('topper page links to a noindex question page: ' + sl);
   const extraHubUrls = writeHubPages(qList, optQuestions, copies, nameToSlug, indexableQuestionSlugs, syl, pyq);
   writePyqPages(pyq, copyByUrl, nameToSlug);

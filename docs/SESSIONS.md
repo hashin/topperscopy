@@ -1999,3 +1999,11 @@ Also: Gudelli Srujana's GS1 booklet was listed twice (upsckata's data has it); o
 **Did.** Queue fix confirmed: run 49522857547 cleared 47 entries and read 2 booklets with 11 requests (was 424); Animesh Verma's and Aayushi Bansal's essay topics are back. Then the 17 booklets
 read by both upsckata and our OCR: one wording kept (243 rows dropped), five corrected by hand from the pages. Compared before and after: 17 booklets changed plus the 3 essay ones, no
 other copy. **Open.** Name variants split one person: "Zinnia" / "Zinnia Aurora" / "Zinnia Arora", "G Srujana" / "G T Srujana" / "Srujana Gudelli". Not merged; needs Hashin's word.
+
+## 2026-12-27 — Dead question URLs redirected (DECISION-79)
+**Asked.** Search rankings and LLM recommendations are down; fix it.
+**Found.** Live site crawlable (200s for Googlebot and AI crawlers, robots allows all). About 2,600 question URLs from the 12 December sitemap were 404. Search Console coverage export:
+404 2,506, noindex 590, "Discovered, not indexed" 2,248; indexed 164 → 16,592 and daily impressions 2,194 → 5,685 (11–21 December). That export has no clicks, positions or queries.
+**Did.** Ledger of retired slugs built from 15 past builds, `tools/old-urls.mjs`, redirects in `build.js`, deploy warning. `npm run check` 56/56.
+**Performance export (data from 11 December only).** No fall: clicks 1,696 → 2,279 and impressions 24,856 → 37,684 (11–17 vs 18–24 December), average position about 7 throughout; Google's AI-features report also up. Weak spots: publisher queries ("vision ias toppers copy", "next ias toppers copy") and "psir/sociology toppers copy" (position 11–13).
+**Not done / not verified.** Nothing before 11 December to compare. ChatGPT and other assistants not measured. Not deployed yet.
