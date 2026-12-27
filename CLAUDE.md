@@ -117,7 +117,7 @@ board/year/optional/state recomputed from the docs, not trusted from the source 
 7. **Static pages** — `topper/<slug>/` (one per person; `dedupeSlug()` handles same-name collisions and the
 returned name→slug map is used by every other writer), `question/<slug>/` (one per deduped GS/Essay question,
 answers rank-sorted; a single-answer page is `noindex,follow` and left out of the sitemap — the real SEO
-surface), `paper/<gs1…>/` (250 questions per page, `page-N/`, every indexable question linked — INV-27) and `optional/<subject>/` hubs, `toppers.html` + `toppers-N.html` (JS-free index,
+surface), `source/<publisher>/` (toppers whose copies one institute published, 20+ copies, DECISION-80), `paper/<gs1…>/` (250 questions per page, `page-N/`, every indexable question linked — INV-27) and `optional/<subject>/` hubs, `toppers.html` + `toppers-N.html` (JS-free index,
 200 per page), and the `<!-- STATIC -->` / `<!-- LD -->` / `<!-- META -->` marker blocks in the tracked
 `index.html`. 8. **Sitemaps, robots.txt, llms.txt.** 9. **`dataset/`** — CC-BY backup (`questions.csv`,
 `copies.csv`, `toppers.csv`, `dataset.json`, `manifest.json`, `README.md`); `copy_id` there is a row number.
