@@ -2019,3 +2019,6 @@ Title changes undone at Hashin's request. Bing page and keyword exports: "upsc t
 
 ## 2026-12-28 — Essay copies page (DECISION-83)
 Added after Bing's grounding-query export. `npm run check` run before asking to deploy.
+
+## 2026-12-28 (cont.) — Bing crawl exclusions (DECISION-84)
+Crawl quota is set in Bing Webmaster Tools by Hashin.

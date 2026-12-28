@@ -2776,3 +2776,11 @@ Each page says it is not affiliated with the publisher.
 **Context.** Bing's AI report: 88 of 135 citations came from "essay topper copy" queries. The essay hub lists questions, not copies.
 **Decision.** `paper/essay/copies/`, linked from the first essay hub page, the hub sitemap and `llms.txt`. No existing title or text changes (DECISION-82). Links on VisionIAS's closed host are left out.
 **Reverse if.** It takes Google traffic from the essay hub.
+
+## DECISION-84 — Bing is told to skip filtered and fragment URLs (2026-12-28)
+
+*accepted · INTENT-23 · Hashin: "fix this for bing" (Bing asked for useless URLs to be excluded)*
+
+**Decision.** A `bingbot` group in `robots.txt` disallows the home page's parameter views and `data/cu|ix|iv/`. Other bots are untouched (Google must fetch what the app loads).
+**Rejected.** *The same rules for every bot*: a risk to Google for a Bing complaint. *Blocking all of `/data/`*: the app boots from it.
+**Reverse if.** Bing reports the home page as not rendering, or its crawling of real pages does not improve.

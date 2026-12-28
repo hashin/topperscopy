@@ -2305,6 +2305,15 @@ Allow: /
 # Named AI / research crawlers — explicitly allowed
 ${bots.map(b => `User-agent: ${b}\nAllow: /`).join('\n')}
 
+# Bing only (DECISION-84): filtered views of the home page, and the raw text fragments the app loads, whose content
+# already has its own pages. A bot obeys its own group alone, so this changes nothing for anyone else.
+User-agent: bingbot
+Allow: /
+${['q', 'paper', 'syl', 'practice', 'pyq'].map(k => `Disallow: /?${k}=\nDisallow: /*&${k}=`).join('\n')}
+Disallow: /data/cu/
+Disallow: /data/ix/
+Disallow: /data/iv/
+
 Sitemap: ${SITE}/sitemap.xml
 `);
 }
