@@ -2016,3 +2016,6 @@ Bing for this site: about 100 impressions and 8 clicks a day, flat; AI citations
 
 ## 2026-12-27 (cont.) — Titles reverted (DECISION-82)
 Title changes undone at Hashin's request. Bing page and keyword exports: "upsc toppers copy" 38 impressions, 0 clicks, position 8; home page 827 impressions, 32 clicks. Nothing changed for these.
+
+## 2026-12-28 — Essay copies page (DECISION-83)
+Added after Bing's grounding-query export. `npm run check` run before asking to deploy.
