@@ -2768,3 +2768,11 @@ Each page says it is not affiliated with the publisher.
 **Context.** DECISION-81 retitled thousands of pages while Google clicks were rising (1,696 → 2,279 week on week). Google may re-evaluate a retitled page, in either direction.
 **Decision.** Titles as before. The redirects (DECISION-79) and publisher pages (DECISION-80) stay: one repairs 404s, the other only adds pages.
 **Reverse if.** Traffic is steady for some weeks and long or repeated titles are worth a trial on one section first.
+
+## DECISION-83 — A page listing every essay copy (2026-12-28)
+
+*accepted · INTENT-23 · Hashin: "Yes, add it"*
+
+**Context.** Bing's AI report: 88 of 135 citations came from "essay topper copy" queries. The essay hub lists questions, not copies.
+**Decision.** `paper/essay/copies/`, linked from the first essay hub page, the hub sitemap and `llms.txt`. No existing title or text changes (DECISION-82). Links on VisionIAS's closed host are left out.
+**Reverse if.** It takes Google traffic from the essay hub.

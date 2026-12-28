@@ -1813,6 +1813,7 @@ function writeHubPages(qList, optQuestions, copies, nameToSlug, indexable, syl, 
       const body = `
   <h1>UPSC Mains ${esc(paper)} — topper answer copies &amp; questions${n > 1 ? `, page ${n}` : ''}</h1>
   <p class="lead">${all.length} distinct questions indexed from ${toppersInPaper.length} toppers' ${esc(paper)} copies, each linking to the exact page of the source PDF. ${linked.length} of them were answered by two or more toppers and have their own comparison page.</p>
+  ${paper === 'Essay' && n === 1 ? `\n  <p><a class="cta" href="${SITE}/paper/essay/copies/">Every UPSC essay topper copy →</a></p>` : ''}
   <h2>Most-answered questions${n > 1 ? ` (page ${n} of ${pages})` : ''}</h2>
   <ul>
 ${qItems || '    <li>Coming soon.</li>'}
@@ -1833,6 +1834,35 @@ ${qItems || '    <li>Coming soon.</li>'}
       fs.writeFileSync(path.join(d, 'index.html'), html);
       if (n > 1) extra.push(pageHref(n));
     }
+  }
+
+  // paper/essay/copies/ — every essay copy, one row each (DECISION-83): "essay topper copy" asks for the files, not the questions
+  {
+    // VisionIAS closed its old file host: those links open nothing, so they are not offered here (DECISION-31)
+    const list = gs.filter(c => c.p === 'Essay' && !c.u.startsWith('https://cdn.visionias.in/')).sort((a, b) => (a.r || 1e9) - (b.r || 1e9) || a.t.localeCompare(b.t) || a.idx - b.idx);
+    const who = new Set(list.map(c => c.t).filter(t => t && t !== 'Unknown')).size;
+    const rows = list.map(c => {
+      const s = nameToSlug.get(c.t);
+      return `      <tr><td>${s ? `<a href="${SITE}/topper/${s}/">${esc(c.t)}</a>` : esc(c.t || '—')}${noteLine(c)}</td><td>${c.r ? 'AIR ' + c.r : '—'}${c.y ? ' · ' + c.y : ''}</td><td>${esc(c.c || '—')}</td><td><a href="${safeHref(c.u)}" rel="nofollow noopener">Open copy</a></td></tr>`;
+    }).join('\n');
+    const href = `${SITE}/paper/essay/copies/`;
+    fs.mkdirSync(path.join(paperDir, 'essay', 'copies'), { recursive: true });
+    fs.writeFileSync(path.join(paperDir, 'essay', 'copies', 'index.html'), pageShell({
+      title: "UPSC essay toppers copy — every Essay answer copy | Topper's Copy by Hashin",
+      description: `${fmt(list.length)} UPSC Mains Essay topper copies from ${fmt(who)} toppers, with rank, year and publisher. Free.`,
+      canonical: href,
+      jsonLd: { '@context': 'https://schema.org', ...crumbLd([["Topper's Copy by Hashin", SITE + '/'], ['UPSC Mains Essay', SITE + '/paper/essay/'], ['Essay topper copies']]) },
+      crumbs: `<a href="/">Topper's Copy by Hashin</a> / <a href="/paper/essay/">Essay</a> / Copies`,
+      body: `
+  <h1>UPSC Mains Essay toppers' copies</h1>
+  <p class="lead">${fmt(list.length)} Essay answer copies written by ${fmt(who)} toppers, highest rank first. The PDFs belong to the publishers named.</p>
+  <table><thead><tr><th>Topper</th><th>Rank</th><th>Source</th><th>Copy</th></tr></thead><tbody>
+${rows}
+    </tbody></table>
+  <p><a class="cta" href="${SITE}/paper/essay/">Essay questions and how different toppers answered them →</a></p>`
+    }));
+    extra.push(href);
+    console.log(`paper/      essay copies page: ${list.length} copies, ${who} toppers`);
   }
 
   const bySubject = new Map();
@@ -2338,6 +2368,7 @@ ${L('Home / search', SITE + '/', 'the app; a plain-HTML summary is in the page s
 ${L('UPSC Mains previous year questions', SITE + '/pyq/', 'CSE GS1–4, Essay, every optional and IFoS, year-wise and topic-wise')}
 ${L('Every topper, A–Z', SITE + '/toppers.html', 'complete static index, 200 toppers per page, each linking to a topper page')}
 ${(ex.papers || []).map(p => L(`UPSC Mains ${p}`, `${SITE}/paper/${paperSlug(p)}/`, p === 'Other' ? 'unlabelled booklets' : `every ${p} question answered by two or more toppers, with a page per question`)).join('\n')}
+${L('UPSC essay toppers copies', SITE + '/paper/essay/copies/', 'every Essay answer copy, with topper, rank, year and publisher')}
 ${(ex.optionals || []).map(p => L(`${p} optional`, `${SITE}/optional/${slug(p)}/`, 'toppers and copies for this optional subject')).join('\n')}
 ${(ex.publishers || []).map(c => L(`${publisherName(c)} toppers' copies`, `${SITE}/source/${slug(publisherName(c))}/`, 'the toppers whose copies this institute published')).join('\n')}
 ${ex.topper ? L('Example topper page', `${SITE}/topper/${ex.topper}/`, 'URL pattern /topper/<name>/ — AIR, year and every copy of one person') : ''}
